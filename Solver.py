@@ -1,27 +1,20 @@
 import math
+import sys
 import gurobipy as gp
 from gurobipy import GRB
 import matplotlib.pyplot as plt
 
-from tkinter import Tk
-from tkinter.filedialog import askopenfilename
-
-# ==================================================
-# DATA
-# ==================================================
 
 def load_instance(filename):
 
     with open(filename) as f:
         lines = [line.strip() for line in f if line.strip()]
 
-    # First line: Tmax P
     budget, num_paths = map(float, lines[0].split())
 
     vertices = {}
     scores = {}
 
-    # Remaining lines: x y score
     for i, line in enumerate(lines[1:]):
 
         x, y, score = map(float, line.split())
@@ -34,33 +27,20 @@ def load_instance(filename):
 
     return vertices, scores, start, end, budget
 
-# Hide the Tkinter root window
-# and force the file dialog to appear in front of Spyder
-root = Tk()
-root.withdraw()
 
-root.attributes("-topmost", True)
+# Read instance filename from command line
+if len(sys.argv) != 2:
+    print("Usage:")
+    print("python3 solver.py <instance_file>")
+    sys.exit(1)
 
-filename = askopenfilename(
-    title="Select Orienteering Instance",
-    filetypes=[
-        ("Text files", "*.txt"),
-        ("All files", "*.*")
-    ],
-    parent=root
-)
-
-root.attributes("-topmost", False)
-root.destroy()
-
-if not filename:
-    print("No file selected.")
-    quit()
+filename = sys.argv[1]
 
 vertices, scores, start, end, budget = load_instance(filename)
 
 nodes = list(vertices.keys())
 
+print("Loaded:", filename)
 print("Nodes:", len(nodes))
 print("Start:", start)
 print("End:", end)

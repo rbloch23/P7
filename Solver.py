@@ -259,7 +259,7 @@ if m.status == GRB.OPTIMAL:
             [x1, x2],
             [y1, y2],
             color="red",
-            linewidth=3
+            linewidth=1
         )
 
         plt.arrow(

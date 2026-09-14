@@ -15,26 +15,18 @@ def load_instance(filename):
     with open(filename) as f:
         lines = [line.strip() for line in f if line.strip()]
 
-    header = {}
-
-    i = 0
-    while lines[i][0].isalpha():
-        key, value = lines[i].split()
-        header[key] = value
-        i += 1
-
-    n = int(header["n"])
-    budget = float(header["tmax"])
+    n = int(lines[0].split()[1])
+    budget = float(lines[2].split()[1])
 
     vertices = {}
     scores = {}
 
-    for node_id, line in enumerate(lines[i:]):
+    for i, line in enumerate(lines[3:]):
 
-        x, y, profit = map(float, line.split())
+        x, y, score = map(float, line.split())
 
-        vertices[node_id] = (x, y)
-        scores[node_id] = int(profit)
+        vertices[i] = (x, y)
+        scores[i] = int(score)
 
     start = 0
     end = n - 1

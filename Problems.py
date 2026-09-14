@@ -76,11 +76,11 @@ def generate_orienteering_instance(
 
 
 
-for n in list(range(1, 101, 1)):
+for n in list(range(1, 11, 1)):
 
     generate_orienteering_instance(
         filename=f"train_seed{n}.txt",
         n_nodes=100,
-        budget_factor=1.5,
+        budget_factor=2.5,
         seed=n
     )

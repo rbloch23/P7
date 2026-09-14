@@ -1,9 +1,22 @@
 import math
-import sys
+import os
+import csv
 import gurobipy as gp
 from gurobipy import GRB
-import matplotlib.pyplot as plt
 
+# ==================================================
+# SETTINGS
+# ==================================================
+
+PLOT_RESULTS = False
+INSTANCE_FOLDER = "Train"
+
+if PLOT_RESULTS:
+    import matplotlib.pyplot as plt
+
+# ==================================================
+# LOAD INSTANCE
+# ==================================================
 
 def load_instance(filename):
 
@@ -28,162 +41,204 @@ def load_instance(filename):
     return vertices, scores, start, end, budget
 
 
-# Read instance filename from command line
-if len(sys.argv) != 2:
-    print("Usage:")
-    print("python3 solver.py <instance_file>")
-    sys.exit(1)
-
-filename = sys.argv[1]
-
-vertices, scores, start, end, budget = load_instance(filename)
-
-nodes = list(vertices.keys())
-
-print("Loaded:", filename)
-print("Nodes:", len(nodes))
-print("Start:", start)
-print("End:", end)
-print("Budget:", budget)
-
 # ==================================================
-# DISTANCES
+# SOLVE ONE INSTANCE
 # ==================================================
 
-dist = {}
+def solve_instance(filename):
 
-for i in nodes:
-    for j in nodes:
-        if i != j:
-            xi, yi = vertices[i]
-            xj, yj = vertices[j]
-            dist[i, j] = math.hypot(xi - xj, yi - yj)
+    vertices, scores, start, end, budget = load_instance(filename)
 
-# ==================================================
-# MODEL
-# ==================================================
+    nodes = list(vertices.keys())
 
-m = gp.Model("Orienteering")
+    print("\nLoaded:", filename)
+    print("Nodes:", len(nodes))
+    print("Budget:", budget)
 
-# edge variables
-x = m.addVars(dist.keys(), vtype=GRB.BINARY, name="x")
+    # ==================================================
+    # DISTANCES
+    # ==================================================
 
-# visit variables
-y = m.addVars(nodes, vtype=GRB.BINARY, name="y")
+    dist = {}
 
-# MTZ variables
-u = m.addVars(nodes, lb=0, ub=len(nodes), name="u")
+    for i in nodes:
+        for j in nodes:
 
-# ==================================================
-# OBJECTIVE
-# ==================================================
+            if i != j:
 
-m.setObjective(
-    gp.quicksum(scores[i] * y[i] for i in nodes),
-    GRB.MAXIMIZE
-)
+                xi, yi = vertices[i]
+                xj, yj = vertices[j]
 
-# ==================================================
-# START NODE
-# ==================================================
+                dist[i, j] = math.hypot(
+                    xi - xj,
+                    yi - yj
+                )
 
-m.addConstr(y[start] == 1)
+    # ==================================================
+    # MODEL
+    # ==================================================
 
-m.addConstr(
-    gp.quicksum(x[start, j]
-                for j in nodes if j != start) == 1
-)
+    m = gp.Model("Orienteering")
+    m.Params.OutputFlag = 0
 
-m.addConstr(
-    gp.quicksum(x[i, start]
-                for i in nodes if i != start) == 0
-)
+    # edge variables
+    x = m.addVars(
+        dist.keys(),
+        vtype=GRB.BINARY,
+        name="x"
+    )
 
-# ==================================================
-# END NODE
-# ==================================================
+    # visit variables
+    y = m.addVars(
+        nodes,
+        vtype=GRB.BINARY,
+        name="y"
+    )
 
-m.addConstr(y[end] == 1)
+    # MTZ variables
+    u = m.addVars(
+        nodes,
+        lb=0,
+        ub=len(nodes),
+        name="u"
+    )
 
-m.addConstr(
-    gp.quicksum(x[i, end]
-                for i in nodes if i != end) == 1
-)
+    # ==================================================
+    # OBJECTIVE
+    # ==================================================
 
-m.addConstr(
-    gp.quicksum(x[end, j]
-                for j in nodes if j != end) == 0
-)
+    m.setObjective(
+        gp.quicksum(
+            scores[i] * y[i]
+            for i in nodes
+        ),
+        GRB.MAXIMIZE
+    )
 
-# ==================================================
-# FLOW CONSERVATION
-# ==================================================
+    # ==================================================
+    # START NODE
+    # ==================================================
 
-for k in nodes:
-
-    if k in [start, end]:
-        continue
+    m.addConstr(y[start] == 1)
 
     m.addConstr(
-        gp.quicksum(x[i, k]
-                    for i in nodes
-                    if i != k)
-        == y[k]
+        gp.quicksum(
+            x[start, j]
+            for j in nodes
+            if j != start
+        ) == 1
     )
 
     m.addConstr(
-        gp.quicksum(x[k, j]
-                    for j in nodes
-                    if j != k)
-        == y[k]
+        gp.quicksum(
+            x[i, start]
+            for i in nodes
+            if i != start
+        ) == 0
     )
 
-# ==================================================
-# TRAVEL BUDGET
-# ==================================================
+    # ==================================================
+    # END NODE
+    # ==================================================
 
-m.addConstr(
-    gp.quicksum(
-        dist[i, j] * x[i, j]
-        for i, j in dist
-    ) <= budget
-)
+    m.addConstr(y[end] == 1)
 
-# ==================================================
-# MTZ SUBTOUR ELIMINATION
-# ==================================================
+    m.addConstr(
+        gp.quicksum(
+            x[i, end]
+            for i in nodes
+            if i != end
+        ) == 1
+    )
 
-N = len(nodes)
+    m.addConstr(
+        gp.quicksum(
+            x[end, j]
+            for j in nodes
+            if j != end
+        ) == 0
+    )
 
-for i in nodes:
+    # ==================================================
+    # FLOW CONSERVATION
+    # ==================================================
 
-    if i == start:
-        continue
+    for k in nodes:
 
-    for j in nodes:
-
-        if j == start or i == j:
+        if k in [start, end]:
             continue
 
-        if (i, j) in dist:
-            m.addConstr(
-                u[i] - u[j] + N * x[i, j]
-                <= N - 1
+        m.addConstr(
+            gp.quicksum(
+                x[i, k]
+                for i in nodes
+                if i != k
             )
+            == y[k]
+        )
 
-# ==================================================
-# SOLVE
-# ==================================================
+        m.addConstr(
+            gp.quicksum(
+                x[k, j]
+                for j in nodes
+                if j != k
+            )
+            == y[k]
+        )
 
-m.optimize()
+    # ==================================================
+    # TRAVEL BUDGET
+    # ==================================================
 
-# ==================================================
-# EXTRACT ROUTE
-# ==================================================
+    m.addConstr(
+        gp.quicksum(
+            dist[i, j] * x[i, j]
+            for i, j in dist
+        ) <= budget
+    )
 
-if m.status == GRB.OPTIMAL:
+    # ==================================================
+    # MTZ SUBTOUR ELIMINATION
+    # ==================================================
 
-    print("Objective:", m.objVal)
+    N = len(nodes)
+
+    for i in nodes:
+
+        if i == start:
+            continue
+
+        for j in nodes:
+
+            if j == start or i == j:
+                continue
+
+            if (i, j) in dist:
+
+                m.addConstr(
+                    u[i]
+                    - u[j]
+                    + N * x[i, j]
+                    <= N - 1
+                )
+
+    # ==================================================
+    # SOLVE
+    # ==================================================
+
+    m.optimize()
+
+    if m.SolCount == 0:
+
+        return {
+            "instance": os.path.basename(filename),
+            "status": m.Status,
+            "objective": None
+        }
+
+    # ==================================================
+    # EXTRACT ROUTE
+    # ==================================================
 
     route = [start]
     current = start
@@ -197,8 +252,10 @@ if m.status == GRB.OPTIMAL:
             if current == j:
                 continue
 
-            if (current, j) in x and x[current, j].X > 0.5:
-
+            if (
+                (current, j) in x
+                and x[current, j].X > 0.5
+            ):
                 route.append(j)
                 current = j
                 found = True
@@ -207,77 +264,156 @@ if m.status == GRB.OPTIMAL:
         if not found:
             break
 
-    print("Route:", route)
-
     total_distance = sum(
         dist[route[i], route[i + 1]]
         for i in range(len(route) - 1)
     )
 
+    print("Objective:", m.ObjVal)
     print("Distance:", round(total_distance, 2))
 
-# ==================================================
-# VISUALIZATION
-# ==================================================
+    # ==================================================
+    # OPTIONAL PLOTTING
+    # ==================================================
 
-    plt.figure(figsize=(8, 6))
+    if PLOT_RESULTS:
 
-    # nodes
-    max_score = max(scores.values())
-    for node, (px, py) in vertices.items():
+        plt.figure(figsize=(8, 6))
 
-        if node == start:
-            color = "green"
-            size = 250
+        max_score = max(scores.values())
 
-        elif node == end:
-            color = "orange"
-            size = 250
+        for node, (px, py) in vertices.items():
 
-        else:
-            color = "skyblue"
-            size = 100 + 600 * (scores[node] / max_score)
+            if node == start:
+                color = "green"
+                size = 250
 
-        plt.scatter(px, py, c=color, s=size)
+            elif node == end:
+                color = "orange"
+                size = 250
 
-        # plt.text(
-        #     px + 0.1,
-        #     py + 0.1,
-        #     f"{node}\nscore={scores[node]}"
-        # )
+            else:
+                color = "skyblue"
+                size = (
+                    100 +
+                    600 * (scores[node] / max_score)
+                )
 
-    # route
-    for i in range(len(route) - 1):
+            plt.scatter(
+                px,
+                py,
+                c=color,
+                s=size
+            )
 
-        n1 = route[i]
-        n2 = route[i + 1]
+        for i in range(len(route) - 1):
 
-        x1, y1 = vertices[n1]
-        x2, y2 = vertices[n2]
+            n1 = route[i]
+            n2 = route[i + 1]
 
-        plt.plot(
-            [x1, x2],
-            [y1, y2],
-            color="red",
-            linewidth=1
+            x1, y1 = vertices[n1]
+            x2, y2 = vertices[n2]
+
+            plt.plot(
+                [x1, x2],
+                [y1, y2],
+                color="red",
+                linewidth=1
+            )
+
+            plt.arrow(
+                x1,
+                y1,
+                0.9 * (x2 - x1),
+                0.9 * (y2 - y1),
+                head_width=0.15,
+                color="red",
+                length_includes_head=True
+            )
+
+        plt.title(
+            f"Optimal Orienteering Route\n"
+            f"Score = {m.ObjVal:.0f}, "
+            f"Distance = {total_distance:.2f}"
         )
 
-        plt.arrow(
-            x1,
-            y1,
-            0.9 * (x2 - x1),
-            0.9 * (y2 - y1),
-            head_width=0.15,
-            color="red",
-            length_includes_head=True
-        )
+        plt.grid(True)
+        plt.axis("equal")
+        plt.show()
 
-    plt.title(
-        f"Optimal Orienteering Route\n"
-        f"Score = {m.objVal:.0f}, "
-        f"Distance = {total_distance:.2f}"
+    # ==================================================
+    # RETURN RESULTS
+    # ==================================================
+
+    return {
+        "instance": os.path.basename(filename),
+        "status": m.Status,
+        "objective": m.ObjVal,
+        "best_bound": m.ObjBound,
+        "gap": m.MIPGap,
+        "runtime_sec": m.Runtime,
+        "node_count": m.NodeCount,
+        "solutions_found": m.SolCount,
+        "distance": total_distance,
+        "nodes_in_route": len(route),
+        "route": "-".join(map(str, route))
+    }
+
+
+# ==================================================
+# RUN ALL INSTANCES
+# ==================================================
+
+files = sorted([
+    os.path.join(INSTANCE_FOLDER, f)
+    for f in os.listdir(INSTANCE_FOLDER)
+    if f.endswith(".txt")
+])
+
+results = []
+
+for file in files:
+
+    try:
+
+        print(f"\nSolving {file}")
+
+        result = solve_instance(file)
+
+        results.append(result)
+
+    except Exception as e:
+
+        print(f"Error solving {file}: {e}")
+
+# ==================================================
+# EXPORT CSV
+# ==================================================
+
+with open("results.csv", "w", newline="") as csvfile:
+
+    fieldnames = [
+        "instance",
+        "status",
+        "objective",
+        "best_bound",
+        "gap",
+        "runtime_sec",
+        "node_count",
+        "solutions_found",
+        "distance",
+        "nodes_in_route",
+        "route"
+    ]
+
+    writer = csv.DictWriter(
+        csvfile,
+        fieldnames=fieldnames
     )
 
-    plt.grid(True)
-    plt.axis("equal")
-    plt.show()
+    writer.writeheader()
+    writer.writerows(results)
+
+print(
+    f"\nFinished. Results saved to results.csv"
+)

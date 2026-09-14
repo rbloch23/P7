@@ -8,11 +8,7 @@ from gurobipy import GRB
 # SETTINGS
 # ==================================================
 
-PLOT_RESULTS = False
-INSTANCE_FOLDER = "Train"
-
-if PLOT_RESULTS:
-    import matplotlib.pyplot as plt
+INSTANCE_FOLDER = "train"
 
 # ==================================================
 # LOAD INSTANCE
@@ -272,74 +268,6 @@ def solve_instance(filename):
     print("Objective:", m.ObjVal)
     print("Distance:", round(total_distance, 2))
 
-    # ==================================================
-    # OPTIONAL PLOTTING
-    # ==================================================
-
-    if PLOT_RESULTS:
-
-        plt.figure(figsize=(8, 6))
-
-        max_score = max(scores.values())
-
-        for node, (px, py) in vertices.items():
-
-            if node == start:
-                color = "green"
-                size = 250
-
-            elif node == end:
-                color = "orange"
-                size = 250
-
-            else:
-                color = "skyblue"
-                size = (
-                    100 +
-                    600 * (scores[node] / max_score)
-                )
-
-            plt.scatter(
-                px,
-                py,
-                c=color,
-                s=size
-            )
-
-        for i in range(len(route) - 1):
-
-            n1 = route[i]
-            n2 = route[i + 1]
-
-            x1, y1 = vertices[n1]
-            x2, y2 = vertices[n2]
-
-            plt.plot(
-                [x1, x2],
-                [y1, y2],
-                color="red",
-                linewidth=1
-            )
-
-            plt.arrow(
-                x1,
-                y1,
-                0.9 * (x2 - x1),
-                0.9 * (y2 - y1),
-                head_width=0.15,
-                color="red",
-                length_includes_head=True
-            )
-
-        plt.title(
-            f"Optimal Orienteering Route\n"
-            f"Score = {m.ObjVal:.0f}, "
-            f"Distance = {total_distance:.2f}"
-        )
-
-        plt.grid(True)
-        plt.axis("equal")
-        plt.show()
 
     # ==================================================
     # RETURN RESULTS

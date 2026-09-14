@@ -153,7 +153,7 @@ def generate_plots_from_results(
         print(f"Saved {output_file}")
 
 generate_plots_from_results(
-    results_csv="results.csv",
-    instance_folder="train",
-    output_folder="plots"
+    results_csv="train/results.csv",
+    instance_folder="train/instances",
+    output_folder="train/plots"
 )

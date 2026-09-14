@@ -1,17 +1,19 @@
 import math
-import pulp
+import gurobipy as gp
+from gurobipy import GRB
+import matplotlib.pyplot as plt
 
-# --------------------------------------------------
-# Example instance
-# --------------------------------------------------
+# ==================================================
+# DATA
+# ==================================================
 
 vertices = {
-    0: (0, 0),   # start
+    0: (0, 0),     # start
     1: (1, 3),
     2: (4, 1),
     3: (5, 4),
     4: (7, 2),
-    5: (8, 5)    # end
+    5: (8, 5)      # end
 }
 
 scores = {
@@ -29,11 +31,12 @@ budget = 15
 
 nodes = list(vertices.keys())
 
-# --------------------------------------------------
-# Distance matrix
-# --------------------------------------------------
+# ==================================================
+# DISTANCES
+# ==================================================
 
 dist = {}
+
 for i in nodes:
     for j in nodes:
         if i != j:
@@ -41,224 +44,224 @@ for i in nodes:
             xj, yj = vertices[j]
             dist[i, j] = math.hypot(xi - xj, yi - yj)
 
-# --------------------------------------------------
-# MILP
-# --------------------------------------------------
+# ==================================================
+# MODEL
+# ==================================================
 
-prob = pulp.LpProblem("Orienteering", pulp.LpMaximize)
+m = gp.Model("Orienteering")
 
-# Edge variables
-x = pulp.LpVariable.dicts(
-    "x",
-    [(i, j) for i in nodes for j in nodes if i != j],
-    cat="Binary"
+# edge variables
+x = m.addVars(dist.keys(), vtype=GRB.BINARY, name="x")
+
+# visit variables
+y = m.addVars(nodes, vtype=GRB.BINARY, name="y")
+
+# MTZ variables
+u = m.addVars(nodes, lb=0, ub=len(nodes), name="u")
+
+# ==================================================
+# OBJECTIVE
+# ==================================================
+
+m.setObjective(
+    gp.quicksum(scores[i] * y[i] for i in nodes),
+    GRB.MAXIMIZE
 )
 
-# Visit variables
-y = pulp.LpVariable.dicts(
-    "y",
-    nodes,
-    cat="Binary"
+# ==================================================
+# START NODE
+# ==================================================
+
+m.addConstr(y[start] == 1)
+
+m.addConstr(
+    gp.quicksum(x[start, j]
+                for j in nodes if j != start) == 1
 )
 
-# MTZ ordering variables
-u = pulp.LpVariable.dicts(
-    "u",
-    nodes,
-    lowBound=0,
-    upBound=len(nodes)
+m.addConstr(
+    gp.quicksum(x[i, start]
+                for i in nodes if i != start) == 0
 )
 
-# --------------------------------------------------
-# Objective
-# --------------------------------------------------
+# ==================================================
+# END NODE
+# ==================================================
 
-prob += pulp.lpSum(scores[i] * y[i] for i in nodes)
+m.addConstr(y[end] == 1)
 
-# --------------------------------------------------
-# Start node
-# --------------------------------------------------
+m.addConstr(
+    gp.quicksum(x[i, end]
+                for i in nodes if i != end) == 1
+)
 
-prob += y[start] == 1
-prob += pulp.lpSum(x[start, j] for j in nodes if j != start) == 1
-prob += pulp.lpSum(x[i, start] for i in nodes if i != start) == 0
+m.addConstr(
+    gp.quicksum(x[end, j]
+                for j in nodes if j != end) == 0
+)
 
-# --------------------------------------------------
-# End node
-# --------------------------------------------------
-
-prob += y[end] == 1
-prob += pulp.lpSum(x[i, end] for i in nodes if i != end) == 1
-prob += pulp.lpSum(x[end, j] for j in nodes if j != end) == 0
-
-# --------------------------------------------------
-# Flow conservation
-# --------------------------------------------------
+# ==================================================
+# FLOW CONSERVATION
+# ==================================================
 
 for k in nodes:
-    if k not in [start, end]:
 
-        prob += (
-            pulp.lpSum(x[i, k] for i in nodes if i != k)
-            == y[k]
-        )
+    if k in [start, end]:
+        continue
 
-        prob += (
-            pulp.lpSum(x[k, j] for j in nodes if j != k)
-            == y[k]
-        )
+    m.addConstr(
+        gp.quicksum(x[i, k]
+                    for i in nodes
+                    if i != k)
+        == y[k]
+    )
 
-# --------------------------------------------------
-# Travel budget
-# --------------------------------------------------
+    m.addConstr(
+        gp.quicksum(x[k, j]
+                    for j in nodes
+                    if j != k)
+        == y[k]
+    )
 
-prob += (
-    pulp.lpSum(
+# ==================================================
+# TRAVEL BUDGET
+# ==================================================
+
+m.addConstr(
+    gp.quicksum(
         dist[i, j] * x[i, j]
         for i, j in dist
-    )
-    <= budget
+    ) <= budget
 )
 
-# --------------------------------------------------
-# MTZ subtour elimination
-# --------------------------------------------------
+# ==================================================
+# MTZ SUBTOUR ELIMINATION
+# ==================================================
 
 N = len(nodes)
 
 for i in nodes:
+
     if i == start:
         continue
 
     for j in nodes:
+
         if j == start or i == j:
             continue
 
-        if (i, j) in x:
-            prob += (
+        if (i, j) in dist:
+            m.addConstr(
                 u[i] - u[j] + N * x[i, j]
                 <= N - 1
             )
 
-# --------------------------------------------------
-# Solve
-# --------------------------------------------------
+# ==================================================
+# SOLVE
+# ==================================================
 
-prob.solve(pulp.PULP_CBC_CMD(msg=False))
+m.optimize()
 
-print("Status:", pulp.LpStatus[prob.status])
-print("Objective:", pulp.value(prob.objective))
+# ==================================================
+# EXTRACT ROUTE
+# ==================================================
 
-# Recover route
-route = [start]
-current = start
+if m.status == GRB.OPTIMAL:
 
-while current != end:
-    for j in nodes:
-        if current != j and (current, j) in x:
-            if pulp.value(x[current, j]) > 0.5:
+    print("Objective:", m.objVal)
+
+    route = [start]
+    current = start
+
+    while current != end:
+
+        found = False
+
+        for j in nodes:
+
+            if current == j:
+                continue
+
+            if (current, j) in x and x[current, j].X > 0.5:
+
                 route.append(j)
                 current = j
+                found = True
                 break
 
-print("Route:", route)
+        if not found:
+            break
 
-distance = sum(
-    dist[route[i], route[i + 1]]
-    for i in range(len(route) - 1)
-)
+    print("Route:", route)
 
-print("Travel distance:", round(distance, 2))
-
-
-import matplotlib.pyplot as plt
-
-# --------------------------------------------------
-# Plot all vertices
-# --------------------------------------------------
-
-plt.figure(figsize=(8, 6))
-
-for node, (x, y) in vertices.items():
-
-    # Color start/end differently
-    if node == start:
-        color = "green"
-        size = 200
-    elif node == end:
-        color = "orange"
-        size = 200
-    else:
-        color = "skyblue"
-        size = 100
-
-    plt.scatter(x, y, c=color, s=size)
-
-    plt.text(
-        x + 0.1,
-        y + 0.1,
-        f"{node}\n({scores[node]})",
-        fontsize=9
+    total_distance = sum(
+        dist[route[i], route[i + 1]]
+        for i in range(len(route) - 1)
     )
 
-# --------------------------------------------------
-# Draw route
-# --------------------------------------------------
+    print("Distance:", round(total_distance, 2))
 
-for i in range(len(route) - 1):
+# ==================================================
+# VISUALIZATION
+# ==================================================
 
-    n1 = route[i]
-    n2 = route[i + 1]
+    plt.figure(figsize=(8, 6))
 
-    x1, y1 = vertices[n1]
-    x2, y2 = vertices[n2]
+    # nodes
+    for node, (px, py) in vertices.items():
 
-    plt.plot(
-        [x1, x2],
-        [y1, y2],
-        'r-',
-        linewidth=3
+        if node == start:
+            color = "green"
+            size = 250
+
+        elif node == end:
+            color = "orange"
+            size = 250
+
+        else:
+            color = "skyblue"
+            size = 120
+
+        plt.scatter(px, py, c=color, s=size)
+
+        plt.text(
+            px + 0.1,
+            py + 0.1,
+            f"{node}\nscore={scores[node]}"
+        )
+
+    # route
+    for i in range(len(route) - 1):
+
+        n1 = route[i]
+        n2 = route[i + 1]
+
+        x1, y1 = vertices[n1]
+        x2, y2 = vertices[n2]
+
+        plt.plot(
+            [x1, x2],
+            [y1, y2],
+            color="red",
+            linewidth=3
+        )
+
+        plt.arrow(
+            x1,
+            y1,
+            0.9 * (x2 - x1),
+            0.9 * (y2 - y1),
+            head_width=0.15,
+            color="red",
+            length_includes_head=True
+        )
+
+    plt.title(
+        f"Optimal Orienteering Route\n"
+        f"Score = {m.objVal:.0f}, "
+        f"Distance = {total_distance:.2f}"
     )
 
-# --------------------------------------------------
-# Route direction arrows
-# --------------------------------------------------
-
-for i in range(len(route) - 1):
-
-    n1 = route[i]
-    n2 = route[i + 1]
-
-    x1, y1 = vertices[n1]
-    x2, y2 = vertices[n2]
-
-    plt.arrow(
-        x1,
-        y1,
-        (x2 - x1) * 0.9,
-        (y2 - y1) * 0.9,
-        head_width=0.15,
-        length_includes_head=True,
-        color="red"
-    )
-
-# --------------------------------------------------
-# Information
-# --------------------------------------------------
-
-total_distance = sum(
-    dist[route[i], route[i + 1]]
-    for i in range(len(route) - 1)
-)
-
-plt.title(
-    f"Optimal Orienteering Route\n"
-    f"Score = {pulp.value(prob.objective):.0f}, "
-    f"Distance = {total_distance:.2f}"
-)
-
-plt.xlabel("X")
-plt.ylabel("Y")
-plt.grid(True)
-plt.axis("equal")
-plt.show()
+    plt.grid(True)
+    plt.axis("equal")
+    plt.show()

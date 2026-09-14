@@ -243,6 +243,7 @@ if m.status == GRB.OPTIMAL:
     plt.figure(figsize=(8, 6))
 
     # nodes
+    max_score = max(scores.values())
     for node, (px, py) in vertices.items():
 
         if node == start:
@@ -255,15 +256,15 @@ if m.status == GRB.OPTIMAL:
 
         else:
             color = "skyblue"
-            size = 120
+            size = 100 + 600 * (scores[node] / max_score)
 
         plt.scatter(px, py, c=color, s=size)
 
-        plt.text(
-            px + 0.1,
-            py + 0.1,
-            f"{node}\nscore={scores[node]}"
-        )
+        # plt.text(
+        #     px + 0.1,
+        #     py + 0.1,
+        #     f"{node}\nscore={scores[node]}"
+        # )
 
     # route
     for i in range(len(route) - 1):

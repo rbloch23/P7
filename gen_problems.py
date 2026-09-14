@@ -52,7 +52,7 @@ def generate_orienteering_instance(
         x = random.uniform(0, map_size)
         y = random.uniform(0, map_size)
 
-        score = random.choice([5, 10, 15])
+        score = random.uniform(5, 15)
 
         nodes.append((x, y, score))
 

@@ -16,7 +16,7 @@ def load_instance(filename):
         x, y, score = map(float, line.split())
 
         vertices[i] = (x, y)
-        scores[i] = int(score)
+        scores[i] = float(score)
 
     start = 0
     end = 1

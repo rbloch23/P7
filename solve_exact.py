@@ -8,7 +8,7 @@ from gurobipy import GRB
 # SETTINGS
 # ==================================================
 
-INSTANCE_FOLDER = "train"
+INSTANCE_FOLDER = "train/instances"
 
 # ==================================================
 # LOAD INSTANCE
@@ -29,7 +29,7 @@ def load_instance(filename):
         x, y, score = map(float, line.split())
 
         vertices[i] = (x, y)
-        scores[i] = int(score)
+        scores[i] = float(score)
 
     start = 0
     end = 1

@@ -35,16 +35,23 @@ def load_instance(filename):
     return vertices, scores, start, end, budget
 
 # Hide the Tkinter root window
+# and force the file dialog to appear in front of Spyder
 root = Tk()
 root.withdraw()
+
+root.attributes("-topmost", True)
 
 filename = askopenfilename(
     title="Select Orienteering Instance",
     filetypes=[
         ("Text files", "*.txt"),
         ("All files", "*.*")
-    ]
+    ],
+    parent=root
 )
+
+root.attributes("-topmost", False)
+root.destroy()
 
 if not filename:
     print("No file selected.")

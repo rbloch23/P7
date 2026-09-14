@@ -15,13 +15,14 @@ def load_instance(filename):
     with open(filename) as f:
         lines = [line.strip() for line in f if line.strip()]
 
-    n = int(lines[0].split()[1])
-    budget = float(lines[2].split()[1])
+    # First line: Tmax P
+    budget, num_paths = map(float, lines[0].split())
 
     vertices = {}
     scores = {}
 
-    for i, line in enumerate(lines[3:]):
+    # Remaining lines: x y score
+    for i, line in enumerate(lines[1:]):
 
         x, y, score = map(float, line.split())
 
@@ -29,7 +30,7 @@ def load_instance(filename):
         scores[i] = int(score)
 
     start = 0
-    end = n - 1
+    end = 1
 
     return vertices, scores, start, end, budget
 

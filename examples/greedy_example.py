@@ -107,8 +107,9 @@ def plot_greedy_steps(
 
     n_steps = len(snapshots)
 
-    n_rows = 2
-    n_cols = int(np.ceil(n_steps / n_rows))
+    n_cols = 5
+    n_rows = int(np.ceil(n_steps / n_cols))
+
 
     fig, axes = plt.subplots(
         n_rows,
@@ -234,7 +235,7 @@ def plot_greedy_steps(
 # Example Usage
 # ==================================================
 
-instance_file = "examples/greedy_example_instance.txt"
+instance_file = "examples/example_instance.txt"
 
 vertices, scores, start, end, budget = load_instance(
     instance_file
@@ -254,6 +255,6 @@ plot_greedy_steps(
     start,
     end,
     snapshots,
-    title=os.path.basename(instance_file),
-    save_path="greedy_construction.png"
+    title="Greedy Algorithm Example",
+    save_path="examples/greedy_algorithm.png"
 )

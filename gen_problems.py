@@ -86,8 +86,8 @@ for n in list(range(1, 11, 1)):
     # )
 
     generate_orienteering_instance(
-            filename=f"greedy_example_instance.txt",
+            filename=f"examples/example_instance.txt",
             n_nodes=10,
-            budget_factor=15,
+            budget_factor=7,
             seed=4110111
         )

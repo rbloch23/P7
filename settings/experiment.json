@@ -4,15 +4,15 @@
     "test_instance_mode": "generated",
     "test_instances_dir": "op_gnn/experiment/instances/testing",
     "tmax_multipliers": [2, 3],
-    "node_counts": [32, 64],
+    "node_counts": [50, 60, 70, 80, 90, 100],
     "train_count": 500,
     "test_count": 100,
     "seed": 42,
     "map_size": 100.0
   },
   "solving": {
-    "use_exact": true,
-    "grasp_iterations": 100
+    "use_exact": false,
+    "grasp_iterations": 200
   },
   "training": {
     "label_source": "exact",
@@ -35,8 +35,8 @@
   },
   "comparison": {
     "top_k_percent": 50,
-    "grasp_iterations": 100,
-    "use_exact": true,
+    "grasp_iterations": 200,
+    "use_exact": false,
     "generate_plots": false
   }
 }

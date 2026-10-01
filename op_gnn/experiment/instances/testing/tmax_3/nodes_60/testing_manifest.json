@@ -1,0 +1,404 @@
+{
+  "instances": [
+    {
+      "instance": "test_0001.txt",
+      "seed": 1007000042
+    },
+    {
+      "instance": "test_0002.txt",
+      "seed": 1007000043
+    },
+    {
+      "instance": "test_0003.txt",
+      "seed": 1007000044
+    },
+    {
+      "instance": "test_0004.txt",
+      "seed": 1007000045
+    },
+    {
+      "instance": "test_0005.txt",
+      "seed": 1007000046
+    },
+    {
+      "instance": "test_0006.txt",
+      "seed": 1007000047
+    },
+    {
+      "instance": "test_0007.txt",
+      "seed": 1007000048
+    },
+    {
+      "instance": "test_0008.txt",
+      "seed": 1007000049
+    },
+    {
+      "instance": "test_0009.txt",
+      "seed": 1007000050
+    },
+    {
+      "instance": "test_0010.txt",
+      "seed": 1007000051
+    },
+    {
+      "instance": "test_0011.txt",
+      "seed": 1007000052
+    },
+    {
+      "instance": "test_0012.txt",
+      "seed": 1007000053
+    },
+    {
+      "instance": "test_0013.txt",
+      "seed": 1007000054
+    },
+    {
+      "instance": "test_0014.txt",
+      "seed": 1007000055
+    },
+    {
+      "instance": "test_0015.txt",
+      "seed": 1007000056
+    },
+    {
+      "instance": "test_0016.txt",
+      "seed": 1007000057
+    },
+    {
+      "instance": "test_0017.txt",
+      "seed": 1007000058
+    },
+    {
+      "instance": "test_0018.txt",
+      "seed": 1007000059
+    },
+    {
+      "instance": "test_0019.txt",
+      "seed": 1007000060
+    },
+    {
+      "instance": "test_0020.txt",
+      "seed": 1007000061
+    },
+    {
+      "instance": "test_0021.txt",
+      "seed": 1007000062
+    },
+    {
+      "instance": "test_0022.txt",
+      "seed": 1007000063
+    },
+    {
+      "instance": "test_0023.txt",
+      "seed": 1007000064
+    },
+    {
+      "instance": "test_0024.txt",
+      "seed": 1007000065
+    },
+    {
+      "instance": "test_0025.txt",
+      "seed": 1007000066
+    },
+    {
+      "instance": "test_0026.txt",
+      "seed": 1007000067
+    },
+    {
+      "instance": "test_0027.txt",
+      "seed": 1007000068
+    },
+    {
+      "instance": "test_0028.txt",
+      "seed": 1007000069
+    },
+    {
+      "instance": "test_0029.txt",
+      "seed": 1007000070
+    },
+    {
+      "instance": "test_0030.txt",
+      "seed": 1007000071
+    },
+    {
+      "instance": "test_0031.txt",
+      "seed": 1007000072
+    },
+    {
+      "instance": "test_0032.txt",
+      "seed": 1007000073
+    },
+    {
+      "instance": "test_0033.txt",
+      "seed": 1007000074
+    },
+    {
+      "instance": "test_0034.txt",
+      "seed": 1007000075
+    },
+    {
+      "instance": "test_0035.txt",
+      "seed": 1007000076
+    },
+    {
+      "instance": "test_0036.txt",
+      "seed": 1007000077
+    },
+    {
+      "instance": "test_0037.txt",
+      "seed": 1007000078
+    },
+    {
+      "instance": "test_0038.txt",
+      "seed": 1007000079
+    },
+    {
+      "instance": "test_0039.txt",
+      "seed": 1007000080
+    },
+    {
+      "instance": "test_0040.txt",
+      "seed": 1007000081
+    },
+    {
+      "instance": "test_0041.txt",
+      "seed": 1007000082
+    },
+    {
+      "instance": "test_0042.txt",
+      "seed": 1007000083
+    },
+    {
+      "instance": "test_0043.txt",
+      "seed": 1007000084
+    },
+    {
+      "instance": "test_0044.txt",
+      "seed": 1007000085
+    },
+    {
+      "instance": "test_0045.txt",
+      "seed": 1007000086
+    },
+    {
+      "instance": "test_0046.txt",
+      "seed": 1007000087
+    },
+    {
+      "instance": "test_0047.txt",
+      "seed": 1007000088
+    },
+    {
+      "instance": "test_0048.txt",
+      "seed": 1007000089
+    },
+    {
+      "instance": "test_0049.txt",
+      "seed": 1007000090
+    },
+    {
+      "instance": "test_0050.txt",
+      "seed": 1007000091
+    },
+    {
+      "instance": "test_0051.txt",
+      "seed": 1007000092
+    },
+    {
+      "instance": "test_0052.txt",
+      "seed": 1007000093
+    },
+    {
+      "instance": "test_0053.txt",
+      "seed": 1007000094
+    },
+    {
+      "instance": "test_0054.txt",
+      "seed": 1007000095
+    },
+    {
+      "instance": "test_0055.txt",
+      "seed": 1007000096
+    },
+    {
+      "instance": "test_0056.txt",
+      "seed": 1007000097
+    },
+    {
+      "instance": "test_0057.txt",
+      "seed": 1007000098
+    },
+    {
+      "instance": "test_0058.txt",
+      "seed": 1007000099
+    },
+    {
+      "instance": "test_0059.txt",
+      "seed": 1007000100
+    },
+    {
+      "instance": "test_0060.txt",
+      "seed": 1007000101
+    },
+    {
+      "instance": "test_0061.txt",
+      "seed": 1007000102
+    },
+    {
+      "instance": "test_0062.txt",
+      "seed": 1007000103
+    },
+    {
+      "instance": "test_0063.txt",
+      "seed": 1007000104
+    },
+    {
+      "instance": "test_0064.txt",
+      "seed": 1007000105
+    },
+    {
+      "instance": "test_0065.txt",
+      "seed": 1007000106
+    },
+    {
+      "instance": "test_0066.txt",
+      "seed": 1007000107
+    },
+    {
+      "instance": "test_0067.txt",
+      "seed": 1007000108
+    },
+    {
+      "instance": "test_0068.txt",
+      "seed": 1007000109
+    },
+    {
+      "instance": "test_0069.txt",
+      "seed": 1007000110
+    },
+    {
+      "instance": "test_0070.txt",
+      "seed": 1007000111
+    },
+    {
+      "instance": "test_0071.txt",
+      "seed": 1007000112
+    },
+    {
+      "instance": "test_0072.txt",
+      "seed": 1007000113
+    },
+    {
+      "instance": "test_0073.txt",
+      "seed": 1007000114
+    },
+    {
+      "instance": "test_0074.txt",
+      "seed": 1007000115
+    },
+    {
+      "instance": "test_0075.txt",
+      "seed": 1007000116
+    },
+    {
+      "instance": "test_0076.txt",
+      "seed": 1007000117
+    },
+    {
+      "instance": "test_0077.txt",
+      "seed": 1007000118
+    },
+    {
+      "instance": "test_0078.txt",
+      "seed": 1007000119
+    },
+    {
+      "instance": "test_0079.txt",
+      "seed": 1007000120
+    },
+    {
+      "instance": "test_0080.txt",
+      "seed": 1007000121
+    },
+    {
+      "instance": "test_0081.txt",
+      "seed": 1007000122
+    },
+    {
+      "instance": "test_0082.txt",
+      "seed": 1007000123
+    },
+    {
+      "instance": "test_0083.txt",
+      "seed": 1007000124
+    },
+    {
+      "instance": "test_0084.txt",
+      "seed": 1007000125
+    },
+    {
+      "instance": "test_0085.txt",
+      "seed": 1007000126
+    },
+    {
+      "instance": "test_0086.txt",
+      "seed": 1007000127
+    },
+    {
+      "instance": "test_0087.txt",
+      "seed": 1007000128
+    },
+    {
+      "instance": "test_0088.txt",
+      "seed": 1007000129
+    },
+    {
+      "instance": "test_0089.txt",
+      "seed": 1007000130
+    },
+    {
+      "instance": "test_0090.txt",
+      "seed": 1007000131
+    },
+    {
+      "instance": "test_0091.txt",
+      "seed": 1007000132
+    },
+    {
+      "instance": "test_0092.txt",
+      "seed": 1007000133
+    },
+    {
+      "instance": "test_0093.txt",
+      "seed": 1007000134
+    },
+    {
+      "instance": "test_0094.txt",
+      "seed": 1007000135
+    },
+    {
+      "instance": "test_0095.txt",
+      "seed": 1007000136
+    },
+    {
+      "instance": "test_0096.txt",
+      "seed": 1007000137
+    },
+    {
+      "instance": "test_0097.txt",
+      "seed": 1007000138
+    },
+    {
+      "instance": "test_0098.txt",
+      "seed": 1007000139
+    },
+    {
+      "instance": "test_0099.txt",
+      "seed": 1007000140
+    },
+    {
+      "instance": "test_0100.txt",
+      "seed": 1007000141
+    }
+  ]
+}

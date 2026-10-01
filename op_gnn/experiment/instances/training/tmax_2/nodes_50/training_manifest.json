@@ -1,0 +1,9445 @@
+{
+  "instances": [
+    {
+      "instance": "train_0001.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          40,
+          19,
+          35,
+          38,
+          8,
+          9,
+          44,
+          15,
+          50
+        ],
+        "score": 92.099
+      }
+    },
+    {
+      "instance": "train_0002.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          18,
+          47,
+          24,
+          7,
+          45,
+          50
+        ],
+        "score": 51.156
+      }
+    },
+    {
+      "instance": "train_0003.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          33,
+          43,
+          16,
+          40,
+          47,
+          49,
+          28,
+          14,
+          17,
+          29,
+          50
+        ],
+        "score": 120.584
+      }
+    },
+    {
+      "instance": "train_0004.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          36,
+          8,
+          3,
+          18,
+          48,
+          50
+        ],
+        "score": 64.831
+      }
+    },
+    {
+      "instance": "train_0005.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          7,
+          49,
+          26,
+          15,
+          42,
+          44,
+          40,
+          10,
+          50
+        ],
+        "score": 65.794
+      }
+    },
+    {
+      "instance": "train_0006.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          11,
+          50
+        ],
+        "score": 8.836
+      }
+    },
+    {
+      "instance": "train_0007.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          7,
+          20,
+          8,
+          50
+        ],
+        "score": 27.341
+      }
+    },
+    {
+      "instance": "train_0008.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          22,
+          42,
+          21,
+          20,
+          48,
+          31,
+          50
+        ],
+        "score": 73.56700000000001
+      }
+    },
+    {
+      "instance": "train_0009.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          50
+        ],
+        "score": 0.0
+      }
+    },
+    {
+      "instance": "train_0010.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          7,
+          8,
+          2,
+          35,
+          10,
+          50
+        ],
+        "score": 57.149
+      }
+    },
+    {
+      "instance": "train_0011.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          49,
+          19,
+          30,
+          33,
+          17,
+          35,
+          15,
+          42,
+          50
+        ],
+        "score": 94.56
+      }
+    },
+    {
+      "instance": "train_0012.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          32,
+          44,
+          12,
+          50
+        ],
+        "score": 33.074
+      }
+    },
+    {
+      "instance": "train_0013.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          47,
+          32,
+          27,
+          21,
+          15,
+          22,
+          3,
+          6,
+          50
+        ],
+        "score": 96.97800000000001
+      }
+    },
+    {
+      "instance": "train_0014.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          17,
+          18,
+          10,
+          50
+        ],
+        "score": 35.0
+      }
+    },
+    {
+      "instance": "train_0015.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          39,
+          46,
+          8,
+          29,
+          43,
+          6,
+          47,
+          50
+        ],
+        "score": 63.597
+      }
+    },
+    {
+      "instance": "train_0016.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          24,
+          45,
+          50
+        ],
+        "score": 10.665
+      }
+    },
+    {
+      "instance": "train_0017.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          24,
+          32,
+          47,
+          43,
+          4,
+          42,
+          33,
+          18,
+          19,
+          13,
+          46,
+          25,
+          14,
+          35,
+          50
+        ],
+        "score": 142.115
+      }
+    },
+    {
+      "instance": "train_0018.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          30,
+          7,
+          24,
+          10,
+          38,
+          40,
+          42,
+          32,
+          29,
+          36,
+          47,
+          15,
+          49,
+          17,
+          21,
+          44,
+          5,
+          22,
+          18,
+          50
+        ],
+        "score": 198.379
+      }
+    },
+    {
+      "instance": "train_0019.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          23,
+          13,
+          50
+        ],
+        "score": 16.705
+      }
+    },
+    {
+      "instance": "train_0020.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          15,
+          42,
+          9,
+          18,
+          5,
+          34,
+          46,
+          22,
+          50
+        ],
+        "score": 69.419
+      }
+    },
+    {
+      "instance": "train_0021.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          4,
+          50
+        ],
+        "score": 6.228
+      }
+    },
+    {
+      "instance": "train_0022.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          14,
+          47,
+          36,
+          30,
+          28,
+          48,
+          26,
+          9,
+          31,
+          16,
+          25,
+          27,
+          4,
+          32,
+          50
+        ],
+        "score": 102.348
+      }
+    },
+    {
+      "instance": "train_0023.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          31,
+          36,
+          14,
+          10,
+          50
+        ],
+        "score": 50.625
+      }
+    },
+    {
+      "instance": "train_0024.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          39,
+          17,
+          28,
+          25,
+          13,
+          4,
+          8,
+          22,
+          15,
+          50
+        ],
+        "score": 92.544
+      }
+    },
+    {
+      "instance": "train_0025.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          36,
+          24,
+          5,
+          50
+        ],
+        "score": 27.563000000000002
+      }
+    },
+    {
+      "instance": "train_0026.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          38,
+          47,
+          49,
+          34,
+          41,
+          6,
+          14,
+          7,
+          43,
+          18,
+          33,
+          35,
+          10,
+          28,
+          24,
+          20,
+          2,
+          50
+        ],
+        "score": 195.817
+      }
+    },
+    {
+      "instance": "train_0027.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          50
+        ],
+        "score": 0.0
+      }
+    },
+    {
+      "instance": "train_0028.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          24,
+          10,
+          23,
+          25,
+          44,
+          37,
+          19,
+          13,
+          7,
+          39,
+          22,
+          30,
+          50
+        ],
+        "score": 145.959
+      }
+    },
+    {
+      "instance": "train_0029.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          43,
+          25,
+          28,
+          38,
+          45,
+          22,
+          35,
+          50
+        ],
+        "score": 84.265
+      }
+    },
+    {
+      "instance": "train_0030.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          39,
+          28,
+          42,
+          33,
+          31,
+          24,
+          43,
+          44,
+          50
+        ],
+        "score": 76.586
+      }
+    },
+    {
+      "instance": "train_0031.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          44,
+          26,
+          21,
+          17,
+          9,
+          16,
+          27,
+          5,
+          25,
+          40,
+          3,
+          6,
+          4,
+          34,
+          49,
+          50
+        ],
+        "score": 152.851
+      }
+    },
+    {
+      "instance": "train_0032.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          22,
+          19,
+          41,
+          2,
+          50
+        ],
+        "score": 39.494
+      }
+    },
+    {
+      "instance": "train_0033.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          26,
+          35,
+          32,
+          36,
+          18,
+          22,
+          24,
+          20,
+          11,
+          25,
+          17,
+          37,
+          41,
+          40,
+          50
+        ],
+        "score": 171.684
+      }
+    },
+    {
+      "instance": "train_0034.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          23,
+          48,
+          25,
+          15,
+          11,
+          31,
+          32,
+          34,
+          37,
+          50
+        ],
+        "score": 84.775
+      }
+    },
+    {
+      "instance": "train_0035.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          46,
+          23,
+          47,
+          40,
+          26,
+          5,
+          19,
+          27,
+          34,
+          20,
+          25,
+          33,
+          50
+        ],
+        "score": 125.178
+      }
+    },
+    {
+      "instance": "train_0036.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          40,
+          17,
+          47,
+          26,
+          45,
+          19,
+          43,
+          48,
+          10,
+          46,
+          50
+        ],
+        "score": 112.697
+      }
+    },
+    {
+      "instance": "train_0037.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          26,
+          18,
+          34,
+          36,
+          42,
+          44,
+          48,
+          40,
+          38,
+          8,
+          50
+        ],
+        "score": 100.898
+      }
+    },
+    {
+      "instance": "train_0038.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          13,
+          50
+        ],
+        "score": 14.362
+      }
+    },
+    {
+      "instance": "train_0039.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          28,
+          32,
+          11,
+          2,
+          15,
+          13,
+          24,
+          42,
+          41,
+          3,
+          43,
+          26,
+          25,
+          49,
+          50
+        ],
+        "score": 144.62
+      }
+    },
+    {
+      "instance": "train_0040.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          50
+        ],
+        "score": 0.0
+      }
+    },
+    {
+      "instance": "train_0041.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          21,
+          25,
+          26,
+          6,
+          20,
+          34,
+          22,
+          10,
+          48,
+          9,
+          46,
+          50
+        ],
+        "score": 111.97
+      }
+    },
+    {
+      "instance": "train_0042.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          42,
+          47,
+          11,
+          3,
+          22,
+          49,
+          23,
+          5,
+          15,
+          8,
+          33,
+          6,
+          13,
+          50
+        ],
+        "score": 127.03
+      }
+    },
+    {
+      "instance": "train_0043.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          37,
+          41,
+          13,
+          27,
+          49,
+          21,
+          25,
+          6,
+          14,
+          43,
+          3,
+          28,
+          42,
+          47,
+          5,
+          16,
+          50
+        ],
+        "score": 172.066
+      }
+    },
+    {
+      "instance": "train_0044.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          31,
+          11,
+          40,
+          50
+        ],
+        "score": 34.027
+      }
+    },
+    {
+      "instance": "train_0045.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          48,
+          45,
+          7,
+          27,
+          50
+        ],
+        "score": 44.019999999999996
+      }
+    },
+    {
+      "instance": "train_0046.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          34,
+          41,
+          27,
+          4,
+          28,
+          11,
+          22,
+          2,
+          35,
+          26,
+          32,
+          25,
+          40,
+          12,
+          5,
+          50
+        ],
+        "score": 145.346
+      }
+    },
+    {
+      "instance": "train_0047.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          39,
+          42,
+          26,
+          30,
+          3,
+          34,
+          14,
+          38,
+          45,
+          8,
+          31,
+          50
+        ],
+        "score": 134.656
+      }
+    },
+    {
+      "instance": "train_0048.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          48,
+          16,
+          35,
+          12,
+          18,
+          8,
+          49,
+          6,
+          43,
+          3,
+          11,
+          34,
+          2,
+          25,
+          40,
+          22,
+          47,
+          36,
+          50
+        ],
+        "score": 173.856
+      }
+    },
+    {
+      "instance": "train_0049.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          4,
+          10,
+          48,
+          23,
+          36,
+          34,
+          46,
+          6,
+          12,
+          29,
+          50
+        ],
+        "score": 113.904
+      }
+    },
+    {
+      "instance": "train_0050.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          32,
+          44,
+          14,
+          47,
+          29,
+          35,
+          20,
+          10,
+          4,
+          21,
+          50
+        ],
+        "score": 106.70100000000001
+      }
+    },
+    {
+      "instance": "train_0051.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          21,
+          30,
+          50
+        ],
+        "score": 22.758000000000003
+      }
+    },
+    {
+      "instance": "train_0052.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          6,
+          16,
+          18,
+          30,
+          50
+        ],
+        "score": 39.767
+      }
+    },
+    {
+      "instance": "train_0053.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          7,
+          48,
+          11,
+          8,
+          26,
+          50
+        ],
+        "score": 57.054
+      }
+    },
+    {
+      "instance": "train_0054.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          31,
+          30,
+          41,
+          19,
+          50
+        ],
+        "score": 43.843
+      }
+    },
+    {
+      "instance": "train_0055.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          30,
+          17,
+          46,
+          35,
+          24,
+          48,
+          28,
+          7,
+          34,
+          13,
+          49,
+          42,
+          40,
+          50
+        ],
+        "score": 148.63400000000001
+      }
+    },
+    {
+      "instance": "train_0056.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          37,
+          7,
+          23,
+          50
+        ],
+        "score": 36.223
+      }
+    },
+    {
+      "instance": "train_0057.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          43,
+          5,
+          2,
+          11,
+          31,
+          47,
+          30,
+          45,
+          25,
+          33,
+          20,
+          32,
+          50
+        ],
+        "score": 149.415
+      }
+    },
+    {
+      "instance": "train_0058.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          32,
+          25,
+          26,
+          50
+        ],
+        "score": 31.182
+      }
+    },
+    {
+      "instance": "train_0059.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          29,
+          13,
+          30,
+          26,
+          44,
+          5,
+          42,
+          20,
+          2,
+          49,
+          32,
+          50
+        ],
+        "score": 131.194
+      }
+    },
+    {
+      "instance": "train_0060.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          7,
+          37,
+          11,
+          6,
+          17,
+          38,
+          36,
+          43,
+          2,
+          28,
+          42,
+          45,
+          23,
+          50
+        ],
+        "score": 133.966
+      }
+    },
+    {
+      "instance": "train_0061.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          38,
+          50
+        ],
+        "score": 12.019
+      }
+    },
+    {
+      "instance": "train_0062.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          48,
+          19,
+          11,
+          35,
+          24,
+          29,
+          9,
+          49,
+          8,
+          50
+        ],
+        "score": 103.625
+      }
+    },
+    {
+      "instance": "train_0063.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          23,
+          22,
+          37,
+          40,
+          20,
+          24,
+          21,
+          14,
+          27,
+          7,
+          28,
+          50
+        ],
+        "score": 117.43299999999999
+      }
+    },
+    {
+      "instance": "train_0064.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          28,
+          44,
+          39,
+          24,
+          43,
+          45,
+          13,
+          35,
+          33,
+          11,
+          19,
+          50
+        ],
+        "score": 135.965
+      }
+    },
+    {
+      "instance": "train_0065.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          5,
+          38,
+          11,
+          34,
+          23,
+          19,
+          35,
+          26,
+          10,
+          27,
+          9,
+          45,
+          31,
+          50
+        ],
+        "score": 130.166
+      }
+    },
+    {
+      "instance": "train_0066.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          14,
+          24,
+          47,
+          6,
+          21,
+          15,
+          12,
+          26,
+          25,
+          33,
+          46,
+          41,
+          36,
+          40,
+          13,
+          16,
+          50
+        ],
+        "score": 176.027
+      }
+    },
+    {
+      "instance": "train_0067.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          46,
+          28,
+          9,
+          15,
+          11,
+          12,
+          45,
+          8,
+          17,
+          23,
+          19,
+          7,
+          37,
+          31,
+          22,
+          50
+        ],
+        "score": 154.18
+      }
+    },
+    {
+      "instance": "train_0068.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          38,
+          45,
+          42,
+          23,
+          25,
+          46,
+          50
+        ],
+        "score": 62.29
+      }
+    },
+    {
+      "instance": "train_0069.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          18,
+          50
+        ],
+        "score": 13.701
+      }
+    },
+    {
+      "instance": "train_0070.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          31,
+          39,
+          6,
+          44,
+          49,
+          27,
+          50
+        ],
+        "score": 67.675
+      }
+    },
+    {
+      "instance": "train_0071.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          24,
+          49,
+          50
+        ],
+        "score": 21.693
+      }
+    },
+    {
+      "instance": "train_0072.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          30,
+          37,
+          5,
+          38,
+          41,
+          4,
+          26,
+          21,
+          47,
+          34,
+          28,
+          32,
+          27,
+          3,
+          13,
+          48,
+          15,
+          17,
+          6,
+          10,
+          50
+        ],
+        "score": 197.658
+      }
+    },
+    {
+      "instance": "train_0073.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          25,
+          19,
+          27,
+          28,
+          6,
+          2,
+          48,
+          9,
+          13,
+          3,
+          44,
+          50
+        ],
+        "score": 125.891
+      }
+    },
+    {
+      "instance": "train_0074.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          31,
+          36,
+          10,
+          49,
+          39,
+          3,
+          29,
+          4,
+          28,
+          13,
+          17,
+          50
+        ],
+        "score": 120.666
+      }
+    },
+    {
+      "instance": "train_0075.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          42,
+          22,
+          34,
+          23,
+          40,
+          41,
+          36,
+          11,
+          5,
+          3,
+          14,
+          50
+        ],
+        "score": 111.039
+      }
+    },
+    {
+      "instance": "train_0076.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          28,
+          50
+        ],
+        "score": 9.666
+      }
+    },
+    {
+      "instance": "train_0077.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          43,
+          2,
+          33,
+          10,
+          5,
+          47,
+          3,
+          4,
+          36,
+          26,
+          40,
+          28,
+          50
+        ],
+        "score": 125.004
+      }
+    },
+    {
+      "instance": "train_0078.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          28,
+          25,
+          26,
+          4,
+          16,
+          22,
+          46,
+          40,
+          41,
+          50
+        ],
+        "score": 85.265
+      }
+    },
+    {
+      "instance": "train_0079.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          33,
+          13,
+          19,
+          22,
+          16,
+          32,
+          5,
+          29,
+          35,
+          34,
+          24,
+          30,
+          10,
+          8,
+          50
+        ],
+        "score": 129.682
+      }
+    },
+    {
+      "instance": "train_0080.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          19,
+          3,
+          20,
+          6,
+          25,
+          50
+        ],
+        "score": 60.355
+      }
+    },
+    {
+      "instance": "train_0081.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          32,
+          49,
+          34,
+          17,
+          25,
+          45,
+          50
+        ],
+        "score": 68.622
+      }
+    },
+    {
+      "instance": "train_0082.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          43,
+          27,
+          22,
+          37,
+          16,
+          19,
+          50
+        ],
+        "score": 56.83
+      }
+    },
+    {
+      "instance": "train_0083.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          20,
+          18,
+          11,
+          10,
+          31,
+          13,
+          19,
+          43,
+          23,
+          12,
+          41,
+          35,
+          2,
+          26,
+          49,
+          3,
+          27,
+          50
+        ],
+        "score": 189.031
+      }
+    },
+    {
+      "instance": "train_0084.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          19,
+          50
+        ],
+        "score": 8.697
+      }
+    },
+    {
+      "instance": "train_0085.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          29,
+          50
+        ],
+        "score": 12.376
+      }
+    },
+    {
+      "instance": "train_0086.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          45,
+          49,
+          3,
+          44,
+          12,
+          38,
+          16,
+          43,
+          24,
+          35,
+          31,
+          40,
+          11,
+          47,
+          48,
+          50
+        ],
+        "score": 152.234
+      }
+    },
+    {
+      "instance": "train_0087.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          19,
+          38,
+          12,
+          45,
+          13,
+          15,
+          50
+        ],
+        "score": 69.416
+      }
+    },
+    {
+      "instance": "train_0088.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          35,
+          15,
+          5,
+          25,
+          3,
+          20,
+          50
+        ],
+        "score": 53.488
+      }
+    },
+    {
+      "instance": "train_0089.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          43,
+          46,
+          14,
+          27,
+          38,
+          23,
+          21,
+          10,
+          4,
+          36,
+          50
+        ],
+        "score": 96.054
+      }
+    },
+    {
+      "instance": "train_0090.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          2,
+          49,
+          12,
+          7,
+          5,
+          20,
+          35,
+          47,
+          25,
+          50
+        ],
+        "score": 95.519
+      }
+    },
+    {
+      "instance": "train_0091.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          24,
+          20,
+          42,
+          25,
+          11,
+          35,
+          12,
+          47,
+          33,
+          6,
+          41,
+          26,
+          23,
+          15,
+          29,
+          50
+        ],
+        "score": 143.738
+      }
+    },
+    {
+      "instance": "train_0092.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          15,
+          41,
+          33,
+          26,
+          31,
+          8,
+          48,
+          3,
+          50
+        ],
+        "score": 74.409
+      }
+    },
+    {
+      "instance": "train_0093.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          43,
+          11,
+          3,
+          22,
+          9,
+          28,
+          39,
+          32,
+          12,
+          49,
+          19,
+          37,
+          2,
+          13,
+          10,
+          50
+        ],
+        "score": 169.468
+      }
+    },
+    {
+      "instance": "train_0094.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          28,
+          50
+        ],
+        "score": 13.401
+      }
+    },
+    {
+      "instance": "train_0095.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          13,
+          45,
+          34,
+          41,
+          14,
+          50
+        ],
+        "score": 40.831
+      }
+    },
+    {
+      "instance": "train_0096.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          38,
+          30,
+          23,
+          39,
+          19,
+          7,
+          41,
+          2,
+          29,
+          35,
+          45,
+          33,
+          43,
+          15,
+          17,
+          50
+        ],
+        "score": 171.109
+      }
+    },
+    {
+      "instance": "train_0097.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          28,
+          35,
+          30,
+          21,
+          40,
+          6,
+          8,
+          22,
+          44,
+          9,
+          50
+        ],
+        "score": 112.545
+      }
+    },
+    {
+      "instance": "train_0098.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          32,
+          37,
+          5,
+          8,
+          34,
+          20,
+          41,
+          14,
+          17,
+          36,
+          11,
+          50
+        ],
+        "score": 107.893
+      }
+    },
+    {
+      "instance": "train_0099.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          21,
+          14,
+          22,
+          39,
+          43,
+          9,
+          18,
+          8,
+          34,
+          10,
+          16,
+          20,
+          50
+        ],
+        "score": 140.827
+      }
+    },
+    {
+      "instance": "train_0100.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          45,
+          15,
+          33,
+          43,
+          7,
+          50
+        ],
+        "score": 50.994
+      }
+    },
+    {
+      "instance": "train_0101.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          34,
+          50
+        ],
+        "score": 8.899
+      }
+    },
+    {
+      "instance": "train_0102.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          11,
+          46,
+          44,
+          6,
+          28,
+          9,
+          27,
+          3,
+          19,
+          20,
+          2,
+          35,
+          22,
+          17,
+          29,
+          40,
+          25,
+          18,
+          50
+        ],
+        "score": 168.912
+      }
+    },
+    {
+      "instance": "train_0103.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          4,
+          46,
+          40,
+          7,
+          43,
+          18,
+          3,
+          47,
+          15,
+          11,
+          41,
+          32,
+          39,
+          50
+        ],
+        "score": 118.96000000000001
+      }
+    },
+    {
+      "instance": "train_0104.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          19,
+          15,
+          21,
+          34,
+          12,
+          47,
+          8,
+          29,
+          46,
+          5,
+          24,
+          50
+        ],
+        "score": 128.339
+      }
+    },
+    {
+      "instance": "train_0105.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          12,
+          17,
+          44,
+          48,
+          25,
+          10,
+          33,
+          11,
+          22,
+          39,
+          40,
+          32,
+          21,
+          8,
+          50
+        ],
+        "score": 162.395
+      }
+    },
+    {
+      "instance": "train_0106.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          18,
+          22,
+          17,
+          15,
+          36,
+          50
+        ],
+        "score": 62.731
+      }
+    },
+    {
+      "instance": "train_0107.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          30,
+          42,
+          44,
+          31,
+          3,
+          11,
+          15,
+          27,
+          21,
+          40,
+          12,
+          13,
+          50
+        ],
+        "score": 136.968
+      }
+    },
+    {
+      "instance": "train_0108.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          49,
+          32,
+          8,
+          39,
+          50
+        ],
+        "score": 41.829
+      }
+    },
+    {
+      "instance": "train_0109.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          20,
+          40,
+          31,
+          6,
+          3,
+          16,
+          39,
+          2,
+          48,
+          37,
+          34,
+          44,
+          41,
+          38,
+          47,
+          9,
+          50
+        ],
+        "score": 160.232
+      }
+    },
+    {
+      "instance": "train_0110.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          14,
+          44,
+          42,
+          35,
+          50
+        ],
+        "score": 44.741
+      }
+    },
+    {
+      "instance": "train_0111.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          22,
+          27,
+          23,
+          5,
+          35,
+          2,
+          19,
+          37,
+          41,
+          33,
+          45,
+          4,
+          38,
+          9,
+          17,
+          29,
+          50
+        ],
+        "score": 166.441
+      }
+    },
+    {
+      "instance": "train_0112.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          32,
+          28,
+          13,
+          11,
+          41,
+          36,
+          8,
+          26,
+          45,
+          14,
+          35,
+          31,
+          21,
+          38,
+          39,
+          37,
+          50
+        ],
+        "score": 158.667
+      }
+    },
+    {
+      "instance": "train_0113.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          23,
+          24,
+          8,
+          50
+        ],
+        "score": 23.651
+      }
+    },
+    {
+      "instance": "train_0114.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          45,
+          47,
+          29,
+          28,
+          16,
+          3,
+          41,
+          35,
+          46,
+          38,
+          39,
+          50
+        ],
+        "score": 121.369
+      }
+    },
+    {
+      "instance": "train_0115.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          44,
+          33,
+          32,
+          22,
+          35,
+          20,
+          48,
+          27,
+          3,
+          28,
+          50
+        ],
+        "score": 105.515
+      }
+    },
+    {
+      "instance": "train_0116.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          35,
+          37,
+          40,
+          11,
+          49,
+          25,
+          22,
+          8,
+          48,
+          19,
+          50
+        ],
+        "score": 116.94
+      }
+    },
+    {
+      "instance": "train_0117.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          49,
+          37,
+          8,
+          18,
+          2,
+          46,
+          12,
+          30,
+          26,
+          21,
+          16,
+          45,
+          36,
+          42,
+          9,
+          50
+        ],
+        "score": 147.329
+      }
+    },
+    {
+      "instance": "train_0118.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          42,
+          23,
+          18,
+          25,
+          50
+        ],
+        "score": 45.904
+      }
+    },
+    {
+      "instance": "train_0119.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          22,
+          37,
+          20,
+          25,
+          50
+        ],
+        "score": 42.315
+      }
+    },
+    {
+      "instance": "train_0120.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          21,
+          16,
+          47,
+          23,
+          42,
+          44,
+          22,
+          31,
+          13,
+          50
+        ],
+        "score": 90.389
+      }
+    },
+    {
+      "instance": "train_0121.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          15,
+          29,
+          5,
+          24,
+          36,
+          42,
+          45,
+          2,
+          38,
+          46,
+          41,
+          12,
+          50
+        ],
+        "score": 133.58
+      }
+    },
+    {
+      "instance": "train_0122.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          50
+        ],
+        "score": 0.0
+      }
+    },
+    {
+      "instance": "train_0123.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          34,
+          43,
+          8,
+          28,
+          24,
+          20,
+          12,
+          26,
+          21,
+          46,
+          7,
+          29,
+          9,
+          15,
+          22,
+          16,
+          18,
+          50
+        ],
+        "score": 179.206
+      }
+    },
+    {
+      "instance": "train_0124.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          39,
+          37,
+          28,
+          32,
+          31,
+          43,
+          20,
+          17,
+          13,
+          7,
+          16,
+          34,
+          45,
+          3,
+          33,
+          4,
+          5,
+          21,
+          6,
+          50
+        ],
+        "score": 202.701
+      }
+    },
+    {
+      "instance": "train_0125.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          6,
+          44,
+          21,
+          8,
+          33,
+          35,
+          46,
+          19,
+          50
+        ],
+        "score": 73.46000000000001
+      }
+    },
+    {
+      "instance": "train_0126.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          7,
+          17,
+          34,
+          47,
+          22,
+          13,
+          11,
+          21,
+          46,
+          30,
+          23,
+          24,
+          37,
+          3,
+          4,
+          16,
+          50
+        ],
+        "score": 158.782
+      }
+    },
+    {
+      "instance": "train_0127.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          45,
+          37,
+          42,
+          19,
+          11,
+          5,
+          10,
+          50
+        ],
+        "score": 77.873
+      }
+    },
+    {
+      "instance": "train_0128.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          3,
+          44,
+          40,
+          22,
+          41,
+          10,
+          23,
+          17,
+          15,
+          42,
+          4,
+          50
+        ],
+        "score": 129.935
+      }
+    },
+    {
+      "instance": "train_0129.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          44,
+          46,
+          26,
+          32,
+          23,
+          36,
+          4,
+          33,
+          40,
+          49,
+          50
+        ],
+        "score": 106.197
+      }
+    },
+    {
+      "instance": "train_0130.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          6,
+          18,
+          20,
+          47,
+          26,
+          45,
+          11,
+          17,
+          8,
+          39,
+          50
+        ],
+        "score": 91.148
+      }
+    },
+    {
+      "instance": "train_0131.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          45,
+          14,
+          12,
+          9,
+          28,
+          8,
+          24,
+          2,
+          37,
+          3,
+          36,
+          40,
+          50
+        ],
+        "score": 133.381
+      }
+    },
+    {
+      "instance": "train_0132.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          22,
+          19,
+          6,
+          11,
+          14,
+          31,
+          16,
+          3,
+          42,
+          50
+        ],
+        "score": 98.946
+      }
+    },
+    {
+      "instance": "train_0133.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          25,
+          24,
+          5,
+          4,
+          22,
+          41,
+          23,
+          11,
+          28,
+          26,
+          8,
+          2,
+          37,
+          10,
+          50
+        ],
+        "score": 135.769
+      }
+    },
+    {
+      "instance": "train_0134.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          22,
+          48,
+          6,
+          25,
+          11,
+          27,
+          19,
+          12,
+          7,
+          13,
+          42,
+          37,
+          38,
+          26,
+          50
+        ],
+        "score": 145.419
+      }
+    },
+    {
+      "instance": "train_0135.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          46,
+          31,
+          9,
+          11,
+          47,
+          34,
+          23,
+          25,
+          3,
+          26,
+          33,
+          50
+        ],
+        "score": 114.472
+      }
+    },
+    {
+      "instance": "train_0136.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          23,
+          35,
+          49,
+          34,
+          3,
+          22,
+          4,
+          50
+        ],
+        "score": 73.887
+      }
+    },
+    {
+      "instance": "train_0137.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          16,
+          35,
+          13,
+          28,
+          50
+        ],
+        "score": 43.252
+      }
+    },
+    {
+      "instance": "train_0138.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          41,
+          50
+        ],
+        "score": 13.266
+      }
+    },
+    {
+      "instance": "train_0139.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          3,
+          17,
+          20,
+          33,
+          11,
+          32,
+          45,
+          5,
+          39,
+          9,
+          48,
+          31,
+          46,
+          50
+        ],
+        "score": 136.428
+      }
+    },
+    {
+      "instance": "train_0140.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          23,
+          45,
+          18,
+          7,
+          43,
+          16,
+          50
+        ],
+        "score": 49.749
+      }
+    },
+    {
+      "instance": "train_0141.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          27,
+          45,
+          44,
+          40,
+          22,
+          13,
+          8,
+          47,
+          19,
+          34,
+          49,
+          50
+        ],
+        "score": 103.691
+      }
+    },
+    {
+      "instance": "train_0142.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          45,
+          23,
+          39,
+          20,
+          22,
+          3,
+          4,
+          47,
+          44,
+          18,
+          33,
+          13,
+          50
+        ],
+        "score": 138.385
+      }
+    },
+    {
+      "instance": "train_0143.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          32,
+          12,
+          16,
+          29,
+          15,
+          19,
+          18,
+          2,
+          27,
+          37,
+          31,
+          46,
+          13,
+          14,
+          50
+        ],
+        "score": 156.754
+      }
+    },
+    {
+      "instance": "train_0144.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          45,
+          12,
+          44,
+          36,
+          10,
+          40,
+          13,
+          34,
+          5,
+          3,
+          21,
+          27,
+          30,
+          26,
+          50
+        ],
+        "score": 163.308
+      }
+    },
+    {
+      "instance": "train_0145.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          4,
+          33,
+          24,
+          16,
+          50
+        ],
+        "score": 42.875
+      }
+    },
+    {
+      "instance": "train_0146.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          17,
+          50
+        ],
+        "score": 14.553
+      }
+    },
+    {
+      "instance": "train_0147.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          34,
+          13,
+          23,
+          22,
+          36,
+          18,
+          24,
+          7,
+          44,
+          8,
+          50
+        ],
+        "score": 112.658
+      }
+    },
+    {
+      "instance": "train_0148.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          14,
+          44,
+          6,
+          17,
+          15,
+          43,
+          50
+        ],
+        "score": 60.57
+      }
+    },
+    {
+      "instance": "train_0149.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          41,
+          7,
+          13,
+          23,
+          30,
+          11,
+          2,
+          46,
+          37,
+          17,
+          18,
+          5,
+          33,
+          22,
+          10,
+          48,
+          44,
+          31,
+          50
+        ],
+        "score": 197.69899999999998
+      }
+    },
+    {
+      "instance": "train_0150.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          16,
+          5,
+          17,
+          43,
+          9,
+          50
+        ],
+        "score": 68.787
+      }
+    },
+    {
+      "instance": "train_0151.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          43,
+          24,
+          2,
+          16,
+          22,
+          13,
+          33,
+          3,
+          6,
+          39,
+          18,
+          10,
+          50
+        ],
+        "score": 145.555
+      }
+    },
+    {
+      "instance": "train_0152.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          26,
+          16,
+          50
+        ],
+        "score": 17.562
+      }
+    },
+    {
+      "instance": "train_0153.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          20,
+          40,
+          5,
+          9,
+          37,
+          15,
+          27,
+          32,
+          30,
+          4,
+          46,
+          18,
+          44,
+          45,
+          19,
+          50
+        ],
+        "score": 168.327
+      }
+    },
+    {
+      "instance": "train_0154.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          14,
+          4,
+          2,
+          7,
+          12,
+          22,
+          3,
+          11,
+          13,
+          30,
+          32,
+          50
+        ],
+        "score": 128.191
+      }
+    },
+    {
+      "instance": "train_0155.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          20,
+          50
+        ],
+        "score": 10.667
+      }
+    },
+    {
+      "instance": "train_0156.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          39,
+          48,
+          28,
+          12,
+          13,
+          40,
+          35,
+          31,
+          50
+        ],
+        "score": 87.385
+      }
+    },
+    {
+      "instance": "train_0157.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          50
+        ],
+        "score": 0.0
+      }
+    },
+    {
+      "instance": "train_0158.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          7,
+          46,
+          4,
+          40,
+          48,
+          6,
+          50
+        ],
+        "score": 66.432
+      }
+    },
+    {
+      "instance": "train_0159.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          30,
+          38,
+          8,
+          47,
+          42,
+          3,
+          21,
+          43,
+          19,
+          37,
+          35,
+          34,
+          10,
+          41,
+          50
+        ],
+        "score": 125.695
+      }
+    },
+    {
+      "instance": "train_0160.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          50
+        ],
+        "score": 0.0
+      }
+    },
+    {
+      "instance": "train_0161.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          36,
+          28,
+          42,
+          41,
+          49,
+          15,
+          8,
+          6,
+          50
+        ],
+        "score": 87.199
+      }
+    },
+    {
+      "instance": "train_0162.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          8,
+          5,
+          44,
+          31,
+          16,
+          18,
+          35,
+          9,
+          29,
+          48,
+          39,
+          4,
+          37,
+          27,
+          50
+        ],
+        "score": 158.356
+      }
+    },
+    {
+      "instance": "train_0163.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          47,
+          50
+        ],
+        "score": 9.542
+      }
+    },
+    {
+      "instance": "train_0164.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          19,
+          29,
+          38,
+          48,
+          50
+        ],
+        "score": 50.119
+      }
+    },
+    {
+      "instance": "train_0165.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          19,
+          12,
+          37,
+          10,
+          8,
+          14,
+          45,
+          27,
+          47,
+          24,
+          46,
+          5,
+          9,
+          13,
+          50
+        ],
+        "score": 153.914
+      }
+    },
+    {
+      "instance": "train_0166.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          19,
+          28,
+          45,
+          15,
+          16,
+          27,
+          40,
+          43,
+          49,
+          50
+        ],
+        "score": 103.796
+      }
+    },
+    {
+      "instance": "train_0167.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          3,
+          19,
+          50
+        ],
+        "score": 21.142
+      }
+    },
+    {
+      "instance": "train_0168.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          39,
+          2,
+          15,
+          48,
+          20,
+          7,
+          16,
+          29,
+          21,
+          50
+        ],
+        "score": 74.822
+      }
+    },
+    {
+      "instance": "train_0169.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          28,
+          39,
+          38,
+          40,
+          48,
+          16,
+          22,
+          10,
+          50
+        ],
+        "score": 93.309
+      }
+    },
+    {
+      "instance": "train_0170.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          45,
+          36,
+          41,
+          3,
+          15,
+          7,
+          4,
+          49,
+          13,
+          44,
+          35,
+          50
+        ],
+        "score": 120.76
+      }
+    },
+    {
+      "instance": "train_0171.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          42,
+          19,
+          38,
+          40,
+          31,
+          10,
+          12,
+          37,
+          11,
+          21,
+          48,
+          23,
+          28,
+          50
+        ],
+        "score": 139.791
+      }
+    },
+    {
+      "instance": "train_0172.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          49,
+          40,
+          44,
+          33,
+          29,
+          50
+        ],
+        "score": 54.856
+      }
+    },
+    {
+      "instance": "train_0173.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          39,
+          32,
+          26,
+          38,
+          33,
+          50
+        ],
+        "score": 45.068
+      }
+    },
+    {
+      "instance": "train_0174.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          43,
+          47,
+          33,
+          21,
+          44,
+          19,
+          7,
+          32,
+          6,
+          30,
+          50
+        ],
+        "score": 105.603
+      }
+    },
+    {
+      "instance": "train_0175.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          39,
+          19,
+          3,
+          35,
+          32,
+          24,
+          50
+        ],
+        "score": 58.512
+      }
+    },
+    {
+      "instance": "train_0176.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          45,
+          8,
+          12,
+          40,
+          13,
+          27,
+          4,
+          41,
+          28,
+          37,
+          31,
+          2,
+          50
+        ],
+        "score": 119.45
+      }
+    },
+    {
+      "instance": "train_0177.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          22,
+          47,
+          34,
+          37,
+          44,
+          31,
+          21,
+          7,
+          17,
+          48,
+          27,
+          41,
+          29,
+          50
+        ],
+        "score": 129.51500000000001
+      }
+    },
+    {
+      "instance": "train_0178.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          36,
+          33,
+          30,
+          22,
+          23,
+          28,
+          38,
+          8,
+          45,
+          37,
+          21,
+          39,
+          20,
+          34,
+          10,
+          41,
+          50
+        ],
+        "score": 181.192
+      }
+    },
+    {
+      "instance": "train_0179.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          8,
+          5,
+          21,
+          15,
+          14,
+          17,
+          49,
+          13,
+          24,
+          16,
+          20,
+          50
+        ],
+        "score": 129.784
+      }
+    },
+    {
+      "instance": "train_0180.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          41,
+          14,
+          34,
+          37,
+          8,
+          43,
+          49,
+          35,
+          15,
+          30,
+          45,
+          50
+        ],
+        "score": 121.76
+      }
+    },
+    {
+      "instance": "train_0181.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          29,
+          39,
+          44,
+          25,
+          12,
+          9,
+          35,
+          34,
+          50
+        ],
+        "score": 84.982
+      }
+    },
+    {
+      "instance": "train_0182.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          6,
+          50
+        ],
+        "score": 5.688
+      }
+    },
+    {
+      "instance": "train_0183.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          27,
+          43,
+          33,
+          6,
+          2,
+          36,
+          50
+        ],
+        "score": 66.015
+      }
+    },
+    {
+      "instance": "train_0184.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          2,
+          42,
+          20,
+          41,
+          14,
+          29,
+          16,
+          10,
+          8,
+          15,
+          21,
+          19,
+          50
+        ],
+        "score": 126.114
+      }
+    },
+    {
+      "instance": "train_0185.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          49,
+          11,
+          21,
+          38,
+          31,
+          50
+        ],
+        "score": 52.795
+      }
+    },
+    {
+      "instance": "train_0186.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          46,
+          42,
+          34,
+          40,
+          49,
+          7,
+          18,
+          29,
+          19,
+          21,
+          3,
+          22,
+          31,
+          9,
+          11,
+          5,
+          50
+        ],
+        "score": 166.617
+      }
+    },
+    {
+      "instance": "train_0187.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          48,
+          29,
+          25,
+          26,
+          31,
+          15,
+          24,
+          39,
+          28,
+          46,
+          36,
+          27,
+          41,
+          8,
+          34,
+          50
+        ],
+        "score": 171.246
+      }
+    },
+    {
+      "instance": "train_0188.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          32,
+          49,
+          37,
+          24,
+          17,
+          36,
+          11,
+          8,
+          45,
+          4,
+          50
+        ],
+        "score": 93.919
+      }
+    },
+    {
+      "instance": "train_0189.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          23,
+          20,
+          2,
+          42,
+          28,
+          21,
+          13,
+          3,
+          32,
+          47,
+          16,
+          50
+        ],
+        "score": 113.9
+      }
+    },
+    {
+      "instance": "train_0190.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          48,
+          9,
+          7,
+          50
+        ],
+        "score": 28.823999999999998
+      }
+    },
+    {
+      "instance": "train_0191.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          2,
+          24,
+          9,
+          15,
+          26,
+          3,
+          17,
+          5,
+          20,
+          10,
+          49,
+          43,
+          50
+        ],
+        "score": 133.611
+      }
+    },
+    {
+      "instance": "train_0192.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          39,
+          23,
+          26,
+          28,
+          50
+        ],
+        "score": 37.975
+      }
+    },
+    {
+      "instance": "train_0193.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          37,
+          40,
+          5,
+          41,
+          28,
+          12,
+          25,
+          23,
+          10,
+          49,
+          50
+        ],
+        "score": 104.44
+      }
+    },
+    {
+      "instance": "train_0194.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          20,
+          15,
+          38,
+          18,
+          22,
+          35,
+          46,
+          10,
+          34,
+          27,
+          50
+        ],
+        "score": 96.626
+      }
+    },
+    {
+      "instance": "train_0195.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          21,
+          31,
+          35,
+          8,
+          45,
+          15,
+          10,
+          46,
+          50
+        ],
+        "score": 93.786
+      }
+    },
+    {
+      "instance": "train_0196.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          39,
+          47,
+          49,
+          45,
+          27,
+          37,
+          50
+        ],
+        "score": 56.068
+      }
+    },
+    {
+      "instance": "train_0197.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          15,
+          50
+        ],
+        "score": 13.486
+      }
+    },
+    {
+      "instance": "train_0198.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          48,
+          22,
+          27,
+          44,
+          46,
+          43,
+          31,
+          37,
+          17,
+          21,
+          28,
+          50
+        ],
+        "score": 123.834
+      }
+    },
+    {
+      "instance": "train_0199.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          47,
+          15,
+          45,
+          31,
+          20,
+          19,
+          36,
+          50
+        ],
+        "score": 74.226
+      }
+    },
+    {
+      "instance": "train_0200.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          23,
+          19,
+          22,
+          6,
+          7,
+          34,
+          50
+        ],
+        "score": 66.391
+      }
+    },
+    {
+      "instance": "train_0201.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          5,
+          35,
+          17,
+          23,
+          15,
+          18,
+          31,
+          39,
+          10,
+          32,
+          40,
+          50
+        ],
+        "score": 106.447
+      }
+    },
+    {
+      "instance": "train_0202.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          33,
+          48,
+          36,
+          40,
+          3,
+          18,
+          37,
+          38,
+          49,
+          11,
+          50
+        ],
+        "score": 106.844
+      }
+    },
+    {
+      "instance": "train_0203.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          11,
+          35,
+          43,
+          3,
+          12,
+          45,
+          39,
+          20,
+          24,
+          50
+        ],
+        "score": 79.348
+      }
+    },
+    {
+      "instance": "train_0204.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          28,
+          18,
+          8,
+          49,
+          23,
+          10,
+          26,
+          19,
+          30,
+          38,
+          21,
+          48,
+          50
+        ],
+        "score": 129.06
+      }
+    },
+    {
+      "instance": "train_0205.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          10,
+          21,
+          43,
+          41,
+          16,
+          30,
+          19,
+          32,
+          50
+        ],
+        "score": 85.214
+      }
+    },
+    {
+      "instance": "train_0206.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          10,
+          32,
+          38,
+          45,
+          37,
+          7,
+          33,
+          40,
+          11,
+          4,
+          16,
+          9,
+          49,
+          14,
+          44,
+          19,
+          50
+        ],
+        "score": 179.567
+      }
+    },
+    {
+      "instance": "train_0207.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          50
+        ],
+        "score": 0.0
+      }
+    },
+    {
+      "instance": "train_0208.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          19,
+          15,
+          44,
+          49,
+          14,
+          12,
+          50
+        ],
+        "score": 63.55
+      }
+    },
+    {
+      "instance": "train_0209.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          11,
+          14,
+          16,
+          41,
+          27,
+          34,
+          3,
+          33,
+          10,
+          37,
+          25,
+          47,
+          17,
+          7,
+          50
+        ],
+        "score": 166.433
+      }
+    },
+    {
+      "instance": "train_0210.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          25,
+          2,
+          50
+        ],
+        "score": 15.791
+      }
+    },
+    {
+      "instance": "train_0211.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          25,
+          14,
+          24,
+          27,
+          9,
+          8,
+          35,
+          45,
+          18,
+          23,
+          7,
+          50
+        ],
+        "score": 88.672
+      }
+    },
+    {
+      "instance": "train_0212.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          49,
+          14,
+          24,
+          17,
+          12,
+          35,
+          50
+        ],
+        "score": 67.711
+      }
+    },
+    {
+      "instance": "train_0213.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          28,
+          48,
+          41,
+          19,
+          50
+        ],
+        "score": 41.484
+      }
+    },
+    {
+      "instance": "train_0214.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          26,
+          28,
+          33,
+          9,
+          13,
+          27,
+          46,
+          8,
+          41,
+          42,
+          6,
+          5,
+          38,
+          30,
+          50
+        ],
+        "score": 152.965
+      }
+    },
+    {
+      "instance": "train_0215.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          36,
+          12,
+          18,
+          9,
+          30,
+          45,
+          4,
+          20,
+          50
+        ],
+        "score": 89.349
+      }
+    },
+    {
+      "instance": "train_0216.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          14,
+          44,
+          11,
+          40,
+          29,
+          49,
+          18,
+          41,
+          50
+        ],
+        "score": 84.81700000000001
+      }
+    },
+    {
+      "instance": "train_0217.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          37,
+          16,
+          14,
+          6,
+          9,
+          32,
+          33,
+          50
+        ],
+        "score": 76.983
+      }
+    },
+    {
+      "instance": "train_0218.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          21,
+          10,
+          38,
+          25,
+          24,
+          30,
+          7,
+          44,
+          50
+        ],
+        "score": 91.814
+      }
+    },
+    {
+      "instance": "train_0219.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          35,
+          47,
+          31,
+          7,
+          37,
+          11,
+          26,
+          32,
+          10,
+          2,
+          6,
+          50
+        ],
+        "score": 108.938
+      }
+    },
+    {
+      "instance": "train_0220.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          44,
+          37,
+          45,
+          2,
+          38,
+          39,
+          6,
+          14,
+          31,
+          18,
+          20,
+          29,
+          23,
+          4,
+          50
+        ],
+        "score": 161.902
+      }
+    },
+    {
+      "instance": "train_0221.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          41,
+          25,
+          33,
+          42,
+          50
+        ],
+        "score": 42.354
+      }
+    },
+    {
+      "instance": "train_0222.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          10,
+          41,
+          50
+        ],
+        "score": 27.519
+      }
+    },
+    {
+      "instance": "train_0223.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          44,
+          50
+        ],
+        "score": 14.198
+      }
+    },
+    {
+      "instance": "train_0224.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          36,
+          31,
+          9,
+          16,
+          32,
+          10,
+          29,
+          19,
+          45,
+          50
+        ],
+        "score": 108.89099999999999
+      }
+    },
+    {
+      "instance": "train_0225.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          44,
+          12,
+          39,
+          13,
+          47,
+          50
+        ],
+        "score": 42.144
+      }
+    },
+    {
+      "instance": "train_0226.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          41,
+          38,
+          49,
+          37,
+          50
+        ],
+        "score": 44.225
+      }
+    },
+    {
+      "instance": "train_0227.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          21,
+          42,
+          28,
+          43,
+          44,
+          33,
+          14,
+          17,
+          50
+        ],
+        "score": 81.19
+      }
+    },
+    {
+      "instance": "train_0228.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          21,
+          7,
+          42,
+          28,
+          16,
+          23,
+          9,
+          27,
+          24,
+          19,
+          49,
+          31,
+          17,
+          50
+        ],
+        "score": 138.41400000000002
+      }
+    },
+    {
+      "instance": "train_0229.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          19,
+          27,
+          35,
+          20,
+          48,
+          43,
+          5,
+          11,
+          12,
+          32,
+          28,
+          45,
+          31,
+          18,
+          2,
+          4,
+          50
+        ],
+        "score": 165.117
+      }
+    },
+    {
+      "instance": "train_0230.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          40,
+          32,
+          50
+        ],
+        "score": 22.77
+      }
+    },
+    {
+      "instance": "train_0231.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          32,
+          45,
+          33,
+          6,
+          41,
+          7,
+          46,
+          10,
+          50
+        ],
+        "score": 96.248
+      }
+    },
+    {
+      "instance": "train_0232.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          28,
+          50
+        ],
+        "score": 9.486
+      }
+    },
+    {
+      "instance": "train_0233.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          37,
+          42,
+          50
+        ],
+        "score": 18.582
+      }
+    },
+    {
+      "instance": "train_0234.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          5,
+          34,
+          12,
+          10,
+          22,
+          8,
+          9,
+          29,
+          36,
+          42,
+          50
+        ],
+        "score": 108.27
+      }
+    },
+    {
+      "instance": "train_0235.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          41,
+          2,
+          19,
+          17,
+          16,
+          21,
+          46,
+          39,
+          33,
+          37,
+          34,
+          28,
+          36,
+          14,
+          43,
+          8,
+          50
+        ],
+        "score": 192.851
+      }
+    },
+    {
+      "instance": "train_0236.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          47,
+          25,
+          45,
+          2,
+          23,
+          42,
+          43,
+          12,
+          33,
+          3,
+          36,
+          8,
+          46,
+          24,
+          11,
+          28,
+          29,
+          50
+        ],
+        "score": 180.94400000000002
+      }
+    },
+    {
+      "instance": "train_0237.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          48,
+          13,
+          14,
+          49,
+          16,
+          24,
+          42,
+          43,
+          38,
+          31,
+          4,
+          6,
+          15,
+          22,
+          7,
+          46,
+          37,
+          41,
+          50
+        ],
+        "score": 175.16
+      }
+    },
+    {
+      "instance": "train_0238.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          32,
+          27,
+          16,
+          29,
+          20,
+          5,
+          44,
+          7,
+          30,
+          24,
+          43,
+          41,
+          38,
+          50
+        ],
+        "score": 154.95
+      }
+    },
+    {
+      "instance": "train_0239.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          33,
+          38,
+          27,
+          43,
+          37,
+          46,
+          49,
+          39,
+          3,
+          30,
+          34,
+          6,
+          50
+        ],
+        "score": 138.541
+      }
+    },
+    {
+      "instance": "train_0240.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          40,
+          36,
+          13,
+          25,
+          48,
+          27,
+          28,
+          8,
+          18,
+          47,
+          26,
+          7,
+          50
+        ],
+        "score": 134.978
+      }
+    },
+    {
+      "instance": "train_0241.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          2,
+          28,
+          50
+        ],
+        "score": 13.366
+      }
+    },
+    {
+      "instance": "train_0242.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          17,
+          30,
+          36,
+          35,
+          23,
+          5,
+          50
+        ],
+        "score": 79.957
+      }
+    },
+    {
+      "instance": "train_0243.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          22,
+          24,
+          20,
+          50
+        ],
+        "score": 31.7
+      }
+    },
+    {
+      "instance": "train_0244.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          34,
+          11,
+          10,
+          35,
+          27,
+          3,
+          50
+        ],
+        "score": 64.482
+      }
+    },
+    {
+      "instance": "train_0245.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          11,
+          48,
+          35,
+          44,
+          9,
+          3,
+          23,
+          37,
+          16,
+          50
+        ],
+        "score": 104.88499999999999
+      }
+    },
+    {
+      "instance": "train_0246.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          5,
+          47,
+          6,
+          25,
+          18,
+          16,
+          38,
+          28,
+          11,
+          22,
+          50
+        ],
+        "score": 108.42
+      }
+    },
+    {
+      "instance": "train_0247.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          48,
+          43,
+          18,
+          2,
+          10,
+          35,
+          13,
+          27,
+          33,
+          22,
+          50
+        ],
+        "score": 117.078
+      }
+    },
+    {
+      "instance": "train_0248.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          33,
+          16,
+          50
+        ],
+        "score": 27.98
+      }
+    },
+    {
+      "instance": "train_0249.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          32,
+          8,
+          45,
+          24,
+          50
+        ],
+        "score": 51.044
+      }
+    },
+    {
+      "instance": "train_0250.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          40,
+          10,
+          27,
+          16,
+          50
+        ],
+        "score": 39.918
+      }
+    },
+    {
+      "instance": "train_0251.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          44,
+          5,
+          33,
+          43,
+          22,
+          28,
+          3,
+          2,
+          10,
+          26,
+          7,
+          50
+        ],
+        "score": 130.664
+      }
+    },
+    {
+      "instance": "train_0252.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          22,
+          40,
+          32,
+          15,
+          45,
+          18,
+          50
+        ],
+        "score": 66.879
+      }
+    },
+    {
+      "instance": "train_0253.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          27,
+          23,
+          45,
+          44,
+          50
+        ],
+        "score": 37.92
+      }
+    },
+    {
+      "instance": "train_0254.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          34,
+          46,
+          50
+        ],
+        "score": 26.392000000000003
+      }
+    },
+    {
+      "instance": "train_0255.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          36,
+          24,
+          32,
+          15,
+          25,
+          42,
+          50
+        ],
+        "score": 49.103
+      }
+    },
+    {
+      "instance": "train_0256.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          17,
+          46,
+          11,
+          13,
+          38,
+          43,
+          8,
+          5,
+          31,
+          16,
+          39,
+          4,
+          48,
+          9,
+          44,
+          50
+        ],
+        "score": 141.285
+      }
+    },
+    {
+      "instance": "train_0257.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          30,
+          4,
+          3,
+          20,
+          6,
+          33,
+          23,
+          17,
+          35,
+          50
+        ],
+        "score": 81.76
+      }
+    },
+    {
+      "instance": "train_0258.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          6,
+          23,
+          27,
+          15,
+          12,
+          37,
+          10,
+          14,
+          50
+        ],
+        "score": 73.644
+      }
+    },
+    {
+      "instance": "train_0259.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          42,
+          13,
+          26,
+          30,
+          49,
+          31,
+          34,
+          32,
+          47,
+          8,
+          15,
+          3,
+          16,
+          50
+        ],
+        "score": 122.152
+      }
+    },
+    {
+      "instance": "train_0260.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          40,
+          37,
+          46,
+          25,
+          34,
+          50
+        ],
+        "score": 54.926
+      }
+    },
+    {
+      "instance": "train_0261.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          6,
+          45,
+          49,
+          46,
+          32,
+          41,
+          34,
+          50
+        ],
+        "score": 75.191
+      }
+    },
+    {
+      "instance": "train_0262.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          47,
+          20,
+          50
+        ],
+        "score": 25.417
+      }
+    },
+    {
+      "instance": "train_0263.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          49,
+          9,
+          33,
+          11,
+          30,
+          16,
+          35,
+          3,
+          39,
+          23,
+          32,
+          31,
+          18,
+          50
+        ],
+        "score": 138.781
+      }
+    },
+    {
+      "instance": "train_0264.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          3,
+          18,
+          19,
+          41,
+          29,
+          47,
+          25,
+          14,
+          32,
+          50
+        ],
+        "score": 111.862
+      }
+    },
+    {
+      "instance": "train_0265.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          32,
+          6,
+          34,
+          17,
+          2,
+          50
+        ],
+        "score": 50.441
+      }
+    },
+    {
+      "instance": "train_0266.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          38,
+          34,
+          17,
+          30,
+          50
+        ],
+        "score": 37.799
+      }
+    },
+    {
+      "instance": "train_0267.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          10,
+          33,
+          26,
+          23,
+          50
+        ],
+        "score": 39.623
+      }
+    },
+    {
+      "instance": "train_0268.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          7,
+          33,
+          48,
+          16,
+          26,
+          5,
+          2,
+          19,
+          40,
+          32,
+          10,
+          28,
+          13,
+          41,
+          38,
+          50
+        ],
+        "score": 152.564
+      }
+    },
+    {
+      "instance": "train_0269.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          6,
+          8,
+          36,
+          38,
+          31,
+          9,
+          50
+        ],
+        "score": 56.135
+      }
+    },
+    {
+      "instance": "train_0270.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          24,
+          42,
+          14,
+          3,
+          41,
+          27,
+          31,
+          11,
+          33,
+          7,
+          26,
+          12,
+          44,
+          34,
+          50
+        ],
+        "score": 147.817
+      }
+    },
+    {
+      "instance": "train_0271.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          47,
+          31,
+          48,
+          44,
+          10,
+          34,
+          46,
+          38,
+          30,
+          49,
+          40,
+          24,
+          9,
+          42,
+          50
+        ],
+        "score": 154.797
+      }
+    },
+    {
+      "instance": "train_0272.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          11,
+          42,
+          16,
+          50
+        ],
+        "score": 31.438000000000002
+      }
+    },
+    {
+      "instance": "train_0273.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          9,
+          49,
+          2,
+          5,
+          20,
+          28,
+          35,
+          31,
+          45,
+          50
+        ],
+        "score": 90.536
+      }
+    },
+    {
+      "instance": "train_0274.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          29,
+          37,
+          32,
+          40,
+          7,
+          50
+        ],
+        "score": 49.399
+      }
+    },
+    {
+      "instance": "train_0275.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          17,
+          6,
+          8,
+          11,
+          10,
+          13,
+          21,
+          29,
+          47,
+          50
+        ],
+        "score": 93.664
+      }
+    },
+    {
+      "instance": "train_0276.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          32,
+          28,
+          34,
+          3,
+          23,
+          12,
+          38,
+          44,
+          39,
+          35,
+          50
+        ],
+        "score": 104.777
+      }
+    },
+    {
+      "instance": "train_0277.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          28,
+          12,
+          35,
+          17,
+          36,
+          42,
+          20,
+          37,
+          50
+        ],
+        "score": 85.152
+      }
+    },
+    {
+      "instance": "train_0278.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          21,
+          43,
+          49,
+          3,
+          12,
+          45,
+          9,
+          36,
+          48,
+          2,
+          7,
+          37,
+          25,
+          5,
+          50
+        ],
+        "score": 147.005
+      }
+    },
+    {
+      "instance": "train_0279.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          25,
+          29,
+          32,
+          23,
+          7,
+          11,
+          50
+        ],
+        "score": 62.338
+      }
+    },
+    {
+      "instance": "train_0280.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          41,
+          16,
+          4,
+          23,
+          47,
+          22,
+          14,
+          27,
+          38,
+          26,
+          50
+        ],
+        "score": 96.03399999999999
+      }
+    },
+    {
+      "instance": "train_0281.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          19,
+          9,
+          30,
+          35,
+          40,
+          10,
+          16,
+          25,
+          14,
+          26,
+          7,
+          5,
+          24,
+          50
+        ],
+        "score": 155.124
+      }
+    },
+    {
+      "instance": "train_0282.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          42,
+          40,
+          48,
+          8,
+          33,
+          30,
+          11,
+          4,
+          6,
+          12,
+          18,
+          23,
+          41,
+          43,
+          15,
+          50
+        ],
+        "score": 151.038
+      }
+    },
+    {
+      "instance": "train_0283.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          24,
+          10,
+          26,
+          16,
+          5,
+          32,
+          9,
+          14,
+          50
+        ],
+        "score": 97.949
+      }
+    },
+    {
+      "instance": "train_0284.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          7,
+          25,
+          26,
+          44,
+          17,
+          6,
+          42,
+          11,
+          24,
+          35,
+          22,
+          3,
+          41,
+          27,
+          4,
+          36,
+          30,
+          16,
+          12,
+          50
+        ],
+        "score": 191.002
+      }
+    },
+    {
+      "instance": "train_0285.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          10,
+          9,
+          44,
+          11,
+          21,
+          30,
+          48,
+          15,
+          20,
+          3,
+          17,
+          38,
+          5,
+          50
+        ],
+        "score": 122.099
+      }
+    },
+    {
+      "instance": "train_0286.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          10,
+          49,
+          7,
+          46,
+          23,
+          8,
+          9,
+          50
+        ],
+        "score": 66.801
+      }
+    },
+    {
+      "instance": "train_0287.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          34,
+          7,
+          43,
+          50
+        ],
+        "score": 30.783
+      }
+    },
+    {
+      "instance": "train_0288.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          5,
+          20,
+          24,
+          10,
+          37,
+          16,
+          50
+        ],
+        "score": 55.867000000000004
+      }
+    },
+    {
+      "instance": "train_0289.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          29,
+          3,
+          40,
+          20,
+          34,
+          50
+        ],
+        "score": 58.137
+      }
+    },
+    {
+      "instance": "train_0290.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          8,
+          3,
+          7,
+          4,
+          5,
+          21,
+          29,
+          26,
+          48,
+          25,
+          18,
+          12,
+          47,
+          42,
+          50
+        ],
+        "score": 156.37
+      }
+    },
+    {
+      "instance": "train_0291.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          3,
+          30,
+          9,
+          23,
+          13,
+          37,
+          14,
+          50
+        ],
+        "score": 60.400999999999996
+      }
+    },
+    {
+      "instance": "train_0292.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          2,
+          22,
+          31,
+          39,
+          49,
+          3,
+          10,
+          11,
+          42,
+          4,
+          50
+        ],
+        "score": 89.738
+      }
+    },
+    {
+      "instance": "train_0293.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          7,
+          50
+        ],
+        "score": 12.943
+      }
+    },
+    {
+      "instance": "train_0294.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          28,
+          30,
+          49,
+          23,
+          25,
+          31,
+          50
+        ],
+        "score": 71.763
+      }
+    },
+    {
+      "instance": "train_0295.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          11,
+          22,
+          7,
+          39,
+          43,
+          26,
+          16,
+          17,
+          36,
+          28,
+          14,
+          31,
+          35,
+          47,
+          42,
+          25,
+          13,
+          50
+        ],
+        "score": 175.56
+      }
+    },
+    {
+      "instance": "train_0296.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          12,
+          10,
+          3,
+          30,
+          29,
+          32,
+          27,
+          6,
+          8,
+          40,
+          9,
+          28,
+          34,
+          26,
+          24,
+          50
+        ],
+        "score": 164.536
+      }
+    },
+    {
+      "instance": "train_0297.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          47,
+          38,
+          11,
+          10,
+          44,
+          5,
+          22,
+          15,
+          49,
+          37,
+          39,
+          35,
+          24,
+          50
+        ],
+        "score": 154.01
+      }
+    },
+    {
+      "instance": "train_0298.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          45,
+          37,
+          30,
+          9,
+          41,
+          2,
+          18,
+          7,
+          25,
+          46,
+          17,
+          3,
+          50
+        ],
+        "score": 118.498
+      }
+    },
+    {
+      "instance": "train_0299.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          19,
+          37,
+          26,
+          8,
+          7,
+          5,
+          49,
+          47,
+          23,
+          21,
+          15,
+          27,
+          48,
+          50
+        ],
+        "score": 118.464
+      }
+    },
+    {
+      "instance": "train_0300.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          41,
+          36,
+          48,
+          3,
+          43,
+          37,
+          39,
+          19,
+          7,
+          4,
+          20,
+          50
+        ],
+        "score": 129.321
+      }
+    },
+    {
+      "instance": "train_0301.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          50
+        ],
+        "score": 0.0
+      }
+    },
+    {
+      "instance": "train_0302.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          18,
+          5,
+          20,
+          16,
+          45,
+          14,
+          19,
+          25,
+          46,
+          28,
+          13,
+          6,
+          10,
+          7,
+          44,
+          50
+        ],
+        "score": 150.57
+      }
+    },
+    {
+      "instance": "train_0303.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          5,
+          3,
+          43,
+          21,
+          15,
+          9,
+          22,
+          18,
+          20,
+          4,
+          47,
+          16,
+          11,
+          33,
+          44,
+          12,
+          50
+        ],
+        "score": 159.78
+      }
+    },
+    {
+      "instance": "train_0304.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          40,
+          12,
+          27,
+          44,
+          50
+        ],
+        "score": 47.871
+      }
+    },
+    {
+      "instance": "train_0305.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          40,
+          14,
+          42,
+          43,
+          45,
+          10,
+          2,
+          39,
+          34,
+          21,
+          47,
+          50
+        ],
+        "score": 119.233
+      }
+    },
+    {
+      "instance": "train_0306.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          7,
+          44,
+          38,
+          6,
+          8,
+          22,
+          35,
+          14,
+          32,
+          17,
+          50
+        ],
+        "score": 101.551
+      }
+    },
+    {
+      "instance": "train_0307.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          36,
+          32,
+          31,
+          21,
+          14,
+          9,
+          15,
+          49,
+          47,
+          12,
+          33,
+          26,
+          27,
+          29,
+          48,
+          50
+        ],
+        "score": 172.821
+      }
+    },
+    {
+      "instance": "train_0308.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          21,
+          7,
+          41,
+          48,
+          42,
+          10,
+          5,
+          29,
+          50
+        ],
+        "score": 91.003
+      }
+    },
+    {
+      "instance": "train_0309.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          26,
+          6,
+          25,
+          21,
+          2,
+          44,
+          11,
+          49,
+          23,
+          40,
+          47,
+          8,
+          50
+        ],
+        "score": 116.155
+      }
+    },
+    {
+      "instance": "train_0310.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          32,
+          4,
+          30,
+          46,
+          35,
+          11,
+          8,
+          3,
+          9,
+          23,
+          29,
+          18,
+          50
+        ],
+        "score": 116.603
+      }
+    },
+    {
+      "instance": "train_0311.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          24,
+          44,
+          31,
+          37,
+          41,
+          45,
+          3,
+          42,
+          11,
+          5,
+          49,
+          12,
+          16,
+          34,
+          23,
+          8,
+          14,
+          2,
+          50
+        ],
+        "score": 193.07
+      }
+    },
+    {
+      "instance": "train_0312.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          33,
+          5,
+          26,
+          41,
+          43,
+          10,
+          32,
+          23,
+          8,
+          35,
+          29,
+          50
+        ],
+        "score": 125.505
+      }
+    },
+    {
+      "instance": "train_0313.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          18,
+          21,
+          27,
+          20,
+          11,
+          35,
+          45,
+          33,
+          26,
+          3,
+          22,
+          47,
+          50
+        ],
+        "score": 120.987
+      }
+    },
+    {
+      "instance": "train_0314.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          19,
+          48,
+          9,
+          25,
+          13,
+          8,
+          38,
+          43,
+          46,
+          32,
+          41,
+          7,
+          50
+        ],
+        "score": 142.241
+      }
+    },
+    {
+      "instance": "train_0315.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          10,
+          30,
+          32,
+          27,
+          46,
+          16,
+          50
+        ],
+        "score": 64.489
+      }
+    },
+    {
+      "instance": "train_0316.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          24,
+          36,
+          19,
+          50
+        ],
+        "score": 36.703
+      }
+    },
+    {
+      "instance": "train_0317.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          3,
+          24,
+          19,
+          5,
+          39,
+          14,
+          6,
+          50
+        ],
+        "score": 61.466
+      }
+    },
+    {
+      "instance": "train_0318.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          47,
+          22,
+          44,
+          43,
+          9,
+          41,
+          19,
+          28,
+          11,
+          14,
+          6,
+          26,
+          50
+        ],
+        "score": 129.508
+      }
+    },
+    {
+      "instance": "train_0319.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          27,
+          15,
+          50
+        ],
+        "score": 17.365000000000002
+      }
+    },
+    {
+      "instance": "train_0320.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          20,
+          49,
+          30,
+          33,
+          42,
+          50
+        ],
+        "score": 57.59
+      }
+    },
+    {
+      "instance": "train_0321.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          12,
+          46,
+          44,
+          50
+        ],
+        "score": 37.128
+      }
+    },
+    {
+      "instance": "train_0322.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          48,
+          37,
+          39,
+          24,
+          27,
+          49,
+          20,
+          30,
+          36,
+          50
+        ],
+        "score": 85.685
+      }
+    },
+    {
+      "instance": "train_0323.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          25,
+          14,
+          12,
+          27,
+          3,
+          49,
+          17,
+          13,
+          48,
+          11,
+          37,
+          24,
+          23,
+          22,
+          16,
+          10,
+          34,
+          36,
+          50
+        ],
+        "score": 183.507
+      }
+    },
+    {
+      "instance": "train_0324.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          19,
+          46,
+          41,
+          7,
+          18,
+          31,
+          22,
+          23,
+          13,
+          36,
+          50
+        ],
+        "score": 112.879
+      }
+    },
+    {
+      "instance": "train_0325.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          21,
+          34,
+          50
+        ],
+        "score": 18.981
+      }
+    },
+    {
+      "instance": "train_0326.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          30,
+          26,
+          24,
+          3,
+          21,
+          32,
+          42,
+          31,
+          47,
+          4,
+          45,
+          46,
+          38,
+          36,
+          14,
+          50
+        ],
+        "score": 170.936
+      }
+    },
+    {
+      "instance": "train_0327.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          31,
+          30,
+          13,
+          23,
+          12,
+          43,
+          49,
+          46,
+          5,
+          25,
+          10,
+          6,
+          4,
+          33,
+          3,
+          24,
+          41,
+          50
+        ],
+        "score": 181.912
+      }
+    },
+    {
+      "instance": "train_0328.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          9,
+          4,
+          50
+        ],
+        "score": 17.926000000000002
+      }
+    },
+    {
+      "instance": "train_0329.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          14,
+          34,
+          9,
+          6,
+          7,
+          10,
+          29,
+          15,
+          37,
+          3,
+          38,
+          33,
+          28,
+          50
+        ],
+        "score": 139.22299999999998
+      }
+    },
+    {
+      "instance": "train_0330.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          29,
+          31,
+          17,
+          7,
+          14,
+          46,
+          40,
+          25,
+          24,
+          6,
+          19,
+          41,
+          20,
+          50
+        ],
+        "score": 120.981
+      }
+    },
+    {
+      "instance": "train_0331.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          21,
+          10,
+          29,
+          9,
+          30,
+          36,
+          16,
+          14,
+          31,
+          41,
+          45,
+          7,
+          27,
+          8,
+          49,
+          40,
+          32,
+          50
+        ],
+        "score": 174.251
+      }
+    },
+    {
+      "instance": "train_0332.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          27,
+          25,
+          31,
+          11,
+          4,
+          38,
+          35,
+          3,
+          24,
+          6,
+          2,
+          15,
+          19,
+          28,
+          39,
+          16,
+          49,
+          21,
+          50
+        ],
+        "score": 194.998
+      }
+    },
+    {
+      "instance": "train_0333.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          3,
+          36,
+          34,
+          43,
+          7,
+          6,
+          48,
+          17,
+          23,
+          33,
+          25,
+          28,
+          21,
+          24,
+          31,
+          50
+        ],
+        "score": 145.629
+      }
+    },
+    {
+      "instance": "train_0334.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          25,
+          42,
+          12,
+          11,
+          35,
+          30,
+          28,
+          2,
+          33,
+          22,
+          50
+        ],
+        "score": 110.412
+      }
+    },
+    {
+      "instance": "train_0335.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          4,
+          41,
+          27,
+          17,
+          24,
+          8,
+          32,
+          31,
+          47,
+          2,
+          15,
+          50
+        ],
+        "score": 106.84
+      }
+    },
+    {
+      "instance": "train_0336.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          45,
+          21,
+          33,
+          31,
+          26,
+          11,
+          36,
+          8,
+          12,
+          28,
+          35,
+          9,
+          50
+        ],
+        "score": 134.731
+      }
+    },
+    {
+      "instance": "train_0337.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          4,
+          23,
+          29,
+          8,
+          49,
+          15,
+          25,
+          16,
+          10,
+          17,
+          37,
+          42,
+          2,
+          19,
+          30,
+          50
+        ],
+        "score": 162.054
+      }
+    },
+    {
+      "instance": "train_0338.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          47,
+          10,
+          28,
+          20,
+          7,
+          4,
+          30,
+          2,
+          36,
+          19,
+          42,
+          50
+        ],
+        "score": 135.005
+      }
+    },
+    {
+      "instance": "train_0339.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          2,
+          19,
+          7,
+          18,
+          17,
+          3,
+          11,
+          38,
+          13,
+          30,
+          50
+        ],
+        "score": 100.19200000000001
+      }
+    },
+    {
+      "instance": "train_0340.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          46,
+          30,
+          36,
+          41,
+          4,
+          27,
+          50
+        ],
+        "score": 73.159
+      }
+    },
+    {
+      "instance": "train_0341.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          29,
+          7,
+          48,
+          16,
+          18,
+          9,
+          17,
+          6,
+          39,
+          13,
+          46,
+          42,
+          35,
+          2,
+          37,
+          50
+        ],
+        "score": 144.563
+      }
+    },
+    {
+      "instance": "train_0342.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          13,
+          44,
+          39,
+          19,
+          48,
+          7,
+          41,
+          50
+        ],
+        "score": 77.682
+      }
+    },
+    {
+      "instance": "train_0343.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          48,
+          24,
+          18,
+          25,
+          43,
+          14,
+          47,
+          50
+        ],
+        "score": 72.612
+      }
+    },
+    {
+      "instance": "train_0344.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          40,
+          3,
+          27,
+          30,
+          10,
+          37,
+          7,
+          31,
+          13,
+          24,
+          39,
+          44,
+          19,
+          6,
+          50
+        ],
+        "score": 129.164
+      }
+    },
+    {
+      "instance": "train_0345.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          45,
+          23,
+          48,
+          12,
+          32,
+          50
+        ],
+        "score": 40.46
+      }
+    },
+    {
+      "instance": "train_0346.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          15,
+          42,
+          36,
+          4,
+          27,
+          32,
+          3,
+          31,
+          38,
+          40,
+          41,
+          12,
+          35,
+          50
+        ],
+        "score": 143.31
+      }
+    },
+    {
+      "instance": "train_0347.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          34,
+          3,
+          7,
+          29,
+          46,
+          44,
+          12,
+          37,
+          40,
+          36,
+          19,
+          50
+        ],
+        "score": 113.333
+      }
+    },
+    {
+      "instance": "train_0348.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          8,
+          15,
+          45,
+          9,
+          50
+        ],
+        "score": 36.626
+      }
+    },
+    {
+      "instance": "train_0349.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          18,
+          35,
+          31,
+          5,
+          32,
+          43,
+          41,
+          13,
+          38,
+          39,
+          28,
+          17,
+          49,
+          33,
+          23,
+          16,
+          19,
+          36,
+          50
+        ],
+        "score": 185.93
+      }
+    },
+    {
+      "instance": "train_0350.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          48,
+          11,
+          3,
+          31,
+          47,
+          35,
+          50
+        ],
+        "score": 68.072
+      }
+    },
+    {
+      "instance": "train_0351.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          42,
+          10,
+          12,
+          25,
+          4,
+          27,
+          21,
+          5,
+          43,
+          50
+        ],
+        "score": 91.91
+      }
+    },
+    {
+      "instance": "train_0352.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          39,
+          34,
+          33,
+          27,
+          9,
+          5,
+          4,
+          11,
+          36,
+          41,
+          44,
+          50
+        ],
+        "score": 108.985
+      }
+    },
+    {
+      "instance": "train_0353.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          11,
+          29,
+          47,
+          50
+        ],
+        "score": 30.387
+      }
+    },
+    {
+      "instance": "train_0354.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          22,
+          29,
+          45,
+          21,
+          8,
+          6,
+          10,
+          19,
+          49,
+          35,
+          39,
+          4,
+          28,
+          11,
+          50
+        ],
+        "score": 150.816
+      }
+    },
+    {
+      "instance": "train_0355.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          36,
+          22,
+          11,
+          3,
+          44,
+          31,
+          49,
+          27,
+          35,
+          19,
+          46,
+          13,
+          39,
+          50
+        ],
+        "score": 127.885
+      }
+    },
+    {
+      "instance": "train_0356.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          40,
+          11,
+          33,
+          5,
+          25,
+          35,
+          13,
+          6,
+          27,
+          34,
+          24,
+          22,
+          7,
+          50
+        ],
+        "score": 158.65
+      }
+    },
+    {
+      "instance": "train_0357.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          38,
+          37,
+          44,
+          16,
+          50
+        ],
+        "score": 51.802
+      }
+    },
+    {
+      "instance": "train_0358.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          10,
+          9,
+          48,
+          13,
+          36,
+          42,
+          28,
+          22,
+          3,
+          50
+        ],
+        "score": 85.909
+      }
+    },
+    {
+      "instance": "train_0359.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          4,
+          49,
+          31,
+          23,
+          26,
+          37,
+          36,
+          33,
+          25,
+          44,
+          2,
+          3,
+          34,
+          50
+        ],
+        "score": 147.213
+      }
+    },
+    {
+      "instance": "train_0360.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          10,
+          14,
+          20,
+          39,
+          12,
+          24,
+          28,
+          16,
+          50
+        ],
+        "score": 76.603
+      }
+    },
+    {
+      "instance": "train_0361.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          46,
+          26,
+          36,
+          20,
+          42,
+          2,
+          50
+        ],
+        "score": 47.12
+      }
+    },
+    {
+      "instance": "train_0362.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          12,
+          21,
+          42,
+          37,
+          22,
+          34,
+          36,
+          31,
+          33,
+          13,
+          2,
+          10,
+          3,
+          6,
+          50
+        ],
+        "score": 148.732
+      }
+    },
+    {
+      "instance": "train_0363.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          28,
+          42,
+          30,
+          6,
+          38,
+          50
+        ],
+        "score": 55.772000000000006
+      }
+    },
+    {
+      "instance": "train_0364.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          14,
+          21,
+          39,
+          13,
+          41,
+          22,
+          44,
+          10,
+          9,
+          35,
+          37,
+          29,
+          50
+        ],
+        "score": 136.467
+      }
+    },
+    {
+      "instance": "train_0365.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          50
+        ],
+        "score": 0.0
+      }
+    },
+    {
+      "instance": "train_0366.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          21,
+          33,
+          17,
+          24,
+          35,
+          45,
+          34,
+          50
+        ],
+        "score": 74.209
+      }
+    },
+    {
+      "instance": "train_0367.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          30,
+          25,
+          14,
+          40,
+          50
+        ],
+        "score": 44.767
+      }
+    },
+    {
+      "instance": "train_0368.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          16,
+          2,
+          42,
+          45,
+          7,
+          14,
+          39,
+          35,
+          25,
+          38,
+          23,
+          10,
+          22,
+          50
+        ],
+        "score": 152.56300000000002
+      }
+    },
+    {
+      "instance": "train_0369.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          19,
+          15,
+          14,
+          36,
+          31,
+          21,
+          32,
+          46,
+          26,
+          50
+        ],
+        "score": 91.165
+      }
+    },
+    {
+      "instance": "train_0370.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          25,
+          13,
+          33,
+          44,
+          12,
+          32,
+          36,
+          50
+        ],
+        "score": 86.518
+      }
+    },
+    {
+      "instance": "train_0371.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          40,
+          36,
+          4,
+          6,
+          50
+        ],
+        "score": 38.161
+      }
+    },
+    {
+      "instance": "train_0372.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          44,
+          23,
+          30,
+          18,
+          20,
+          49,
+          37,
+          5,
+          48,
+          35,
+          17,
+          4,
+          50
+        ],
+        "score": 135.535
+      }
+    },
+    {
+      "instance": "train_0373.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          7,
+          10,
+          24,
+          19,
+          14,
+          37,
+          16,
+          26,
+          17,
+          45,
+          33,
+          4,
+          50
+        ],
+        "score": 123.27
+      }
+    },
+    {
+      "instance": "train_0374.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          12,
+          49,
+          37,
+          35,
+          25,
+          9,
+          36,
+          42,
+          50
+        ],
+        "score": 61.687
+      }
+    },
+    {
+      "instance": "train_0375.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          31,
+          8,
+          20,
+          11,
+          45,
+          2,
+          17,
+          3,
+          28,
+          47,
+          22,
+          24,
+          9,
+          32,
+          25,
+          50
+        ],
+        "score": 155.342
+      }
+    },
+    {
+      "instance": "train_0376.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          17,
+          13,
+          27,
+          20,
+          45,
+          26,
+          19,
+          37,
+          40,
+          10,
+          11,
+          38,
+          15,
+          50
+        ],
+        "score": 135.48499999999999
+      }
+    },
+    {
+      "instance": "train_0377.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          45,
+          46,
+          39,
+          26,
+          14,
+          20,
+          19,
+          2,
+          8,
+          21,
+          41,
+          30,
+          50
+        ],
+        "score": 103.506
+      }
+    },
+    {
+      "instance": "train_0378.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          31,
+          7,
+          6,
+          11,
+          43,
+          26,
+          21,
+          15,
+          40,
+          33,
+          4,
+          50
+        ],
+        "score": 121.272
+      }
+    },
+    {
+      "instance": "train_0379.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          19,
+          17,
+          25,
+          15,
+          24,
+          39,
+          33,
+          43,
+          12,
+          32,
+          30,
+          7,
+          6,
+          50
+        ],
+        "score": 135.028
+      }
+    },
+    {
+      "instance": "train_0380.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          31,
+          5,
+          15,
+          9,
+          38,
+          41,
+          49,
+          50
+        ],
+        "score": 69.418
+      }
+    },
+    {
+      "instance": "train_0381.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          9,
+          12,
+          2,
+          30,
+          8,
+          10,
+          4,
+          22,
+          5,
+          31,
+          44,
+          23,
+          15,
+          19,
+          27,
+          50
+        ],
+        "score": 155.148
+      }
+    },
+    {
+      "instance": "train_0382.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          9,
+          10,
+          6,
+          4,
+          14,
+          33,
+          34,
+          16,
+          31,
+          38,
+          47,
+          50
+        ],
+        "score": 127.982
+      }
+    },
+    {
+      "instance": "train_0383.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          31,
+          7,
+          22,
+          9,
+          40,
+          24,
+          5,
+          47,
+          20,
+          8,
+          16,
+          46,
+          30,
+          35,
+          43,
+          28,
+          4,
+          50
+        ],
+        "score": 165.30599999999998
+      }
+    },
+    {
+      "instance": "train_0384.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          18,
+          20,
+          9,
+          4,
+          34,
+          24,
+          13,
+          14,
+          49,
+          43,
+          6,
+          29,
+          48,
+          50
+        ],
+        "score": 130.916
+      }
+    },
+    {
+      "instance": "train_0385.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          24,
+          21,
+          23,
+          27,
+          13,
+          28,
+          6,
+          50
+        ],
+        "score": 79.342
+      }
+    },
+    {
+      "instance": "train_0386.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          5,
+          2,
+          48,
+          10,
+          27,
+          3,
+          33,
+          38,
+          45,
+          44,
+          7,
+          25,
+          22,
+          14,
+          13,
+          20,
+          12,
+          50
+        ],
+        "score": 182.548
+      }
+    },
+    {
+      "instance": "train_0387.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          24,
+          2,
+          11,
+          26,
+          27,
+          7,
+          25,
+          14,
+          21,
+          22,
+          5,
+          12,
+          38,
+          6,
+          44,
+          49,
+          50
+        ],
+        "score": 172.358
+      }
+    },
+    {
+      "instance": "train_0388.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          48,
+          24,
+          18,
+          34,
+          7,
+          13,
+          2,
+          36,
+          11,
+          47,
+          32,
+          50
+        ],
+        "score": 126.916
+      }
+    },
+    {
+      "instance": "train_0389.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          32,
+          3,
+          50
+        ],
+        "score": 19.753
+      }
+    },
+    {
+      "instance": "train_0390.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          50
+        ],
+        "score": 0.0
+      }
+    },
+    {
+      "instance": "train_0391.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          16,
+          49,
+          30,
+          17,
+          38,
+          13,
+          9,
+          6,
+          21,
+          50
+        ],
+        "score": 94.95400000000001
+      }
+    },
+    {
+      "instance": "train_0392.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          9,
+          43,
+          50
+        ],
+        "score": 15.881
+      }
+    },
+    {
+      "instance": "train_0393.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          14,
+          3,
+          19,
+          50
+        ],
+        "score": 34.257
+      }
+    },
+    {
+      "instance": "train_0394.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          34,
+          36,
+          48,
+          22,
+          12,
+          49,
+          33,
+          41,
+          37,
+          50
+        ],
+        "score": 110.326
+      }
+    },
+    {
+      "instance": "train_0395.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          10,
+          40,
+          50
+        ],
+        "score": 13.274000000000001
+      }
+    },
+    {
+      "instance": "train_0396.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          20,
+          3,
+          27,
+          4,
+          13,
+          50
+        ],
+        "score": 46.305
+      }
+    },
+    {
+      "instance": "train_0397.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          2,
+          15,
+          23,
+          19,
+          11,
+          5,
+          18,
+          47,
+          38,
+          9,
+          21,
+          43,
+          26,
+          28,
+          50
+        ],
+        "score": 131.328
+      }
+    },
+    {
+      "instance": "train_0398.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          29,
+          37,
+          31,
+          28,
+          11,
+          43,
+          24,
+          30,
+          8,
+          32,
+          50
+        ],
+        "score": 107.53999999999999
+      }
+    },
+    {
+      "instance": "train_0399.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          2,
+          5,
+          31,
+          10,
+          20,
+          50
+        ],
+        "score": 51.525
+      }
+    },
+    {
+      "instance": "train_0400.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          28,
+          47,
+          48,
+          20,
+          22,
+          39,
+          29,
+          38,
+          50
+        ],
+        "score": 82.35000000000001
+      }
+    },
+    {
+      "instance": "train_0401.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          50
+        ],
+        "score": 0.0
+      }
+    },
+    {
+      "instance": "train_0402.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          14,
+          40,
+          17,
+          39,
+          29,
+          50
+        ],
+        "score": 51.447
+      }
+    },
+    {
+      "instance": "train_0403.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          8,
+          3,
+          19,
+          39,
+          32,
+          25,
+          27,
+          4,
+          14,
+          10,
+          46,
+          28,
+          9,
+          22,
+          26,
+          21,
+          50
+        ],
+        "score": 178.036
+      }
+    },
+    {
+      "instance": "train_0404.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          32,
+          26,
+          20,
+          44,
+          13,
+          49,
+          5,
+          7,
+          17,
+          37,
+          48,
+          3,
+          46,
+          50
+        ],
+        "score": 145.824
+      }
+    },
+    {
+      "instance": "train_0405.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          43,
+          11,
+          30,
+          50
+        ],
+        "score": 38.414
+      }
+    },
+    {
+      "instance": "train_0406.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          19,
+          46,
+          50
+        ],
+        "score": 14.168
+      }
+    },
+    {
+      "instance": "train_0407.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          40,
+          15,
+          50
+        ],
+        "score": 15.486
+      }
+    },
+    {
+      "instance": "train_0408.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          44,
+          45,
+          10,
+          6,
+          16,
+          3,
+          19,
+          39,
+          26,
+          50
+        ],
+        "score": 100.369
+      }
+    },
+    {
+      "instance": "train_0409.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          48,
+          9,
+          5,
+          31,
+          18,
+          17,
+          10,
+          15,
+          33,
+          37,
+          24,
+          36,
+          13,
+          42,
+          16,
+          22,
+          30,
+          29,
+          50
+        ],
+        "score": 219.075
+      }
+    },
+    {
+      "instance": "train_0410.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          29,
+          4,
+          6,
+          16,
+          32,
+          3,
+          30,
+          13,
+          27,
+          18,
+          19,
+          21,
+          33,
+          15,
+          24,
+          41,
+          50
+        ],
+        "score": 158.45499999999998
+      }
+    },
+    {
+      "instance": "train_0411.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          39,
+          30,
+          35,
+          6,
+          48,
+          14,
+          34,
+          31,
+          32,
+          26,
+          37,
+          50
+        ],
+        "score": 113.53
+      }
+    },
+    {
+      "instance": "train_0412.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          20,
+          7,
+          24,
+          28,
+          22,
+          29,
+          14,
+          50
+        ],
+        "score": 66.2
+      }
+    },
+    {
+      "instance": "train_0413.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          41,
+          12,
+          2,
+          42,
+          38,
+          14,
+          18,
+          36,
+          10,
+          50
+        ],
+        "score": 99.535
+      }
+    },
+    {
+      "instance": "train_0414.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          8,
+          42,
+          32,
+          19,
+          30,
+          13,
+          44,
+          15,
+          18,
+          24,
+          27,
+          12,
+          17,
+          50
+        ],
+        "score": 123.752
+      }
+    },
+    {
+      "instance": "train_0415.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          19,
+          11,
+          20,
+          8,
+          36,
+          39,
+          16,
+          30,
+          50
+        ],
+        "score": 77.135
+      }
+    },
+    {
+      "instance": "train_0416.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          8,
+          31,
+          36,
+          29,
+          34,
+          32,
+          24,
+          23,
+          47,
+          50
+        ],
+        "score": 113.242
+      }
+    },
+    {
+      "instance": "train_0417.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          20,
+          49,
+          15,
+          7,
+          33,
+          31,
+          38,
+          50
+        ],
+        "score": 75.078
+      }
+    },
+    {
+      "instance": "train_0418.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          19,
+          39,
+          34,
+          3,
+          2,
+          9,
+          50
+        ],
+        "score": 74.44
+      }
+    },
+    {
+      "instance": "train_0419.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          39,
+          17,
+          49,
+          43,
+          33,
+          38,
+          45,
+          3,
+          30,
+          36,
+          50
+        ],
+        "score": 99.967
+      }
+    },
+    {
+      "instance": "train_0420.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          42,
+          28,
+          26,
+          36,
+          38,
+          50
+        ],
+        "score": 32.435
+      }
+    },
+    {
+      "instance": "train_0421.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          42,
+          44,
+          18,
+          13,
+          25,
+          4,
+          29,
+          11,
+          50
+        ],
+        "score": 93.866
+      }
+    },
+    {
+      "instance": "train_0422.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          4,
+          15,
+          22,
+          6,
+          32,
+          18,
+          29,
+          11,
+          12,
+          36,
+          26,
+          49,
+          43,
+          42,
+          50
+        ],
+        "score": 146.498
+      }
+    },
+    {
+      "instance": "train_0423.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          38,
+          16,
+          14,
+          36,
+          5,
+          33,
+          15,
+          30,
+          35,
+          50
+        ],
+        "score": 95.125
+      }
+    },
+    {
+      "instance": "train_0424.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          11,
+          46,
+          13,
+          9,
+          17,
+          26,
+          29,
+          37,
+          48,
+          7,
+          33,
+          21,
+          38,
+          50
+        ],
+        "score": 139.442
+      }
+    },
+    {
+      "instance": "train_0425.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          14,
+          15,
+          32,
+          3,
+          48,
+          28,
+          36,
+          18,
+          31,
+          39,
+          16,
+          8,
+          27,
+          4,
+          43,
+          26,
+          25,
+          49,
+          13,
+          21,
+          50
+        ],
+        "score": 194.168
+      }
+    },
+    {
+      "instance": "train_0426.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          33,
+          8,
+          45,
+          25,
+          43,
+          6,
+          13,
+          47,
+          38,
+          42,
+          28,
+          50
+        ],
+        "score": 118.419
+      }
+    },
+    {
+      "instance": "train_0427.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          15,
+          26,
+          23,
+          34,
+          42,
+          2,
+          19,
+          31,
+          50
+        ],
+        "score": 74.296
+      }
+    },
+    {
+      "instance": "train_0428.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          30,
+          45,
+          33,
+          8,
+          3,
+          42,
+          50
+        ],
+        "score": 56.959
+      }
+    },
+    {
+      "instance": "train_0429.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          4,
+          25,
+          43,
+          30,
+          13,
+          39,
+          37,
+          45,
+          11,
+          50
+        ],
+        "score": 96.481
+      }
+    },
+    {
+      "instance": "train_0430.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          4,
+          46,
+          5,
+          41,
+          27,
+          36,
+          20,
+          32,
+          49,
+          15,
+          29,
+          43,
+          25,
+          22,
+          11,
+          8,
+          28,
+          35,
+          24,
+          50
+        ],
+        "score": 194.259
+      }
+    },
+    {
+      "instance": "train_0431.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          34,
+          48,
+          33,
+          12,
+          11,
+          36,
+          50
+        ],
+        "score": 56.892
+      }
+    },
+    {
+      "instance": "train_0432.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          14,
+          50
+        ],
+        "score": 9.626
+      }
+    },
+    {
+      "instance": "train_0433.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          25,
+          16,
+          35,
+          4,
+          17,
+          38,
+          29,
+          10,
+          20,
+          8,
+          47,
+          18,
+          37,
+          50
+        ],
+        "score": 155.698
+      }
+    },
+    {
+      "instance": "train_0434.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          34,
+          10,
+          40,
+          19,
+          26,
+          8,
+          14,
+          49,
+          50
+        ],
+        "score": 75.11
+      }
+    },
+    {
+      "instance": "train_0435.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          23,
+          41,
+          8,
+          15,
+          45,
+          17,
+          4,
+          12,
+          50
+        ],
+        "score": 82.218
+      }
+    },
+    {
+      "instance": "train_0436.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          41,
+          45,
+          43,
+          35,
+          8,
+          28,
+          2,
+          11,
+          15,
+          37,
+          36,
+          13,
+          7,
+          49,
+          50
+        ],
+        "score": 157.302
+      }
+    },
+    {
+      "instance": "train_0437.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          3,
+          48,
+          26,
+          35,
+          39,
+          17,
+          30,
+          18,
+          41,
+          42,
+          44,
+          23,
+          32,
+          10,
+          34,
+          6,
+          16,
+          14,
+          21,
+          50
+        ],
+        "score": 210.986
+      }
+    },
+    {
+      "instance": "train_0438.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          40,
+          5,
+          14,
+          24,
+          25,
+          41,
+          22,
+          6,
+          50
+        ],
+        "score": 91.379
+      }
+    },
+    {
+      "instance": "train_0439.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          29,
+          2,
+          42,
+          50
+        ],
+        "score": 36.044
+      }
+    },
+    {
+      "instance": "train_0440.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          46,
+          48,
+          44,
+          11,
+          49,
+          30,
+          15,
+          27,
+          9,
+          19,
+          50
+        ],
+        "score": 93.204
+      }
+    },
+    {
+      "instance": "train_0441.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          41,
+          16,
+          7,
+          2,
+          47,
+          8,
+          22,
+          17,
+          48,
+          29,
+          50
+        ],
+        "score": 105.78
+      }
+    },
+    {
+      "instance": "train_0442.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          6,
+          15,
+          41,
+          42,
+          39,
+          23,
+          7,
+          14,
+          27,
+          37,
+          10,
+          29,
+          3,
+          50
+        ],
+        "score": 129.359
+      }
+    },
+    {
+      "instance": "train_0443.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          5,
+          37,
+          47,
+          43,
+          12,
+          48,
+          34,
+          25,
+          16,
+          46,
+          2,
+          50
+        ],
+        "score": 121.935
+      }
+    },
+    {
+      "instance": "train_0444.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          24,
+          22,
+          39,
+          20,
+          44,
+          41,
+          11,
+          23,
+          5,
+          50
+        ],
+        "score": 89.685
+      }
+    },
+    {
+      "instance": "train_0445.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          25,
+          14,
+          43,
+          20,
+          49,
+          47,
+          41,
+          50
+        ],
+        "score": 72.36
+      }
+    },
+    {
+      "instance": "train_0446.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          11,
+          16,
+          3,
+          21,
+          12,
+          33,
+          48,
+          45,
+          44,
+          43,
+          27,
+          50
+        ],
+        "score": 111.699
+      }
+    },
+    {
+      "instance": "train_0447.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          6,
+          24,
+          3,
+          21,
+          16,
+          26,
+          37,
+          2,
+          20,
+          17,
+          46,
+          33,
+          4,
+          5,
+          11,
+          50
+        ],
+        "score": 151.39
+      }
+    },
+    {
+      "instance": "train_0448.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          30,
+          26,
+          49,
+          7,
+          27,
+          39,
+          2,
+          35,
+          4,
+          48,
+          13,
+          6,
+          32,
+          50
+        ],
+        "score": 146.46
+      }
+    },
+    {
+      "instance": "train_0449.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          46,
+          26,
+          18,
+          23,
+          45,
+          28,
+          50
+        ],
+        "score": 62.324
+      }
+    },
+    {
+      "instance": "train_0450.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          29,
+          42,
+          2,
+          27,
+          37,
+          28,
+          7,
+          50
+        ],
+        "score": 89.213
+      }
+    },
+    {
+      "instance": "train_0451.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          26,
+          10,
+          50
+        ],
+        "score": 26.561
+      }
+    },
+    {
+      "instance": "train_0452.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          29,
+          28,
+          41,
+          21,
+          35,
+          23,
+          50
+        ],
+        "score": 54.281
+      }
+    },
+    {
+      "instance": "train_0453.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          32,
+          36,
+          50
+        ],
+        "score": 20.924
+      }
+    },
+    {
+      "instance": "train_0454.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          35,
+          26,
+          28,
+          23,
+          46,
+          7,
+          24,
+          15,
+          8,
+          3,
+          19,
+          39,
+          48,
+          9,
+          50
+        ],
+        "score": 153.506
+      }
+    },
+    {
+      "instance": "train_0455.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          23,
+          47,
+          45,
+          2,
+          30,
+          13,
+          12,
+          17,
+          18,
+          24,
+          33,
+          8,
+          50
+        ],
+        "score": 121.864
+      }
+    },
+    {
+      "instance": "train_0456.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          5,
+          30,
+          39,
+          7,
+          2,
+          43,
+          24,
+          16,
+          15,
+          32,
+          45,
+          22,
+          17,
+          38,
+          50
+        ],
+        "score": 149.077
+      }
+    },
+    {
+      "instance": "train_0457.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          15,
+          2,
+          42,
+          16,
+          44,
+          8,
+          24,
+          50
+        ],
+        "score": 80.582
+      }
+    },
+    {
+      "instance": "train_0458.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          43,
+          35,
+          22,
+          26,
+          6,
+          42,
+          50
+        ],
+        "score": 60.764
+      }
+    },
+    {
+      "instance": "train_0459.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          39,
+          11,
+          34,
+          10,
+          35,
+          14,
+          30,
+          21,
+          46,
+          48,
+          8,
+          2,
+          17,
+          19,
+          50
+        ],
+        "score": 156.065
+      }
+    },
+    {
+      "instance": "train_0460.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          37,
+          16,
+          45,
+          27,
+          29,
+          46,
+          15,
+          50
+        ],
+        "score": 86.661
+      }
+    },
+    {
+      "instance": "train_0461.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          10,
+          48,
+          4,
+          41,
+          20,
+          37,
+          17,
+          29,
+          35,
+          43,
+          40,
+          50
+        ],
+        "score": 107.901
+      }
+    },
+    {
+      "instance": "train_0462.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          50
+        ],
+        "score": 0.0
+      }
+    },
+    {
+      "instance": "train_0463.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          18,
+          42,
+          21,
+          49,
+          37,
+          15,
+          3,
+          31,
+          50
+        ],
+        "score": 86.39
+      }
+    },
+    {
+      "instance": "train_0464.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          12,
+          15,
+          50
+        ],
+        "score": 24.162
+      }
+    },
+    {
+      "instance": "train_0465.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          29,
+          17,
+          13,
+          16,
+          23,
+          26,
+          14,
+          50
+        ],
+        "score": 82.72
+      }
+    },
+    {
+      "instance": "train_0466.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          11,
+          33,
+          24,
+          25,
+          15,
+          14,
+          20,
+          50
+        ],
+        "score": 75.344
+      }
+    },
+    {
+      "instance": "train_0467.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          42,
+          9,
+          20,
+          5,
+          24,
+          4,
+          32,
+          27,
+          50
+        ],
+        "score": 81.744
+      }
+    },
+    {
+      "instance": "train_0468.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          17,
+          18,
+          35,
+          15,
+          12,
+          38,
+          16,
+          22,
+          29,
+          45,
+          43,
+          48,
+          6,
+          36,
+          13,
+          40,
+          50
+        ],
+        "score": 159.941
+      }
+    },
+    {
+      "instance": "train_0469.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          10,
+          6,
+          50
+        ],
+        "score": 19.933
+      }
+    },
+    {
+      "instance": "train_0470.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          21,
+          33,
+          2,
+          12,
+          32,
+          23,
+          47,
+          36,
+          11,
+          25,
+          48,
+          50
+        ],
+        "score": 125.354
+      }
+    },
+    {
+      "instance": "train_0471.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          14,
+          46,
+          50
+        ],
+        "score": 23.455
+      }
+    },
+    {
+      "instance": "train_0472.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          8,
+          43,
+          2,
+          24,
+          14,
+          29,
+          10,
+          42,
+          15,
+          34,
+          33,
+          6,
+          47,
+          50
+        ],
+        "score": 145.867
+      }
+    },
+    {
+      "instance": "train_0473.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          28,
+          35,
+          33,
+          46,
+          30,
+          9,
+          6,
+          50
+        ],
+        "score": 78.841
+      }
+    },
+    {
+      "instance": "train_0474.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          49,
+          23,
+          33,
+          3,
+          13,
+          15,
+          20,
+          31,
+          38,
+          40,
+          25,
+          9,
+          32,
+          45,
+          14,
+          17,
+          16,
+          48,
+          50
+        ],
+        "score": 189.695
+      }
+    },
+    {
+      "instance": "train_0475.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          9,
+          48,
+          29,
+          24,
+          50
+        ],
+        "score": 44.436
+      }
+    },
+    {
+      "instance": "train_0476.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          5,
+          16,
+          48,
+          9,
+          29,
+          22,
+          7,
+          47,
+          15,
+          46,
+          49,
+          28,
+          50
+        ],
+        "score": 138.359
+      }
+    },
+    {
+      "instance": "train_0477.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          43,
+          31,
+          3,
+          23,
+          33,
+          15,
+          42,
+          38,
+          17,
+          30,
+          37,
+          48,
+          46,
+          41,
+          50
+        ],
+        "score": 154.645
+      }
+    },
+    {
+      "instance": "train_0478.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          12,
+          11,
+          34,
+          50
+        ],
+        "score": 21.942
+      }
+    },
+    {
+      "instance": "train_0479.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          3,
+          46,
+          47,
+          50
+        ],
+        "score": 23.583
+      }
+    },
+    {
+      "instance": "train_0480.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          17,
+          42,
+          50
+        ],
+        "score": 22.607
+      }
+    },
+    {
+      "instance": "train_0481.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          9,
+          35,
+          41,
+          11,
+          14,
+          5,
+          19,
+          22,
+          38,
+          33,
+          43,
+          34,
+          32,
+          10,
+          50
+        ],
+        "score": 155.267
+      }
+    },
+    {
+      "instance": "train_0482.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          10,
+          34,
+          14,
+          13,
+          41,
+          15,
+          7,
+          25,
+          22,
+          45,
+          48,
+          39,
+          50
+        ],
+        "score": 150.874
+      }
+    },
+    {
+      "instance": "train_0483.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          43,
+          25,
+          34,
+          44,
+          28,
+          13,
+          41,
+          50
+        ],
+        "score": 73.789
+      }
+    },
+    {
+      "instance": "train_0484.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          33,
+          10,
+          21,
+          8,
+          32,
+          15,
+          50
+        ],
+        "score": 57.223
+      }
+    },
+    {
+      "instance": "train_0485.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          47,
+          19,
+          3,
+          17,
+          31,
+          6,
+          27,
+          4,
+          28,
+          29,
+          18,
+          9,
+          8,
+          22,
+          50
+        ],
+        "score": 164.992
+      }
+    },
+    {
+      "instance": "train_0486.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          5,
+          23,
+          41,
+          35,
+          50
+        ],
+        "score": 40.717
+      }
+    },
+    {
+      "instance": "train_0487.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          27,
+          49,
+          47,
+          16,
+          22,
+          43,
+          17,
+          11,
+          25,
+          20,
+          14,
+          6,
+          3,
+          19,
+          50
+        ],
+        "score": 134.69
+      }
+    },
+    {
+      "instance": "train_0488.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          48,
+          50
+        ],
+        "score": 12.868
+      }
+    },
+    {
+      "instance": "train_0489.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          47,
+          31,
+          5,
+          49,
+          9,
+          48,
+          34,
+          2,
+          4,
+          39,
+          10,
+          20,
+          38,
+          15,
+          13,
+          50
+        ],
+        "score": 144.479
+      }
+    },
+    {
+      "instance": "train_0490.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          21,
+          50
+        ],
+        "score": 13.786
+      }
+    },
+    {
+      "instance": "train_0491.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          10,
+          16,
+          12,
+          50
+        ],
+        "score": 25.961
+      }
+    },
+    {
+      "instance": "train_0492.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          23,
+          3,
+          27,
+          46,
+          50
+        ],
+        "score": 43.42
+      }
+    },
+    {
+      "instance": "train_0493.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          18,
+          15,
+          23,
+          2,
+          12,
+          25,
+          50
+        ],
+        "score": 49.801
+      }
+    },
+    {
+      "instance": "train_0494.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          21,
+          11,
+          31,
+          25,
+          7,
+          34,
+          40,
+          13,
+          28,
+          36,
+          50
+        ],
+        "score": 124.78999999999999
+      }
+    },
+    {
+      "instance": "train_0495.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          47,
+          37,
+          11,
+          50
+        ],
+        "score": 32.177
+      }
+    },
+    {
+      "instance": "train_0496.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          38,
+          36,
+          33,
+          48,
+          19,
+          28,
+          47,
+          49,
+          29,
+          25,
+          9,
+          42,
+          50
+        ],
+        "score": 135.527
+      }
+    },
+    {
+      "instance": "train_0497.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          4,
+          47,
+          35,
+          48,
+          50
+        ],
+        "score": 40.041
+      }
+    },
+    {
+      "instance": "train_0498.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          40,
+          48,
+          38,
+          34,
+          47,
+          46,
+          29,
+          45,
+          4,
+          20,
+          28,
+          33,
+          50
+        ],
+        "score": 115.318
+      }
+    },
+    {
+      "instance": "train_0499.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          14,
+          26,
+          6,
+          38,
+          12,
+          40,
+          49,
+          37,
+          30,
+          50
+        ],
+        "score": 99.991
+      }
+    },
+    {
+      "instance": "train_0500.txt",
+      "grasp_solution": {
+        "route": [
+          1,
+          32,
+          34,
+          24,
+          36,
+          21,
+          41,
+          46,
+          50
+        ],
+        "score": 64.477
+      }
+    }
+  ]
+}

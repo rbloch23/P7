@@ -54,21 +54,39 @@ def _local_search(route: list[int], instance: Instance) -> list[int]:
     return route
 
 
+def _run_grasp(
+    instance: Instance,
+    iterations: int,
+    alpha: float,
+    seed: int | None,
+    keep_history: bool,
+) -> tuple[list[int], float, list[list[int]]]:
+    _validate_parameters(iterations, alpha)
+    rng = random.Random(seed)
+    best = [instance.source, instance.sink]
+    best_score = 0.0
+    history: list[list[int]] = []
+
+    for _ in range(iterations):
+        route = _local_search(_construct(instance, alpha, rng), instance)
+        score = route_score(route, instance.scores, instance.sink, instance.source)
+        if keep_history:
+            history.append(route.copy())
+        if score > best_score:
+            best, best_score = route, score
+
+    return best, best_score, history
+
+
 def grasp_orienteering(
     instance: Instance,
     iterations: int = 100,
     alpha: float = 0.3,
     seed: int | None = None,
 ) -> tuple[list[int], float]:
-    _validate_parameters(iterations, alpha)
-    rng = random.Random(seed)
-    best = [instance.source, instance.sink]
-    best_score = 0.0
-    for _ in range(iterations):
-        route = _local_search(_construct(instance, alpha, rng), instance)
-        score = route_score(route, instance.scores, instance.sink, instance.source)
-        if score > best_score:
-            best, best_score = route, score
+    best, best_score, _ = _run_grasp(
+        instance, iterations, alpha, seed, keep_history=False
+    )
     return best, best_score
 
 
@@ -83,20 +101,7 @@ def grasp_orienteering_with_history(
     The history contains the locally improved route produced by each iteration,
     in execution order. It is suitable for convergence and route-by-route plots.
     """
-    _validate_parameters(iterations, alpha)
-    rng = random.Random(seed)
-    best = [instance.source, instance.sink]
-    best_score = 0.0
-    history: list[list[int]] = []
-
-    for _ in range(iterations):
-        route = _local_search(_construct(instance, alpha, rng), instance)
-        score = route_score(route, instance.scores, instance.sink, instance.source)
-        history.append(route.copy())
-        if score > best_score:
-            best, best_score = route, score
-
-    return best, best_score, history
+    return _run_grasp(instance, iterations, alpha, seed, keep_history=True)
 
 
 def solve_file(filename: str, iterations: int = 100, seed: int | None = None) -> dict:

@@ -67,8 +67,11 @@ python example/run_example.py
 ```
 
 This writes `example/plots/instance.png`, `greedy.png`, `grasp.png`,
-`exact.png`, and `grasp_iterations_overlay.png`, which contains five evenly
-spaced GRASP routes overlaid in different colors and opacities.
+`exact.png`, `subtour.png`, and `grasp_iterations_overlay.png`, which contains
+five evenly spaced GRASP routes overlaid in different colors and opacities.
+The subtour plot shows a source-to-sink route plus a separate closed cycle
+through nodes 4, 8, and 3. It includes the cycle score, combined distance,
+and budget; the combined distance is checked against the budget.
 
 Generated training instances belong in `training/instances`; held-out instances
 belong in `testing/instances`. Existing benchmark instances are also stored

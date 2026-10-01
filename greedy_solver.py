@@ -3,14 +3,14 @@
 from __future__ import annotations
 
 from math import dist
-from typing import Dict, Tuple
+from typing import Mapping
 
 from problem import Instance, load_instance, route_length, route_score
 
 
 def greedy_orienteering(
-    instance: Instance | Dict[int, Tuple[float, float]],
-    scores: Dict[int, float] | None = None,
+    instance: Instance | Mapping[int, tuple[float, float]],
+    scores: Mapping[int, float] | None = None,
     sink: int | None = None,
     source: int | None = None,
     budget: float | None = None,

@@ -4,15 +4,15 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, Tuple
+from typing import Mapping
 
-Point = Tuple[float, float]
+Point = tuple[float, float]
 
 
 @dataclass(frozen=True)
 class Instance:
-    vertices: Dict[int, Point]
-    scores: Dict[int, float]
+    vertices: dict[int, Point]
+    scores: dict[int, float]
     sink: int
     source: int
     budget: float
@@ -31,8 +31,8 @@ def load_instance(filename: str | Path) -> Instance:
         raise ValueError(f"Instance {path} must contain a header and at least two nodes")
 
     budget = float(lines[0].split()[0])
-    vertices: Dict[int, Point] = {}
-    scores: Dict[int, float] = {}
+    vertices: dict[int, Point] = {}
+    scores: dict[int, float] = {}
 
     for node, line in enumerate(lines[1:], start=1):
         fields = line.split()
@@ -51,13 +51,17 @@ def load_instance(filename: str | Path) -> Instance:
     )
 
 
-def route_length(route: list[int], vertices: Dict[int, Point]) -> float:
+def route_length(route: list[int], vertices: Mapping[int, Point]) -> float:
     """Return the Euclidean length of a route."""
     from math import dist
 
     return sum(dist(vertices[a], vertices[b]) for a, b in zip(route, route[1:]))
 
 
-def route_score(route: list[int], scores: Dict[int, float], sink: int, source: int) -> float:
+def route_score(route: list[int], scores: Mapping[int, float], sink: int, source: int) -> float:
     """Return collected reward, excluding the mandatory endpoints."""
-    return sum(scores[node] for node in route if node not in {sink, source})
+    return sum(
+        scores[node]
+        for node in set(route)
+        if node not in {sink, source}
+    )

@@ -3,10 +3,21 @@
 from __future__ import annotations
 
 import math
+from typing import TypedDict
 from problem import Instance, load_instance, route_length, route_score
 
 
-def solve_exact(instance: Instance) -> dict:
+class ExactResult(TypedDict):
+    instance: str | None
+    route: list[int]
+    score: float
+    length: float
+    objective: float
+    optimal: bool
+    mip_gap: float
+
+
+def solve_exact(instance: Instance) -> ExactResult:
     """Solve one instance exactly using Gurobi.
 
     Gurobi is imported lazily so the rest of the project remains usable without it.
@@ -59,10 +70,12 @@ def solve_exact(instance: Instance) -> dict:
         "score": route_score(route, instance.scores, instance.sink, instance.source),
         "length": route_length(route, instance.vertices),
         "objective": model.ObjVal,
+        "optimal": model.Status == GRB.OPTIMAL,
+        "mip_gap": model.MIPGap,
     }
 
 
-def solve_file(filename: str) -> dict:
+def solve_file(filename: str) -> ExactResult:
     result = solve_exact(load_instance(filename))
     result["instance"] = str(filename)
     return result

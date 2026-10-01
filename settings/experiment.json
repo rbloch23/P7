@@ -1,0 +1,42 @@
+{
+  "generation": {
+    "output_dir": "op_gnn/experiment",
+    "test_instance_mode": "generated",
+    "test_instances_dir": "op_gnn/experiment/instances/testing",
+    "tmax_multipliers": [2, 3],
+    "node_counts": [32, 64],
+    "train_count": 500,
+    "test_count": 100,
+    "seed": 42,
+    "map_size": 100.0
+  },
+  "solving": {
+    "use_exact": true,
+    "grasp_iterations": 100
+  },
+  "training": {
+    "label_source": "exact",
+    "seed": 42,
+    "train_fraction": 0.7,
+    "validation_fraction": 0.15,
+    "test_fraction": 0.15,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "epochs": 200,
+    "patience": 20,
+    "min_delta": 0.0001,
+    "probability_threshold": 0.5,
+    "model": {
+      "hidden_channels": 64,
+      "heads": 4,
+      "dropout": 0.2
+    }
+  },
+  "comparison": {
+    "top_k_percent": 50,
+    "grasp_iterations": 100,
+    "use_exact": true,
+    "generate_plots": false
+  }
+}

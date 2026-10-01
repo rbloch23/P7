@@ -12,7 +12,12 @@ from matplotlib.lines import Line2D
 from problem import Instance, load_instance, route_length, route_score
 
 
-def _draw_nodes(instance: Instance, ax: Axes) -> None:
+def _draw_nodes(
+    instance: Instance,
+    ax: Axes,
+    faded_nodes: set[int] | None = None,
+) -> None:
+    faded = faded_nodes or set()
     max_score = max(instance.scores.values(), default=1.0)
     for node, (x, y) in instance.vertices.items():
         color = (
@@ -25,8 +30,26 @@ def _draw_nodes(instance: Instance, ax: Axes) -> None:
             if node in {instance.sink, instance.source}
             else 100 + 600 * instance.scores[node] / max_score
         )
-        ax.scatter(x, y, c=color, s=size, edgecolors="black", zorder=3)
-        ax.text(x, y, str(node), ha="center", va="center", fontsize=8, zorder=4)
+        opacity = 0.2 if node in faded else 1.0
+        ax.scatter(
+            x,
+            y,
+            c=color,
+            s=size,
+            edgecolors="black",
+            alpha=opacity,
+            zorder=3,
+        )
+        ax.text(
+            x,
+            y,
+            str(node),
+            ha="center",
+            va="center",
+            fontsize=8,
+            alpha=opacity,
+            zorder=4,
+        )
 
 
 def _draw_route(instance: Instance, ax: Axes, route: list[int]) -> None:
@@ -40,11 +63,12 @@ def _draw_route(instance: Instance, ax: Axes, route: list[int]) -> None:
 
 
 def plot_instance(instance: Instance, save_path: str | Path, route: list[int] | None = None,
-                  title: str | None = None) -> Path:
+                  title: str | None = None,
+                  faded_nodes: set[int] | None = None) -> Path:
     path = Path(save_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fig, ax = plt.subplots(figsize=(8, 6))
-    _draw_nodes(instance, ax)
+    _draw_nodes(instance, ax, faded_nodes)
     if route and len(route) > 1:
         _draw_route(instance, ax, route)
         score = route_score(route, instance.scores, instance.sink, instance.source)
@@ -120,10 +144,13 @@ def plot_subtour(
 
 def plot_all_solutions(filename: str | Path, output_dir: str | Path,
                        solutions: Iterable[tuple[str, list[int]]],
-                       titles: dict[str, str] | None = None) -> list[Path]:
+                       titles: dict[str, str] | None = None,
+                       faded_nodes_by_solution: dict[str, set[int]] | None = None
+                       ) -> list[Path]:
     instance = load_instance(filename)
     output = Path(output_dir)
     titles = titles or {}
+    faded_nodes_by_solution = faded_nodes_by_solution or {}
     paths = [plot_instance(instance, output / "instance.png", title="Instance")]
     for name, route in solutions:
         paths.append(
@@ -132,6 +159,7 @@ def plot_all_solutions(filename: str | Path, output_dir: str | Path,
                 output / f"{name}.png",
                 route,
                 titles.get(name, name.upper()),
+                faded_nodes_by_solution.get(name),
             )
         )
     return paths

@@ -1,0 +1,37 @@
+{
+  "instances": [
+    {
+      "instance": "tsiligirides_problem_2_budget_15.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_2_budget_20.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_2_budget_23.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_2_budget_25.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_2_budget_27.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_2_budget_30.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_2_budget_32.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_2_budget_35.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_2_budget_38.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_2_budget_40.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_2_budget_45.txt"
+    }
+  ]
+}

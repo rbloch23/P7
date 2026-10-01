@@ -1,0 +1,8 @@
+{
+  "instance": "op_gnn/experiment/instances/testing/nodes_10/example_instance.txt",
+  "output_dir": "example/plots",
+  "grasp_iterations": 100,
+  "grasp_alpha": 0.3,
+  "seed": 42,
+  "overlay_count": 5
+}

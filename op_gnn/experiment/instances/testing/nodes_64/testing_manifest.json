@@ -1,0 +1,46 @@
+{
+  "instances": [
+    {
+      "instance": "set_64_1_15.txt"
+    },
+    {
+      "instance": "set_64_1_20.txt"
+    },
+    {
+      "instance": "set_64_1_25.txt"
+    },
+    {
+      "instance": "set_64_1_30.txt"
+    },
+    {
+      "instance": "set_64_1_35.txt"
+    },
+    {
+      "instance": "set_64_1_40.txt"
+    },
+    {
+      "instance": "set_64_1_45.txt"
+    },
+    {
+      "instance": "set_64_1_50.txt"
+    },
+    {
+      "instance": "set_64_1_55.txt"
+    },
+    {
+      "instance": "set_64_1_60.txt"
+    },
+    {
+      "instance": "set_64_1_65.txt"
+    },
+    {
+      "instance": "set_64_1_70.txt"
+    },
+    {
+      "instance": "set_64_1_75.txt"
+    },
+    {
+      "instance": "set_64_1_80.txt"
+    }
+  ]
+}

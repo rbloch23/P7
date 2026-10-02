@@ -7,6 +7,8 @@ import json
 import math
 import os
 import re
+import shutil
+import time
 from itertools import product
 from pathlib import Path
 from typing import Any, Sequence, TypedDict
@@ -17,8 +19,8 @@ from op_gnn.train import train_model
 from problem import load_instance
 from problem_generator import generate_orienteering_instance
 
-ROOT = Path(__file__).resolve().parents[1]
-SELECTOR_PATTERN = re.compile(r"^tmax=([0-9]+(?:\.[0-9]+)?),n=([0-9]+)$")
+ROOT = Path(__file__).resolve().parents[1] # Project root directory is two levels up from this script
+SELECTOR_PATTERN = re.compile(r"^tmax=([0-9]+(?:\.[0-9]+)?),n=([0-9]+)$") # Pattern to match category selectors like "tmax=2,n=100"
 
 
 class Category(TypedDict):
@@ -176,20 +178,52 @@ def _index_test_instances(
                     f"Test index points to a different source: {indexed_path}"
                 )
         elif indexed_path.exists():
-            raise FileExistsError(
-                f"Refusing to replace an existing test index entry: {indexed_path}"
-            )
+            if (
+                not indexed_path.is_file()
+                or indexed_path.read_bytes() != resolved_source.read_bytes()
+            ):
+                raise FileExistsError(
+                    f"Refusing to replace an existing test index entry: {indexed_path}"
+                )
         else:
-            indexed_path.symlink_to(resolved_source)
+            try:
+                indexed_path.symlink_to(resolved_source)
+            except OSError as error:
+                if getattr(error, "winerror", None) != 1314:
+                    raise
+                shutil.copyfile(resolved_source, indexed_path)
 
         manifests.setdefault(node_count, []).append(
             {"instance": indexed_path.relative_to(test_dir).as_posix()}
         )
 
     for node_count, test_dir in test_directories.items():
+        manifest_path = test_dir / "testing_manifest.json"
+        existing_records: dict[str, dict[str, Any]] = {}
+        if manifest_path.exists():
+            existing_manifest = json.loads(
+                manifest_path.read_text(encoding="utf-8")
+            )
+            old_records = (
+                existing_manifest.get("instances")
+                if isinstance(existing_manifest, dict)
+                else None
+            )
+            if not isinstance(old_records, list):
+                raise ValueError(f"Invalid testing manifest: {manifest_path}")
+            existing_records = {
+                record["instance"]: record
+                for record in old_records
+                if isinstance(record, dict)
+                and isinstance(record.get("instance"), str)
+            }
+        indexed_records = [
+            {**existing_records.get(record["instance"], {}), **record}
+            for record in manifests[node_count]
+        ]
         _write_json(
-            test_dir / "testing_manifest.json",
-            {"instances": manifests[node_count]},
+            manifest_path,
+            {"instances": indexed_records},
         )
     return test_directories
 
@@ -435,19 +469,108 @@ def generate_datasets(
     return generated_directories
 
 
-def solve_datasets(
-    settings: dict[str, Any],
-    category_directories: Sequence[Path],
+def _solve_manifest(
+    manifest_path: Path,
+    instance_directory: Path,
+    solving: dict[str, Any],
+    default_seed: int,
+    split_name: str,
 ) -> dict[str, int]:
-    """Add exact and GRASP routes to each category's training manifest."""
-    solving = settings.get("solving", {})
+    """Add configured solver results to one training or testing manifest."""
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    records = manifest.get("instances") if isinstance(manifest, dict) else None
+    if not isinstance(records, list) or not records:
+        raise ValueError(f"{split_name.capitalize()} manifest has no instances: {manifest_path}")
+
     use_exact = bool(solving.get("use_exact", True))
     grasp_iterations = int(solving.get("grasp_iterations", 100))
     if grasp_iterations < 1:
         raise ValueError("solving.grasp_iterations must be positive")
+    solved = {"exact": 0, "grasp": 0}
+    for index, record in enumerate(records):
+        if not isinstance(record, dict) or not isinstance(record.get("instance"), str):
+            raise ValueError(f"Invalid {split_name} record {index} in {manifest_path}")
+        instance_path = instance_directory / record["instance"]
+        instance = load_instance(instance_path)
+        instance_seed = int(record.get("seed", default_seed + index))
 
-    solved_exact = 0
-    solved_grasp = 0
+        exact_solution = record.get("exact_solution")
+        exact_runtime = (
+            exact_solution.get("runtime_seconds")
+            if isinstance(exact_solution, dict)
+            else None
+        )
+        if use_exact and (
+            not isinstance(exact_runtime, (int, float))
+            or isinstance(exact_runtime, bool)
+            or not math.isfinite(exact_runtime)
+            or exact_runtime < 0
+        ):
+            from exact_solver import solve_exact
+
+            started = time.perf_counter()
+            exact_result = solve_exact(instance)
+            runtime_seconds = time.perf_counter() - started
+            if not exact_result["optimal"]:
+                raise RuntimeError(
+                    f"Gurobi did not prove an optimal {split_name} solution for "
+                    f"{instance_path}"
+                )
+            record["exact_solution"] = {
+                "route": exact_result["route"],
+                "score": exact_result["score"],
+                "objective": exact_result["objective"],
+                "length": exact_result["length"],
+                "optimal": exact_result["optimal"],
+                "mip_gap": exact_result["mip_gap"],
+                "runtime_seconds": runtime_seconds,
+            }
+            solved["exact"] += 1
+            _write_json(manifest_path, manifest)
+
+        grasp_solution = record.get("grasp_solution")
+        grasp_runtime = (
+            grasp_solution.get("runtime_seconds")
+            if isinstance(grasp_solution, dict)
+            else None
+        )
+        if (
+            not isinstance(grasp_runtime, (int, float))
+            or isinstance(grasp_runtime, bool)
+            or not math.isfinite(grasp_runtime)
+            or grasp_runtime < 0
+        ):
+            started = time.perf_counter()
+            route, score = grasp_orienteering(
+                instance,
+                iterations=grasp_iterations,
+                seed=instance_seed,
+            )
+            runtime_seconds = time.perf_counter() - started
+            record["grasp_solution"] = {
+                "route": route,
+                "score": score,
+                "runtime_seconds": runtime_seconds,
+            }
+            solved["grasp"] += 1
+            _write_json(manifest_path, manifest)
+
+        print(
+            f"{instance_directory.name}: solved "
+            f"{split_name} {index + 1}/{len(records)}"
+        )
+    return solved
+
+
+def solve_datasets(
+    settings: dict[str, Any],
+    category_directories: Sequence[Path],
+) -> dict[str, int]:
+    """Add configured exact and GRASP routes to training and test manifests."""
+    solving = settings.get("solving", {})
+    generation = settings["generation"]
+    solved = {"exact": 0, "grasp": 0}
+
     for category_dir in category_directories:
         manifest_path = category_dir / "training_manifest.json"
         if not manifest_path.exists():
@@ -455,61 +578,68 @@ def solve_datasets(
                 f"No generated training manifest at {manifest_path}; "
                 "run with --action generate first"
             )
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        records = manifest.get("instances") if isinstance(manifest, dict) else None
-        if not isinstance(records, list) or not records:
-            raise ValueError(f"Training manifest has no instances: {manifest_path}")
         dataset_metadata = json.loads(
             (category_dir / "dataset.json").read_text(encoding="utf-8")
         )
-        category_seed = int(dataset_metadata["seed"])
+        results = _solve_manifest(
+            manifest_path,
+            category_dir,
+            solving,
+            int(dataset_metadata["seed"]),
+            "training",
+        )
+        solved["exact"] += results["exact"]
+        solved["grasp"] += results["grasp"]
 
-        for index, record in enumerate(records):
-            if not isinstance(record, dict) or not isinstance(record.get("instance"), str):
-                raise ValueError(f"Invalid training record {index} in {manifest_path}")
-            instance_path = category_dir / record["instance"]
-            instance = load_instance(instance_path)
-            instance_seed = category_seed + index
+    test_mode = generation.get("test_instance_mode", "published")
+    test_root = _experiment_directory(generation) / "instances" / "testing"
+    test_manifests: list[Path] = []
+    if test_mode == "published":
+        category_metadata = [
+            json.loads((directory / "dataset.json").read_text(encoding="utf-8"))
+            for directory in category_directories
+        ]
+        node_counts = {int(metadata["node_count"]) for metadata in category_metadata}
+        test_manifests = [
+            test_root / f"nodes_{node_count}" / "testing_manifest.json"
+            for node_count in sorted(node_counts)
+        ]
+    elif test_mode == "generated":
+        category_metadata = [
+            json.loads((directory / "dataset.json").read_text(encoding="utf-8"))
+            for directory in category_directories
+        ]
+        test_manifests = [
+            test_root
+            / f"tmax_{float(metadata['tmax']):g}"
+            / f"nodes_{int(metadata['node_count'])}"
+            / "testing_manifest.json"
+            for metadata in category_metadata
+        ]
+    else:
+        raise ValueError(
+            "generation.test_instance_mode must be 'published' or 'generated'"
+        )
 
-            if use_exact and "exact_solution" not in record:
-                from exact_solver import solve_exact
-
-                exact_result = solve_exact(instance)
-                if not exact_result["optimal"]:
-                    raise RuntimeError(
-                        f"Gurobi did not prove an optimal training label for "
-                        f"{instance_path}"
-                    )
-                record["exact_solution"] = {
-                    "route": exact_result["route"],
-                    "score": exact_result["score"],
-                    "objective": exact_result["objective"],
-                    "length": exact_result["length"],
-                    "optimal": exact_result["optimal"],
-                    "mip_gap": exact_result["mip_gap"],
-                }
-                solved_exact += 1
-                _write_json(manifest_path, manifest)
-
-            if "grasp_solution" not in record:
-                route, score = grasp_orienteering(
-                    instance,
-                    iterations=grasp_iterations,
-                    seed=instance_seed,
+    for index, manifest_path in enumerate(dict.fromkeys(test_manifests)):
+        if not manifest_path.exists():
+            if test_mode == "generated":
+                raise FileNotFoundError(
+                    f"No generated testing manifest at {manifest_path}; "
+                    "run with --action generate first"
                 )
-                record["grasp_solution"] = {
-                    "route": route,
-                    "score": score,
-                }
-                solved_grasp += 1
-                _write_json(manifest_path, manifest)
+            continue
+        results = _solve_manifest(
+            manifest_path,
+            manifest_path.parent,
+            solving,
+            int(generation["seed"]) + 2_000_000_000 + index * 1_000_000,
+            "testing",
+        )
+        solved["exact"] += results["exact"]
+        solved["grasp"] += results["grasp"]
 
-            print(
-                f"{category_dir.name}: solved "
-                f"training {index + 1}/{len(records)}"
-            )
-
-    return {"exact": solved_exact, "grasp": solved_grasp}
+    return solved
 
 
 def train_models(

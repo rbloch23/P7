@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import os
 import time
 from collections import defaultdict
@@ -81,6 +82,33 @@ def _solve_exact(instance: Instance) -> ExactResult:
     from exact_solver import solve_exact
 
     return solve_exact(instance)
+
+
+def _cached_solution(
+    record: dict[str, Any], key: str, value_key: str
+) -> dict[str, Any] | None:
+    """Read a previously solved route from a test manifest, if present."""
+    if key not in record:
+        return None
+    solution = record[key]
+    if (
+        not isinstance(solution, dict)
+        or not isinstance(solution.get("route"), list)
+        or not solution["route"]
+        or not isinstance(solution.get(value_key), (int, float))
+    ):
+        raise ValueError(f"Invalid {key} in test manifest record")
+    runtime = solution.get("runtime_seconds")
+    if (
+        not isinstance(runtime, (int, float))
+        or isinstance(runtime, bool)
+        or not math.isfinite(runtime)
+        or runtime < 0
+    ):
+        return None
+    if key == "exact_solution" and not isinstance(solution.get("optimal"), bool):
+        raise ValueError(f"Invalid {key} optimality status in test manifest record")
+    return solution
 
 
 def _gap_percent(reference: float, objective: float) -> float | None:
@@ -279,21 +307,38 @@ def compare_pruned_solutions(
                 instance_path = test_dir / record["instance"]
                 instance = load_instance(instance_path)
                 instance_name = str(Path(record["instance"]))
-                started = time.perf_counter()
-                full_grasp_route, full_grasp_score = grasp_orienteering(
-                    instance,
-                    iterations=grasp_iterations,
-                    seed=seed + selected_index * 1_000_000 + index,
+                grasp_solution = _cached_solution(
+                    record, "grasp_solution", "score"
                 )
-                full_grasp_runtime = time.perf_counter() - started
+                if grasp_solution is None:
+                    started = time.perf_counter()
+                    full_grasp_route, full_grasp_score = grasp_orienteering(
+                        instance,
+                        iterations=grasp_iterations,
+                        seed=seed + selected_index * 1_000_000 + index,
+                    )
+                    full_grasp_runtime = time.perf_counter() - started
+                else:
+                    full_grasp_route = grasp_solution["route"]
+                    full_grasp_score = float(grasp_solution["score"])
+                    full_grasp_runtime = float(grasp_solution["runtime_seconds"])
 
                 full_exact: ExactResult | None = None
                 reduced_exact: ExactResult | None = None
                 full_exact_runtime = 0.0
                 if use_exact:
-                    started = time.perf_counter()
-                    full_exact = _solve_exact(instance)
-                    full_exact_runtime = time.perf_counter() - started
+                    exact_solution = _cached_solution(
+                        record, "exact_solution", "objective"
+                    )
+                    if exact_solution is None:
+                        started = time.perf_counter()
+                        full_exact = _solve_exact(instance)
+                        full_exact_runtime = time.perf_counter() - started
+                    else:
+                        full_exact = exact_solution
+                        full_exact_runtime = float(
+                            exact_solution["runtime_seconds"]
+                        )
                     reference_score = full_exact["objective"]
                     exact_optimal: bool | None = full_exact["optimal"]
                     gap_reference = "exact_optimum" if exact_optimal else "none"

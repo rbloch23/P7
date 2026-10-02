@@ -15,7 +15,7 @@
     "grasp_iterations": 200
   },
   "training": {
-    "label_source": "exact",
+    "label_source": "grasp",
     "seed": 42,
     "train_fraction": 0.7,
     "validation_fraction": 0.15,
@@ -34,7 +34,7 @@
     }
   },
   "comparison": {
-    "top_k_percent": 50,
+    "top_k_percent": 60,
     "grasp_iterations": 200,
     "use_exact": false,
     "generate_plots": false

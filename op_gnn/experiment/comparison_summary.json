@@ -1,18 +1,10 @@
 {
-  "tmax_2/nodes_32/32/grasp_full": {
-    "mean_runtime_seconds": 0.05593033581999988,
-    "mean_gap_percent": 4.596554235339907
-  },
-  "tmax_2/nodes_32/32/gnn_top_50_grasp": {
-    "mean_runtime_seconds": 0.02521759886999965,
-    "mean_gap_percent": 8.93110220938624
-  },
-  "tmax_2/nodes_32/32/exact_full": {
-    "mean_runtime_seconds": 0.24146938250999994,
+  "tmax_2/nodes_100/100/grasp_full": {
+    "mean_runtime_seconds": 0.7828289120000772,
     "mean_gap_percent": 0.0
   },
-  "tmax_2/nodes_32/32/gnn_top_50_exact": {
-    "mean_runtime_seconds": 0.05297419959999966,
-    "mean_gap_percent": 5.59127325209135
+  "tmax_2/nodes_100/100/gnn_top_60_grasp": {
+    "mean_runtime_seconds": 0.4539416390000042,
+    "mean_gap_percent": -0.5380578966131622
   }
 }

@@ -204,6 +204,11 @@ class OrienteeringGNNTests(unittest.TestCase):
                         encoding="utf-8"
                     )
                 )
+                testing_manifest = json.loads(
+                    (test_directory / "testing_manifest.json").read_text(
+                        encoding="utf-8"
+                    )
+                )
                 self.assertTrue(
                     all(
                         "grasp_solution" in item
@@ -211,11 +216,33 @@ class OrienteeringGNNTests(unittest.TestCase):
                         for item in training_manifest["instances"]
                     )
                 )
+                self.assertTrue(
+                    all(
+                        "grasp_solution" in item
+                        for item in testing_manifest["instances"]
+                    )
+                )
+                experiment_module.run_experiment(settings_path, action="generate")
+                testing_manifest = json.loads(
+                    (test_directory / "testing_manifest.json").read_text(
+                        encoding="utf-8"
+                    )
+                )
+                self.assertTrue(
+                    all(
+                        "grasp_solution" in item
+                        for item in testing_manifest["instances"]
+                    )
+                )
                 experiment_module.run_experiment(settings_path, action="train")
             self.assertEqual(len(testing_manifest["instances"]), 1)
             indexed_test_file = test_directory / "benchmark.txt"
-            self.assertTrue(indexed_test_file.is_symlink())
-            self.assertEqual(indexed_test_file.resolve(), source_test_file.resolve())
+            if indexed_test_file.is_symlink():
+                self.assertEqual(indexed_test_file.resolve(), source_test_file.resolve())
+            else:
+                self.assertEqual(
+                    indexed_test_file.read_bytes(), source_test_file.read_bytes()
+                )
             self.assertEqual(train_model_mock.call_count, 2)
             first_training_example = load_labeled_instances(
                 category_directory / "training_manifest.json", label_source="grasp"
@@ -231,7 +258,10 @@ class OrienteeringGNNTests(unittest.TestCase):
                 2,
                 places=3,
             )
-            self.assertIn("instances/training/tmax_2/nodes_4", str(category_directory))
+            self.assertIn(
+                "instances/training/tmax_2/nodes_4",
+                str(category_directory).replace("\\", "/"),
+            )
             category_checkpoint = train_model_mock.call_args_list[0].kwargs[
                 "checkpoint_path"
             ]
@@ -249,22 +279,40 @@ class OrienteeringGNNTests(unittest.TestCase):
 
     def test_solve_stage_persists_exact_and_grasp_routes(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            category_dir = Path(directory) / "tmax_2" / "nodes_4"
+            output_dir = Path(directory) / "output"
+            category_dir = (
+                output_dir / "instances" / "training" / "tmax_2" / "nodes_4"
+            )
             category_dir.mkdir(parents=True)
             instance_path = category_dir / "train_0001.txt"
             instance_path.write_text(
                 "10 1\n0 0 0\n3 0 5\n0 4 7\n3 4 0\n", encoding="utf-8"
             )
             (category_dir / "dataset.json").write_text(
-                json.dumps({"seed": 11}), encoding="utf-8"
+                json.dumps({"seed": 11, "node_count": 4, "tmax": 2}), encoding="utf-8"
             )
             manifest_path = category_dir / "training_manifest.json"
             manifest_path.write_text(
                 json.dumps({"instances": [{"instance": instance_path.name}]}),
                 encoding="utf-8",
             )
+            test_directory = output_dir / "instances" / "testing" / "nodes_4"
+            test_directory.mkdir(parents=True)
+            (test_directory / "test_0001.txt").write_text(
+                instance_path.read_text(encoding="utf-8"), encoding="utf-8"
+            )
+            test_manifest_path = test_directory / "testing_manifest.json"
+            test_manifest_path.write_text(
+                json.dumps({"instances": [{"instance": "test_0001.txt"}]}),
+                encoding="utf-8",
+            )
             settings = {
-                "solving": {"use_exact": True, "grasp_iterations": 3}
+                "generation": {
+                    "output_dir": str(output_dir),
+                    "test_instance_mode": "published",
+                    "seed": 11,
+                },
+                "solving": {"use_exact": True, "grasp_iterations": 3},
             }
 
             with (
@@ -280,21 +328,95 @@ class OrienteeringGNNTests(unittest.TestCase):
                         "mip_gap": 0.0,
                         "instance": None,
                     },
-                ) as exact_mock,
+                ),
                 patch.object(
                     experiment_module,
                     "grasp_orienteering",
                     return_value=([1, 2, 4], 5.0),
-                ) as grasp_mock,
+                ),
             ):
                 counts = experiment_module.solve_datasets(settings, [category_dir])
 
             records = json.loads(manifest_path.read_text(encoding="utf-8"))["instances"]
-            self.assertEqual(counts, {"exact": 1, "grasp": 1})
+            test_records = json.loads(
+                test_manifest_path.read_text(encoding="utf-8")
+            )["instances"]
+            self.assertEqual(counts, {"exact": 2, "grasp": 2})
             self.assertEqual(records[0]["exact_solution"]["route"], [1, 4])
             self.assertEqual(records[0]["grasp_solution"]["route"], [1, 2, 4])
-            exact_mock.assert_called_once()
+            self.assertEqual(test_records[0]["exact_solution"]["route"], [1, 4])
+            self.assertEqual(test_records[0]["grasp_solution"]["route"], [1, 2, 4])
+            for record in (records[0], test_records[0]):
+                for solution_key in ("exact_solution", "grasp_solution"):
+                    self.assertGreaterEqual(
+                        record[solution_key]["runtime_seconds"], 0.0
+                    )
+
+    def test_comparison_reuses_cached_full_instance_grasp_solution(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output_dir = root / "output"
+            test_directory = output_dir / "instances" / "testing" / "nodes_4"
+            test_directory.mkdir(parents=True)
+            (test_directory / "test_0001.txt").write_text(
+                "10 1\n0 0 0\n3 0 5\n0 4 7\n3 4 0\n", encoding="utf-8"
+            )
+            (test_directory / "testing_manifest.json").write_text(
+                json.dumps(
+                    {
+                        "instances": [
+                            {
+                                "instance": "test_0001.txt",
+                                "grasp_solution": {
+                                    "route": [1, 2, 4],
+                                    "score": 5.0,
+                                    "runtime_seconds": 1.25,
+                                },
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            settings_path = root / "settings.json"
+            settings_path.write_text(
+                json.dumps(
+                    {
+                        "generation": {
+                            "output_dir": str(output_dir),
+                            "seed": 10,
+                            "tmax_multipliers": [2],
+                            "node_counts": [4],
+                        },
+                        "comparison": {
+                            "top_k_percent": 50,
+                            "grasp_iterations": 2,
+                            "use_exact": False,
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with (
+                patch.object(
+                    comparison_module,
+                    "OrienteeringPredictor",
+                    return_value=make_fixed_predictor(
+                        {1: 0.9, 2: 0.8, 3: 0.2, 4: 0.9}
+                    ),
+                ),
+                patch.object(
+                    comparison_module,
+                    "grasp_orienteering",
+                    return_value=([1, 2, 4], 5.0),
+                ) as grasp_mock,
+            ):
+                rows = comparison_module.compare_pruned_solutions(settings_path)
+
             grasp_mock.assert_called_once()
+            full_grasp = next(row for row in rows if row["method"] == "grasp_full")
+            self.assertEqual(full_grasp["objective"], 5.0)
+            self.assertEqual(full_grasp["runtime_seconds"], 1.25)
 
     def test_comparison_writes_solver_runtimes_and_optimality_gaps(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

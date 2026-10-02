@@ -252,10 +252,14 @@ The workflow has three independently runnable stages:
 
 1. `generate` creates the categorized training instances and indexes the
    already-downloaded test instances. It does not run either solver.
-2. `solve` runs both the exact solver and GRASP on every generated training
-   instance, then saves both routes and solver results in that category's
-   `training_manifest.json`. Completed labels are retained, so interrupted
-   runs can be resumed.
+2. `solve` runs the configured solvers on generated training instances and
+   indexed test instances, then saves their routes and results in the
+   corresponding `training_manifest.json` and `testing_manifest.json`.
+   GRASP results are always saved; exact results are also saved when
+   `solving.use_exact` is `true`. Each saved result includes the solver's
+   elapsed runtime, which comparison reuses for full-instance runtime metrics.
+   Existing solutions and timings are retained, so interrupted runs can be
+   resumed; older results without timings are refreshed by the solve step.
 3. `train` trains from those saved labels. Select the source with
    `training.label_source`: `"exact"`, `"grasp"`, or `"prefer_exact"`.
 
@@ -315,12 +319,19 @@ selects both that category model and its matching 64-node test set. Test sets
 can be selected by node count with `--test-size`. In generated mode, if several
 `tmax` test categories share a node count, all of those categories are compared.
 
-Set `comparison.use_exact` to `false` to skip Gurobi entirely during the
-comparison and compare only full-instance GRASP with GRASP on GNN-pruned
-candidates. The percentage gap then uses full-instance GRASP as its reference
-and is a relative score difference, not an optimality gap. Set it to `true` to
-also compare exact full/pruned solutions; gaps are reported only when the
-full-instance exact solve is proven optimal. `comparison.top_k_percent`
+Run `--action solve` before comparison to cache test-instance solver results
+in their testing manifests. Comparison reuses cached full-instance GRASP and
+exact solutions (when exact comparison is enabled), while still solving each
+GNN-pruned candidate. Cached solver runtimes are used for the full-instance
+comparison runtime metrics. If a cached full-instance result or its runtime is
+absent, comparison computes it as before.
+
+Set `comparison.use_exact` to `false` to skip Gurobi during comparison and
+compare full-instance GRASP with GRASP on GNN-pruned candidates. The percentage
+gap then uses full-instance GRASP as its reference and is a relative score
+difference, not an optimality gap. Set it to `true` to also compare exact
+full/pruned solutions; gaps are reported only when the full-instance exact
+solve is proven optimal. `comparison.top_k_percent`
 selects the percentage of optional nodes to retain; both mandatory endpoints
 are kept. The CSV reports objective, total runtime, solver-only runtime, GNN
 inference/pruning time, retained node count, gap, and gap reference. Total

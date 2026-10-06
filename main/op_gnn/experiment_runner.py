@@ -1,4 +1,4 @@
-"""Afvikl hele scenarie-, løsnings-, trænings- og evalueringsforløbet."""
+"""Kør valgte eksperimentstrin og genbrug artefakter fra tidligere trin."""
 
 from __future__ import annotations
 
@@ -22,11 +22,14 @@ from main.op_gnn.scenario_loading import (
 )
 from main.op_gnn.solvers.exact import solve_instance_exact
 from main.op_gnn.solvers.grasp import solve_instance_grasp
+from main.setup.load_instance import Instance
+
+
+STAGE_ORDER = ("scenarios", "solve", "dataset", "train", "evaluate", "plot")
 
 
 def _scenario_sets(settings: dict) -> tuple[list, list]:
-    """Skab eller indlæs begge scenariesæt og anvend de valgte delmængder."""
-    # Én tilstand bestemmer, om scenarier kommer fra generatoren eller fra disk.
+    """Generér eller indlæs scenarier og anvend de konfigurerede datasætudvalg."""
     scenario_settings = settings["scenario"]
     if scenario_settings["mode"] == "generate":
         training_files = generate_scenarios(
@@ -67,26 +70,93 @@ def _scenario_sets(settings: dict) -> tuple[list, list]:
     return training, testing
 
 
+def _run_scenario_stage(settings: dict, manifest_path: Path) -> None:
+    """Klargør scenarie-filer én gang og gem den faste train/test-opdeling."""
+    training, testing = _scenario_sets(settings)
+    scenario_settings = settings["scenario"]
+    if scenario_settings["mode"] == "generate":
+        # De genererede filnavne følger instans-ID'et, og ligger i de valgte mapper.
+        training_directory = configured_path(scenario_settings["training_directory"])
+        testing_directory = configured_path(scenario_settings["testing_directory"])
+        training_records = [
+            {"instance_id": instance_id, "path": str(training_directory / f"{instance_id}.txt")}
+            for instance_id, _ in training
+        ]
+        testing_records = [
+            {"instance_id": instance_id, "path": str(testing_directory / f"{instance_id}.txt")}
+            for instance_id, _ in testing
+        ]
+    else:
+        # Indlæsning genbruger den reproducerbare opdeling og registrerer kildefiler.
+        training_records = []
+        testing_records = []
+        training_files, testing_files = split_scenario_files(
+            configured_path(scenario_settings["training_directory"]),
+            configured_path(scenario_settings["testing_directory"]),
+            configured_path(scenario_settings["input_directory"]),
+            scenario_settings["split_method"],
+            scenario_settings["train_ratio"],
+            scenario_settings["seed"],
+        )
+        training_selected = {instance_id for instance_id, _ in training}
+        testing_selected = {instance_id for instance_id, _ in testing}
+        training_records = [
+            {"instance_id": path.stem, "path": str(path)}
+            for path in training_files
+            if path.stem in training_selected
+        ]
+        testing_records = [
+            {"instance_id": path.stem, "path": str(path)}
+            for path in testing_files
+            if path.stem in testing_selected
+        ]
+
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(
+        json.dumps(
+            {"training": training_records, "testing": testing_records},
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
+
+def _load_scenario_manifest(manifest_path: Path) -> dict:
+    """Læs den scenarieopdeling, som skal genbruges af et uafhængigt trin."""
+    return json.loads(manifest_path.read_text(encoding="utf-8"))
+
+
+def _load_scenarios(
+    records: list[dict[str, str]],
+) -> list[tuple[str, Instance]]:
+    """Genindlæs instansobjekterne ud fra de gemte filstier."""
+    loaded = load_scenarios([Path(record["path"]) for record in records])
+    return [
+        (record["instance_id"], instance)
+        for record, (_, instance) in zip(records, loaded)
+    ]
+
+
 def _solve_scenarios(
-    scenarios: list,
+    scenarios: list[tuple[str, Instance]],
+    records: list[dict[str, str]],
     split_name: str,
     settings: dict,
     results_directory: Path,
 ) -> list[dict]:
-    """Kør begge eksisterende løsnere og gem hvert instansresultat separat."""
-    # Der gemmes én JSON-fil per instans, så enkelte kørsler kan genfindes.
+    """Løs et split og gem et selvstændigt, genindlæseligt resultat pr. instans."""
     split_directory = results_directory / split_name
     split_directory.mkdir(parents=True, exist_ok=True)
+    scenario_paths = {record["instance_id"]: record["path"] for record in records}
     grasp_settings = settings["grasp"]
     solved_instances = []
 
-    # Begge solveres mål gemmes på samme identifikator for direkte sammenligning.
     for index, (instance_id, instance) in enumerate(scenarios):
-        # Instansnavnet kopieres ind i Exact-resultatet, så det kan læses alene.
         exact_result = solve_instance_exact(instance)
         exact_result["instance"] = instance_id
         solved = {
             "instance_id": instance_id,
+            "instance_file": scenario_paths[instance_id],
             "exact": exact_result,
             "grasp": solve_instance_grasp(
                 instance,
@@ -104,22 +174,109 @@ def _solve_scenarios(
     return solved_instances
 
 
+def _load_solved_instances(
+    results_directory: Path,
+    split_name: str,
+    instance_ids: set[str] | None = None,
+) -> list[dict]:
+    """Læs resultater fra et tidligere solve-trin uden at køre solverne igen."""
+    return [
+        json.loads(path.read_text(encoding="utf-8"))
+        for path in sorted((results_directory / split_name).glob("*.json"))
+        if instance_ids is None or path.stem in instance_ids
+    ]
+
+
+def _run_solve_stage(
+    settings: dict,
+    manifest: dict,
+    results_directory: Path,
+) -> None:
+    """Kør Exact og GRASP på de gemte trænings- og testsituationer."""
+    for split_name in ("training", "testing"):
+        records = manifest[split_name]
+        scenarios = _load_scenarios(records)
+        _solve_scenarios(
+            scenarios,
+            records,
+            split_name,
+            settings,
+            results_directory,
+        )
+
+
+def _run_dataset_stage(
+    settings: dict,
+    manifest: dict,
+    results_directory: Path,
+    dataset_path: Path,
+) -> list[dict]:
+    """Opret datasættet fra allerede gemte resultater og udvalgte træningsinstanser."""
+    training_scenarios = _load_scenarios(manifest["training"])
+    training_subset = select_scenarios(
+        training_scenarios,
+        settings["training_subset"],
+    )
+    selected_ids = {instance_id for instance_id, _ in training_subset}
+    instance_by_id = dict(training_scenarios)
+    selected_solutions = [
+        {
+            **solved,
+            "instance_object": instance_by_id[solved["instance_id"]],
+        }
+        for solved in _load_solved_instances(
+            results_directory,
+            "training",
+            selected_ids,
+        )
+        if solved["instance_id"] in selected_ids
+    ]
+    examples = create_training_dataset(
+        selected_solutions,
+        settings["solver_selection"]["training_source"],
+        settings["grasp"]["k"],
+        settings["scenario"]["map_size"],
+    )
+    dataset_path.parent.mkdir(parents=True, exist_ok=True)
+    dataset_path.write_text(json.dumps(examples, indent=2), encoding="utf-8")
+    return examples
+
+
+def _run_training_stage(
+    settings: dict,
+    dataset_path: Path,
+    model_path: Path,
+    metadata_path: Path,
+) -> dict:
+    """Træn en GAT-model fra et datasæt, der allerede er oprettet."""
+    examples = json.loads(dataset_path.read_text(encoding="utf-8"))
+    selected_ids = sorted({example["instance_id"] for example in examples})
+    return train_gat(
+        examples,
+        settings["gat"],
+        settings["solver_selection"]["training_source"],
+        settings["grasp"]["k"],
+        selected_ids,
+        dataset_path,
+        model_path,
+        metadata_path,
+    )
+
+
 def _persist_evaluation(
-    scenarios: list,
+    scenarios: list[tuple[str, Instance]],
     solved_instances: list[dict],
     settings: dict,
     model_path: Path,
     results_directory: Path,
 ) -> list[dict]:
-    """Prun hvert testsæt, sammenlign de valgte metoder og gem resultatmål."""
-    # Instansopslag undgår at serialisere objektet sammen med løseresultater.
+    """Beregn valgte testmetoder og gem mål/gab både per instans og samlet."""
     scenario_by_id = dict(scenarios)
     evaluation_methods = settings["solver_selection"]["evaluation"]
     gat_settings = settings["gat"]
     pruning_settings = settings["pruning"]
     comparison = []
 
-    # Exact er reference; de øvrige metoder tilføjes kun efter indstillingsvalget.
     for solved in solved_instances:
         instance_id = solved["instance_id"]
         results = {"exact": solved["exact"]}
@@ -129,8 +286,8 @@ def _persist_evaluation(
             results["gat_exact"] = evaluate_gat_exact(
                 scenario_by_id[instance_id],
                 str(model_path),
-                gat_settings["hidden_channels"],
-                pruning_settings["relevance_threshold"],
+                gat_settings,
+                pruning_settings["k"],
                 settings["scenario"]["map_size"],
             )
         results = add_percentage_gaps(results)
@@ -153,7 +310,6 @@ def _persist_evaluation(
                 },
             }
         )
-
     (results_directory / "comparison.json").write_text(
         json.dumps(comparison, indent=2),
         encoding="utf-8",
@@ -161,136 +317,65 @@ def _persist_evaluation(
     return comparison
 
 
-def _plot_selected(
+def _selected_split(
     split_name: str,
-    scenarios: list,
-    solved_instances: list[dict],
+    manifest: dict,
     settings: dict,
-    plots_directory: Path,
-) -> None:
-    """Tegn kun de konfigurerede instanser i trænings- eller testsættet."""
-    # Plotmodulet indlæses først, når visualisering er slået til.
-    from main.op_gnn.plotting import plot_solutions
-
+    results_directory: Path,
+) -> tuple[list[tuple[str, Instance]], list[dict]]:
+    """Indlæs de gemte scenarier og resultater for et plottrin."""
+    scenarios = _load_scenarios(manifest[split_name])
+    solved_by_id = {
+        solved["instance_id"]: solved
+        for solved in _load_solved_instances(results_directory, split_name)
+    }
     plot_settings = settings["plotting"]
     selected_ids = set(plot_settings["instance_ids"])
-    # Eksplicitte navne har forrang; ellers begrænses udvalget til de første N.
     if selected_ids:
-        selected_scenarios = [
+        scenarios = [
             scenario for scenario in scenarios if scenario[0] in selected_ids
         ]
     else:
-        selected_scenarios = scenarios[: plot_settings["first_n"]]
-    solved_by_id = {item["instance_id"]: item for item in solved_instances}
-    for instance_id, instance in selected_scenarios:
-        plot_solutions(
-            instance_id,
-            instance,
-            solved_by_id[instance_id],
-            plots_directory / split_name,
+        scenarios = scenarios[: plot_settings["first_n"]]
+    return scenarios, [solved_by_id[instance_id] for instance_id, _ in scenarios]
+
+
+def _run_plot_stage(
+    settings: dict,
+    manifest: dict,
+    model_path: Path,
+    results_directory: Path,
+    plots_directory: Path,
+) -> None:
+    """Tegn kun valgte split efter at deres løsninger er gemt."""
+    if not settings["plotting"]["enabled"]:
+        return
+    from main.op_gnn.plotting import plot_solutions
+
+    selected_split = settings["plotting"]["split"]
+    split_names = (
+        ("training", "testing")
+        if selected_split == "both"
+        else (selected_split,)
+    )
+    for split_name in split_names:
+        scenarios, solved_instances = _selected_split(
+            split_name,
+            manifest,
+            settings,
+            results_directory,
         )
-
-
-def run_experiment(settings_path: str | Path = DEFAULT_SETTINGS_PATH) -> dict:
-    """Orkestrér samtlige pipeline-trin ud fra én settings-fil."""
-    # Læs stier og parametre én gang, så alle trin følger samme konfiguration.
-    settings = load_settings(settings_path)
-    paths = settings["paths"]
-    dataset_path = configured_path(paths["dataset"])
-    model_path = configured_path(paths["model"])
-    metadata_path = configured_path(paths["metadata"])
-    results_directory = configured_path(paths["results"])
-    plots_directory = configured_path(paths["plots"])
-
-    # Først klargøres og løses begge datasæt med de eksisterende algoritmer.
-    training_scenarios, testing_scenarios = _scenario_sets(settings)
-    training_results = _solve_scenarios(
-        training_scenarios,
-        "training",
-        settings,
-        results_directory,
-    )
-    testing_results = _solve_scenarios(
-        testing_scenarios,
-        "testing",
-        settings,
-        results_directory,
-    )
-
-    # Kun det konfigurerede træningsudvalg bliver konverteret til GAT-eksempler.
-    training_subset = select_scenarios(
-        training_scenarios,
-        settings["training_subset"],
-    )
-    selected_ids = [instance_id for instance_id, _ in training_subset]
-    selected_id_set = set(selected_ids)
-    training_instance_by_id = dict(training_scenarios)
-    selected_solutions = [
-        {
-            **solved,
-            "instance_object": training_instance_by_id[solved["instance_id"]],
-        }
-        for solved in training_results
-        if solved["instance_id"] in selected_id_set
-    ]
-    training_source = settings["solver_selection"]["training_source"]
-    examples = create_training_dataset(
-        selected_solutions,
-        training_source,
-        settings["grasp"]["k"],
-        settings["scenario"]["map_size"],
-    )
-    # Datasæt, vægte og metadata skrives til hver sin konfigurerede placering.
-    metadata = train_gat(
-        examples,
-        settings["gat"],
-        training_source,
-        settings["grasp"]["k"],
-        selected_ids,
-        dataset_path,
-        model_path,
-        metadata_path,
-    )
-
-    # Testmålingerne inkluderer GAT-pruning, når metoden er valgt i settings.
-    _persist_evaluation(
-        testing_scenarios,
-        testing_results,
-        settings,
-        model_path,
-        results_directory,
-    )
-
-    # Figurer fremstilles efter evalueringen, så alle valgte ruter er tilgængelige.
-    if settings["plotting"]["enabled"]:
-        plot_split = settings["plotting"]["split"]
-        if plot_split in {"training", "both"}:
-            plot_ids = settings["plotting"]["instance_ids"]
-            if plot_ids:
-                training_plot_scenarios = [
-                    scenario
-                    for scenario in training_scenarios
-                    if scenario[0] in plot_ids
-                ]
-            else:
-                training_plot_scenarios = training_scenarios[
-                    : settings["plotting"]["first_n"]
-                ]
-            training_plot_ids = {
-                instance_id for instance_id, _ in training_plot_scenarios
-            }
-            training_plot_results = [
-                dict(item)
-                for item in training_results
-                if item["instance_id"] in training_plot_ids
-            ]
-            for solved in training_plot_results:
-                instance = training_instance_by_id[solved["instance_id"]]
+        for instance_id, instance in scenarios:
+            solved = next(
+                result for result in solved_instances
+                if result["instance_id"] == instance_id
+            )
+            if split_name == "training":
                 solved["gat_exact"] = evaluate_gat_exact(
                     instance,
                     str(model_path),
-                    settings["gat"]["hidden_channels"],
-                    settings["pruning"]["relevance_threshold"],
+                    settings["gat"],
+                    settings["pruning"]["k"],
                     settings["scenario"]["map_size"],
                 )
                 add_percentage_gaps(
@@ -300,42 +385,111 @@ def run_experiment(settings_path: str | Path = DEFAULT_SETTINGS_PATH) -> dict:
                         "gat_exact": solved["gat_exact"],
                     }
                 )
-                (results_directory / "training" / f"{solved['instance_id']}.json").write_text(
+                (results_directory / "training" / f"{instance_id}.json").write_text(
                     json.dumps(solved, indent=2),
                     encoding="utf-8",
                 )
-            _plot_selected(
-                "training",
-                training_plot_scenarios,
-                training_plot_results,
-                settings,
-                plots_directory,
-            )
-        if plot_split in {"testing", "both"}:
-            _plot_selected(
-                "testing",
-                testing_scenarios,
-                testing_results,
-                settings,
-                plots_directory,
+            plot_solutions(
+                instance_id,
+                instance,
+                solved,
+                plots_directory / split_name,
             )
 
+
+def run_experiment(
+    settings_path: str | Path = DEFAULT_SETTINGS_PATH,
+    stages: list[str] | None = None,
+) -> dict:
+    """Kør de angivne trin; spring øvrige trin over og genbrug tidligere artefakter."""
+    settings = load_settings(settings_path)
+    selected_stages = stages or settings["experiment"]["stages"]
+    if "all" in selected_stages:
+        selected_stages = list(STAGE_ORDER)
+    paths = settings["paths"]
+    manifest_path = configured_path(paths["scenario_manifest"])
+    dataset_path = configured_path(paths["dataset"])
+    model_path = configured_path(paths["model"])
+    metadata_path = configured_path(paths["metadata"])
+    results_directory = configured_path(paths["results"])
+    plots_directory = configured_path(paths["plots"])
+    metadata = None
+
+    for stage in STAGE_ORDER:
+        if stage not in selected_stages:
+            continue
+        if stage == "scenarios":
+            _run_scenario_stage(settings, manifest_path)
+        else:
+            manifest = _load_scenario_manifest(manifest_path)
+            if stage == "solve":
+                _run_solve_stage(settings, manifest, results_directory)
+            elif stage == "dataset":
+                _run_dataset_stage(
+                    settings,
+                    manifest,
+                    results_directory,
+                    dataset_path,
+                )
+            elif stage == "train":
+                metadata = _run_training_stage(
+                    settings,
+                    dataset_path,
+                    model_path,
+                    metadata_path,
+                )
+            elif stage == "evaluate":
+                testing_ids = {
+                    record["instance_id"] for record in manifest["testing"]
+                }
+                _persist_evaluation(
+                    _load_scenarios(manifest["testing"]),
+                    _load_solved_instances(
+                        results_directory,
+                        "testing",
+                        testing_ids,
+                    ),
+                    settings,
+                    model_path,
+                    results_directory,
+                )
+            elif stage == "plot":
+                _run_plot_stage(
+                    settings,
+                    manifest,
+                    model_path,
+                    results_directory,
+                    plots_directory,
+                )
+
     return {
-        "training_instance_count": len(training_scenarios),
-        "testing_instance_count": len(testing_scenarios),
-        "training_example_count": len(examples),
+        "stages": selected_stages,
+        "scenario_manifest": str(manifest_path),
+        "dataset_path": str(dataset_path),
         "model_path": str(model_path),
         "metadata": metadata,
-        "comparison_path": str(results_directory / "comparison.json"),
+        "results_directory": str(results_directory),
+        "plots_directory": str(plots_directory),
     }
 
 
 def main() -> None:
-    """Gør det muligt at starte et eksperiment med en alternativ settings-fil."""
+    """Kør alle konfigurerede trin eller overskriv dem med gentagne --stage valg."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--settings", type=Path, default=DEFAULT_SETTINGS_PATH)
+    parser.add_argument(
+        "--stage",
+        choices=(*STAGE_ORDER, "all"),
+        action="append",
+        help="Kør kun dette trin; kan angives flere gange.",
+    )
     arguments = parser.parse_args()
-    print(json.dumps(run_experiment(arguments.settings), indent=2))
+    print(
+        json.dumps(
+            run_experiment(arguments.settings, arguments.stage),
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

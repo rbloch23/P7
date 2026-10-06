@@ -38,10 +38,13 @@ def train_gat(
     model = GraphAttentionNetwork(
         input_channels=len(FEATURE_NAMES),
         hidden_channels=gat_settings["hidden_channels"],
+        dropout=gat_settings["dropout"],
+        negative_slope=gat_settings["negative_slope"],
     )
     optimizer = torch.optim.Adam(
         model.parameters(),
         lr=gat_settings["learning_rate"],
+        weight_decay=gat_settings["weight_decay"],
     )
     loss_function = nn.BCEWithLogitsLoss()
     epoch_losses = []
@@ -72,6 +75,9 @@ def train_gat(
         "hidden_channels": gat_settings["hidden_channels"],
         "epochs": gat_settings["epochs"],
         "learning_rate": gat_settings["learning_rate"],
+        "weight_decay": gat_settings["weight_decay"],
+        "dropout": gat_settings["dropout"],
+        "negative_slope": gat_settings["negative_slope"],
         "seed": gat_settings["seed"],
         "epoch_losses": epoch_losses,
     }

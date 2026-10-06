@@ -12,8 +12,8 @@ from main.setup.load_instance import Instance
 def evaluate_gat_exact(
     instance: Instance,
     model_path: str,
-    hidden_channels: int,
-    relevance_threshold: float,
+    gat_settings: dict,
+    pruning_k_percentage: float,
     map_size: float,
 ) -> dict:
     """Mål samlet inferens- og Exact-runtime på den reducerede instans."""
@@ -22,13 +22,13 @@ def evaluate_gat_exact(
     probabilities = predict_relevance(
         instance,
         model_path,
-        hidden_channels,
+        gat_settings,
         map_size,
     )
     reduced_instance, removed_nodes = prune_vertices(
         instance,
         probabilities,
-        relevance_threshold,
+        pruning_k_percentage,
     )
     # Exact Solver modtager kun de beholdte noder, men resultat-ID'er forbliver originale.
     result = solve_instance_exact(reduced_instance)

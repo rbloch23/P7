@@ -1,4 +1,9 @@
 {
+  "experiment": {
+    "stages": [
+      "all"
+    ]
+  },
   "scenario": {
     "mode": "generate",
     "node_count": 10,
@@ -41,6 +46,9 @@
     "hidden_channels": 16,
     "epochs": 100,
     "learning_rate": 0.01,
+    "weight_decay": 0.0,
+    "dropout": 0.0,
+    "negative_slope": 0.2,
     "seed": 42
   },
   "training_subset": {
@@ -49,7 +57,7 @@
     "instance_ids": []
   },
   "pruning": {
-    "relevance_threshold": 0.5
+    "k": 20
   },
   "plotting": {
     "enabled": false,
@@ -58,6 +66,7 @@
     "first_n": 0
   },
   "paths": {
+    "scenario_manifest": "op_gnn/output/scenario_manifest.json",
     "dataset": "op_gnn/output/training_dataset.json",
     "model": "op_gnn/output/models/gat_model.pt",
     "metadata": "op_gnn/output/models/training_metadata.json",

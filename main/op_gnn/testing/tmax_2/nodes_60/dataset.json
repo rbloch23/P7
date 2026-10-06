@@ -1,0 +1,7 @@
+{
+  "node_count": 60,
+  "tmax": 2.0,
+  "test_count": 100,
+  "split": "testing",
+  "seed": 1001000042
+}

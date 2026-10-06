@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import math
+from time import perf_counter
 from typing import TypedDict
 
-from load_instance import load_instance
-from route_length import route_length
-from route_score import route_score
+from main.setup.load_instance import Instance, load_instance
+from main.setup.route_length import route_length
+from main.setup.route_score import route_score
 
 
 class ExactResult(TypedDict):
@@ -15,6 +16,8 @@ class ExactResult(TypedDict):
     route: list[int]
     score: float
     length: float
+    remaining_budget: float
+    runtime: float
     objective: float
     optimal: bool
     mip_gap: float
@@ -25,6 +28,8 @@ def solve_exact(instance: Instance) -> ExactResult:
 
     Gurobi is imported lazily so the rest of the project remains usable without it.
     """
+    # Tiden dækker modelopbygning, optimering og udtræk af den endelige rute.
+    start_time = perf_counter()
     try:
         import gurobipy as gp
         from gurobipy import GRB
@@ -90,11 +95,15 @@ def solve_exact(instance: Instance) -> ExactResult:
         if next_node is None:
             raise RuntimeError("Gurobi returned a disconnected route")
         route.append(next_node)
+    # Genbrug rutelængden til både afstandsfelt og resterende budget.
+    route_distance = route_length(route, instance.vertices)
     return {
         "instance": None,
         "route": route,
         "score": route_score(route, instance.scores, instance.sink, instance.source),
-        "length": route_length(route, instance.vertices),
+        "length": route_distance,
+        "remaining_budget": instance.budget - route_distance,
+        "runtime": perf_counter() - start_time,
         "objective": model.ObjVal,
         "optimal": model.Status == GRB.OPTIMAL,
         "mip_gap": model.MIPGap,

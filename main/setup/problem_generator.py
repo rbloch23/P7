@@ -1,4 +1,8 @@
 """Generate Orienteering Problem instances."""
+
+# Gem annoteringer som tekst, så generatorens unionstyper virker på Python 3.9.
+from __future__ import annotations
+
 import math
 import random
 from pathlib import Path

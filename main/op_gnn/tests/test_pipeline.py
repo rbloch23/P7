@@ -1,0 +1,176 @@
+"""Afprøv de nye hjælpefunktioner uden at starte et helt Gurobi-eksperiment."""
+
+import tempfile
+import unittest
+from pathlib import Path
+
+from main.op_gnn.dataset_creation import graph_representation
+from main.op_gnn.gat_training import train_gat
+from main.op_gnn.scenario_generation import generate_scenarios
+from main.op_gnn.scenario_loading import (
+    load_scenarios,
+    select_scenarios,
+    split_scenario_files,
+)
+from main.op_gnn.solvers.grasp import solve_instance_grasp
+from main.op_gnn.vertex_pruning import predict_relevance, prune_vertices
+from main.setup.grasp_solver import run_grasp, run_grasp_with_runtime
+from main.setup.load_instance import Instance
+
+
+class ExperimentPipelineTests(unittest.TestCase):
+    """Kontrollér centrale dataformater og bagudkompatibel GRASP-adfærd."""
+
+    def test_scenario_generation_and_loading_round_trip(self) -> None:
+        """Generatorens fil kan indlæses og overholder det valgte budgetforhold."""
+        # Testens midlertidige fil placeres i testmappen og fjernes automatisk.
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temporary_directory:
+            generated = generate_scenarios(
+                temporary_directory,
+                count=1,
+                node_count=4,
+                tmax_ratio=2.0,
+                map_size=100.0,
+                seed=7,
+                prefix="test",
+            )
+            loaded = load_scenarios(generated)
+            instance_id, instance = loaded[0]
+            source_x, source_y = instance.vertices[instance.source]
+            sink_x, sink_y = instance.vertices[instance.sink]
+            endpoint_distance = (
+                (source_x - sink_x) ** 2 + (source_y - sink_y) ** 2
+            ) ** 0.5
+
+            self.assertEqual(instance_id, "test_0001")
+            self.assertEqual(len(instance.vertices), 4)
+            self.assertAlmostEqual(instance.budget, 2.0 * endpoint_distance, delta=0.02)
+
+    def test_graph_contains_complete_edges_and_solver_labels(self) -> None:
+        """Hver rettet nodekant findes, og rutevalgte noder får positive labels."""
+        # En lille kendt instans gør nodeorden og kanter lette at kontrollere.
+        instance = Instance(
+            vertices={1: (0.0, 0.0), 2: (1.0, 0.0), 3: (2.0, 0.0)},
+            scores={1: 0.0, 2: 5.0, 3: 0.0},
+            source=1,
+            sink=3,
+            budget=2.0,
+        )
+
+        graph = graph_representation(instance, [1, 2, 3], map_size=2.0)
+
+        self.assertEqual(len(graph["edges"]), 9)
+        self.assertEqual(graph["labels"], [1.0, 1.0, 1.0])
+        self.assertEqual(graph["feature_names"][-2:], ["is_source", "is_sink"])
+
+    def test_scenario_subset_selects_explicit_ids(self) -> None:
+        """Navngiven udvalgstilstand begrænser kun til de ønskede scenarier."""
+        # Tomme instanser er her blot identitetsbærere for udvalgshjælperen.
+        scenarios = [
+            ("first", Instance({}, {}, 0, 0, 0.0)),
+            ("second", Instance({}, {}, 0, 0, 0.0)),
+        ]
+
+        selected = select_scenarios(
+            scenarios,
+            {"mode": "ids", "instance_ids": ["second"], "count": 0},
+        )
+
+        self.assertEqual([instance_id for instance_id, _ in selected], ["second"])
+
+    def test_existing_scenarios_support_configured_random_split(self) -> None:
+        """Eksisterende tekstinstanser deles i disjunkte train- og testmængder."""
+        # Generér filer først, så testen kun afprøver den eksisterende filindlæsningsvej.
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temporary_directory:
+            input_directory = Path(temporary_directory) / "input"
+            generate_scenarios(
+                input_directory,
+                count=5,
+                node_count=4,
+                tmax_ratio=2.0,
+                map_size=100.0,
+                seed=8,
+                prefix="existing",
+            )
+            training_files, testing_files = split_scenario_files(
+                input_directory,
+                input_directory,
+                input_directory,
+                split_method="random",
+                train_ratio=0.6,
+                seed=5,
+            )
+
+        self.assertEqual((len(training_files), len(testing_files)), (3, 2))
+        self.assertFalse(set(training_files) & set(testing_files))
+
+    def test_grasp_runtime_extension_preserves_legacy_result_shape(self) -> None:
+        """Eksisterende kald får fire værdier, mens pipeline kan bede om runtime."""
+        # Den direkte solver-API testes både med og uden den nye runtime-udvidelse.
+        instance = Instance(
+            vertices={1: (0.0, 0.0), 2: (1.0, 1.0), 3: (2.0, 0.0)},
+            scores={1: 0.0, 2: 5.0, 3: 0.0},
+            source=1,
+            sink=3,
+            budget=4.0,
+        )
+
+        legacy_result = run_grasp(instance, 2, 0.2, 2, seed=3)
+        detailed_result = run_grasp_with_runtime(instance, 2, 0.2, 2, seed=3)
+        adapter_result = solve_instance_grasp(instance, 2, 0.2, 2, 3)
+
+        self.assertEqual(len(legacy_result), 4)
+        self.assertEqual(len(detailed_result), 5)
+        self.assertEqual(adapter_result["route"], [1, 2, 3])
+        self.assertGreaterEqual(adapter_result["runtime"], 0.0)
+
+    def test_gat_training_checkpoint_and_vertex_pruning(self) -> None:
+        """Træn modellen, genindlæs dens vægte og bevar kun scorede knuder/endepunkter."""
+        # En minimal graf holder træningstesten hurtig, men dækker lagring og inference.
+        instance = Instance(
+            vertices={1: (0.0, 0.0), 2: (1.0, 1.0), 3: (2.0, 0.0)},
+            scores={1: 0.0, 2: 5.0, 3: 0.0},
+            source=1,
+            sink=3,
+            budget=4.0,
+        )
+        graph = graph_representation(instance, [1, 2, 3], map_size=2.0)
+        example = {
+            "instance_id": "tiny",
+            "solution_rank": 1,
+            "source_score": 5.0,
+            **graph,
+        }
+
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temporary_directory:
+            output_directory = Path(temporary_directory)
+            model_path = output_directory / "model.pt"
+            train_gat(
+                [example],
+                {
+                    "hidden_channels": 4,
+                    "epochs": 1,
+                    "learning_rate": 0.01,
+                    "seed": 3,
+                },
+                "exact",
+                1,
+                ["tiny"],
+                output_directory / "dataset.json",
+                model_path,
+                output_directory / "metadata.json",
+            )
+            probabilities = predict_relevance(instance, str(model_path), 4, 2.0)
+            reduced_instance, removed_nodes = prune_vertices(
+                instance,
+                {1: 0.0, 2: 0.0, 3: 0.0},
+                relevance_threshold=0.5,
+            )
+
+        self.assertEqual(set(probabilities), {1, 2, 3})
+        self.assertEqual(set(reduced_instance.vertices), {1, 3})
+        self.assertEqual(removed_nodes, {2})
+
+
+if __name__ == "__main__":
+    unittest.main()

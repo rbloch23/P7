@@ -1,3 +1,6 @@
+# Gem annoteringer som tekst, så plot-API'ets unionstyper virker på Python 3.9.
+from __future__ import annotations
+
 from pathlib import Path
 from typing import Iterable
 
@@ -5,9 +8,9 @@ import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
 from matplotlib.lines import Line2D
 
-from load_instance import load_instance
-from route_length import route_length
-from route_score import route_score
+from main.setup.load_instance import load_instance
+from main.setup.route_length import route_length
+from main.setup.route_score import route_score
 
 def _draw_nodes(
     instance: Instance,
@@ -314,7 +317,7 @@ def generate_all_plots(filename: str | Path, output_dir: str | Path,
                        grasp_seed: int | None = None,
                        include_exact: bool = True) -> list[Path]:
     """Run the available solvers and write instance, greedy, GRASP, and exact plots."""
-    from grasp_solver import grasp_orienteering
+    from main.setup.grasp_solver import grasp_orienteering
     from greedy_solver import greedy_orienteering
 
     instance = load_instance(filename)
@@ -325,7 +328,7 @@ def generate_all_plots(filename: str | Path, output_dir: str | Path,
         )[0]),
     ]
     if include_exact:
-        from exact_solver import solve_exact
+        from main.setup.exact_solver import solve_exact
 
         solutions.append(("exact", solve_exact(instance)["route"]))
     return plot_all_solutions(filename, output_dir, solutions)

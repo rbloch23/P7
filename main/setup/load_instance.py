@@ -1,3 +1,6 @@
+# Gem annoteringer som tekst, så instansformatets unionstyper også kan indlæses på Python 3.9.
+from __future__ import annotations
+
 from dataclasses import dataclass # Tillader brug af dataclasses
 from pathlib import Path # Tillader brug af Path til filhåndtering
 

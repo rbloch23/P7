@@ -1,0 +1,67 @@
+{
+  "scenario": {
+    "mode": "generate",
+    "node_count": 10,
+    "tmax_ratio": 2.0,
+    "map_size": 100.0,
+    "training_count": 20,
+    "testing_count": 5,
+    "training_directory": "op_gnn/scenarios/training",
+    "testing_directory": "op_gnn/scenarios/testing",
+    "input_directory": "op_gnn/testing/tmax_2/nodes_50",
+    "split_method": "random",
+    "train_ratio": 0.8,
+    "seed": 42,
+    "training_selection": {
+      "mode": "all",
+      "count": 0,
+      "instance_ids": []
+    },
+    "testing_selection": {
+      "mode": "all",
+      "count": 0,
+      "instance_ids": []
+    }
+  },
+  "solver_selection": {
+    "training_source": "k_best_grasp",
+    "evaluation": [
+      "exact",
+      "grasp",
+      "gat_exact"
+    ]
+  },
+  "grasp": {
+    "iterations": 50,
+    "alpha": 0.2,
+    "seed": 42,
+    "k": 5
+  },
+  "gat": {
+    "hidden_channels": 16,
+    "epochs": 100,
+    "learning_rate": 0.01,
+    "seed": 42
+  },
+  "training_subset": {
+    "mode": "all",
+    "count": 0,
+    "instance_ids": []
+  },
+  "pruning": {
+    "relevance_threshold": 0.5
+  },
+  "plotting": {
+    "enabled": false,
+    "split": "testing",
+    "instance_ids": [],
+    "first_n": 0
+  },
+  "paths": {
+    "dataset": "op_gnn/output/training_dataset.json",
+    "model": "op_gnn/output/models/gat_model.pt",
+    "metadata": "op_gnn/output/models/training_metadata.json",
+    "results": "op_gnn/output/results",
+    "plots": "op_gnn/output/plots"
+  }
+}

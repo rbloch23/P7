@@ -1,0 +1,58 @@
+{
+  "instances": [
+    {
+      "instance": "tsiligirides_problem_1_budget_05.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_1_budget_10.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_1_budget_15.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_1_budget_20.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_1_budget_25.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_1_budget_30.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_1_budget_35.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_1_budget_40.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_1_budget_46.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_1_budget_50.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_1_budget_55.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_1_budget_60.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_1_budget_65.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_1_budget_70.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_1_budget_73.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_1_budget_75.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_1_budget_80.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_1_budget_85.txt"
+    }
+  ]
+}

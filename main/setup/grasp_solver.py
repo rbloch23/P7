@@ -1,8 +1,12 @@
+from __future__ import annotations
+
 import random
 from math import dist
+from time import perf_counter
 
-from route_length import route_length
-from route_score import route_score
+from main.setup.load_instance import Instance
+from main.setup.route_length import route_length
+from main.setup.route_score import route_score
 
 
 def _best_insertion(route, node, vertices):
@@ -221,7 +225,14 @@ def _local_search(route, instance):
 
     return route
 
-def run_grasp(instance, iterations, alpha, k, seed=None):
+def _run_grasp_core(
+    instance: Instance,
+    iterations: int,
+    alpha: float,
+    k: int,
+    seed: int | None = None,
+) -> tuple[list[int], float, list[list[int]], list[tuple[float, list[int]]], float]:
+    """Find den bedste rute, top-K-ruter og runtime for den vindende iteration."""
     rng = random.Random(seed)
 
     best_route = [instance.source, instance.sink]
@@ -232,11 +243,15 @@ def run_grasp(instance, iterations, alpha, k, seed=None):
 
     # Gemmer de bedste unikke ruter som (score, route)
     best_routes = []
+    # Runtime knyttes til den iteration, som faktisk leverer en ny global bedste rute.
+    best_runtime = 0.0
 
-    for _ in range(iterations):
-
+    for iteration in range(iterations):
+        # Målingen omfatter alene konstruktion og lokal forbedring af denne løsning.
+        iteration_start = perf_counter()
         route = _construct(instance, alpha, rng) # Konstruktion af en rute ved hjælp af GRASP-algoritmen med den givne alpha og random number generator
         route = _local_search(route, instance) # Forbedring af ruten ved hjælp af lokal søgning
+        iteration_runtime = perf_counter() - iteration_start
 
         score = route_score( # Beregner scoren for den endelige rute ved hjælp af route_score-funktionen
             route,
@@ -252,6 +267,10 @@ def run_grasp(instance, iterations, alpha, k, seed=None):
         if score > best_score:
             best_route = route.copy()
             best_score = score
+            best_runtime = iteration_runtime
+        elif iteration == 0:
+            # Også en første løsning med score nul har sin faktiske runtime.
+            best_runtime = iteration_runtime
 
         # Tjek om ruten allerede findes blandt de bedste
         route_tuple = tuple(route)
@@ -271,9 +290,39 @@ def run_grasp(instance, iterations, alpha, k, seed=None):
             # Behold kun de k bedste
             best_routes = best_routes[:k]
 
-    return (
+    result = (
         best_route,
         best_score,
         history,
         best_routes,
     )
+    return (*result, best_runtime)
+
+
+def run_grasp(
+    instance: Instance,
+    iterations: int,
+    alpha: float,
+    k: int,
+    seed: int | None = None,
+) -> tuple[list[int], float, list[list[int]], list[tuple[float, list[int]]]]:
+    """Bevar den eksisterende firefelts GRASP-returværdi for hidtidige kald."""
+    route, score, history, best_routes, _ = _run_grasp_core(
+        instance,
+        iterations,
+        alpha,
+        k,
+        seed,
+    )
+    return route, score, history, best_routes
+
+
+def run_grasp_with_runtime(
+    instance: Instance,
+    iterations: int,
+    alpha: float,
+    k: int,
+    seed: int | None = None,
+) -> tuple[list[int], float, list[list[int]], list[tuple[float, list[int]]], float]:
+    """Giv eksperimentadapteren vinderiterationens runtime uden tvetydig returtype."""
+    return _run_grasp_core(instance, iterations, alpha, k, seed)

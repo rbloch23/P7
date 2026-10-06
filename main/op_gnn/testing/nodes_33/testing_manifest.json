@@ -1,0 +1,64 @@
+{
+  "instances": [
+    {
+      "instance": "tsiligirides_problem_3_budget_015.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_3_budget_020.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_3_budget_025.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_3_budget_030.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_3_budget_035.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_3_budget_040.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_3_budget_045.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_3_budget_050.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_3_budget_055.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_3_budget_060.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_3_budget_065.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_3_budget_070.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_3_budget_075.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_3_budget_080.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_3_budget_085.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_3_budget_090.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_3_budget_095.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_3_budget_100.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_3_budget_105.txt"
+    },
+    {
+      "instance": "tsiligirides_problem_3_budget_110.txt"
+    }
+  ]
+}

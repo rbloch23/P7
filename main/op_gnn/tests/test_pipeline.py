@@ -1,10 +1,12 @@
 """Afprøv de nye hjælpefunktioner uden at starte et helt Gurobi-eksperiment."""
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
 
 from main.op_gnn.dataset_creation import graph_representation
+from main.op_gnn.experiment_runner import run_experiment
 from main.op_gnn.gat_training import train_gat
 from main.op_gnn.scenario_generation import generate_scenarios
 from main.op_gnn.scenario_loading import (
@@ -170,6 +172,98 @@ class ExperimentPipelineTests(unittest.TestCase):
         self.assertEqual(set(probabilities), {1, 2, 3})
         self.assertEqual(set(reduced_instance.vertices), {1, 3})
         self.assertEqual(removed_nodes, {2})
+
+    def test_pipeline_stages_resume_from_saved_artifacts(self) -> None:
+        """Kør hvert trin i sin egen proceskontekst med gemte mellemresultater."""
+        # Små scenarier og én epoke gør alle uafhængige trin hurtige at afprøve.
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temporary_directory:
+            output_directory = Path(temporary_directory)
+            settings = {
+                "experiment": {"stages": ["all"]},
+                "scenario": {
+                    "mode": "generate",
+                    "node_count": 3,
+                    "tmax_ratio": 100.0,
+                    "map_size": 10.0,
+                    "training_count": 1,
+                    "testing_count": 1,
+                    "training_directory": str(output_directory / "scenarios/train"),
+                    "testing_directory": str(output_directory / "scenarios/test"),
+                    "input_directory": str(output_directory / "scenarios"),
+                    "split_method": "random",
+                    "train_ratio": 0.8,
+                    "seed": 11,
+                    "training_selection": {
+                        "mode": "all",
+                        "count": 0,
+                        "instance_ids": [],
+                    },
+                    "testing_selection": {
+                        "mode": "all",
+                        "count": 0,
+                        "instance_ids": [],
+                    },
+                },
+                "solver_selection": {
+                    "training_source": "k_best_grasp",
+                    "evaluation": ["exact", "grasp", "gat_exact"],
+                },
+                "grasp": {
+                    "iterations": 2,
+                    "alpha": 0.2,
+                    "seed": 11,
+                    "k": 2,
+                },
+                "gat": {
+                    "hidden_channels": 4,
+                    "epochs": 1,
+                    "learning_rate": 0.01,
+                    "seed": 11,
+                },
+                "training_subset": {
+                    "mode": "all",
+                    "count": 0,
+                    "instance_ids": [],
+                },
+                "pruning": {"relevance_threshold": 0.0},
+                "plotting": {
+                    "enabled": True,
+                    "split": "testing",
+                    "instance_ids": [],
+                    "first_n": 1,
+                },
+                "paths": {
+                    "scenario_manifest": str(output_directory / "manifest.json"),
+                    "dataset": str(output_directory / "dataset.json"),
+                    "model": str(output_directory / "model.pt"),
+                    "metadata": str(output_directory / "metadata.json"),
+                    "results": str(output_directory / "results"),
+                    "plots": str(output_directory / "plots"),
+                },
+            }
+            settings_path = output_directory / "settings.json"
+            settings_path.write_text(json.dumps(settings), encoding="utf-8")
+
+            run_experiment(settings_path, ["scenarios"])
+            self.assertTrue(Path(settings["paths"]["scenario_manifest"]).exists())
+            self.assertFalse(Path(settings["paths"]["results"]).exists())
+            run_experiment(settings_path, ["solve"])
+            run_experiment(settings_path, ["dataset"])
+            self.assertTrue(Path(settings["paths"]["dataset"]).exists())
+            run_experiment(settings_path, ["train"])
+            self.assertTrue(Path(settings["paths"]["model"]).exists())
+            run_experiment(settings_path, ["evaluate"])
+            comparison_path = Path(settings["paths"]["results"]) / "comparison.json"
+            comparison = json.loads(comparison_path.read_text(encoding="utf-8"))
+            self.assertEqual(
+                set(comparison[0]["methods"]),
+                {"exact", "grasp", "gat_exact"},
+            )
+            run_experiment(settings_path, ["plot"])
+            self.assertEqual(
+                len(list(Path(settings["paths"]["plots"]).glob("**/*.png"))),
+                4,
+            )
 
 
 if __name__ == "__main__":

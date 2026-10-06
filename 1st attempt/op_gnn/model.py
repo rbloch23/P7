@@ -35,7 +35,7 @@ class OrienteeringGAT(nn.Module):
             input_channels,
             self.config.hidden_channels,
             heads=self.config.heads,
-            concat=True,
+            concat=True, #sætter data sammen fra de fx 4 heads
             dropout=self.config.dropout,
             edge_dim=edge_channels,
         )

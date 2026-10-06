@@ -11,15 +11,10 @@ def generate_orienteering_instance(
     filename: str | Path,
     n_nodes: int,
     map_size: float = 100,
-    budget_factor: float = 1.5,
     seed: int | None = None,
     tmax: float | None = None,
 ) -> Path:
-    """Generate an instance with source 1 and sink n_nodes.
-
-    When ``tmax`` is supplied, it is the allowed route-length multiplier of
-    the direct source-to-sink distance. Otherwise, ``budget_factor`` is used.
-    """
+    #Generate an instance with source 1 and sink n_nodes.
     rng = random.Random(seed)
     source = (rng.uniform(0, map_size), rng.uniform(0, map_size))
     sink = (rng.uniform(0, map_size), rng.uniform(0, map_size))
@@ -29,7 +24,7 @@ def generate_orienteering_instance(
         for _ in range(n_nodes - 2)
     ]
     nodes = [(source[0], source[1], 0.0), *intermediate, (sink[0], sink[1], 0.0)]
-    budget = (tmax if tmax is not None else budget_factor) * endpoint_distance
+    budget = tmax * endpoint_distance
 
     path = Path(filename)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -38,12 +33,3 @@ def generate_orienteering_instance(
         for x, y, score in nodes:
             handle.write(f"{x:.3f}\t{y:.3f}\t{score:.3f}\n")
     return path
-
-
-if __name__ == "__main__":
-    generate_orienteering_instance(
-        "example/generated_instance.txt",
-        n_nodes=10,
-        budget_factor=2.5,
-        seed=1,
-    )

@@ -20,13 +20,6 @@ def generate_orienteering_instance(
     When ``tmax`` is supplied, it is the allowed route-length multiplier of
     the direct source-to-sink distance. Otherwise, ``budget_factor`` is used.
     """
-    if n_nodes < 2:
-        raise ValueError("n_nodes must be at least 2")
-    if map_size <= 0 or budget_factor <= 0:
-        raise ValueError("map_size and budget_factor must be positive")
-    if tmax is not None and (not math.isfinite(tmax) or tmax <= 0):
-        raise ValueError("tmax must be a finite positive multiplier")
-
     rng = random.Random(seed)
     source = (rng.uniform(0, map_size), rng.uniform(0, map_size))
     sink = (rng.uniform(0, map_size), rng.uniform(0, map_size))

@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import math
 import os
 import time
 from collections import defaultdict
@@ -84,31 +83,9 @@ def _solve_exact(instance: Instance) -> ExactResult:
     return solve_exact(instance)
 
 
-def _cached_solution(
-    record: dict[str, Any], key: str, value_key: str
-) -> dict[str, Any] | None:
+def _cached_solution(record: dict[str, Any], key: str) -> Any | None:
     """Read a previously solved route from a test manifest, if present."""
-    if key not in record:
-        return None
-    solution = record[key]
-    if (
-        not isinstance(solution, dict)
-        or not isinstance(solution.get("route"), list)
-        or not solution["route"]
-        or not isinstance(solution.get(value_key), (int, float))
-    ):
-        raise ValueError(f"Invalid {key} in test manifest record")
-    runtime = solution.get("runtime_seconds")
-    if (
-        not isinstance(runtime, (int, float))
-        or isinstance(runtime, bool)
-        or not math.isfinite(runtime)
-        or runtime < 0
-    ):
-        return None
-    if key == "exact_solution" and not isinstance(solution.get("optimal"), bool):
-        raise ValueError(f"Invalid {key} optimality status in test manifest record")
-    return solution
+    return record.get(key)
 
 
 def _gap_percent(reference: float, objective: float) -> float | None:
@@ -135,12 +112,8 @@ def _test_manifests(
     testing_root = data_dir / "instances" / "testing"
     if test_instance_mode == "published":
         directories = sorted(testing_root.glob("nodes_*"))
-    elif test_instance_mode == "generated":
-        directories = sorted(testing_root.glob("tmax_*/nodes_*"))
     else:
-        raise ValueError(
-            "generation.test_instance_mode must be 'published' or 'generated'"
-        )
+        directories = sorted(testing_root.glob("tmax_*/nodes_*"))
     return [
         (
             int(directory.name.removeprefix("nodes_")),
@@ -167,16 +140,6 @@ def compare_pruned_solutions(
     model and its matching node-count test set. Prefer ``model_selector`` and
     ``test_sizes`` to select those independently.
     """
-    if selector is not None and (
-        model_selector is not None
-        or test_sizes is not None
-        or test_selector is not None
-    ):
-        raise ValueError(
-            "Use either the legacy selector or model_selector/test_selector/test_sizes"
-        )
-    if test_selector is not None and test_sizes is not None:
-        raise ValueError("Use either test_selector or test_sizes, not both")
     settings_file = Path(settings_path)
     if not settings_file.is_absolute():
         settings_file = ROOT / settings_file
@@ -253,8 +216,6 @@ def compare_pruned_solutions(
     elif selected_test_sizes is None:
         test_manifests = available_manifests
     else:
-        if not selected_test_sizes or any(size < 2 for size in selected_test_sizes):
-            raise ValueError("test_sizes must contain one or more node counts >= 2")
         sizes_available = {size for size, _ in available_manifests}
         missing_sizes = sorted(set(selected_test_sizes) - sizes_available)
         if missing_sizes:
@@ -307,9 +268,7 @@ def compare_pruned_solutions(
                 instance_path = test_dir / record["instance"]
                 instance = load_instance(instance_path)
                 instance_name = str(Path(record["instance"]))
-                grasp_solution = _cached_solution(
-                    record, "grasp_solution", "score"
-                )
+                grasp_solution = _cached_solution(record, "grasp_solution")
                 if grasp_solution is None:
                     started = time.perf_counter()
                     full_grasp_route, full_grasp_score = grasp_orienteering(
@@ -327,20 +286,18 @@ def compare_pruned_solutions(
                 reduced_exact: ExactResult | None = None
                 full_exact_runtime = 0.0
                 if use_exact:
-                    exact_solution = _cached_solution(
-                        record, "exact_solution", "objective"
-                    )
+                    exact_solution = _cached_solution(record, "exact_solution")
                     if exact_solution is None:
                         started = time.perf_counter()
-                        full_exact = _solve_exact(instance)
+                        exact_solution = _solve_exact(instance)
                         full_exact_runtime = time.perf_counter() - started
                     else:
-                        full_exact = exact_solution
                         full_exact_runtime = float(
                             exact_solution["runtime_seconds"]
                         )
-                    reference_score = full_exact["objective"]
-                    exact_optimal: bool | None = full_exact["optimal"]
+                    full_exact = exact_solution
+                    reference_score = exact_solution["objective"]
+                    exact_optimal: bool | None = exact_solution["optimal"]
                     gap_reference = "exact_optimum" if exact_optimal else "none"
                 else:
                     reference_score = full_grasp_score

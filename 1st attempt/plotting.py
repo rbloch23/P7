@@ -188,9 +188,6 @@ def plot_grasp_iterations(
         if iteration_indices is None
         else list(iteration_indices)
     )
-    for iteration in selected:
-        if iteration < 0 or iteration >= len(all_routes):
-            raise IndexError(f"GRASP iteration {iteration} is outside the history")
 
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
@@ -270,12 +267,8 @@ def plot_route_steps(
     figure_metadata: str | None = None,
 ) -> Path:
     """Plot every route step in a grid with a fixed number of columns."""
-    if columns < 1:
-        raise ValueError("columns must be positive")
     instance = load_instance(filename)
     steps = list(routes)
-    if not steps:
-        raise ValueError("routes must contain at least one step")
 
     rows = (len(steps) + columns - 1) // columns
     fig, axes = plt.subplots(

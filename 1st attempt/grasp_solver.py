@@ -8,11 +8,6 @@ from math import dist
 from problem import Instance, load_instance, route_length, route_score
 
 
-def _validate_parameters(iterations: int, alpha: float) -> None:
-    if iterations < 1 or not 0 < alpha <= 1:
-        raise ValueError("iterations must be positive and alpha must be in (0, 1]")
-
-
 def _construct(instance: Instance, alpha: float, rng: random.Random) -> list[int]:
     route = [instance.source]
     candidates = set(instance.vertices) - {instance.sink, instance.source}
@@ -61,7 +56,6 @@ def _run_grasp(
     seed: int | None,
     keep_history: bool,
 ) -> tuple[list[int], float, list[list[int]]]:
-    _validate_parameters(iterations, alpha)
     rng = random.Random(seed)
     best = [instance.source, instance.sink]
     best_score = 0.0

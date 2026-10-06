@@ -24,10 +24,6 @@ from problem import load_instance
 
 def evenly_spaced_indices(count: int, selections: int = 5) -> list[int]:
     """Return evenly spaced zero-based indices, including the first and last."""
-    if count < 1:
-        raise ValueError("count must be positive")
-    if selections < 1 or selections > count:
-        raise ValueError("selections must be between 1 and count")
     if selections == 1:
         return [0]
     return [
@@ -38,8 +34,6 @@ def evenly_spaced_indices(count: int, selections: int = 5) -> list[int]:
 
 def grasp_route_steps(route: list[int]) -> list[list[int]]:
     """Return the direct route followed by GRASP's node-insertion steps."""
-    if len(route) < 2:
-        raise ValueError("A GRASP route must contain a source and sink")
     return [[route[0], route[-1]]] + [
         route[:index] + [route[-1]] for index in range(2, len(route))
     ]

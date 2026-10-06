@@ -37,30 +37,13 @@ class LabeledInstance:
     label_source: Literal["exact", "grasp"]
 
 
-def _validate_instance(instance: Instance) -> list[int]:
-    node_ids = list(instance.vertices)
-    if len(node_ids) < 2:
-        raise ValueError("An Orienteering instance must contain at least two nodes")
-    if instance.source not in instance.vertices or instance.sink not in instance.vertices:
-        raise ValueError("The source and sink must be present in instance.vertices")
-    if set(instance.scores) != set(instance.vertices):
-        raise ValueError("Instance scores and coordinates must have identical node IDs")
-    values = [instance.budget, *instance.scores.values()]
-    values.extend(coordinate for point in instance.vertices.values() for coordinate in point)
-    if not all(math.isfinite(value) for value in values):
-        raise ValueError("Instance features and budget must be finite")
-    if instance.budget < 0:
-        raise ValueError("The route budget cannot be negative")
-    return node_ids
-
-
 def build_graph(instance: Instance, visited_nodes: Sequence[int] | None = None) -> Data:
     """Convert an OP instance to a complete directed PyG graph.
 
     Graph node positions follow ``instance.vertices`` iteration order; ``node_ids``
     maps those positions back to the original problem IDs.
     """
-    node_ids = _validate_instance(instance)
+    node_ids = list(instance.vertices)
     distances = {
         (first, second): math.dist(instance.vertices[first], instance.vertices[second])
         for first in node_ids
@@ -111,11 +94,6 @@ def build_graph(instance: Instance, visited_nodes: Sequence[int] | None = None) 
 
     if visited_nodes is not None:
         visited = set(visited_nodes)
-        unknown_nodes = visited - set(node_ids)
-        if unknown_nodes:
-            raise ValueError(f"Solution contains unknown node IDs: {sorted(unknown_nodes)}")
-        if instance.source not in visited or instance.sink not in visited:
-            raise ValueError("A solution label must include both mandatory endpoints")
         graph.y = torch.tensor(
             [float(node_id in visited) for node_id in node_ids], dtype=torch.float
         )
@@ -126,8 +104,6 @@ class OrienteeringDataset(Dataset[Data]):
     """PyTorch dataset of labeled PyG graphs."""
 
     def __init__(self, examples: Sequence[LabeledInstance]) -> None:
-        if not examples:
-            raise ValueError("The dataset must contain at least one labeled instance")
         self.graphs = [
             build_graph(example.instance, example.visited_nodes) for example in examples
         ]
@@ -142,8 +118,6 @@ class OrienteeringDataset(Dataset[Data]):
 def _load_solution(
     value: Any,
     manifest_directory: Path,
-    instance: Instance,
-    label_source: Literal["exact", "grasp"],
 ) -> tuple[int, ...] | None:
     if value is None:
         return None
@@ -152,22 +126,9 @@ def _load_solution(
         value = json.loads(solution_path.read_text(encoding="utf-8"))
     if isinstance(value, Mapping):
         candidates = ("route", "visited_nodes", "visited_vertices")
-        node_list = next((value[key] for key in candidates if key in value), None)
-        if node_list is None:
-            raise ValueError(f"{label_source} solution must contain a route or visited nodes")
+        node_list = next(value[key] for key in candidates if key in value)
     else:
         node_list = value
-    if not isinstance(node_list, list) or not all(
-        isinstance(node, int) and not isinstance(node, bool) for node in node_list
-    ):
-        raise ValueError(f"{label_source} solution nodes must be a JSON array of integers")
-    if len(node_list) != len(set(node_list)):
-        raise ValueError(f"{label_source} solution must not visit a node more than once")
-    known_nodes = set(instance.vertices)
-    if not set(node_list) <= known_nodes:
-        raise ValueError(f"{label_source} solution contains unknown node IDs")
-    if instance.source not in node_list or instance.sink not in node_list:
-        raise ValueError(f"{label_source} solution must include source and sink")
     return tuple(node_list)
 
 
@@ -181,48 +142,39 @@ def load_labeled_instances(
     ``prefer_exact`` uses exact labels whenever present and optionally falls
     back to GRASP labels for records without an exact solution.
     """
-    if label_source not in {"exact", "grasp", "prefer_exact"}:
-        raise ValueError(f"Unsupported label source: {label_source}")
     path = Path(manifest_path)
     manifest = json.loads(path.read_text(encoding="utf-8"))
-    records = manifest.get("instances") if isinstance(manifest, dict) else manifest
-    if not isinstance(records, list) or not records:
-        raise ValueError("The manifest must contain a non-empty 'instances' array")
+    records = manifest["instances"] if isinstance(manifest, dict) else manifest
 
     examples: list[LabeledInstance] = []
-    for index, record in enumerate(records):
-        if not isinstance(record, dict) or not isinstance(record.get("instance"), str):
-            raise ValueError(f"Manifest record {index} must name an instance file")
+    for record in records:
         instance_path = path.parent / record["instance"]
         instance = load_instance(instance_path)
         if label_source == "exact":
             selected = _load_solution(
-                record.get("exact_solution"), path.parent, instance, "exact"
+                record.get("exact_solution"), path.parent
             )
             selected_source: Literal["exact", "grasp"] = "exact"
         elif label_source == "grasp":
             selected = _load_solution(
-                record.get("grasp_solution"), path.parent, instance, "grasp"
+                record.get("grasp_solution"), path.parent
             )
             selected_source = "grasp"
         else:
             exact = _load_solution(
-                record.get("exact_solution"), path.parent, instance, "exact"
+                record.get("exact_solution"), path.parent
             )
             if exact is not None:
                 selected, selected_source = exact, "exact"
             elif allow_grasp_fallback:
                 selected = _load_solution(
-                    record.get("grasp_solution"), path.parent, instance, "grasp"
+                    record.get("grasp_solution"), path.parent
                 )
                 selected_source = "grasp"
             else:
                 selected, selected_source = None, "exact"
 
         if selected is None:
-            raise ValueError(
-                f"Manifest record {index} ({record['instance']}) has no "
-                f"{selected_source} solution label"
-            )
+            raise ValueError(f"Missing {selected_source} solution for {instance_path}")
         examples.append(LabeledInstance(instance, selected, selected_source))
     return examples

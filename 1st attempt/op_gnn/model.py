@@ -22,12 +22,6 @@ class ModelConfig:
     heads: int = 4
     dropout: float = 0.2
 
-    def __post_init__(self) -> None:
-        if self.hidden_channels < 1 or self.heads < 1:
-            raise ValueError("hidden_channels and heads must be positive")
-        if not 0 <= self.dropout < 1:
-            raise ValueError("dropout must be in [0, 1)")
-
 
 class OrienteeringGAT(nn.Module):
     """Predict one binary-logit score for every graph node."""
@@ -68,7 +62,6 @@ class OrienteeringGAT(nn.Module):
             or not isinstance(edge_attr, torch.Tensor)
         ):
             raise ValueError("Graph is missing required GNN features")
-
         batch = getattr(graph, "batch", None)
         if batch is None:
             batch = torch.zeros(

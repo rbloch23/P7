@@ -21,8 +21,6 @@ from op_gnn.model import OrienteeringGAT
 
 
 def _split_indices(count: int, config: TrainConfig) -> tuple[list[int], list[int], list[int]]:
-    if count < 3:
-        raise ValueError("At least three labeled instances are required for graph splits")
     indices = list(range(count))
     random.Random(config.seed).shuffle(indices)
     train_count = max(1, int(count * config.train_fraction))

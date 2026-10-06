@@ -4,9 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
-import re
 import shutil
 import time
 from itertools import product
@@ -20,7 +18,6 @@ from problem import load_instance
 from problem_generator import generate_orienteering_instance
 
 ROOT = Path(__file__).resolve().parents[1] # Project root directory is two levels up from this script
-SELECTOR_PATTERN = re.compile(r"^tmax=([0-9]+(?:\.[0-9]+)?),n=([0-9]+)$") # Pattern to match category selectors like "tmax=2,n=100"
 
 
 class Category(TypedDict):
@@ -37,10 +34,7 @@ def _read_settings(path: str | Path) -> dict[str, Any]:
     settings_path = Path(path)
     if not settings_path.is_absolute():
         settings_path = ROOT / settings_path
-    settings = json.loads(settings_path.read_text(encoding="utf-8"))
-    if not isinstance(settings, dict):
-        raise ValueError("Experiment settings must be a JSON object")
-    return settings
+    return json.loads(settings_path.read_text(encoding="utf-8"))
 
 
 def _write_json(path: Path, value: object) -> None:
@@ -52,26 +46,11 @@ def _write_json(path: Path, value: object) -> None:
 
 def _categories(generation: dict[str, Any]) -> list[Category]:
     """Build the configured Cartesian product of tmax multipliers and sizes."""
-    try:
-        tmax_values = [float(value) for value in generation["tmax_multipliers"]]
-        node_counts = [int(value) for value in generation["node_counts"]]
-    except (KeyError, TypeError, ValueError) as error:
-        raise ValueError(
-            "generation must define tmax_multipliers and node_counts arrays"
-        ) from error
-    if not tmax_values or not node_counts:
-        raise ValueError("generation category arrays must not be empty")
-    if any(not math.isfinite(value) or value <= 0 for value in tmax_values):
-        raise ValueError("Every tmax multiplier must be finite and positive")
-    if any(count < 2 for count in node_counts):
-        raise ValueError("Every node count must be at least 2")
-    if len(set(tmax_values)) != len(tmax_values):
-        raise ValueError("generation.tmax_multipliers contains duplicates")
-    if len(set(node_counts)) != len(node_counts):
-        raise ValueError("generation.node_counts contains duplicates")
     return [
-        {"node_count": node_count, "tmax": tmax}
-        for tmax, node_count in product(tmax_values, node_counts)
+        {"node_count": int(node_count), "tmax": float(tmax)}
+        for tmax, node_count in product(
+            generation["tmax_multipliers"], generation["node_counts"]
+        )
     ]
 
 
@@ -82,23 +61,13 @@ def select_categories(
     categories = _categories(generation)
     if selector == "all":
         return categories
-    match = SELECTOR_PATTERN.fullmatch(selector)
-    if match is None:
-        raise ValueError("selector must be 'all' or have the form 'tmax=2,n=100'")
-    requested_tmax = float(match.group(1))
-    requested_size = int(match.group(2))
-    selected = [
+    tmax, node_count = selector.removeprefix("tmax=").split(",n=")
+    return [
         category
         for category in categories
-        if category["tmax"] == requested_tmax
-        and category["node_count"] == requested_size
+        if category["tmax"] == float(tmax)
+        and category["node_count"] == int(node_count)
     ]
-    if not selected:
-        raise ValueError(
-            f"No configured category matches {selector}; check "
-            "generation.tmax_multipliers and generation.node_counts"
-        )
-    return selected
 
 
 def _experiment_directory(generation: dict[str, Any]) -> Path:
@@ -235,8 +204,6 @@ def _generate_test_instances(
 ) -> None:
     """Generate deterministic test instances in the same categories as training."""
     count_test = int(generation.get("test_count", 100))
-    if count_test < 1:
-        raise ValueError("generation.test_count must be positive")
 
     all_categories = _categories(generation)
     for category in categories:
@@ -350,20 +317,14 @@ def generate_datasets(
     """Generate categorized training instances and index existing test files."""
     generation = settings["generation"]
     count_train = int(generation["train_count"])
-    if count_train < 3:
-        raise ValueError("Need at least 3 training instances per category")
 
     data_dir = _experiment_directory(generation)
     categories = select_categories(generation, selector)
     test_mode = generation.get("test_instance_mode", "published")
     if test_mode == "published":
         _index_test_instances(generation, data_dir)
-    elif test_mode == "generated":
-        _generate_test_instances(generation, data_dir, categories)
     else:
-        raise ValueError(
-            "generation.test_instance_mode must be 'published' or 'generated'"
-        )
+        _generate_test_instances(generation, data_dir, categories)
     generated_directories: list[Path] = []
 
     all_categories = _categories(generation)
@@ -442,7 +403,6 @@ def generate_datasets(
                 )
         category_dir.mkdir(parents=True, exist_ok=True)
         train_records: list[dict[str, object]] = []
-        train_records: list[dict[str, object]] = []
         for index in range(count_train):
             instance_seed = category_seed + index
             instance_path = category_dir / f"train_{index + 1:04d}.txt"
@@ -478,34 +438,17 @@ def _solve_manifest(
 ) -> dict[str, int]:
     """Add configured solver results to one training or testing manifest."""
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    records = manifest.get("instances") if isinstance(manifest, dict) else None
-    if not isinstance(records, list) or not records:
-        raise ValueError(f"{split_name.capitalize()} manifest has no instances: {manifest_path}")
+    records = manifest["instances"]
 
     use_exact = bool(solving.get("use_exact", True))
     grasp_iterations = int(solving.get("grasp_iterations", 100))
-    if grasp_iterations < 1:
-        raise ValueError("solving.grasp_iterations must be positive")
     solved = {"exact": 0, "grasp": 0}
     for index, record in enumerate(records):
-        if not isinstance(record, dict) or not isinstance(record.get("instance"), str):
-            raise ValueError(f"Invalid {split_name} record {index} in {manifest_path}")
         instance_path = instance_directory / record["instance"]
         instance = load_instance(instance_path)
         instance_seed = int(record.get("seed", default_seed + index))
 
-        exact_solution = record.get("exact_solution")
-        exact_runtime = (
-            exact_solution.get("runtime_seconds")
-            if isinstance(exact_solution, dict)
-            else None
-        )
-        if use_exact and (
-            not isinstance(exact_runtime, (int, float))
-            or isinstance(exact_runtime, bool)
-            or not math.isfinite(exact_runtime)
-            or exact_runtime < 0
-        ):
+        if use_exact and "exact_solution" not in record:
             from exact_solver import solve_exact
 
             started = time.perf_counter()
@@ -528,18 +471,7 @@ def _solve_manifest(
             solved["exact"] += 1
             _write_json(manifest_path, manifest)
 
-        grasp_solution = record.get("grasp_solution")
-        grasp_runtime = (
-            grasp_solution.get("runtime_seconds")
-            if isinstance(grasp_solution, dict)
-            else None
-        )
-        if (
-            not isinstance(grasp_runtime, (int, float))
-            or isinstance(grasp_runtime, bool)
-            or not math.isfinite(grasp_runtime)
-            or grasp_runtime < 0
-        ):
+        if "grasp_solution" not in record:
             started = time.perf_counter()
             route, score = grasp_orienteering(
                 instance,
@@ -573,11 +505,6 @@ def solve_datasets(
 
     for category_dir in category_directories:
         manifest_path = category_dir / "training_manifest.json"
-        if not manifest_path.exists():
-            raise FileNotFoundError(
-                f"No generated training manifest at {manifest_path}; "
-                "run with --action generate first"
-            )
         dataset_metadata = json.loads(
             (category_dir / "dataset.json").read_text(encoding="utf-8")
         )
@@ -593,22 +520,18 @@ def solve_datasets(
 
     test_mode = generation.get("test_instance_mode", "published")
     test_root = _experiment_directory(generation) / "instances" / "testing"
+    category_metadata = [
+        json.loads((directory / "dataset.json").read_text(encoding="utf-8"))
+        for directory in category_directories
+    ]
     test_manifests: list[Path] = []
     if test_mode == "published":
-        category_metadata = [
-            json.loads((directory / "dataset.json").read_text(encoding="utf-8"))
-            for directory in category_directories
-        ]
         node_counts = {int(metadata["node_count"]) for metadata in category_metadata}
         test_manifests = [
             test_root / f"nodes_{node_count}" / "testing_manifest.json"
             for node_count in sorted(node_counts)
         ]
     elif test_mode == "generated":
-        category_metadata = [
-            json.loads((directory / "dataset.json").read_text(encoding="utf-8"))
-            for directory in category_directories
-        ]
         test_manifests = [
             test_root
             / f"tmax_{float(metadata['tmax']):g}"
@@ -616,11 +539,6 @@ def solve_datasets(
             / "testing_manifest.json"
             for metadata in category_metadata
         ]
-    else:
-        raise ValueError(
-            "generation.test_instance_mode must be 'published' or 'generated'"
-        )
-
     for index, manifest_path in enumerate(dict.fromkeys(test_manifests)):
         if not manifest_path.exists():
             if test_mode == "generated":
@@ -714,8 +632,6 @@ def run_experiment(
 ) -> dict[str, object]:
     """Generate instances, solve them, and/or train selected GNN models."""
     settings = _read_settings(settings_path)
-    if action not in {"generate", "solve", "train", "all"}:
-        raise ValueError("action must be 'generate', 'solve', 'train', or 'all'")
     selected_categories = select_categories(settings["generation"], selector)
     if action in {"generate", "all"}:
         category_directories = generate_datasets(settings, selector)
@@ -724,11 +640,6 @@ def run_experiment(
             _category_directory(_experiment_directory(settings["generation"]), category)
             for category in selected_categories
         ]
-        for directory in category_directories:
-            if not (directory / "training_manifest.json").exists():
-                raise FileNotFoundError(
-                    f"No generated dataset at {directory}; run with --action generate"
-                )
 
     result: dict[str, object] = {
         "action": action,
@@ -738,36 +649,6 @@ def run_experiment(
     if action in {"solve", "all"}:
         result["solutions"] = solve_datasets(settings, category_directories)
     if action in {"train", "all"}:
-        label_source = settings["training"]["label_source"]
-        if label_source not in {"exact", "grasp", "prefer_exact"}:
-            raise ValueError(
-                "training.label_source must be 'exact', 'grasp', or 'prefer_exact'"
-            )
-        solving = settings.get("solving", {})
-        if label_source == "exact" and not bool(solving.get("use_exact", True)):
-            raise ValueError(
-                "training.label_source is 'exact' but solving.use_exact is false"
-            )
-        for directory in category_directories:
-            manifest = json.loads(
-                (directory / "training_manifest.json").read_text(encoding="utf-8")
-            )
-            records = manifest.get("instances", [])
-
-            def has_requested_label(record: object) -> bool:
-                if not isinstance(record, dict):
-                    return False
-                if label_source == "exact":
-                    return "exact_solution" in record
-                if label_source == "grasp":
-                    return "grasp_solution" in record
-                return "exact_solution" in record or "grasp_solution" in record
-
-            if not records or any(not has_requested_label(record) for record in records):
-                raise ValueError(
-                    f"Required solution labels are missing from {directory}; "
-                    "run --action solve before training"
-                )
         result["training"] = train_models(
             settings,
             category_directories,

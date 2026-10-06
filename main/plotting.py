@@ -1,7 +1,3 @@
-"""Plot instances and solver routes."""
-
-from __future__ import annotations
-
 from pathlib import Path
 from typing import Iterable
 
@@ -9,8 +5,9 @@ import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
 from matplotlib.lines import Line2D
 
-from problem import Instance, load_instance, route_length, route_score
-
+from load_instance import load_instance
+from route_length import route_length
+from route_score import route_score
 
 def _draw_nodes(
     instance: Instance,

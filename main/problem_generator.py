@@ -1,7 +1,4 @@
 """Generate Orienteering Problem instances."""
-
-from __future__ import annotations
-
 import math
 import random
 from pathlib import Path

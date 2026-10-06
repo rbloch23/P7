@@ -5,7 +5,9 @@ from __future__ import annotations
 import math
 from typing import TypedDict
 
-from problem import Instance, load_instance, route_length, route_score
+from load_instance import load_instance
+from route_length import route_length
+from route_score import route_score
 
 
 class ExactResult(TypedDict):

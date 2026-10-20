@@ -14,7 +14,11 @@ from main.op_gnn.configuration import (
     load_settings,
 )
 from main.op_gnn.dataset_creation import create_training_dataset
-from main.op_gnn.evaluation import add_percentage_gaps, evaluate_gat_exact
+from main.op_gnn.evaluation import (
+    add_percentage_gaps,
+    evaluate_gat_exact,
+    summarize_comparison,
+)
 from main.op_gnn.gat_training import train_gat
 from main.op_gnn.scenario_generation import (
     generate_scenario_groups,
@@ -499,8 +503,12 @@ def _persist_evaluation(
                 },
             }
         )
+    comparison_output = {
+        "summary": summarize_comparison(comparison),
+        "instances": comparison,
+    }
     (results_directory / "comparison.json").write_text(
-        json.dumps(comparison, indent=2),
+        json.dumps(comparison_output, indent=2),
         encoding="utf-8",
     )
     return comparison

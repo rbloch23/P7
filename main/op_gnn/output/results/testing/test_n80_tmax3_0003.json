@@ -983,7 +983,7 @@
     "score": 91.054,
     "length": 70.22713148902689,
     "remaining_budget": 1.2628685109731066,
-    "runtime": 1.0527502910000006,
+    "runtime": 1.025008290999999,
     "objective": 91.054,
     "optimal": true,
     "mip_gap": 0.0,

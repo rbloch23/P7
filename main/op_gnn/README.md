@@ -82,7 +82,12 @@ mellem 0 og 100.
 
 `solver_selection.evaluation` vælger testresultaterne blandt `exact`, `grasp`
 og `gat_exact`. Exact-resultatet er reference for procentgabet. Hvert resultat
-gemmes per instans under `paths.results`, og sammenligningen skrives som JSON.
+gemmes per instans under `paths.results`. `comparison.json` indeholder både
+`instances` med de per-instansresultater og `summary` med aggregerede mål per
+metode: antal instanser, gennemsnitlig objektivscore, gennemsnitligt og
+median-scoregab, gennemsnitlig og median runtime samt gennemsnitligt resterende
+budget. For metoder med et Exact-resultat medtages også gennemsnitlig speedup
+mod Exact og andelen af instanser, hvor den præcise score blev matchet.
 Plots kan slås til/fra og begrænses til valgte instansnavne eller de første N.
 Når `plotting.split` er `training` eller `both`, beregnes GAT+Exact også for
 træningsinstanserne, der skal tegnes.

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from statistics import mean, median
 from time import perf_counter
 
 from main.op_gnn.solvers.exact import solve_instance_exact
@@ -50,3 +51,72 @@ def add_percentage_gaps(results: dict) -> dict:
     for method, result in results.items():
         result["gap_percent"] = 100.0 * (exact_score - result["score"]) / exact_score
     return results
+
+
+def summarize_comparison(instances: list[dict]) -> dict:
+    """Beregn samlede kvalitets- og runtime-mål på tværs af testinstanser."""
+    if not instances:
+        raise ValueError("Kan ikke opsummere en tom sammenligning.")
+
+    method_names = sorted(
+        {
+            method
+            for instance in instances
+            for method in instance["methods"]
+        }
+    )
+    summary = {}
+    for method in method_names:
+        rows = [
+            instance["methods"][method]
+            for instance in instances
+            if method in instance["methods"]
+        ]
+        runtimes = [row["runtime"] for row in rows]
+        method_summary = {
+            "instance_count": len(rows),
+            "mean_objective_score": mean(
+                row["objective_score"] for row in rows
+            ),
+            "mean_gap_percent": mean(row["gap_percent"] for row in rows),
+            "median_gap_percent": median(row["gap_percent"] for row in rows),
+            "mean_runtime_seconds": mean(runtimes),
+            "median_runtime_seconds": median(runtimes),
+            "mean_remaining_budget": mean(
+                row["remaining_budget"] for row in rows
+            ),
+        }
+        if method != "exact":
+            paired = [
+                (instance["methods"]["exact"], instance["methods"][method])
+                for instance in instances
+                if "exact" in instance["methods"]
+                and method in instance["methods"]
+            ]
+            if paired:
+                speedups = [
+                    exact["runtime"] / candidate["runtime"]
+                    for exact, candidate in paired
+                    if candidate["runtime"] > 0
+                ]
+                if speedups:
+                    method_summary["mean_speedup_vs_exact"] = mean(speedups)
+                exact_matches = sum(
+                    abs(
+                        exact["objective_score"]
+                        - candidate["objective_score"]
+                    )
+                    <= 1e-9
+                    for exact, candidate in paired
+                )
+                method_summary["exact_match_count"] = exact_matches
+                method_summary["exact_match_rate"] = (
+                    exact_matches / len(paired)
+                )
+                method_summary["paired_instance_count"] = len(paired)
+        summary[method] = method_summary
+
+    return {
+        "instance_count": len(instances),
+        "methods": summary,
+    }

@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from main.op_gnn.dataset_creation import graph_representation
-from main.op_gnn.evaluation import add_percentage_gaps
+from main.op_gnn.evaluation import add_percentage_gaps, summarize_comparison
 from main.op_gnn.experiment_runner import _solve_scenarios, run_experiment
 from main.op_gnn.gat_training import train_gat
 from main.op_gnn.scenario_generation import (
@@ -42,6 +42,55 @@ class ExperimentPipelineTests(unittest.TestCase):
             [result["gap_percent"] for result in results.values()],
             [0.0, 0.0, 0.0],
         )
+
+    def test_comparison_summary_aggregates_test_instances(self) -> None:
+        """Sammenfat kvalitet, runtime og speedup på tværs af testinstanser."""
+        summary = summarize_comparison(
+            [
+                {
+                    "instance_id": "one",
+                    "methods": {
+                        "exact": {
+                            "runtime": 4.0,
+                            "objective_score": 100.0,
+                            "remaining_budget": 1.0,
+                            "gap_percent": 0.0,
+                        },
+                        "gat_exact": {
+                            "runtime": 2.0,
+                            "objective_score": 90.0,
+                            "remaining_budget": 2.0,
+                            "gap_percent": 10.0,
+                        },
+                    },
+                },
+                {
+                    "instance_id": "two",
+                    "methods": {
+                        "exact": {
+                            "runtime": 6.0,
+                            "objective_score": 200.0,
+                            "remaining_budget": 1.0,
+                            "gap_percent": 0.0,
+                        },
+                        "gat_exact": {
+                            "runtime": 1.0,
+                            "objective_score": 200.0,
+                            "remaining_budget": 1.0,
+                            "gap_percent": 0.0,
+                        },
+                    },
+                },
+            ]
+        )
+
+        gat_summary = summary["methods"]["gat_exact"]
+        self.assertEqual(summary["instance_count"], 2)
+        self.assertEqual(gat_summary["instance_count"], 2)
+        self.assertEqual(gat_summary["mean_gap_percent"], 5.0)
+        self.assertEqual(gat_summary["mean_runtime_seconds"], 1.5)
+        self.assertEqual(gat_summary["mean_speedup_vs_exact"], 4.0)
+        self.assertEqual(gat_summary["exact_match_rate"], 0.5)
 
     def test_solve_stage_reuses_completed_scenarios(self) -> None:
         """Et tidligere gemt resultat genbruges, mens manglende instanser løses."""
@@ -521,9 +570,10 @@ class ExperimentPipelineTests(unittest.TestCase):
             comparison_path = Path(settings["paths"]["results"]) / "comparison.json"
             comparison = json.loads(comparison_path.read_text(encoding="utf-8"))
             self.assertEqual(
-                set(comparison[0]["methods"]),
+                set(comparison["instances"][0]["methods"]),
                 {"exact", "grasp", "gat_exact"},
             )
+            self.assertEqual(comparison["summary"]["instance_count"], 1)
             run_experiment(settings_path, ["plot"])
             self.assertEqual(
                 len(list(Path(settings["paths"]["plots"]).glob("**/*.png"))),

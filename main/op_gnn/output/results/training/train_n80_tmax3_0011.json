@@ -898,7 +898,7 @@
     "grasp": {
       "iterations": 300,
       "alpha": 0.2,
-      "k": 3,
+      "k": 1,
       "seed": 52
     }
   },
@@ -918,7 +918,7 @@
     "objective": 73.212,
     "length": 64.38188250780644,
     "remaining_budget": 7.7181174921935565,
-    "runtime": 0.0021132499999989562,
+    "runtime": 0.002263667000001135,
     "best_solutions": [
       {
         "score": 73.212,

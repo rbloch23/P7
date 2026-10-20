@@ -233,54 +233,6 @@
     {
       "instance_id": "test_n80_tmax3_0008",
       "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0008.txt"
-    },
-    {
-      "instance_id": "test_n80_tmax3_0009",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0009.txt"
-    },
-    {
-      "instance_id": "test_n80_tmax3_0010",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0010.txt"
-    },
-    {
-      "instance_id": "test_n80_tmax3_0011",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0011.txt"
-    },
-    {
-      "instance_id": "test_n80_tmax3_0012",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0012.txt"
-    },
-    {
-      "instance_id": "test_n80_tmax3_0013",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0013.txt"
-    },
-    {
-      "instance_id": "test_n80_tmax3_0014",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0014.txt"
-    },
-    {
-      "instance_id": "test_n80_tmax3_0015",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0015.txt"
-    },
-    {
-      "instance_id": "test_n80_tmax3_0016",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0016.txt"
-    },
-    {
-      "instance_id": "test_n80_tmax3_0017",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0017.txt"
-    },
-    {
-      "instance_id": "test_n80_tmax3_0018",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0018.txt"
-    },
-    {
-      "instance_id": "test_n80_tmax3_0019",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0019.txt"
-    },
-    {
-      "instance_id": "test_n80_tmax3_0020",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0020.txt"
     }
   ]
 }

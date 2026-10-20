@@ -923,7 +923,8 @@
     "runtime": 20.956481958000012,
     "objective": 91.054,
     "optimal": true,
-    "mip_gap": 0.0
+    "mip_gap": 0.0,
+    "gap_percent": 0.0
   },
   "grasp": {
     "route": [
@@ -961,6 +962,58 @@
           80
         ]
       }
-    ]
+    ],
+    "gap_percent": 0.0
+  },
+  "gat_exact": {
+    "instance": null,
+    "route": [
+      1,
+      18,
+      31,
+      51,
+      30,
+      62,
+      41,
+      19,
+      21,
+      74,
+      80
+    ],
+    "score": 91.054,
+    "length": 70.22713148902689,
+    "remaining_budget": 1.2628685109731066,
+    "runtime": 1.0527502910000006,
+    "objective": 91.054,
+    "optimal": true,
+    "mip_gap": 0.0,
+    "removed_nodes": [
+      3,
+      4,
+      5,
+      7,
+      9,
+      11,
+      15,
+      22,
+      25,
+      28,
+      29,
+      33,
+      34,
+      38,
+      44,
+      46,
+      59,
+      61,
+      64,
+      65,
+      67,
+      69,
+      76,
+      79
+    ],
+    "retained_node_count": 56,
+    "gap_percent": 0.0
   }
 }

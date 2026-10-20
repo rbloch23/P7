@@ -10,7 +10,7 @@
     "tmax_ratios": [3.0],
     "map_size": 100.0,
     "training_count": 50,
-    "testing_count": 5,
+    "testing_count": 8,
     "training_directory": "op_gnn/scenarios/training",
     "testing_directory": "op_gnn/scenarios/testing",
     "input_directory": "op_gnn/testing/tmax_2/nodes_80",
@@ -44,7 +44,7 @@
     "iterations": 300,
     "alpha": 0.2,
     "seed": 42,
-    "k": 3
+    "k": 1
   },
   "gat": {
     "hidden_channels": 16,
@@ -58,7 +58,7 @@
   },
   "training_subset": {
     "mode": "criteria",
-    "node_counts": [50],
+    "node_counts": [80],
     "tmax_ratios": [3.0]
   },
   "pruning": {

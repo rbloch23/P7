@@ -259,6 +259,7 @@ class ExperimentPipelineTests(unittest.TestCase):
                     "weight_decay": 0.0,
                     "dropout": 0.0,
                     "negative_slope": 0.2,
+
                     "seed": 11,
                 },
                 "training_subset": {
@@ -266,7 +267,8 @@ class ExperimentPipelineTests(unittest.TestCase):
                     "count": 0,
                     "instance_ids": [],
                 },
-                "pruning": {"k": 1},
+                "pruning": {"k": 1, "relevance_threshold": 0.0},
+
                 "plotting": {
                     "enabled": True,
                     "split": "testing",

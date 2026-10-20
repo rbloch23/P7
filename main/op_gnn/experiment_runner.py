@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import tempfile
 from pathlib import Path
 
 from main.op_gnn.configuration import (
@@ -14,7 +16,9 @@ from main.op_gnn.configuration import (
 from main.op_gnn.dataset_creation import create_training_dataset
 from main.op_gnn.evaluation import add_percentage_gaps, evaluate_gat_exact
 from main.op_gnn.gat_training import train_gat
-from main.op_gnn.scenario_generation import generate_scenarios
+from main.op_gnn.scenario_generation import (
+    generate_scenario_groups,
+)
 from main.op_gnn.scenario_loading import (
     load_scenarios,
     select_scenarios,
@@ -26,26 +30,105 @@ from main.setup.load_instance import Instance
 
 
 STAGE_ORDER = ("scenarios", "solve", "dataset", "train", "evaluate", "plot")
+AVAILABLE_SOLVERS = {"exact", "grasp"}
+
+
+def _configured_solvers(settings: dict, split_name: str) -> list[str]:
+    """Return and validate the solvers selected for one scenario split."""
+    solve_settings = settings["solver_selection"].get("solve", {})
+    selected = solve_settings.get(split_name, ["exact", "grasp"])
+    if (
+        not isinstance(selected, list)
+        or not selected
+        or any(not isinstance(solver, str) for solver in selected)
+    ):
+        raise ValueError(
+            f"solver_selection.solve.{split_name} must be a non-empty list."
+        )
+    if len(selected) != len(set(selected)) or not set(selected) <= AVAILABLE_SOLVERS:
+        raise ValueError(
+            f"solver_selection.solve.{split_name} may contain each of "
+            "'exact' and 'grasp' at most once."
+        )
+    return selected
+
+
+def _validate_solver_dependencies(settings: dict, selected_stages: list[str]) -> None:
+    """Fail early if selected downstream stages require solvers that will not run."""
+    solvers_by_split = {
+        split_name: set(_configured_solvers(settings, split_name))
+        for split_name in ("training", "testing")
+    }
+    if "dataset" in selected_stages:
+        training_source = settings["solver_selection"]["training_source"]
+        required_source = {
+            "exact": "exact",
+            "k_best_grasp": "grasp",
+        }.get(training_source)
+        if required_source is None:
+            raise ValueError(
+                "solver_selection.training_source must be 'exact' or "
+                "'k_best_grasp'."
+            )
+        if required_source not in solvers_by_split["training"]:
+            raise ValueError(
+                f"The dataset stage uses {training_source!r}, but "
+                f"solver_selection.solve.training does not include "
+                f"{required_source!r}."
+            )
+    if "evaluate" in selected_stages:
+        if "exact" not in solvers_by_split["testing"]:
+            raise ValueError(
+                "The evaluate stage needs the exact solver as its reference; "
+                "include 'exact' in solver_selection.solve.testing."
+            )
+        if (
+            "grasp" in settings["solver_selection"]["evaluation"]
+            and "grasp" not in solvers_by_split["testing"]
+        ):
+            raise ValueError(
+                "Evaluation includes 'grasp', but solver_selection.solve.testing "
+                "does not include 'grasp'."
+            )
+    if "plot" in selected_stages and settings["plotting"]["split"] in {
+        "training",
+        "both",
+    }:
+        if "exact" not in solvers_by_split["training"]:
+            raise ValueError(
+                "Training plots need the exact solver as their score reference; "
+                "include 'exact' in solver_selection.solve.training."
+            )
 
 
 def _scenario_sets(settings: dict) -> tuple[list, list]:
     """Generér eller indlæs scenarier og anvend de konfigurerede datasætudvalg."""
     scenario_settings = settings["scenario"]
     if scenario_settings["mode"] == "generate":
-        training_files = generate_scenarios(
+        node_counts = (
+            scenario_settings["node_counts"]
+            if "node_counts" in scenario_settings
+            else [scenario_settings["node_count"]]
+        )
+        tmax_ratios = (
+            scenario_settings["tmax_ratios"]
+            if "tmax_ratios" in scenario_settings
+            else [scenario_settings["tmax_ratio"]]
+        )
+        training_files = generate_scenario_groups(
             configured_path(scenario_settings["training_directory"]),
             scenario_settings["training_count"],
-            scenario_settings["node_count"],
-            scenario_settings["tmax_ratio"],
+            node_counts,
+            tmax_ratios,
             scenario_settings["map_size"],
             scenario_settings["seed"],
             "train",
         )
-        testing_files = generate_scenarios(
+        testing_files = generate_scenario_groups(
             configured_path(scenario_settings["testing_directory"]),
             scenario_settings["testing_count"],
-            scenario_settings["node_count"],
-            scenario_settings["tmax_ratio"],
+            node_counts,
+            tmax_ratios,
             scenario_settings["map_size"],
             scenario_settings["seed"] + scenario_settings["training_count"],
             "test",
@@ -72,7 +155,18 @@ def _scenario_sets(settings: dict) -> tuple[list, list]:
 
 def _run_scenario_stage(settings: dict, manifest_path: Path) -> None:
     """Klargør scenarie-filer én gang og gem den faste train/test-opdeling."""
+    action = (
+        "Generating"
+        if settings["scenario"]["mode"] == "generate"
+        else "Loading"
+    )
+    print(f"[scenarios] {action} training and testing scenarios...", flush=True)
     training, testing = _scenario_sets(settings)
+    print(
+        f"[scenarios] Selected {len(training)} training and {len(testing)} "
+        "testing scenarios.",
+        flush=True,
+    )
     scenario_settings = settings["scenario"]
     if scenario_settings["mode"] == "generate":
         # De genererede filnavne følger instans-ID'et, og ligger i de valgte mapper.
@@ -149,28 +243,94 @@ def _solve_scenarios(
     split_directory.mkdir(parents=True, exist_ok=True)
     scenario_paths = {record["instance_id"]: record["path"] for record in records}
     grasp_settings = settings["grasp"]
+    selected_solvers = _configured_solvers(settings, split_name)
     solved_instances = []
 
     for index, (instance_id, instance) in enumerate(scenarios):
-        exact_result = solve_instance_exact(instance)
-        exact_result["instance"] = instance_id
+        result_path = split_directory / f"{instance_id}.json"
+        solve_parameters = {
+            "solvers": selected_solvers,
+            "solvers": ["exact", "grasp"],
+            "instance": {
+                "vertices": [
+                    [node, list(coordinates)]
+                    for node, coordinates in instance.vertices.items()
+                ],
+                "scores": [
+                    [node, score]
+                    for node, score in instance.scores.items()
+                ],
+                "source": instance.source,
+                "sink": instance.sink,
+                "budget": instance.budget,
+            },
+            "grasp": {
+                "iterations": grasp_settings["iterations"],
+                "alpha": grasp_settings["alpha"],
+                "k": grasp_settings["k"],
+                "seed": grasp_settings["seed"] + index,
+            } if "grasp" in selected_solvers else None,
+        }
+        if result_path.exists():
+            saved = json.loads(result_path.read_text(encoding="utf-8"))
+            required_fields = {"score", "route", "length", "remaining_budget", "runtime"}
+            is_complete = (
+                saved.get("instance_id") == instance_id
+                and saved.get("instance_file") == scenario_paths[instance_id]
+                and all(
+                    isinstance(saved.get(solver), dict)
+                    and required_fields.issubset(saved[solver])
+                    for solver in selected_solvers
+                )
+                and (
+                    "grasp" not in selected_solvers
+                    or isinstance(saved["grasp"].get("best_solutions"), list)
+                )
+            )
+            saved_parameters = saved.get("solve_parameters")
+            if is_complete and saved_parameters == solve_parameters:
+                print(
+                    f"[solve] Reusing saved {split_name} result "
+                    f"{index + 1}/{len(scenarios)}: {instance_id}",
+                    flush=True,
+                )
+                solved_instances.append(saved)
+                continue
+
+        print(
+            f"[solve] Running {', '.join(selected_solvers)} for {split_name} "
+            f"instance {index + 1}/{len(scenarios)}: {instance_id}",
+            flush=True,
+        )
         solved = {
             "instance_id": instance_id,
             "instance_file": scenario_paths[instance_id],
-            "exact": exact_result,
-            "grasp": solve_instance_grasp(
+            "solve_parameters": solve_parameters,
+        }
+        if "exact" in selected_solvers:
+            exact_result = solve_instance_exact(instance)
+            exact_result["instance"] = instance_id
+            solved["exact"] = exact_result
+        if "grasp" in selected_solvers:
+            solved["grasp"] = solve_instance_grasp(
                 instance,
                 iterations=grasp_settings["iterations"],
                 alpha=grasp_settings["alpha"],
                 k=grasp_settings["k"],
                 seed=grasp_settings["seed"] + index,
-            ),
-        }
+            )
         solved_instances.append(solved)
-        (split_directory / f"{instance_id}.json").write_text(
-            json.dumps(solved, indent=2),
+        with tempfile.NamedTemporaryFile(
+            mode="w",
             encoding="utf-8",
-        )
+            dir=split_directory,
+            prefix=f".{instance_id}.",
+            suffix=".tmp",
+            delete=False,
+        ) as temporary_file:
+            temporary_path = Path(temporary_file.name)
+            temporary_file.write(json.dumps(solved, indent=2))
+        os.replace(temporary_path, result_path)
     return solved_instances
 
 
@@ -192,9 +352,15 @@ def _run_solve_stage(
     manifest: dict,
     results_directory: Path,
 ) -> None:
-    """Kør Exact og GRASP på de gemte trænings- og testsituationer."""
+    """Run the configured solvers for each saved scenario split."""
     for split_name in ("training", "testing"):
         records = manifest[split_name]
+        selected_solvers = _configured_solvers(settings, split_name)
+        print(
+            f"[solve] Preparing {split_name} split ({len(records)} instances); "
+            f"solvers: {', '.join(selected_solvers)}...",
+            flush=True,
+        )
         scenarios = _load_scenarios(records)
         _solve_scenarios(
             scenarios,
@@ -212,6 +378,7 @@ def _run_dataset_stage(
     dataset_path: Path,
 ) -> list[dict]:
     """Opret datasættet fra allerede gemte resultater og udvalgte træningsinstanser."""
+    print("[dataset] Selecting solved training instances...", flush=True)
     training_scenarios = _load_scenarios(manifest["training"])
     training_subset = select_scenarios(
         training_scenarios,
@@ -231,11 +398,27 @@ def _run_dataset_stage(
         )
         if solved["instance_id"] in selected_ids
     ]
+    training_source = settings["solver_selection"]["training_source"]
+    source_solver = "exact" if training_source == "exact" else "grasp"
+    missing_source = [
+        solved["instance_id"]
+        for solved in selected_solutions
+        if source_solver not in solved
+    ]
+    if missing_source:
+        raise ValueError(
+            f"Training source {training_source!r} is missing solver results for: "
+            f"{', '.join(missing_source)}."
+        )
     examples = create_training_dataset(
         selected_solutions,
-        settings["solver_selection"]["training_source"],
+        training_source,
         settings["grasp"]["k"],
         settings["scenario"]["map_size"],
+    )
+    print(
+        f"[dataset] Created {len(examples)} training examples.",
+        flush=True,
     )
     dataset_path.parent.mkdir(parents=True, exist_ok=True)
     dataset_path.write_text(json.dumps(examples, indent=2), encoding="utf-8")
@@ -250,6 +433,7 @@ def _run_training_stage(
 ) -> dict:
     """Træn en GAT-model fra et datasæt, der allerede er oprettet."""
     examples = json.loads(dataset_path.read_text(encoding="utf-8"))
+    print(f"[train] Training on {len(examples)} examples...", flush=True)
     selected_ids = sorted({example["instance_id"] for example in examples})
     return train_gat(
         examples,
@@ -279,6 +463,11 @@ def _persist_evaluation(
 
     for solved in solved_instances:
         instance_id = solved["instance_id"]
+        print(
+            f"[evaluate] Testing instance "
+            f"{len(comparison) + 1}/{len(solved_instances)}: {instance_id}",
+            flush=True,
+        )
         results = {"exact": solved["exact"]}
         if "grasp" in evaluation_methods:
             results["grasp"] = solved["grasp"]
@@ -365,7 +554,12 @@ def _run_plot_stage(
             settings,
             results_directory,
         )
-        for instance_id, instance in scenarios:
+        for index, (instance_id, instance) in enumerate(scenarios, start=1):
+            print(
+                f"[plot] {split_name} instance "
+                f"{index}/{len(scenarios)}: {instance_id}",
+                flush=True,
+            )
             solved = next(
                 result for result in solved_instances
                 if result["instance_id"] == instance_id
@@ -378,13 +572,13 @@ def _run_plot_stage(
                     settings["pruning"]["k"],
                     settings["scenario"]["map_size"],
                 )
-                add_percentage_gaps(
-                    {
-                        "exact": solved["exact"],
-                        "grasp": solved["grasp"],
-                        "gat_exact": solved["gat_exact"],
-                    }
-                )
+                gap_results = {
+                    method: solved[method]
+                    for method in ("exact", "grasp")
+                    if method in solved
+                }
+                gap_results["gat_exact"] = solved["gat_exact"]
+                add_percentage_gaps(gap_results)
                 (results_directory / "training" / f"{instance_id}.json").write_text(
                     json.dumps(solved, indent=2),
                     encoding="utf-8",
@@ -406,6 +600,7 @@ def run_experiment(
     selected_stages = stages or settings["experiment"]["stages"]
     if "all" in selected_stages:
         selected_stages = list(STAGE_ORDER)
+    _validate_solver_dependencies(settings, selected_stages)
     paths = settings["paths"]
     manifest_path = configured_path(paths["scenario_manifest"])
     dataset_path = configured_path(paths["dataset"])
@@ -418,6 +613,7 @@ def run_experiment(
     for stage in STAGE_ORDER:
         if stage not in selected_stages:
             continue
+        print(f"[{stage}] Starting stage...", flush=True)
         if stage == "scenarios":
             _run_scenario_stage(settings, manifest_path)
         else:
@@ -461,6 +657,7 @@ def run_experiment(
                     results_directory,
                     plots_directory,
                 )
+        print(f"[{stage}] Stage complete.", flush=True)
 
     return {
         "stages": selected_stages,

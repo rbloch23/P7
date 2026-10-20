@@ -9,7 +9,7 @@ from pathlib import Path
 import torch
 from torch import nn
 
-from main.op_gnn.dataset_creation import FEATURE_NAMES
+from main.op_gnn.dataset_creation import EDGE_FEATURE_NAMES, FEATURE_NAMES
 from main.op_gnn.gat_model import GraphAttentionNetwork
 
 
@@ -24,6 +24,9 @@ def train_gat(
     metadata_path: str | Path,
 ) -> dict:
     """Optimer binær nodeklassifikation og gem vægte, datasæt og træningsmetadata."""
+    if not examples:
+        raise ValueError("GAT-træning kræver mindst ét grafeksempel.")
+
     # Gem alle artefakter i de konfigurerede mapper og bevar datasættet til reproduktion.
     dataset_file = Path(dataset_path)
     model_file = Path(model_path)
@@ -37,7 +40,9 @@ def train_gat(
     torch.manual_seed(gat_settings["seed"])
     model = GraphAttentionNetwork(
         input_channels=len(FEATURE_NAMES),
+        edge_channels=len(EDGE_FEATURE_NAMES),
         hidden_channels=gat_settings["hidden_channels"],
+        heads=gat_settings.get("heads", 4),
         dropout=gat_settings["dropout"],
         negative_slope=gat_settings["negative_slope"],
     )
@@ -48,21 +53,36 @@ def train_gat(
     )
     loss_function = nn.BCEWithLogitsLoss()
     epoch_losses = []
+    epochs = gat_settings["epochs"]
+    progress_interval = max(1, epochs // 10)
 
     # Hvert grafeksempel trænes separat, så varierende grafstørrelser understøttes.
-    for _ in range(gat_settings["epochs"]):
+    for epoch in range(epochs):
         example_losses = []
         for example in examples:
             features = torch.tensor(example["features"], dtype=torch.float32)
             edge_index = torch.tensor(example["edges"], dtype=torch.long).t().contiguous()
+            edge_features = torch.tensor(
+                example["edge_features"],
+                dtype=torch.float32,
+            )
             labels = torch.tensor(example["labels"], dtype=torch.float32)
             optimizer.zero_grad()
-            logits = model(features, edge_index)
+            logits = model(features, edge_index, edge_features)
             loss = loss_function(logits, labels)
             loss.backward()
             optimizer.step()
             example_losses.append(loss.item())
         epoch_losses.append(sum(example_losses) / len(example_losses))
+        if (
+            (epoch + 1) % progress_interval == 0
+            or epoch + 1 == epochs
+        ):
+            print(
+                f"[train] Epoch {epoch + 1}/{epochs}, "
+                f"loss={epoch_losses[-1]:.6f}",
+                flush=True,
+            )
 
     # Metadata beskriver mål, udvalg, arkitektur og læringsforløb sammen med vægtene.
     metadata = {
@@ -72,7 +92,10 @@ def train_gat(
         "selected_instance_ids": selected_instance_ids,
         "training_example_count": len(examples),
         "feature_names": FEATURE_NAMES,
+        "edge_feature_names": EDGE_FEATURE_NAMES,
+        "num_layers": 2,
         "hidden_channels": gat_settings["hidden_channels"],
+        "heads": gat_settings.get("heads", 4),
         "epochs": gat_settings["epochs"],
         "learning_rate": gat_settings["learning_rate"],
         "weight_decay": gat_settings["weight_decay"],

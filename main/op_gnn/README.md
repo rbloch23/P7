@@ -10,9 +10,11 @@ den rækkefølge. Eksempel:
 }
 ```
 
-Kør fra repository-roden med `python -m main.op_gnn.experiment_runner`, eller angiv
-en alternativ settings-fil med `--settings sti/til/settings.json`. Samme trin kan
-også vælges direkte fra kommandolinjen:
+Kør fra repository-roden (`P7/`, mappen der indeholder `main/`) med
+`python -m main.op_gnn.experiment_runner`. Hvis terminalen allerede står i
+`main/`, gå først én mappe op med `cd ..`. Angiv en alternativ settings-fil med
+`--settings sti/til/settings.json`. Samme trin kan også vælges direkte fra
+kommandolinjen:
 
 ```sh
 python -m main.op_gnn.experiment_runner --stage dataset
@@ -25,10 +27,13 @@ Gentag `--stage` for at køre flere trin i den faste rækkefølge:
 scenarier, manifest, datasæt, modeller, resultater og figurer holdes i denne mappe.
 
 Hvert trin kan startes i en separat proces. `scenarios` gemmer en
-`scenario_manifest`, så senere trin bruger den samme train/test-opdeling. `solve`
-gemmer Exact- og GRASP-resultater per instans. `dataset` læser disse filer, `train`
-læser det gemte datasæt, `evaluate` læser model og testresultater, og `plot` læser
-de gemte scenarier og løsninger. Kør derfor trin i denne rækkefølge:
+`scenario_manifest`, så senere trin bruger den samme train/test-opdeling.
+`solve` gemmer valgte solverresultater per instans, efterhånden som de er løst,
+og genbruger komplette resultater ved genkørsel, hvis scenariet og relevante
+solverindstillinger stadig matcher. `dataset` læser disse filer, `train` læser det
+gemte datasæt, `evaluate` læser model og testresultater, og `plot` læser de gemte
+scenarier og løsninger. Runneren udskriver aktivt trin og fremdrift for instanser
+og træningsepoker i terminalen. Kør derfor trin i denne rækkefølge:
 
 ```text
 scenarios -> solve -> dataset -> train -> evaluate -> plot
@@ -40,18 +45,40 @@ når `plotting.enabled` er `false`.
 
 `scenario.mode` vælger generering eller indlæsning. Ved indlæsning fordeler
 `scenario.split_method` enten filer fra hver sin mappe eller fra én fælles mappe.
-Nodeantal og `tmax_ratio` anvendes ved generering; budgettet sættes af den
-eksisterende generator som forholdet mellem kilde og mål. Scenarieudvalg for
-træning og test styres hver for sig.
+Ved generering danner den kartesiske kombination af `scenario.node_counts` og
+`scenario.tmax_ratios` én instansgruppe per kombination. Med `[60, 80, 100]` og
+`[2.0, 3.0]` dannes således seks grupper. `training_count` og `testing_count`
+angiver antal instanser **per gruppe**. Filnavnene indeholder nodeantal og
+tmax-forhold, fx `train_n60_tmax2_0001.txt`.
+
+`scenario.training_selection`, `scenario.testing_selection` og
+`training_subset` understøtter `mode: "all"` eller `mode: "criteria"`.
+Kriterietilstanden filtrerer på `node_counts` og `tmax_ratios`; hvis kun ét
+felt har værdier, fungerer det andet som wildcard. `tmax_ratios` matches mod
+instansens budget divideret med afstanden mellem start og mål, med tolerance
+for budgettets afrunding i instansfilen. `training_selection` og
+`testing_selection` afgrænser scenarierne før løsningen, mens
+`training_subset` afgrænser de allerede løste træningsinstanser, der bruges til
+datasættet.
+
+`solver_selection.solve.training` og `solver_selection.solve.testing` vælger
+uafhængigt, hvilke løsere der køres for hvert split. Vælg `"exact"`, `"grasp"`
+eller begge i listen. Dataset-, evaluerings- og plottrin kræver deres relevante
+solverresultater; runneren giver en forklarende fejl, hvis en valgt solver mangler.
 
 `solver_selection.training_source` er `exact` eller `k_best_grasp`.
 `grasp.k` bestemmer antallet af GRASP-ruter, der kan blive træningsmål.
-`training_subset` vælger alle, de første N eller navngivne træningsinstanser.
+GAT-modellen bruger normaliserede koordinater, præmie, start-/slutafstand,
+gennemsnitsafstand, rutebudget og nodeantal som nodefeatures. Parvise,
+normaliserede afstande indgår som edge-features. Modellen har to edge-aware
+attention-lag: første lag bruger fire heads, og andet lag samler til den
+konfigurerede skjulte bredde. Bredde, heads, epoker, læringsrate, weight decay,
+dropout, attentionens negative hældning og seed styres af `gat`.
+
 GAT-modellen træner en nodeklassifikator, gemmes sammen med metadata og fjerner
 de `pruning.k` procent af alle knuder med lavest forudsagt relevans; antal
 fjernede knuder rundes ned, og kilde og mål bevares altid. `pruning.k` skal være
-mellem 0 og 100. GAT-modellens bredde, antal epoker, læringsrate, weight decay,
-dropout, attentionens negative hældning og seed styres af `gat` i settings-filen.
+mellem 0 og 100.
 
 `solver_selection.evaluation` vælger testresultaterne blandt `exact`, `grasp`
 og `gat_exact`. Exact-resultatet er reference for procentgabet. Hvert resultat

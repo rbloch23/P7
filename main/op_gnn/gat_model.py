@@ -1,17 +1,108 @@
-"""En kompakt Graph Attention Network-model uden afhængighed af PyG."""
+"""En edge-aware Graph Attention Network uden afhængighed af PyG."""
 
 import torch
 from torch import Tensor, nn
 from torch.nn import functional as functional
 
 
-class GraphAttentionNetwork(nn.Module):
-    """Beregn node-relevans ved at vægte hver nodes nabolag med opmærksomhed."""
+class GraphAttentionLayer(nn.Module):
+    """Et multi-head attention-lag, der også bruger kantfeatures."""
 
     def __init__(
         self,
         input_channels: int,
+        output_channels: int,
+        edge_channels: int,
+        heads: int,
+        dropout: float,
+        negative_slope: float,
+        concatenate_heads: bool,
+    ) -> None:
+        super().__init__()
+        self.heads = heads
+        self.output_channels = output_channels
+        self.concatenate_heads = concatenate_heads
+        self.dropout = dropout
+        self.negative_slope = negative_slope
+        self.node_projection = nn.Linear(
+            input_channels,
+            heads * output_channels,
+            bias=False,
+        )
+        self.edge_projection = nn.Linear(
+            edge_channels,
+            heads * output_channels,
+            bias=False,
+        )
+        self.attention_source = nn.Parameter(torch.empty(heads, output_channels))
+        self.attention_target = nn.Parameter(torch.empty(heads, output_channels))
+        self.attention_edge = nn.Parameter(torch.empty(heads, output_channels))
+        self.bias = nn.Parameter(torch.zeros(heads, output_channels))
+        nn.init.xavier_uniform_(self.attention_source)
+        nn.init.xavier_uniform_(self.attention_target)
+        nn.init.xavier_uniform_(self.attention_edge)
+
+    def forward(
+        self,
+        features: Tensor,
+        edge_index: Tensor,
+        edge_features: Tensor,
+    ) -> Tensor:
+        node_count = features.shape[0]
+        features = functional.dropout(
+            features,
+            p=self.dropout,
+            training=self.training,
+        )
+        projected = self.node_projection(features).view(
+            node_count,
+            self.heads,
+            self.output_channels,
+        )
+        edge_projected = self.edge_projection(edge_features).view(
+            edge_features.shape[0],
+            self.heads,
+            self.output_channels,
+        )
+        source, target = edge_index
+        edge_logits = (
+            (projected[source] * self.attention_source).sum(dim=-1)
+            + (projected[target] * self.attention_target).sum(dim=-1)
+            + (edge_projected * self.attention_edge).sum(dim=-1)
+        )
+
+        logits = features.new_full(
+            (self.heads, node_count, node_count),
+            -1.0e9,
+        )
+        logits[:, source, target] = edge_logits.transpose(0, 1)
+        weights = functional.dropout(
+            torch.softmax(
+                functional.leaky_relu(
+                    logits,
+                    negative_slope=self.negative_slope,
+                ),
+                dim=-1,
+            ),
+            p=self.dropout,
+            training=self.training,
+        )
+        aggregated = torch.bmm(weights, projected.transpose(0, 1))
+        aggregated = aggregated.transpose(0, 1) + self.bias
+        if self.concatenate_heads:
+            return aggregated.reshape(node_count, -1)
+        return aggregated.mean(dim=1)
+
+
+class GraphAttentionNetwork(nn.Module):
+    """Forudsig relevans for hver knude med to edge-aware attention-lag."""
+
+    def __init__(
+        self,
+        input_channels: int,
+        edge_channels: int,
         hidden_channels: int,
+        heads: int = 4,
         dropout: float = 0.0,
         negative_slope: float = 0.2,
     ) -> None:
@@ -20,47 +111,49 @@ class GraphAttentionNetwork(nn.Module):
             raise ValueError("dropout skal være mindst 0 og mindre end 1.")
         if negative_slope < 0.0:
             raise ValueError("negative_slope skal være ikke-negativ.")
+        if hidden_channels <= 0 or heads <= 0:
+            raise ValueError("hidden_channels og heads skal være positive.")
+
+        self.hidden_channels = hidden_channels
+        self.heads = heads
         self.dropout = dropout
         self.negative_slope = negative_slope
-        # Lineær projektion giver hver node en lært skjult repræsentation.
-        self.node_projection = nn.Linear(input_channels, hidden_channels, bias=False)
-        # To lærede vektorer danner opmærksomhedsscoren for henholdsvis afsender
-        # og modtager i hver rettet kant.
-        self.attention_source = nn.Parameter(torch.empty(hidden_channels))
-        self.attention_target = nn.Parameter(torch.empty(hidden_channels))
-        # Ét outputlogit pr. node kan efter sigmoid tolkes som relevanssandsynlighed.
+        self.attention1 = GraphAttentionLayer(
+            input_channels,
+            hidden_channels,
+            edge_channels,
+            heads,
+            dropout,
+            negative_slope,
+            concatenate_heads=True,
+        )
+        self.attention2 = GraphAttentionLayer(
+            hidden_channels * heads,
+            hidden_channels,
+            edge_channels,
+            heads=1,
+            dropout=dropout,
+            negative_slope=negative_slope,
+            concatenate_heads=False,
+        )
         self.output_projection = nn.Linear(hidden_channels, 1)
-        nn.init.xavier_uniform_(self.attention_source.unsqueeze(0))
-        nn.init.xavier_uniform_(self.attention_target.unsqueeze(0))
 
-    def forward(self, features: Tensor, edge_index: Tensor) -> Tensor:
-        """Aggreger naborepræsentationer med maskerede, normaliserede kantvægte."""
-        # Beregn lærede nodevektorer og en skalar opmærksomhedsscore for hvert nodepar.
-        features = functional.dropout(
-            features,
+    def forward(
+        self,
+        features: Tensor,
+        edge_index: Tensor,
+        edge_features: Tensor,
+    ) -> Tensor:
+        """Returnér ét råt klassifikationslogit for hver knude."""
+        hidden = functional.elu(
+            self.attention1(features, edge_index, edge_features)
+        )
+        hidden = functional.dropout(
+            hidden,
             p=self.dropout,
             training=self.training,
         )
-        projected = self.node_projection(features)
-        source_attention = projected @ self.attention_source
-        target_attention = projected @ self.attention_target
-        logits = functional.leaky_relu(
-            source_attention[:, None] + target_attention[None, :],
-            negative_slope=self.negative_slope,
+        hidden = functional.elu(
+            self.attention2(hidden, edge_index, edge_features)
         )
-        # Kantindekset omsættes til en maske, så ikke-eksisterende kanter ignoreres.
-        adjacency = torch.zeros(
-            (features.shape[0], features.shape[0]),
-            dtype=torch.bool,
-            device=features.device,
-        )
-        adjacency[edge_index[0], edge_index[1]] = True
-        logits = logits.masked_fill(~adjacency, -1.0e9)
-        # Softmax vægter naboernes bidrag, som aggregeres før binær klassifikation.
-        weights = functional.dropout(
-            torch.softmax(logits, dim=1),
-            p=self.dropout,
-            training=self.training,
-        )
-        aggregated = functional.elu(weights @ projected)
-        return self.output_projection(aggregated).squeeze(-1)
+        return self.output_projection(hidden).squeeze(-1)

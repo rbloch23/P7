@@ -1,0 +1,286 @@
+{
+  "training": [
+    {
+      "instance_id": "train_n80_tmax3_0001",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0001.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0002",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0002.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0003",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0003.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0004",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0004.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0005",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0005.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0006",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0006.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0007",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0007.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0008",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0008.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0009",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0009.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0010",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0010.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0011",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0011.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0012",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0012.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0013",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0013.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0014",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0014.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0015",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0015.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0016",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0016.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0017",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0017.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0018",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0018.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0019",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0019.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0020",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0020.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0021",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0021.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0022",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0022.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0023",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0023.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0024",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0024.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0025",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0025.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0026",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0026.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0027",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0027.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0028",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0028.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0029",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0029.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0030",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0030.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0031",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0031.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0032",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0032.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0033",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0033.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0034",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0034.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0035",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0035.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0036",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0036.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0037",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0037.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0038",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0038.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0039",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0039.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0040",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0040.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0041",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0041.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0042",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0042.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0043",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0043.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0044",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0044.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0045",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0045.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0046",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0046.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0047",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0047.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0048",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0048.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0049",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0049.txt"
+    },
+    {
+      "instance_id": "train_n80_tmax3_0050",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_tmax3_0050.txt"
+    }
+  ],
+  "testing": [
+    {
+      "instance_id": "test_n80_tmax3_0001",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0001.txt"
+    },
+    {
+      "instance_id": "test_n80_tmax3_0002",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0002.txt"
+    },
+    {
+      "instance_id": "test_n80_tmax3_0003",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0003.txt"
+    },
+    {
+      "instance_id": "test_n80_tmax3_0004",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0004.txt"
+    },
+    {
+      "instance_id": "test_n80_tmax3_0005",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0005.txt"
+    },
+    {
+      "instance_id": "test_n80_tmax3_0006",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0006.txt"
+    },
+    {
+      "instance_id": "test_n80_tmax3_0007",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0007.txt"
+    },
+    {
+      "instance_id": "test_n80_tmax3_0008",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0008.txt"
+    },
+    {
+      "instance_id": "test_n80_tmax3_0009",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0009.txt"
+    },
+    {
+      "instance_id": "test_n80_tmax3_0010",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0010.txt"
+    },
+    {
+      "instance_id": "test_n80_tmax3_0011",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0011.txt"
+    },
+    {
+      "instance_id": "test_n80_tmax3_0012",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0012.txt"
+    },
+    {
+      "instance_id": "test_n80_tmax3_0013",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0013.txt"
+    },
+    {
+      "instance_id": "test_n80_tmax3_0014",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0014.txt"
+    },
+    {
+      "instance_id": "test_n80_tmax3_0015",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0015.txt"
+    },
+    {
+      "instance_id": "test_n80_tmax3_0016",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0016.txt"
+    },
+    {
+      "instance_id": "test_n80_tmax3_0017",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0017.txt"
+    },
+    {
+      "instance_id": "test_n80_tmax3_0018",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0018.txt"
+    },
+    {
+      "instance_id": "test_n80_tmax3_0019",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0019.txt"
+    },
+    {
+      "instance_id": "test_n80_tmax3_0020",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n80_tmax3_0020.txt"
+    }
+  ]
+}

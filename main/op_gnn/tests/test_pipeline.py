@@ -4,11 +4,16 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from main.op_gnn.dataset_creation import graph_representation
-from main.op_gnn.experiment_runner import run_experiment
+from main.op_gnn.evaluation import add_percentage_gaps
+from main.op_gnn.experiment_runner import _solve_scenarios, run_experiment
 from main.op_gnn.gat_training import train_gat
-from main.op_gnn.scenario_generation import generate_scenarios
+from main.op_gnn.scenario_generation import (
+    generate_scenario_groups,
+    generate_scenarios,
+)
 from main.op_gnn.scenario_loading import (
     load_scenarios,
     select_scenarios,
@@ -22,6 +27,178 @@ from main.setup.load_instance import Instance
 
 class ExperimentPipelineTests(unittest.TestCase):
     """Kontrollér centrale dataformater og bagudkompatibel GRASP-adfærd."""
+
+    def test_zero_exact_score_produces_zero_percentage_gaps(self) -> None:
+        """Et nul som reference-score giver nul procentgab for alle metoder."""
+        results = {
+            "exact": {"score": 0},
+            "grasp": {"score": 0},
+            "gat_exact": {"score": 0},
+        }
+
+        add_percentage_gaps(results)
+
+        self.assertEqual(
+            [result["gap_percent"] for result in results.values()],
+            [0.0, 0.0, 0.0],
+        )
+
+    def test_solve_stage_reuses_completed_scenarios(self) -> None:
+        """Et tidligere gemt resultat genbruges, mens manglende instanser løses."""
+        instance = Instance(
+            vertices={1: (0.0, 0.0), 2: (1.0, 0.0)},
+            scores={1: 0.0, 2: 0.0},
+            source=1,
+            sink=2,
+            budget=1.0,
+        )
+        result_fields = {
+            "score": 0.0,
+            "route": [1, 2],
+            "length": 1.0,
+            "remaining_budget": 0.0,
+            "runtime": 0.01,
+        }
+
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp_dir:
+            results_directory = Path(temp_dir)
+            training_directory = results_directory / "training"
+            training_directory.mkdir()
+            cached_result = {
+                "instance_id": "cached",
+                "instance_file": "cached.txt",
+                "solve_parameters": {
+                    "solvers": ["exact", "grasp"],
+                    "instance": {
+                        "vertices": [[1, [0.0, 0.0]], [2, [1.0, 0.0]]],
+                        "scores": [[1, 0.0], [2, 0.0]],
+                        "source": 1,
+                        "sink": 2,
+                        "budget": 1.0,
+                    },
+                    "grasp": {
+                        "iterations": 10,
+                        "alpha": 0.2,
+                        "k": 1,
+                        "seed": 42,
+                    },
+                },
+                "exact": result_fields,
+                "grasp": {**result_fields, "best_solutions": []},
+            }
+            (training_directory / "cached.json").write_text(
+                json.dumps(cached_result),
+                encoding="utf-8",
+            )
+            scenarios = [("cached", instance), ("pending", instance)]
+            records = [
+                {"instance_id": instance_id, "path": f"{instance_id}.txt"}
+                for instance_id, _ in scenarios
+            ]
+
+            with patch(
+                "main.op_gnn.experiment_runner.solve_instance_exact",
+                return_value=dict(result_fields),
+            ) as exact_solver, patch(
+                "main.op_gnn.experiment_runner.solve_instance_grasp",
+                return_value={
+                    **result_fields,
+                    "best_solutions": [{"score": 0.0, "route": [1, 2]}],
+                },
+            ) as grasp_solver:
+                solved = _solve_scenarios(
+                    scenarios,
+                    records,
+                    "training",
+                    {
+                        "solver_selection": {
+                            "solve": {
+                                "training": ["exact", "grasp"],
+                                "testing": ["exact", "grasp"],
+                            }
+                        },
+                        "grasp": {
+                            "iterations": 10,
+                            "alpha": 0.2,
+                            "k": 1,
+                            "seed": 42,
+                        }
+                    },
+                    results_directory,
+                )
+
+            self.assertEqual(
+                [result["instance_id"] for result in solved],
+                ["cached", "pending"],
+            )
+            exact_solver.assert_called_once()
+            grasp_solver.assert_called_once()
+            self.assertTrue((training_directory / "pending.json").exists())
+
+    def test_solver_selection_can_differ_between_splits(self) -> None:
+        """Training and testing can each select Exact, GRASP, or both."""
+        instance = Instance(
+            vertices={1: (0.0, 0.0), 2: (1.0, 0.0)},
+            scores={1: 0.0, 2: 0.0},
+            source=1,
+            sink=2,
+            budget=1.0,
+        )
+        solver_settings = {
+            "solver_selection": {
+                "solve": {
+                    "training": ["exact"],
+                    "testing": ["grasp"],
+                }
+            },
+            "grasp": {
+                "iterations": 10,
+                "alpha": 0.2,
+                "k": 1,
+                "seed": 42,
+            },
+        }
+        result_fields = {
+            "score": 0.0,
+            "route": [1, 2],
+            "length": 1.0,
+            "remaining_budget": 0.0,
+            "runtime": 0.01,
+        }
+
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp_dir:
+            results_directory = Path(temp_dir)
+            with patch(
+                "main.op_gnn.experiment_runner.solve_instance_exact",
+                return_value=dict(result_fields),
+            ) as exact_solver, patch(
+                "main.op_gnn.experiment_runner.solve_instance_grasp",
+                return_value={
+                    **result_fields,
+                    "best_solutions": [{"score": 0.0, "route": [1, 2]}],
+                },
+            ) as grasp_solver:
+                training_result = _solve_scenarios(
+                    [("train_one", instance)],
+                    [{"instance_id": "train_one", "path": "train_one.txt"}],
+                    "training",
+                    solver_settings,
+                    results_directory,
+                )[0]
+                testing_result = _solve_scenarios(
+                    [("test_one", instance)],
+                    [{"instance_id": "test_one", "path": "test_one.txt"}],
+                    "testing",
+                    solver_settings,
+                    results_directory,
+                )[0]
+
+        self.assertIn("exact", training_result)
+        self.assertNotIn("grasp", training_result)
+        self.assertNotIn("exact", testing_result)
+        self.assertIn("grasp", testing_result)
+        exact_solver.assert_called_once()
+        grasp_solver.assert_called_once()
 
     def test_scenario_generation_and_loading_round_trip(self) -> None:
         """Generatorens fil kan indlæses og overholder det valgte budgetforhold."""
@@ -62,23 +239,78 @@ class ExperimentPipelineTests(unittest.TestCase):
         graph = graph_representation(instance, [1, 2, 3], map_size=2.0)
 
         self.assertEqual(len(graph["edges"]), 9)
+        self.assertEqual(len(graph["edge_features"]), 9)
+        self.assertEqual(len(graph["features"][0]), 10)
         self.assertEqual(graph["labels"], [1.0, 1.0, 1.0])
-        self.assertEqual(graph["feature_names"][-2:], ["is_source", "is_sink"])
+        self.assertEqual(
+            graph["feature_names"][3:5],
+            ["is_source", "is_sink"],
+        )
 
-    def test_scenario_subset_selects_explicit_ids(self) -> None:
-        """Navngiven udvalgstilstand begrænser kun til de ønskede scenarier."""
-        # Tomme instanser er her blot identitetsbærere for udvalgshjælperen.
+    def test_scenario_subset_selects_node_count_and_tmax_criteria(self) -> None:
+        """Kriterieudvalg matcher både instansens størrelse og budgetforhold."""
         scenarios = [
-            ("first", Instance({}, {}, 0, 0, 0.0)),
-            ("second", Instance({}, {}, 0, 0, 0.0)),
+            (
+                "n3_t2",
+                Instance(
+                    {1: (0.0, 0.0), 2: (1.0, 0.0), 3: (2.0, 0.0)},
+                    {1: 0.0, 2: 1.0, 3: 0.0},
+                    3,
+                    1,
+                    4.0,
+                ),
+            ),
+            (
+                "n4_t3",
+                Instance(
+                    {
+                        1: (0.0, 0.0),
+                        2: (1.0, 0.0),
+                        3: (2.0, 0.0),
+                        4: (3.0, 0.0),
+                    },
+                    {1: 0.0, 2: 1.0, 3: 1.0, 4: 0.0},
+                    4,
+                    1,
+                    9.0,
+                ),
+            ),
         ]
 
         selected = select_scenarios(
             scenarios,
-            {"mode": "ids", "instance_ids": ["second"], "count": 0},
+            {
+                "mode": "criteria",
+                "node_counts": [4],
+                "tmax_ratios": [3.0],
+            },
         )
 
-        self.assertEqual([instance_id for instance_id, _ in selected], ["second"])
+        self.assertEqual([instance_id for instance_id, _ in selected], ["n4_t3"])
+
+    def test_scenario_generation_creates_each_node_count_and_tmax_group(self) -> None:
+        """Generér én gruppe for hver kombination af n og tmax."""
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temporary_directory:
+            generated = generate_scenario_groups(
+                temporary_directory,
+                count=1,
+                node_counts=[3, 4],
+                tmax_ratios=[2.0, 3.0],
+                map_size=10.0,
+                seed=7,
+                prefix="train",
+            )
+            loaded = load_scenarios(generated)
+
+        self.assertEqual(len(loaded), 4)
+        self.assertEqual(
+            {len(instance.vertices) for _, instance in loaded},
+            {3, 4},
+        )
+        self.assertEqual(
+            {path.stem.split("_tmax")[1].split("_")[0] for path in generated},
+            {"2", "3"},
+        )
 
     def test_existing_scenarios_support_configured_random_split(self) -> None:
         """Eksisterende tekstinstanser deles i disjunkte train- og testmængder."""
@@ -220,8 +452,8 @@ class ExperimentPipelineTests(unittest.TestCase):
                 "experiment": {"stages": ["all"]},
                 "scenario": {
                     "mode": "generate",
-                    "node_count": 3,
-                    "tmax_ratio": 100.0,
+                    "node_counts": [3],
+                    "tmax_ratios": [100.0],
                     "map_size": 10.0,
                     "training_count": 1,
                     "testing_count": 1,
@@ -231,16 +463,8 @@ class ExperimentPipelineTests(unittest.TestCase):
                     "split_method": "random",
                     "train_ratio": 0.8,
                     "seed": 11,
-                    "training_selection": {
-                        "mode": "all",
-                        "count": 0,
-                        "instance_ids": [],
-                    },
-                    "testing_selection": {
-                        "mode": "all",
-                        "count": 0,
-                        "instance_ids": [],
-                    },
+                    "training_selection": {"mode": "all"},
+                    "testing_selection": {"mode": "all"},
                 },
                 "solver_selection": {
                     "training_source": "k_best_grasp",
@@ -263,9 +487,7 @@ class ExperimentPipelineTests(unittest.TestCase):
                     "seed": 11,
                 },
                 "training_subset": {
-                    "mode": "all",
-                    "count": 0,
-                    "instance_ids": [],
+                    "mode": "all"
                 },
                 "pruning": {"k": 1, "relevance_threshold": 0.0},
 

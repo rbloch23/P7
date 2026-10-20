@@ -42,6 +42,11 @@ def add_percentage_gaps(results: dict) -> dict:
     """Mål hver valgt metode som procentvis afvigelse fra Exact-resultatet."""
     # Et positivt gab betyder, at metoden fandt en lavere score end Exact Solver.
     exact_score = results["exact"]["score"]
+    if exact_score == 0:
+        for result in results.values():
+            result["gap_percent"] = 0.0
+        return results
+
     for method, result in results.items():
         result["gap_percent"] = 100.0 * (exact_score - result["score"]) / exact_score
     return results

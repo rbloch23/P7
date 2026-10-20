@@ -6,30 +6,34 @@
   },
   "scenario": {
     "mode": "generate",
-    "node_count": 10,
-    "tmax_ratio": 2.0,
+    "node_counts": [80],
+    "tmax_ratios": [3.0],
     "map_size": 100.0,
-    "training_count": 20,
+    "training_count": 50,
     "testing_count": 5,
     "training_directory": "op_gnn/scenarios/training",
     "testing_directory": "op_gnn/scenarios/testing",
-    "input_directory": "op_gnn/testing/tmax_2/nodes_50",
+    "input_directory": "op_gnn/testing/tmax_2/nodes_80",
     "split_method": "random",
     "train_ratio": 0.8,
     "seed": 42,
     "training_selection": {
       "mode": "all",
-      "count": 0,
-      "instance_ids": []
+      "node_counts": [60, 80, 100],
+      "tmax_ratios": [2.0, 3.0]
     },
     "testing_selection": {
       "mode": "all",
-      "count": 0,
-      "instance_ids": []
+      "node_counts": [60, 80, 100],
+      "tmax_ratios": [2.0, 3.0]
     }
   },
   "solver_selection": {
     "training_source": "k_best_grasp",
+    "solve": {
+      "training": ["grasp"],
+      "testing": ["exact", "grasp"]
+    },
     "evaluation": [
       "exact",
       "grasp",
@@ -37,13 +41,14 @@
     ]
   },
   "grasp": {
-    "iterations": 50,
+    "iterations": 300,
     "alpha": 0.2,
     "seed": 42,
-    "k": 5
+    "k": 3
   },
   "gat": {
     "hidden_channels": 16,
+    "heads": 4,
     "epochs": 100,
     "learning_rate": 0.01,
     "weight_decay": 0.0,
@@ -52,12 +57,12 @@
     "seed": 42
   },
   "training_subset": {
-    "mode": "all",
-    "count": 0,
-    "instance_ids": []
+    "mode": "criteria",
+    "node_counts": [50],
+    "tmax_ratios": [3.0]
   },
   "pruning": {
-    "k": 20
+    "k": 30
   },
   "plotting": {
     "enabled": false,

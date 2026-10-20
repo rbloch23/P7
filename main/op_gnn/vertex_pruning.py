@@ -4,7 +4,11 @@ from math import floor
 
 import torch
 
-from main.op_gnn.dataset_creation import FEATURE_NAMES, graph_representation
+from main.op_gnn.dataset_creation import (
+    EDGE_FEATURE_NAMES,
+    FEATURE_NAMES,
+    graph_representation,
+)
 from main.op_gnn.gat_model import GraphAttentionNetwork
 from main.setup.load_instance import Instance
 
@@ -21,19 +25,26 @@ def predict_relevance(
     checkpoint = torch.load(model_path, map_location="cpu", weights_only=True)
     model_metadata = checkpoint["metadata"]
     model = GraphAttentionNetwork(
-        len(FEATURE_NAMES),
-        gat_settings["hidden_channels"],
+        input_channels=len(FEATURE_NAMES),
+        edge_channels=len(EDGE_FEATURE_NAMES),
+        hidden_channels=gat_settings["hidden_channels"],
+        heads=gat_settings.get("heads", 4),
         dropout=gat_settings["dropout"],
         negative_slope=gat_settings["negative_slope"],
     )
     model_architecture = {
         "hidden_channels": model_metadata["hidden_channels"],
+        "heads": model_metadata.get("heads", 4),
+        "num_layers": model_metadata.get("num_layers", 2),
         "dropout": model_metadata.get("dropout", 0.0),
         "negative_slope": model_metadata.get("negative_slope", 0.2),
     }
     configured_architecture = {
-        key: gat_settings[key]
-        for key in model_architecture
+        "hidden_channels": gat_settings["hidden_channels"],
+        "heads": gat_settings.get("heads", 4),
+        "num_layers": gat_settings.get("num_layers", 2),
+        "dropout": gat_settings["dropout"],
+        "negative_slope": gat_settings["negative_slope"],
     }
     if model_architecture != configured_architecture:
         raise ValueError("GAT-indstillingerne passer ikke til den gemte model.")
@@ -41,9 +52,10 @@ def predict_relevance(
     model.eval()
     features = torch.tensor(graph["features"], dtype=torch.float32)
     edge_index = torch.tensor(graph["edges"], dtype=torch.long).t().contiguous()
+    edge_features = torch.tensor(graph["edge_features"], dtype=torch.float32)
     # Inference ændrer ikke vægtene og kræver derfor hverken gradienter eller optimizer.
     with torch.no_grad():
-        probabilities = torch.sigmoid(model(features, edge_index))
+        probabilities = torch.sigmoid(model(features, edge_index, edge_features))
     return {
         node: float(probabilities[index].item())
         for index, node in enumerate(graph["node_ids"])

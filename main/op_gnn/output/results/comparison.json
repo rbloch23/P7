@@ -1,0 +1,301 @@
+[
+  {
+    "instance_id": "test_n50_tmax3_0001",
+    "methods": {
+      "exact": {
+        "runtime": 0.5321513330000016,
+        "objective_score": 101.824,
+        "remaining_budget": 0.9447662014103599,
+        "gap_percent": 0.0
+      },
+      "grasp": {
+        "runtime": 0.0028189999999881366,
+        "objective_score": 95.324,
+        "remaining_budget": 1.9302873203555038,
+        "gap_percent": 6.383563796354494
+      },
+      "gat_exact": {
+        "runtime": 0.33137854199999595,
+        "objective_score": 101.824,
+        "remaining_budget": 0.9447662014103599,
+        "gap_percent": 0.0
+      }
+    }
+  },
+  {
+    "instance_id": "test_n50_tmax3_0002",
+    "methods": {
+      "exact": {
+        "runtime": 0.6416158750000136,
+        "objective_score": 130.64,
+        "remaining_budget": 0.9913189604896786,
+        "gap_percent": 0.0
+      },
+      "grasp": {
+        "runtime": 0.0017323330000067472,
+        "objective_score": 88.73199999999999,
+        "remaining_budget": 7.630376807711997,
+        "gap_percent": 32.078995713410905
+      },
+      "gat_exact": {
+        "runtime": 0.2787626670000023,
+        "objective_score": 130.64,
+        "remaining_budget": 0.9913189604896786,
+        "gap_percent": 0.0
+      }
+    }
+  },
+  {
+    "instance_id": "test_n50_tmax3_0003",
+    "methods": {
+      "exact": {
+        "runtime": 1.150546334000012,
+        "objective_score": 65.39099999999999,
+        "remaining_budget": 2.261294437626759,
+        "gap_percent": 0.0
+      },
+      "grasp": {
+        "runtime": 0.0010879170000066551,
+        "objective_score": 65.185,
+        "remaining_budget": 5.110522249824925,
+        "gap_percent": 0.31502806196569694
+      },
+      "gat_exact": {
+        "runtime": 0.3732571660000019,
+        "objective_score": 65.39099999999999,
+        "remaining_budget": 2.261294437626759,
+        "gap_percent": 0.0
+      }
+    }
+  },
+  {
+    "instance_id": "test_n50_tmax3_0004",
+    "methods": {
+      "exact": {
+        "runtime": 1.6901487920000022,
+        "objective_score": 244.00300000000001,
+        "remaining_budget": 0.9630264611305961,
+        "gap_percent": 0.0
+      },
+      "grasp": {
+        "runtime": 0.005799707999983639,
+        "objective_score": 179.226,
+        "remaining_budget": 1.170474187806434,
+        "gap_percent": 26.547624414453924
+      },
+      "gat_exact": {
+        "runtime": 0.6014883340000026,
+        "objective_score": 184.784,
+        "remaining_budget": 0.35433463505762575,
+        "gap_percent": 24.269783568234825
+      }
+    }
+  },
+  {
+    "instance_id": "test_n50_tmax3_0005",
+    "methods": {
+      "exact": {
+        "runtime": 0.42742420899998024,
+        "objective_score": 49.729,
+        "remaining_budget": 0.06198366215959794,
+        "gap_percent": 0.0
+      },
+      "grasp": {
+        "runtime": 0.0010441249999644242,
+        "objective_score": 49.577999999999996,
+        "remaining_budget": 1.0002944574395798,
+        "gap_percent": 0.3036457600193114
+      },
+      "gat_exact": {
+        "runtime": 0.2606130420000028,
+        "objective_score": 49.729,
+        "remaining_budget": 0.06198366215959794,
+        "gap_percent": 0.0
+      }
+    }
+  },
+  {
+    "instance_id": "test_n50_tmax3_0006",
+    "methods": {
+      "exact": {
+        "runtime": 30.266406040999982,
+        "objective_score": 258.814,
+        "remaining_budget": 0.6128134044929823,
+        "gap_percent": 0.0
+      },
+      "grasp": {
+        "runtime": 0.010351667000009002,
+        "objective_score": 256.41700000000003,
+        "remaining_budget": 0.14744116301997678,
+        "gap_percent": 0.9261477354393468
+      },
+      "gat_exact": {
+        "runtime": 11.999448874999999,
+        "objective_score": 236.294,
+        "remaining_budget": 2.597000304851605,
+        "gap_percent": 8.701229454357186
+      }
+    }
+  },
+  {
+    "instance_id": "test_n50_tmax3_0007",
+    "methods": {
+      "exact": {
+        "runtime": 0.7644017499999904,
+        "objective_score": 62.644999999999996,
+        "remaining_budget": 0.3811249277784583,
+        "gap_percent": 0.0
+      },
+      "grasp": {
+        "runtime": 0.0014312499999959982,
+        "objective_score": 62.644999999999996,
+        "remaining_budget": 0.3811249277784583,
+        "gap_percent": 0.0
+      },
+      "gat_exact": {
+        "runtime": 0.44193291599999895,
+        "objective_score": 62.644999999999996,
+        "remaining_budget": 0.3811249277784583,
+        "gap_percent": 0.0
+      }
+    }
+  },
+  {
+    "instance_id": "test_n50_tmax3_0008",
+    "methods": {
+      "exact": {
+        "runtime": 0.8114020419999974,
+        "objective_score": 233.789,
+        "remaining_budget": 2.372821184643442,
+        "gap_percent": 0.0
+      },
+      "grasp": {
+        "runtime": 0.004778625000028569,
+        "objective_score": 228.60500000000002,
+        "remaining_budget": 5.254544071429962,
+        "gap_percent": 2.217384051430978
+      },
+      "gat_exact": {
+        "runtime": 0.4294766249999924,
+        "objective_score": 212.38,
+        "remaining_budget": 2.1871655729871406,
+        "gap_percent": 9.157402615178642
+      }
+    }
+  },
+  {
+    "instance_id": "test_n50_tmax3_0009",
+    "methods": {
+      "exact": {
+        "runtime": 25.81466525000002,
+        "objective_score": 247.632,
+        "remaining_budget": 0.6223540849026108,
+        "gap_percent": 0.0
+      },
+      "grasp": {
+        "runtime": 0.011673709000035615,
+        "objective_score": 226.957,
+        "remaining_budget": 2.7261159410067535,
+        "gap_percent": 8.349082509530275
+      },
+      "gat_exact": {
+        "runtime": 0.4729463329999959,
+        "objective_score": 230.906,
+        "remaining_budget": 0.9915859105308868,
+        "gap_percent": 6.754377463332687
+      }
+    }
+  },
+  {
+    "instance_id": "test_n50_tmax3_0010",
+    "methods": {
+      "exact": {
+        "runtime": 0.1439437919999591,
+        "objective_score": 26.42,
+        "remaining_budget": 7.870442309243394,
+        "gap_percent": 0.0
+      },
+      "grasp": {
+        "runtime": 0.00043549999998049316,
+        "objective_score": 26.42,
+        "remaining_budget": 7.870442309243394,
+        "gap_percent": 0.0
+      },
+      "gat_exact": {
+        "runtime": 0.0699702919999936,
+        "objective_score": 26.42,
+        "remaining_budget": 7.870442309243394,
+        "gap_percent": 0.0
+      }
+    }
+  },
+  {
+    "instance_id": "test_n50_tmax3_0011",
+    "methods": {
+      "exact": {
+        "runtime": 4.558465791999993,
+        "objective_score": 133.38199999999998,
+        "remaining_budget": 0.41733598319585496,
+        "gap_percent": 0.0
+      },
+      "grasp": {
+        "runtime": 0.0032633750000172768,
+        "objective_score": 130.856,
+        "remaining_budget": 1.955197471966713,
+        "gap_percent": 1.893808759802659
+      },
+      "gat_exact": {
+        "runtime": 1.9619880420000015,
+        "objective_score": 133.38199999999998,
+        "remaining_budget": 0.41733598319585496,
+        "gap_percent": 0.0
+      }
+    }
+  },
+  {
+    "instance_id": "test_n50_tmax3_0012",
+    "methods": {
+      "exact": {
+        "runtime": 4.032546625000009,
+        "objective_score": 182.00000000000003,
+        "remaining_budget": 1.7369773842258667,
+        "gap_percent": 0.0
+      },
+      "grasp": {
+        "runtime": 0.0041613750000237815,
+        "objective_score": 182.00000000000003,
+        "remaining_budget": 1.7369773842258667,
+        "gap_percent": 0.0
+      },
+      "gat_exact": {
+        "runtime": 0.4087119579999978,
+        "objective_score": 182.00000000000003,
+        "remaining_budget": 1.7369773842258667,
+        "gap_percent": 0.0
+      }
+    }
+  },
+  {
+    "instance_id": "test_n50_tmax3_0013",
+    "methods": {
+      "exact": {
+        "runtime": 8.108336292000047,
+        "objective_score": 207.83399999999997,
+        "remaining_budget": 1.7165320159581938,
+        "gap_percent": 0.0
+      },
+      "grasp": {
+        "runtime": 0.0054410839999832206,
+        "objective_score": 189.99099999999996,
+        "remaining_budget": 1.8303174966494566,
+        "gap_percent": 8.585217048221185
+      },
+      "gat_exact": {
+        "runtime": 1.2694400839999957,
+        "objective_score": 189.99099999999996,
+        "remaining_budget": 1.8303174966494566,
+        "gap_percent": 8.585217048221185
+      }
+    }
+  }
+]

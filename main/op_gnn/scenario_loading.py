@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import random
 from pathlib import Path
 
@@ -46,12 +47,40 @@ def select_scenarios(
     scenarios: list[tuple[str, Instance]],
     selection: dict,
 ) -> list[tuple[str, Instance]]:
-    """Afgræns scenarier efter alle, de første N eller eksplicitte instansnavne."""
+    """Vælg alle scenarier eller filtrér efter nodeantal og tmax-forhold."""
     # Konfigurationen vælger listen før løsere og træningsdatasæt afvikles.
     mode = selection["mode"]
-    if mode == "first_n":
-        return scenarios[: selection["count"]]
-    if mode == "ids":
-        selected_ids = set(selection["instance_ids"])
-        return [scenario for scenario in scenarios if scenario[0] in selected_ids]
-    return scenarios
+    if mode == "all":
+        return scenarios
+    if mode != "criteria":
+        raise ValueError(f"Ukendt scenarieudvalgstilstand: {mode}")
+
+    node_counts = set(selection.get("node_counts", []))
+    tmax_ratios = selection.get("tmax_ratios", [])
+    if not node_counts and not tmax_ratios:
+        raise ValueError(
+            "criteria-udvalg kræver mindst én node_count eller tmax_ratio."
+        )
+
+    selected = []
+    for scenario in scenarios:
+        instance = scenario[1]
+        if node_counts and len(instance.vertices) not in node_counts:
+            continue
+        if tmax_ratios:
+            endpoint_distance = math.dist(
+                instance.vertices[instance.source],
+                instance.vertices[instance.sink],
+            )
+            if not any(
+                math.isclose(
+                    instance.budget,
+                    ratio * endpoint_distance,
+                    rel_tol=0.0,
+                    abs_tol=0.011,
+                )
+                for ratio in tmax_ratios
+            ):
+                continue
+        selected.append(scenario)
+    return selected

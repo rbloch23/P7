@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from itertools import product
 from pathlib import Path
 
 from main.setup.problem_generator import generate_orienteering_instance
@@ -31,3 +32,37 @@ def generate_scenarios(
         )
         for number in range(1, count + 1)
     ]
+
+
+def generate_scenario_groups(
+    directory: str | Path,
+    count: int,
+    node_counts: list[int],
+    tmax_ratios: list[float],
+    map_size: float,
+    seed: int,
+    prefix: str,
+) -> list[Path]:
+    """Generér samme antal instanser for hver kombination af n og tmax."""
+    if not node_counts or not tmax_ratios:
+        raise ValueError("node_counts og tmax_ratios skal begge indeholde værdier.")
+    if count < 0:
+        raise ValueError("count skal være ikke-negativ.")
+
+    generated = []
+    for group_index, (node_count, tmax_ratio) in enumerate(
+        product(node_counts, tmax_ratios)
+    ):
+        group_prefix = f"{prefix}_n{node_count}_tmax{tmax_ratio:g}"
+        generated.extend(
+            generate_scenarios(
+                directory=directory,
+                count=count,
+                node_count=node_count,
+                tmax_ratio=tmax_ratio,
+                map_size=map_size,
+                seed=seed + group_index * 1_000_000,
+                prefix=group_prefix,
+            )
+        )
+    return generated

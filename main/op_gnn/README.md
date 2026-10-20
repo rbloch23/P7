@@ -73,7 +73,13 @@ gennemsnitsafstand, rutebudget og nodeantal som nodefeatures. Parvise,
 normaliserede afstande indgår som edge-features. Modellen har to edge-aware
 attention-lag: første lag bruger fire heads, og andet lag samler til den
 konfigurerede skjulte bredde. Bredde, heads, epoker, læringsrate, weight decay,
-dropout, attentionens negative hældning og seed styres af `gat`.
+dropout, attentionens negative hældning og seed styres af `gat`. Træningen
+reserverer `validation_fraction` af instanserne til validering (standard 0.2)
+og stopper, hvis validation loss ikke forbedres med mindst `min_delta` i
+`patience` epoker i træk. Modellen gemmes med vægtene fra den bedste
+valideringsepoke. Alle GRASP-eksempler fra samme instans holdes i samme split;
+der kræves derfor mindst to træningsinstanser. `patience` er som standard 20,
+og `min_delta` er som standard 0.0001.
 
 GAT-modellen træner en nodeklassifikator, gemmes sammen med metadata og fjerner
 de `pruning.k` procent af alle knuder med lavest forudsagt relevans; antal

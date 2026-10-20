@@ -424,15 +424,21 @@ class ExperimentPipelineTests(unittest.TestCase):
             "source_score": 5.0,
             **graph,
         }
+        second_example = {
+            **example,
+            "instance_id": "tiny_validation",
+        }
 
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temporary_directory:
             output_directory = Path(temporary_directory)
             model_path = output_directory / "model.pt"
             train_gat(
-                [example],
+                [example, second_example],
                 {
                     "hidden_channels": 4,
-                    "epochs": 1,
+                    "epochs": 5,
+                    "patience": 1,
+                    "min_delta": 1000.0,
                     "learning_rate": 0.01,
                     "weight_decay": 0.0,
                     "dropout": 0.0,
@@ -441,10 +447,13 @@ class ExperimentPipelineTests(unittest.TestCase):
                 },
                 "exact",
                 1,
-                ["tiny"],
+                ["tiny", "tiny_validation"],
                 output_directory / "dataset.json",
                 model_path,
                 output_directory / "metadata.json",
+            )
+            metadata = json.loads(
+                (output_directory / "metadata.json").read_text(encoding="utf-8")
             )
             gat_settings = {
                 "hidden_channels": 4,
@@ -464,6 +473,9 @@ class ExperimentPipelineTests(unittest.TestCase):
             )
 
         self.assertEqual(set(probabilities), {1, 2, 3})
+        self.assertEqual(metadata["epochs_trained"], 2)
+        self.assertEqual(metadata["best_epoch"], 1)
+        self.assertEqual(len(metadata["validation_losses"]), 2)
         self.assertEqual(set(reduced_instance.vertices), {1, 3})
         self.assertEqual(removed_nodes, {2})
 
@@ -504,7 +516,7 @@ class ExperimentPipelineTests(unittest.TestCase):
                     "node_counts": [3],
                     "tmax_ratios": [100.0],
                     "map_size": 10.0,
-                    "training_count": 1,
+                    "training_count": 2,
                     "testing_count": 1,
                     "training_directory": str(output_directory / "scenarios/train"),
                     "testing_directory": str(output_directory / "scenarios/test"),
@@ -527,7 +539,10 @@ class ExperimentPipelineTests(unittest.TestCase):
                 },
                 "gat": {
                     "hidden_channels": 4,
-                    "epochs": 1,
+                    "epochs": 2,
+                    "patience": 20,
+                    "min_delta": 0.0001,
+                    "validation_fraction": 0.2,
                     "learning_rate": 0.01,
                     "weight_decay": 0.0,
                     "dropout": 0.0,

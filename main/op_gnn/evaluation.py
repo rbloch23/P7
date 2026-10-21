@@ -5,6 +5,7 @@ from __future__ import annotations
 from statistics import mean, median
 from time import perf_counter
 
+from main.op_gnn.gat_model import GraphAttentionNetwork
 from main.op_gnn.solvers.exact import solve_instance_exact
 from main.op_gnn.vertex_pruning import predict_relevance, prune_vertices
 from main.setup.load_instance import Instance
@@ -12,18 +13,16 @@ from main.setup.load_instance import Instance
 
 def evaluate_gat_exact(
     instance: Instance,
-    model_path: str,
-    gat_settings: dict,
+    model: GraphAttentionNetwork,
     pruning_k_percentage: float,
     map_size: float,
+    subtour_constraints: str = "lazy_sec",
 ) -> dict:
-    """Mål samlet inferens- og Exact-runtime på den reducerede instans."""
-    # Runtime starter før inferens, så den afspejler den samlede GAT+Exact-metode.
+    """Time GAT inference, pruning, and Exact after the model has been loaded."""
     start_time = perf_counter()
     probabilities = predict_relevance(
         instance,
-        model_path,
-        gat_settings,
+        model,
         map_size,
     )
     reduced_instance, removed_nodes = prune_vertices(
@@ -32,7 +31,7 @@ def evaluate_gat_exact(
         pruning_k_percentage,
     )
     # Exact Solver modtager kun de beholdte noder, men resultat-ID'er forbliver originale.
-    result = solve_instance_exact(reduced_instance)
+    result = solve_instance_exact(reduced_instance, subtour_constraints)
     result["runtime"] = perf_counter() - start_time
     result["removed_nodes"] = sorted(removed_nodes)
     result["retained_node_count"] = len(reduced_instance.vertices)

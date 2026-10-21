@@ -65,9 +65,22 @@ datasættet.
 uafhængigt, hvilke løsere der køres for hvert split. Vælg `"exact"`, `"grasp"`
 eller begge i listen. Dataset-, evaluerings- og plottrin kræver deres relevante
 solverresultater; runneren giver en forklarende fejl, hvis en valgt solver mangler.
+`exact_solver.subtour_constraints` vælger mellem `"mtz"` og `"lazy_sec"` for
+Exact-kørsler; `"lazy_sec"` er standard og tilføjer SEC-subtour cuts via Gurobi
+callback, når en incumbent indeholder en disconnected cycle.
+`exact_solver.subtour_constraints` vælger mellem `"mtz"` og `"lazy_sec"` for
+Exact-kørsler; `"lazy_sec"` er standard og tilføjer subtour cuts efter behov.
 
 `solver_selection.training_source` er `exact` eller `k_best_grasp`.
 `grasp.k` bestemmer antallet af GRASP-ruter, der kan blive træningsmål.
+GRASP-runtime i resultaterne måles nu for hele kaldet, inklusive alle
+konfigurerede iterationer.
+For `k_best_grasp` samles de valgte ruter nu i ét grafeksempel per instans;
+nodeetiketten er andelen af ruter, der besøger noden. Det fjerner gentagne
+kopier af grafens features og kanter og reducerer antallet af træningseksempler.
+`keep_training_dataset` styrer, om JSON-datasættet bevares efter vellykket
+træning (`true`, standard) eller slettes. Hvis træningen fejler, beholdes filen
+til fejlsøgning eller genkørsel.
 GAT-modellen bruger normaliserede koordinater, præmie, start-/slutafstand,
 gennemsnitsafstand, rutebudget og nodeantal som nodefeatures. Parvise,
 normaliserede afstande indgår som edge-features. Modellen har to edge-aware
@@ -77,7 +90,7 @@ dropout, attentionens negative hældning og seed styres af `gat`. Træningen
 reserverer `validation_fraction` af instanserne til validering (standard 0.2)
 og stopper, hvis validation loss ikke forbedres med mindst `min_delta` i
 `patience` epoker i træk. Modellen gemmes med vægtene fra den bedste
-valideringsepoke. Alle GRASP-eksempler fra samme instans holdes i samme split;
+valideringsepoke. Alle eksempler fra samme instans holdes i samme split;
 der kræves derfor mindst to træningsinstanser. `patience` er som standard 20,
 og `min_delta` er som standard 0.0001.
 
@@ -90,7 +103,9 @@ mellem 0 og 100.
 og `gat_exact`. Exact er reference for procentgabet, hvis det er valgt;
 ellers bruges GRASP som reference, så evaluation kan sammenligne GRASP med
 GAT+Exact uden at køre fuld Exact på hele instansen. GAT+Exact kører stadig
-Exact på den prunede instans. Hvert resultat gemmes per instans under
+Exact på den prunede instans. Modellen indlæses én gang før evalueringen og
+genbruges for alle instanser; GAT+Exact-runtime omfatter inferens, pruning og
+Exact-søgning, men ikke modelindlæsning. Hvert resultat gemmes per instans under
 `paths.results`. `comparison.json` indeholder både
 `instances` med de per-instansresultater og `summary` med aggregerede mål per
 metode: antal instanser, gennemsnitlig objektivscore, gennemsnitligt og

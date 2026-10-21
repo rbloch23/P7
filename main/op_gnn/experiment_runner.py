@@ -30,11 +30,13 @@ from main.op_gnn.scenario_loading import (
 )
 from main.op_gnn.solvers.exact import solve_instance_exact
 from main.op_gnn.solvers.grasp import solve_instance_grasp
+from main.op_gnn.vertex_pruning import load_gat_model
 from main.setup.load_instance import Instance
 
 
 STAGE_ORDER = ("scenarios", "solve", "dataset", "train", "evaluate", "plot")
 AVAILABLE_SOLVERS = {"exact", "grasp"}
+AVAILABLE_SUBTOUR_CONSTRAINTS = {"mtz", "lazy_sec"}
 
 
 def _configured_solvers(settings: dict, split_name: str) -> list[str]:
@@ -59,6 +61,14 @@ def _configured_solvers(settings: dict, split_name: str) -> list[str]:
 
 def _validate_solver_dependencies(settings: dict, selected_stages: list[str]) -> None:
     """Fail early if selected downstream stages require solvers that will not run."""
+    subtour_constraints = settings.get("exact_solver", {}).get(
+        "subtour_constraints",
+        "lazy_sec",
+    )
+    if subtour_constraints not in AVAILABLE_SUBTOUR_CONSTRAINTS:
+        raise ValueError(
+            "exact_solver.subtour_constraints must be either 'mtz' or 'lazy_sec'."
+        )
     solvers_by_split = {
         split_name: set(_configured_solvers(settings, split_name))
         for split_name in ("training", "testing")
@@ -261,13 +271,22 @@ def _solve_scenarios(
     scenario_paths = {record["instance_id"]: record["path"] for record in records}
     grasp_settings = settings["grasp"]
     selected_solvers = _configured_solvers(settings, split_name)
+    exact_solver_settings = settings.get("exact_solver", {})
+    subtour_constraints = exact_solver_settings.get(
+        "subtour_constraints",
+        "lazy_sec",
+    )
     solved_instances = []
 
     for index, (instance_id, instance) in enumerate(scenarios):
         result_path = split_directory / f"{instance_id}.json"
         solve_parameters = {
             "solvers": selected_solvers,
-            "solvers": ["exact", "grasp"],
+            "exact_solver": (
+                {"subtour_constraints": subtour_constraints}
+                if "exact" in selected_solvers
+                else None
+            ),
             "instance": {
                 "vertices": [
                     [node, list(coordinates)]
@@ -286,6 +305,7 @@ def _solve_scenarios(
                 "alpha": grasp_settings["alpha"],
                 "k": grasp_settings["k"],
                 "seed": grasp_settings["seed"] + index,
+                "runtime_measurement": "total_run",
             } if "grasp" in selected_solvers else None,
         }
         if result_path.exists():
@@ -325,7 +345,10 @@ def _solve_scenarios(
             "solve_parameters": solve_parameters,
         }
         if "exact" in selected_solvers:
-            exact_result = solve_instance_exact(instance)
+            exact_result = solve_instance_exact(
+                instance,
+                subtour_constraints,
+            )
             exact_result["instance"] = instance_id
             solved["exact"] = exact_result
         if "grasp" in selected_solvers:
@@ -452,7 +475,7 @@ def _run_training_stage(
     examples = json.loads(dataset_path.read_text(encoding="utf-8"))
     print(f"[train] Training on {len(examples)} examples...", flush=True)
     selected_ids = sorted({example["instance_id"] for example in examples})
-    return train_gat(
+    metadata = train_gat(
         examples,
         settings["gat"],
         settings["solver_selection"]["training_source"],
@@ -462,6 +485,10 @@ def _run_training_stage(
         model_path,
         metadata_path,
     )
+    if not settings.get("keep_training_dataset", True):
+        dataset_path.unlink()
+        print("[train] Removed training dataset after successful training.", flush=True)
+    return metadata
 
 
 def _persist_evaluation(
@@ -476,7 +503,16 @@ def _persist_evaluation(
     evaluation_methods = settings["solver_selection"]["evaluation"]
     gat_settings = settings["gat"]
     pruning_settings = settings["pruning"]
+    subtour_constraints = settings.get("exact_solver", {}).get(
+        "subtour_constraints",
+        "lazy_sec",
+    )
     comparison = []
+    gat_model = (
+        load_gat_model(str(model_path), gat_settings)
+        if "gat_exact" in evaluation_methods and solved_instances
+        else None
+    )
 
     for solved in solved_instances:
         instance_id = solved["instance_id"]
@@ -499,12 +535,14 @@ def _persist_evaluation(
                 )
             results["grasp"] = solved["grasp"]
         if "gat_exact" in evaluation_methods:
+            if gat_model is None:
+                raise RuntimeError("GAT model was not loaded for evaluation.")
             results["gat_exact"] = evaluate_gat_exact(
                 scenario_by_id[instance_id],
-                str(model_path),
-                gat_settings,
+                gat_model,
                 pruning_settings["k"],
                 settings["scenario"]["map_size"],
+                subtour_constraints,
             )
         results = add_percentage_gaps(results)
         solved.update(results)
@@ -586,6 +624,11 @@ def _run_plot_stage(
             settings,
             results_directory,
         )
+        gat_model = (
+            load_gat_model(str(model_path), settings["gat"])
+            if split_name == "training" and scenarios
+            else None
+        )
         for index, (instance_id, instance) in enumerate(scenarios, start=1):
             print(
                 f"[plot] {split_name} instance "
@@ -597,12 +640,17 @@ def _run_plot_stage(
                 if result["instance_id"] == instance_id
             )
             if split_name == "training":
+                if gat_model is None:
+                    raise RuntimeError("GAT model was not loaded for training plots.")
                 solved["gat_exact"] = evaluate_gat_exact(
                     instance,
-                    str(model_path),
-                    settings["gat"],
+                    gat_model,
                     settings["pruning"]["k"],
                     settings["scenario"]["map_size"],
+                    settings.get("exact_solver", {}).get(
+                        "subtour_constraints",
+                        "lazy_sec",
+                    ),
                 )
                 gap_results = {
                     method: solved[method]

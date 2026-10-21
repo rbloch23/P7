@@ -12,9 +12,9 @@ def solve_instance_grasp(
     k: int,
     seed: int,
 ) -> dict:
-    """Kør GRASP og medtag alene den bedste iterations runtime som hovedruntime."""
-    # Den valgfrie udvidelse efterlader det hidtidige firefelts solver-resultat intakt.
-    route, score, _, best_routes, best_runtime = run_grasp_with_runtime(
+    """Run GRASP and report runtime for the complete set of iterations."""
+    # The optional runtime extension preserves the legacy four-value solver API.
+    route, score, _, best_routes, total_runtime = run_grasp_with_runtime(
         instance,
         iterations=iterations,
         alpha=alpha,
@@ -29,7 +29,7 @@ def solve_instance_grasp(
         "objective": score,
         "length": length,
         "remaining_budget": instance.budget - length,
-        "runtime": best_runtime,
+        "runtime": total_runtime,
         "best_solutions": [
             {"score": route_score, "route": best_route}
             for route_score, best_route in best_routes

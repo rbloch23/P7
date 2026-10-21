@@ -88,22 +88,41 @@ def create_training_dataset(
     k: int,
     map_size: float = 100.0,
 ) -> list[dict]:
-    """Opret ét grafeksempel for Exact eller hvert af GRASP-resultaternes K bedste."""
-    # K GRASP-løsninger bliver separate superviserede grafer for samme instans.
+    """Create one graph per instance, averaging node labels across selected routes."""
     examples = []
     for solved in solved_instances:
         if training_source == "exact":
             solutions = [solved["exact"]]
         else:
             solutions = solved["grasp"]["best_solutions"][:k]
+        if not solutions:
+            continue
+
         instance = solved["instance_object"]
-        for rank, solution in enumerate(solutions, start=1):
-            examples.append(
-                {
-                    "instance_id": solved["instance_id"],
-                    "solution_rank": rank,
-                    "source_score": solution["score"],
-                    **graph_representation(instance, solution["route"], map_size),
-                }
-            )
+        graph = graph_representation(
+            instance,
+            solutions[0]["route"],
+            map_size,
+        )
+        selected_routes = [set(solution["route"]) for solution in solutions]
+        selected_node_counts = {
+            node: sum(node in route for route in selected_routes)
+            for node in instance.vertices
+        }
+        graph["labels"] = [
+            selected_node_counts[node] / len(solutions)
+            for node in instance.vertices
+        ]
+        examples.append(
+            {
+                "instance_id": solved["instance_id"],
+                "solution_count": len(solutions),
+                "source_scores": [solution["score"] for solution in solutions],
+                "source_score": sum(
+                    solution["score"] for solution in solutions
+                ) / len(solutions),
+                "solution_ranks": list(range(1, len(solutions) + 1)),
+                **graph,
+            }
+        )
     return examples

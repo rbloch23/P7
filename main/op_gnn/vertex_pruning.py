@@ -13,15 +13,11 @@ from main.op_gnn.gat_model import GraphAttentionNetwork
 from main.setup.load_instance import Instance
 
 
-def predict_relevance(
-    instance: Instance,
+def load_gat_model(
     model_path: str,
     gat_settings: dict,
-    map_size: float,
-) -> dict[int, float]:
-    """Indlæs modellen og beregn sandsynligheden for, at hver knude er relevant."""
-    # Brug præcis de samme nodeegenskaber og kanter som under træningen.
-    graph = graph_representation(instance, [], map_size=map_size)
+) -> GraphAttentionNetwork:
+    """Load and validate a trained GAT model before per-instance timing starts."""
     checkpoint = torch.load(model_path, map_location="cpu", weights_only=True)
     model_metadata = checkpoint["metadata"]
     model = GraphAttentionNetwork(
@@ -50,6 +46,17 @@ def predict_relevance(
         raise ValueError("GAT-indstillingerne passer ikke til den gemte model.")
     model.load_state_dict(checkpoint["state_dict"])
     model.eval()
+    return model
+
+
+def predict_relevance(
+    instance: Instance,
+    model: GraphAttentionNetwork,
+    map_size: float,
+) -> dict[int, float]:
+    """Use a preloaded model to estimate each node's relevance."""
+    # Brug præcis de samme nodeegenskaber og kanter som under træningen.
+    graph = graph_representation(instance, [], map_size=map_size)
     features = torch.tensor(graph["features"], dtype=torch.float32)
     edge_index = torch.tensor(graph["edges"], dtype=torch.long).t().contiguous()
     edge_features = torch.tensor(graph["edge_features"], dtype=torch.float32)

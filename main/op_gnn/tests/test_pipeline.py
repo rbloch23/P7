@@ -6,11 +6,16 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from main.op_gnn.dataset_creation import graph_representation
-from main.op_gnn.evaluation import add_percentage_gaps, summarize_comparison
+from main.op_gnn.dataset_creation import create_training_dataset, graph_representation
+from main.op_gnn.evaluation import (
+    add_percentage_gaps,
+    evaluate_gat_exact,
+    summarize_comparison,
+)
 from main.op_gnn.experiment_runner import (
     _persist_evaluation,
     _solve_scenarios,
+    _run_training_stage,
     run_experiment,
 )
 from main.op_gnn.gat_training import train_gat
@@ -24,7 +29,12 @@ from main.op_gnn.scenario_loading import (
     split_scenario_files,
 )
 from main.op_gnn.solvers.grasp import solve_instance_grasp
-from main.op_gnn.vertex_pruning import predict_relevance, prune_vertices
+from main.setup.exact_solver import _find_selected_cycles, solve_exact
+from main.op_gnn.vertex_pruning import (
+    load_gat_model,
+    predict_relevance,
+    prune_vertices,
+)
 from main.setup.grasp_solver import run_grasp, run_grasp_with_runtime
 from main.setup.load_instance import Instance
 
@@ -46,6 +56,96 @@ class ExperimentPipelineTests(unittest.TestCase):
             [result["gap_percent"] for result in results.values()],
             [0.0, 0.0, 0.0],
         )
+
+    def test_k_best_grasp_dataset_aggregates_routes_per_instance(self) -> None:
+        """Multiple GRASP routes become one graph with node-selection frequencies."""
+        instance = Instance(
+            vertices={
+                1: (0.0, 0.0),
+                2: (1.0, 0.0),
+                3: (1.0, 1.0),
+                4: (2.0, 0.0),
+            },
+            scores={1: 0.0, 2: 5.0, 3: 6.0, 4: 0.0},
+            source=1,
+            sink=4,
+            budget=3.0,
+        )
+        examples = create_training_dataset(
+            [
+                {
+                    "instance_id": "scenario",
+                    "instance_object": instance,
+                    "grasp": {
+                        "best_solutions": [
+                            {"score": 5.0, "route": [1, 2, 4]},
+                            {"score": 6.0, "route": [1, 3, 4]},
+                        ]
+                    },
+                }
+            ],
+            "k_best_grasp",
+            k=2,
+            map_size=2.0,
+        )
+
+        self.assertEqual(len(examples), 1)
+        self.assertEqual(examples[0]["solution_count"], 2)
+        self.assertEqual(examples[0]["source_scores"], [5.0, 6.0])
+        self.assertEqual(examples[0]["labels"], [1.0, 0.5, 0.5, 1.0])
+
+    def test_training_dataset_cleanup_setting_only_removes_after_success(self) -> None:
+        """Dataset retention follows the setting and keeps data if training fails."""
+        examples = [{"instance_id": "scenario"}]
+        settings = {
+            "gat": {},
+            "solver_selection": {"training_source": "k_best_grasp"},
+            "grasp": {"k": 2},
+        }
+
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp_dir:
+            directory = Path(temp_dir)
+            dataset_path = directory / "dataset.json"
+            dataset_path.write_text(json.dumps(examples), encoding="utf-8")
+            with patch(
+                "main.op_gnn.experiment_runner.train_gat",
+                return_value={"trained": True},
+            ) as train_mock:
+                metadata = _run_training_stage(
+                    {**settings, "keep_training_dataset": True},
+                    dataset_path,
+                    directory / "model.pt",
+                    directory / "metadata.json",
+                )
+            self.assertTrue(dataset_path.exists())
+            self.assertEqual(metadata, {"trained": True})
+            train_mock.assert_called_once()
+
+            with patch(
+                "main.op_gnn.experiment_runner.train_gat",
+                return_value={"trained": True},
+            ):
+                _run_training_stage(
+                    {**settings, "keep_training_dataset": False},
+                    dataset_path,
+                    directory / "model.pt",
+                    directory / "metadata.json",
+                )
+            self.assertFalse(dataset_path.exists())
+
+            dataset_path.write_text(json.dumps(examples), encoding="utf-8")
+            with patch(
+                "main.op_gnn.experiment_runner.train_gat",
+                side_effect=RuntimeError("training failed"),
+            ):
+                with self.assertRaisesRegex(RuntimeError, "training failed"):
+                    _run_training_stage(
+                        {**settings, "keep_training_dataset": False},
+                        dataset_path,
+                        directory / "model.pt",
+                        directory / "metadata.json",
+                    )
+            self.assertTrue(dataset_path.exists())
 
     def test_grasp_is_gap_reference_when_exact_is_not_evaluated(self) -> None:
         """GRASP and GAT+Exact can be compared without a full Exact result."""
@@ -87,9 +187,12 @@ class ExperimentPipelineTests(unittest.TestCase):
             results_directory = Path(temp_dir)
             (results_directory / "testing").mkdir()
             with patch(
+                "main.op_gnn.experiment_runner.load_gat_model",
+                return_value=object(),
+            ) as load_model, patch(
                 "main.op_gnn.experiment_runner.evaluate_gat_exact",
                 return_value=gat_result,
-            ):
+            ) as evaluate_gat:
                 comparison = _persist_evaluation(
                     [("test_one", instance)],
                     [{"instance_id": "test_one", "grasp": grasp_result}],
@@ -104,6 +207,8 @@ class ExperimentPipelineTests(unittest.TestCase):
                     Path("model.pt"),
                     results_directory,
                 )
+            load_model.assert_called_once_with("model.pt", {})
+            evaluate_gat.assert_called_once()
 
             saved_comparison = json.loads(
                 (results_directory / "comparison.json").read_text(
@@ -128,6 +233,43 @@ class ExperimentPipelineTests(unittest.TestCase):
             ],
             0.0,
         )
+
+    def test_gat_exact_runtime_starts_after_model_is_loaded(self) -> None:
+        """Per-instance timing excludes model loading performed by its caller."""
+        instance = Instance(
+            vertices={1: (0.0, 0.0), 2: (1.0, 0.0)},
+            scores={1: 0.0, 2: 0.0},
+            source=1,
+            sink=2,
+            budget=1.0,
+        )
+        model = object()
+        exact_result = {
+            "score": 0.0,
+            "route": [1, 2],
+            "length": 1.0,
+            "remaining_budget": 0.0,
+            "runtime": 0.5,
+        }
+        with patch(
+            "main.op_gnn.evaluation.perf_counter",
+            side_effect=[10.0, 14.0],
+        ), patch(
+            "main.op_gnn.evaluation.predict_relevance",
+            return_value={1: 1.0, 2: 1.0},
+        ) as predict, patch(
+            "main.op_gnn.evaluation.solve_instance_exact",
+            return_value=exact_result,
+        ):
+            result = evaluate_gat_exact(
+                instance,
+                model,
+                pruning_k_percentage=0,
+                map_size=100.0,
+            )
+
+        self.assertEqual(result["runtime"], 4.0)
+        predict.assert_called_once_with(instance, model, 100.0)
 
     def test_comparison_summary_aggregates_test_instances(self) -> None:
         """Sammenfat kvalitet, runtime og speedup på tværs af testinstanser."""
@@ -204,6 +346,7 @@ class ExperimentPipelineTests(unittest.TestCase):
                 "instance_file": "cached.txt",
                 "solve_parameters": {
                     "solvers": ["exact", "grasp"],
+                    "exact_solver": {"subtour_constraints": "lazy_sec"},
                     "instance": {
                         "vertices": [[1, [0.0, 0.0]], [2, [1.0, 0.0]]],
                         "scores": [[1, 0.0], [2, 0.0]],
@@ -216,6 +359,7 @@ class ExperimentPipelineTests(unittest.TestCase):
                         "alpha": 0.2,
                         "k": 1,
                         "seed": 42,
+                        "runtime_measurement": "total_run",
                     },
                 },
                 "exact": result_fields,
@@ -493,6 +637,127 @@ class ExperimentPipelineTests(unittest.TestCase):
         self.assertEqual(adapter_result["route"], [1, 2, 3])
         self.assertGreaterEqual(adapter_result["runtime"], 0.0)
 
+    def test_grasp_top_k_contains_only_unique_routes(self) -> None:
+        """Repeated candidate routes are stored once in the top-K results."""
+        instance = Instance(
+            vertices={
+                1: (0.0, 0.0),
+                2: (1.0, 0.0),
+                3: (1.0, 1.0),
+                4: (2.0, 0.0),
+            },
+            scores={1: 0.0, 2: 5.0, 3: 6.0, 4: 0.0},
+            source=1,
+            sink=4,
+            budget=4.0,
+        )
+        candidate_routes = [
+            [1, 2, 4],
+            [1, 3, 4],
+            [1, 2, 4],
+            [1, 3, 4],
+        ]
+        with patch(
+            "main.setup.grasp_solver._construct",
+            side_effect=candidate_routes,
+        ), patch(
+            "main.setup.grasp_solver._local_search",
+            side_effect=lambda route, _: route,
+        ):
+            _, _, _, best_routes = run_grasp(
+                instance,
+                iterations=len(candidate_routes),
+                alpha=0.2,
+                k=4,
+                seed=1,
+            )
+
+        route_keys = [tuple(route) for _, route in best_routes]
+        self.assertEqual(len(route_keys), len(set(route_keys)))
+        self.assertEqual(set(route_keys), {(1, 2, 4), (1, 3, 4)})
+
+    def test_exact_solver_accepts_mtz_and_lazy_sec(self) -> None:
+        """Both configured subtour methods solve the same small instance."""
+        instance = Instance(
+            vertices={
+                1: (0.0, 0.0),
+                2: (1.0, 0.0),
+                3: (1.0, 1.0),
+                4: (2.0, 0.0),
+            },
+            scores={1: 0.0, 2: 5.0, 3: 6.0, 4: 0.0},
+            source=1,
+            sink=4,
+            budget=4.0,
+        )
+
+        mtz_result = solve_exact(instance, "mtz")
+        lazy_sec_result = solve_exact(instance, "lazy_sec")
+
+        self.assertEqual(mtz_result["score"], lazy_sec_result["score"])
+        self.assertTrue(mtz_result["optimal"])
+        self.assertTrue(lazy_sec_result["optimal"])
+        self.assertEqual(
+            _find_selected_cycles(
+                [1, 2, 3, 4],
+                {1: 4, 2: 3, 3: 2},
+            ),
+            [[2, 3]],
+        )
+
+    def test_lazy_sec_rejects_profitable_disconnected_cycle(self) -> None:
+        """Lazy SEC cuts prevent collecting prizes from a disconnected cycle."""
+        instance = Instance(
+            vertices={
+                1: (0.0, 0.0),
+                2: (5.0, 50.0),
+                3: (6.0, 50.0),
+                4: (5.5, 50.866),
+                5: (10.0, 0.0),
+            },
+            scores={1: 0.0, 2: 100.0, 3: 100.0, 4: 100.0, 5: 0.0},
+            source=1,
+            sink=5,
+            budget=14.0,
+        )
+
+        result = solve_exact(instance, "lazy_sec")
+
+        self.assertEqual(result["route"], [1, 5])
+        self.assertEqual(result["score"], 0.0)
+        self.assertTrue(result["optimal"])
+
+    def test_exact_solver_rejects_unknown_subtour_method(self) -> None:
+        """Invalid constraint settings fail before model construction."""
+        instance = Instance({}, {}, source=1, sink=1, budget=0.0)
+
+        with self.assertRaisesRegex(ValueError, "mtz.*lazy_sec"):
+            solve_exact(instance, "unknown")
+
+    def test_grasp_runtime_covers_all_iterations(self) -> None:
+        """The detailed GRASP API measures elapsed time across the entire run."""
+        instance = Instance(
+            vertices={1: (0.0, 0.0), 2: (1.0, 1.0), 3: (2.0, 0.0)},
+            scores={1: 0.0, 2: 5.0, 3: 0.0},
+            source=1,
+            sink=3,
+            budget=4.0,
+        )
+
+        with patch(
+            "main.setup.grasp_solver.perf_counter",
+            side_effect=[10.0, 13.5],
+        ):
+            result = run_grasp_with_runtime(
+                instance,
+                iterations=2,
+                alpha=0.2,
+                k=2,
+                seed=3,
+            )
+
+        self.assertEqual(result[4], 3.5)
+
     def test_gat_training_checkpoint_and_vertex_pruning(self) -> None:
         """Træn modellen, genindlæs vægte og fjern lavest scorede knuder."""
         # En minimal graf holder træningstesten hurtig, men dækker lagring og inference.
@@ -546,12 +811,8 @@ class ExperimentPipelineTests(unittest.TestCase):
                 "dropout": 0.0,
                 "negative_slope": 0.2,
             }
-            probabilities = predict_relevance(
-                instance,
-                str(model_path),
-                gat_settings,
-                2.0,
-            )
+            gat_model = load_gat_model(str(model_path), gat_settings)
+            probabilities = predict_relevance(instance, gat_model, 2.0)
             reduced_instance, removed_nodes = prune_vertices(
                 instance,
                 {1: 0.0, 2: 0.0, 3: 0.0},

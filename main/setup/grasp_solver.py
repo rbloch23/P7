@@ -232,7 +232,8 @@ def _run_grasp_core(
     k: int,
     seed: int | None = None,
 ) -> tuple[list[int], float, list[list[int]], list[tuple[float, list[int]]], float]:
-    """Find den bedste rute, top-K-ruter og runtime for den vindende iteration."""
+    """Find the best route and top-K routes; return total runtime for the full run."""
+    start_time = perf_counter()
     rng = random.Random(seed)
 
     best_route = [instance.source, instance.sink]
@@ -243,15 +244,11 @@ def _run_grasp_core(
 
     # Gemmer de bedste unikke ruter som (score, route)
     best_routes = []
-    # Runtime knyttes til den iteration, som faktisk leverer en ny global bedste rute.
-    best_runtime = 0.0
+    seen_routes = set()
 
     for iteration in range(iterations):
-        # Målingen omfatter alene konstruktion og lokal forbedring af denne løsning.
-        iteration_start = perf_counter()
         route = _construct(instance, alpha, rng) # Konstruktion af en rute ved hjælp af GRASP-algoritmen med den givne alpha og random number generator
         route = _local_search(route, instance) # Forbedring af ruten ved hjælp af lokal søgning
-        iteration_runtime = perf_counter() - iteration_start
 
         score = route_score( # Beregner scoren for den endelige rute ved hjælp af route_score-funktionen
             route,
@@ -267,18 +264,10 @@ def _run_grasp_core(
         if score > best_score:
             best_route = route.copy()
             best_score = score
-            best_runtime = iteration_runtime
-        elif iteration == 0:
-            # Også en første løsning med score nul har sin faktiske runtime.
-            best_runtime = iteration_runtime
 
-        # Tjek om ruten allerede findes blandt de bedste
         route_tuple = tuple(route)
-
-        if route_tuple not in { # Tjekker om den nuværende rute ikke allerede findes blandt de bedste ruter
-            tuple(saved_route)
-            for _, saved_route in best_routes
-        }:
+        if route_tuple not in seen_routes:
+            seen_routes.add(route_tuple)
             best_routes.append((score, route.copy())) # Tilføjer den nuværende rute og dens score til listen over bedste ruter, hvis den ikke allerede findes der
 
             # Sortér efter score (højeste først)
@@ -296,7 +285,7 @@ def _run_grasp_core(
         history,
         best_routes,
     )
-    return (*result, best_runtime)
+    return (*result, perf_counter() - start_time)
 
 
 def run_grasp(
@@ -324,5 +313,5 @@ def run_grasp_with_runtime(
     k: int,
     seed: int | None = None,
 ) -> tuple[list[int], float, list[list[int]], list[tuple[float, list[int]]], float]:
-    """Giv eksperimentadapteren vinderiterationens runtime uden tvetydig returtype."""
+    """Return the legacy GRASP results with total runtime for all iterations."""
     return _run_grasp_core(instance, iterations, alpha, k, seed)

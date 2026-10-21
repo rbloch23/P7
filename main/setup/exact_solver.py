@@ -23,11 +23,44 @@ class ExactResult(TypedDict):
     mip_gap: float
 
 
-def solve_exact(instance: Instance) -> ExactResult:
+def _find_selected_cycles(
+    nodes: list[int],
+    successors: dict[int, int],
+) -> list[list[int]]:
+    """Find directed cycles in a selected one-successor-per-node arc set."""
+    visited = set()
+    cycles = []
+    for start in nodes:
+        path = []
+        position_by_node = {}
+        node = start
+        while (
+            node in successors
+            and node not in position_by_node
+            and node not in visited
+        ):
+            position_by_node[node] = len(path)
+            path.append(node)
+            node = successors[node]
+        if node in position_by_node:
+            cycles.append(path[position_by_node[node]:])
+        visited.update(path)
+    return cycles
+
+
+def solve_exact(
+    instance: Instance,
+    subtour_constraints: str = "lazy_sec",
+) -> ExactResult:
     """Solve one instance exactly using Gurobi.
 
     Gurobi is imported lazily so the rest of the project remains usable without it.
     """
+    if subtour_constraints not in {"mtz", "lazy_sec"}:
+        raise ValueError(
+            "subtour_constraints must be either 'mtz' or 'lazy_sec'."
+        )
+
     # Tiden dækker modelopbygning, optimering og udtræk af den endelige rute.
     start_time = perf_counter()
     try:
@@ -47,7 +80,8 @@ def solve_exact(instance: Instance) -> ExactResult:
     model.Params.OutputFlag = 0
     x = model.addVars(arcs, vtype=GRB.BINARY, name="x")
     y = model.addVars(nodes, vtype=GRB.BINARY, name="y")
-    order = model.addVars(nodes, lb=0, ub=len(nodes), name="u")
+    if subtour_constraints == "mtz":
+        order = model.addVars(nodes, lb=0, ub=len(nodes), name="u")
     model.setObjective(
         gp.quicksum(instance.scores[i] * y[i] for i in nodes),
         GRB.MAXIMIZE,
@@ -79,10 +113,38 @@ def solve_exact(instance: Instance) -> ExactResult:
         gp.quicksum(distance * x[i, j] for (i, j), distance in arcs.items())
         <= instance.budget
     )
-    for i, j in arcs:
-        if i != instance.source and j != instance.source:
-            model.addConstr(order[i] - order[j] + len(nodes) * x[i, j] <= len(nodes) - 1)
-    model.optimize()
+    if subtour_constraints == "mtz":
+        for i, j in arcs:
+            if i != instance.source and j != instance.source:
+                model.addConstr(
+                    order[i] - order[j] + len(nodes) * x[i, j]
+                    <= len(nodes) - 1
+                )
+        model.optimize()
+    else:
+        model.Params.LazyConstraints = 1
+
+        def add_subtour_constraints(callback_model, where):
+            if where != GRB.Callback.MIPSOL:
+                return
+            selected = callback_model.cbGetSolution(x)
+            successors = {
+                source: target
+                for (source, target), value in selected.items()
+                if value > 0.5
+            }
+            for cycle in _find_selected_cycles(nodes, successors):
+                callback_model.cbLazy(
+                    gp.quicksum(
+                        x[source, target]
+                        for source in cycle
+                        for target in cycle
+                        if source != target
+                    )
+                    <= len(cycle) - 1
+                )
+
+        model.optimize(add_subtour_constraints)
     if model.SolCount == 0:
         raise RuntimeError(f"Gurobi found no feasible solution (status {model.Status})")
 

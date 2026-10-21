@@ -6,10 +6,10 @@
   },
   "scenario": {
     "mode": "generate",
-    "node_counts": [80],
+    "node_counts": [100],
     "tmax_ratios": [3.0],
     "map_size": 100.0,
-    "training_count": 50,
+    "training_count": 200,
     "testing_count": 10,
     "training_directory": "op_gnn/scenarios/training",
     "testing_directory": "op_gnn/scenarios/testing",
@@ -32,19 +32,18 @@
     "training_source": "k_best_grasp",
     "solve": {
       "training": ["grasp"],
-      "testing": ["exact", "grasp"]
+      "testing": ["grasp"]
     },
     "evaluation": [
-      "exact",
       "grasp",
       "gat_exact"
     ]
   },
   "grasp": {
-    "iterations": 300,
+    "iterations": 200,
     "alpha": 0.2,
     "seed": 42,
-    "k": 3
+    "k": 2
   },
   "gat": {
     "hidden_channels": 16,
@@ -61,11 +60,11 @@
   },
   "training_subset": {
     "mode": "criteria",
-    "node_counts": [80],
+    "node_counts": [100],
     "tmax_ratios": [3.0]
   },
   "pruning": {
-    "k": 20
+    "k": 50
   },
   "plotting": {
     "enabled": false,

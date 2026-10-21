@@ -40,16 +40,20 @@ def evaluate_gat_exact(
 
 
 def add_percentage_gaps(results: dict) -> dict:
-    """Mål hver valgt metode som procentvis afvigelse fra Exact-resultatet."""
-    # Et positivt gab betyder, at metoden fandt en lavere score end Exact Solver.
-    exact_score = results["exact"]["score"]
-    if exact_score == 0:
+    """Calculate score gaps against Exact, or GRASP when Exact is unavailable."""
+    reference_method = "exact" if "exact" in results else "grasp"
+    if reference_method not in results:
+        raise ValueError("Score gaps require an Exact or GRASP reference result.")
+    reference_score = results[reference_method]["score"]
+    if reference_score == 0:
         for result in results.values():
             result["gap_percent"] = 0.0
         return results
 
     for method, result in results.items():
-        result["gap_percent"] = 100.0 * (exact_score - result["score"]) / exact_score
+        result["gap_percent"] = (
+            100.0 * (reference_score - result["score"]) / reference_score
+        )
     return results
 
 
@@ -86,34 +90,54 @@ def summarize_comparison(instances: list[dict]) -> dict:
                 row["remaining_budget"] for row in rows
             ),
         }
-        if method != "exact":
-            paired = [
-                (instance["methods"]["exact"], instance["methods"][method])
+        paired = [
+            (
+                instance["methods"][
+                    "exact" if "exact" in instance["methods"] else "grasp"
+                ],
+                instance["methods"][method],
+            )
+            for instance in instances
+            if method in instance["methods"]
+            and (
+                "exact" in instance["methods"]
+                or "grasp" in instance["methods"]
+            )
+            and method
+            != ("exact" if "exact" in instance["methods"] else "grasp")
+        ]
+        if paired:
+            reference_methods = {
+                "exact" if "exact" in instance["methods"] else "grasp"
                 for instance in instances
-                if "exact" in instance["methods"]
-                and method in instance["methods"]
+                if method in instance["methods"]
+                and (
+                    "exact" in instance["methods"]
+                    or "grasp" in instance["methods"]
+                )
+                and method
+                != ("exact" if "exact" in instance["methods"] else "grasp")
+            }
+            reference_label = (
+                next(iter(reference_methods))
+                if len(reference_methods) == 1
+                else "reference"
+            )
+            speedups = [
+                reference["runtime"] / candidate["runtime"]
+                for reference, candidate in paired
+                if candidate["runtime"] > 0
             ]
-            if paired:
-                speedups = [
-                    exact["runtime"] / candidate["runtime"]
-                    for exact, candidate in paired
-                    if candidate["runtime"] > 0
-                ]
-                if speedups:
-                    method_summary["mean_speedup_vs_exact"] = mean(speedups)
-                exact_matches = sum(
-                    abs(
-                        exact["objective_score"]
-                        - candidate["objective_score"]
-                    )
-                    <= 1e-9
-                    for exact, candidate in paired
-                )
-                method_summary["exact_match_count"] = exact_matches
-                method_summary["exact_match_rate"] = (
-                    exact_matches / len(paired)
-                )
-                method_summary["paired_instance_count"] = len(paired)
+            if speedups:
+                method_summary[f"mean_speedup_vs_{reference_label}"] = mean(speedups)
+            matches = sum(
+                abs(reference["objective_score"] - candidate["objective_score"])
+                <= 1e-9
+                for reference, candidate in paired
+            )
+            method_summary[f"{reference_label}_match_count"] = matches
+            method_summary[f"{reference_label}_match_rate"] = matches / len(paired)
+            method_summary["paired_instance_count"] = len(paired)
         summary[method] = method_summary
 
     return {

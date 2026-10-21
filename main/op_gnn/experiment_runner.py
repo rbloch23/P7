@@ -81,27 +81,40 @@ def _validate_solver_dependencies(settings: dict, selected_stages: list[str]) ->
                 f"{required_source!r}."
             )
     if "evaluate" in selected_stages:
-        if "exact" not in solvers_by_split["testing"]:
-            raise ValueError(
-                "The evaluate stage needs the exact solver as its reference; "
-                "include 'exact' in solver_selection.solve.testing."
-            )
+        evaluation_methods = settings["solver_selection"]["evaluation"]
+        valid_methods = {"exact", "grasp", "gat_exact"}
         if (
-            "grasp" in settings["solver_selection"]["evaluation"]
-            and "grasp" not in solvers_by_split["testing"]
+            not isinstance(evaluation_methods, list)
+            or not evaluation_methods
+            or any(not isinstance(method, str) for method in evaluation_methods)
+            or len(evaluation_methods) != len(set(evaluation_methods))
+            or not set(evaluation_methods) <= valid_methods
         ):
             raise ValueError(
-                "Evaluation includes 'grasp', but solver_selection.solve.testing "
-                "does not include 'grasp'."
+                "solver_selection.evaluation must be a non-empty list containing "
+                "unique values from 'exact', 'grasp', and 'gat_exact'."
+            )
+        for method in ("exact", "grasp"):
+            if (
+                method in evaluation_methods
+                and method not in solvers_by_split["testing"]
+            ):
+                raise ValueError(
+                    f"Evaluation includes {method!r}, but "
+                    f"solver_selection.solve.testing does not include it."
+                )
+        if not ({"exact", "grasp"} & set(evaluation_methods)):
+            raise ValueError(
+                "Evaluation needs 'exact' or 'grasp' as a comparison reference."
             )
     if "plot" in selected_stages and settings["plotting"]["split"] in {
         "training",
         "both",
     }:
-        if "exact" not in solvers_by_split["training"]:
+        if not ({"exact", "grasp"} & solvers_by_split["training"]):
             raise ValueError(
-                "Training plots need the exact solver as their score reference; "
-                "include 'exact' in solver_selection.solve.training."
+                "Training plots need an Exact or GRASP result as their score "
+                "reference; include one in solver_selection.solve.training."
             )
 
 
@@ -472,8 +485,18 @@ def _persist_evaluation(
             f"{len(comparison) + 1}/{len(solved_instances)}: {instance_id}",
             flush=True,
         )
-        results = {"exact": solved["exact"]}
+        results = {}
+        if "exact" in evaluation_methods:
+            if "exact" not in solved:
+                raise ValueError(
+                    f"Exact result is missing for evaluation instance {instance_id}."
+                )
+            results["exact"] = solved["exact"]
         if "grasp" in evaluation_methods:
+            if "grasp" not in solved:
+                raise ValueError(
+                    f"GRASP result is missing for evaluation instance {instance_id}."
+                )
             results["grasp"] = solved["grasp"]
         if "gat_exact" in evaluation_methods:
             results["gat_exact"] = evaluate_gat_exact(
@@ -504,6 +527,7 @@ def _persist_evaluation(
             }
         )
     comparison_output = {
+        "gap_reference": "exact" if "exact" in evaluation_methods else "grasp",
         "summary": summarize_comparison(comparison),
         "instances": comparison,
     }

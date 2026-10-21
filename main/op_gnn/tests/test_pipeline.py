@@ -8,7 +8,11 @@ from unittest.mock import patch
 
 from main.op_gnn.dataset_creation import graph_representation
 from main.op_gnn.evaluation import add_percentage_gaps, summarize_comparison
-from main.op_gnn.experiment_runner import _solve_scenarios, run_experiment
+from main.op_gnn.experiment_runner import (
+    _persist_evaluation,
+    _solve_scenarios,
+    run_experiment,
+)
 from main.op_gnn.gat_training import train_gat
 from main.op_gnn.scenario_generation import (
     generate_scenario_groups,
@@ -41,6 +45,88 @@ class ExperimentPipelineTests(unittest.TestCase):
         self.assertEqual(
             [result["gap_percent"] for result in results.values()],
             [0.0, 0.0, 0.0],
+        )
+
+    def test_grasp_is_gap_reference_when_exact_is_not_evaluated(self) -> None:
+        """GRASP and GAT+Exact can be compared without a full Exact result."""
+        results = {
+            "grasp": {"score": 80.0},
+            "gat_exact": {"score": 100.0},
+        }
+
+        add_percentage_gaps(results)
+
+        self.assertEqual(results["grasp"]["gap_percent"], 0.0)
+        self.assertEqual(results["gat_exact"]["gap_percent"], -25.0)
+
+    def test_evaluation_persists_grasp_and_gat_without_exact_baseline(self) -> None:
+        """Evaluation output and summaries work with GRASP as the reference."""
+        instance = Instance(
+            vertices={1: (0.0, 0.0), 2: (1.0, 0.0)},
+            scores={1: 0.0, 2: 0.0},
+            source=1,
+            sink=2,
+            budget=1.0,
+        )
+        grasp_result = {
+            "score": 80.0,
+            "route": [1, 2],
+            "length": 1.0,
+            "remaining_budget": 0.0,
+            "runtime": 0.02,
+        }
+        gat_result = {
+            "score": 100.0,
+            "route": [1, 2],
+            "length": 1.0,
+            "remaining_budget": 0.0,
+            "runtime": 0.01,
+        }
+
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp_dir:
+            results_directory = Path(temp_dir)
+            (results_directory / "testing").mkdir()
+            with patch(
+                "main.op_gnn.experiment_runner.evaluate_gat_exact",
+                return_value=gat_result,
+            ):
+                comparison = _persist_evaluation(
+                    [("test_one", instance)],
+                    [{"instance_id": "test_one", "grasp": grasp_result}],
+                    {
+                        "solver_selection": {
+                            "evaluation": ["grasp", "gat_exact"]
+                        },
+                        "gat": {},
+                        "pruning": {"k": 30},
+                        "scenario": {"map_size": 100.0},
+                    },
+                    Path("model.pt"),
+                    results_directory,
+                )
+
+            saved_comparison = json.loads(
+                (results_directory / "comparison.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+
+        self.assertEqual(saved_comparison["gap_reference"], "grasp")
+        methods = comparison[0]["methods"]
+        self.assertEqual(set(methods), {"grasp", "gat_exact"})
+        self.assertEqual(methods["grasp"]["gap_percent"], 0.0)
+        self.assertEqual(methods["gat_exact"]["gap_percent"], -25.0)
+        self.assertEqual(
+            saved_comparison["summary"]["methods"]["gat_exact"][
+                "mean_speedup_vs_grasp"
+            ],
+            2.0,
+        )
+        self.assertEqual(
+            saved_comparison["summary"]["methods"]["gat_exact"][
+                "grasp_match_rate"
+            ],
+            0.0,
         )
 
     def test_comparison_summary_aggregates_test_instances(self) -> None:

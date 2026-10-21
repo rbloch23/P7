@@ -87,13 +87,17 @@ fjernede knuder rundes ned, og kilde og mål bevares altid. `pruning.k` skal væ
 mellem 0 og 100.
 
 `solver_selection.evaluation` vælger testresultaterne blandt `exact`, `grasp`
-og `gat_exact`. Exact-resultatet er reference for procentgabet. Hvert resultat
-gemmes per instans under `paths.results`. `comparison.json` indeholder både
+og `gat_exact`. Exact er reference for procentgabet, hvis det er valgt;
+ellers bruges GRASP som reference, så evaluation kan sammenligne GRASP med
+GAT+Exact uden at køre fuld Exact på hele instansen. GAT+Exact kører stadig
+Exact på den prunede instans. Hvert resultat gemmes per instans under
+`paths.results`. `comparison.json` indeholder både
 `instances` med de per-instansresultater og `summary` med aggregerede mål per
 metode: antal instanser, gennemsnitlig objektivscore, gennemsnitligt og
 median-scoregab, gennemsnitlig og median runtime samt gennemsnitligt resterende
-budget. For metoder med et Exact-resultat medtages også gennemsnitlig speedup
-mod Exact og andelen af instanser, hvor den præcise score blev matchet.
+budget. Sammenfatningen inkluderer også speedup og score-match mod den anvendte
+reference, når der findes parrede resultater. `gap_reference` angiver om
+procentgabet måles mod Exact eller GRASP.
 Plots kan slås til/fra og begrænses til valgte instansnavne eller de første N.
 Når `plotting.split` er `training` eller `both`, beregnes GAT+Exact også for
 træningsinstanserne, der skal tegnes.

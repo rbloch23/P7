@@ -73,11 +73,16 @@ Exact-kørsler; `"lazy_sec"` er standard og tilføjer subtour cuts efter behov.
 
 `solver_selection.training_source` er `exact` eller `k_best_grasp`.
 `grasp.k` bestemmer antallet af GRASP-ruter, der kan blive træningsmål.
+`grasp.tau` styrer, hvor kraftigt scoreforskelle påvirker rutevægtene
+(standardværdi `50.0`; skal være positiv).
 GRASP-runtime i resultaterne måles nu for hele kaldet, inklusive alle
 konfigurerede iterationer.
-For `k_best_grasp` samles de valgte ruter nu i ét grafeksempel per instans;
-nodeetiketten er andelen af ruter, der besøger noden. Det fjerner gentagne
-kopier af grafens features og kanter og reducerer antallet af træningseksempler.
+For `k_best_grasp` samles de valgte ruter i ét grafeksempel per instans.
+Nodeetiketterne er en vægtet sum af rute-medlemskab: hver rutes vægt er
+`exp(-(z_max - z_k) / tau)`, normaliseret så vægtene summerer til 1. Dermed
+bidrager ruter med højere objective score mere, mens noder, der går igen i flere
+valgte ruter, får højere etiketter. Det fjerner gentagne kopier af grafens
+features og kanter og reducerer antallet af træningseksempler.
 `keep_training_dataset` styrer, om JSON-datasættet bevares efter vellykket
 træning (`true`, standard) eller slettes. Hvis træningen fejler, beholdes filen
 til fejlsøgning eller genkørsel.

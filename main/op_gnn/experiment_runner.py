@@ -455,6 +455,7 @@ def _run_dataset_stage(
         training_source,
         settings["grasp"]["k"],
         settings["scenario"]["map_size"],
+        settings["grasp"].get("tau", 50.0),
     )
     print(
         f"[dataset] Created {len(examples)} training examples.",

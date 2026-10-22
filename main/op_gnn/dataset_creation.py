@@ -18,6 +18,7 @@ FEATURE_NAMES = [
     "node_count_scaled",
 ]
 EDGE_FEATURE_NAMES = ["distance_scaled"]
+DEFAULT_GRASP_TAU = 50.0
 
 
 def graph_representation(
@@ -87,16 +88,37 @@ def create_training_dataset(
     training_source: str,
     k: int,
     map_size: float = 100.0,
+    tau: float = DEFAULT_GRASP_TAU,
 ) -> list[dict]:
-    """Create one graph per instance, averaging node labels across selected routes."""
+    """Create one graph per instance with quality-weighted node labels."""
+    if training_source != "exact" and (
+        not math.isfinite(tau) or tau <= 0
+    ):
+        raise ValueError("GRASP label tau must be a finite positive number.")
+
     examples = []
     for solved in solved_instances:
         if training_source == "exact":
             solutions = [solved["exact"]]
+            solution_weights = [1.0]
         else:
             solutions = solved["grasp"]["best_solutions"][:k]
         if not solutions:
             continue
+
+        if training_source != "exact":
+            best_score = max(solution["score"] for solution in solutions)
+            unnormalized_weights = [
+                math.exp(
+                    -(best_score - solution["score"])
+                    / tau
+                )
+                for solution in solutions
+            ]
+            total_weight = sum(unnormalized_weights)
+            solution_weights = [
+                weight / total_weight for weight in unnormalized_weights
+            ]
 
         instance = solved["instance_object"]
         graph = graph_representation(
@@ -105,12 +127,12 @@ def create_training_dataset(
             map_size,
         )
         selected_routes = [set(solution["route"]) for solution in solutions]
-        selected_node_counts = {
-            node: sum(node in route for route in selected_routes)
-            for node in instance.vertices
-        }
         graph["labels"] = [
-            selected_node_counts[node] / len(solutions)
+            sum(
+                weight
+                for route, weight in zip(selected_routes, solution_weights)
+                if node in route
+            )
             for node in instance.vertices
         ]
         examples.append(
@@ -118,6 +140,8 @@ def create_training_dataset(
                 "instance_id": solved["instance_id"],
                 "solution_count": len(solutions),
                 "source_scores": [solution["score"] for solution in solutions],
+                "solution_weights": solution_weights,
+                "tau": tau if training_source != "exact" else None,
                 "source_score": sum(
                     solution["score"] for solution in solutions
                 ) / len(solutions),

@@ -1,6 +1,7 @@
 """Afprøv de nye hjælpefunktioner uden at starte et helt Gurobi-eksperiment."""
 
 import json
+import math
 import tempfile
 import unittest
 from pathlib import Path
@@ -79,7 +80,7 @@ class ExperimentPipelineTests(unittest.TestCase):
                     "grasp": {
                         "best_solutions": [
                             {"score": 5.0, "route": [1, 2, 4]},
-                            {"score": 6.0, "route": [1, 3, 4]},
+                            {"score": 55.0, "route": [1, 3, 4]},
                         ]
                     },
                 }
@@ -87,12 +88,51 @@ class ExperimentPipelineTests(unittest.TestCase):
             "k_best_grasp",
             k=2,
             map_size=2.0,
+            tau=50.0,
         )
 
         self.assertEqual(len(examples), 1)
         self.assertEqual(examples[0]["solution_count"], 2)
-        self.assertEqual(examples[0]["source_scores"], [5.0, 6.0])
-        self.assertEqual(examples[0]["labels"], [1.0, 0.5, 0.5, 1.0])
+        self.assertEqual(examples[0]["source_scores"], [5.0, 55.0])
+        self.assertEqual(examples[0]["tau"], 50.0)
+        lower_score_weight = math.exp(-1) / (1 + math.exp(-1))
+        higher_score_weight = 1 / (1 + math.exp(-1))
+        self.assertAlmostEqual(
+            examples[0]["solution_weights"][0],
+            lower_score_weight,
+        )
+        self.assertAlmostEqual(
+            examples[0]["solution_weights"][1],
+            higher_score_weight,
+        )
+        self.assertEqual(examples[0]["labels"][0], 1.0)
+        self.assertAlmostEqual(examples[0]["labels"][1], examples[0]["solution_weights"][0])
+        self.assertAlmostEqual(examples[0]["labels"][2], examples[0]["solution_weights"][1])
+        self.assertEqual(examples[0]["labels"][3], 1.0)
+
+        sharper_examples = create_training_dataset(
+            [
+                {
+                    "instance_id": "scenario",
+                    "instance_object": instance,
+                    "grasp": {
+                        "best_solutions": [
+                            {"score": 5.0, "route": [1, 2, 4]},
+                            {"score": 55.0, "route": [1, 3, 4]},
+                        ]
+                    },
+                }
+            ],
+            "k_best_grasp",
+            k=2,
+            map_size=2.0,
+            tau=10.0,
+        )
+        self.assertEqual(sharper_examples[0]["tau"], 10.0)
+        self.assertGreater(
+            sharper_examples[0]["solution_weights"][1],
+            examples[0]["solution_weights"][1],
+        )
 
     def test_training_dataset_cleanup_setting_only_removes_after_success(self) -> None:
         """Dataset retention follows the setting and keeps data if training fails."""

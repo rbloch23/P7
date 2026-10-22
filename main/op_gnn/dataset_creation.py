@@ -25,8 +25,12 @@ def graph_representation(
     instance: Instance,
     route: list[int],
     map_size: float = 100.0,
+    max_node_count: int = 100,
 ) -> dict:
     """Kod noder, fuldt rettede kanter og rute-medlemskab som superviserede data."""
+    if max_node_count <= 0:
+        raise ValueError("max_node_count skal være positivt.")
+
     # Nodeindekserne følger instansens rækkefølge, så ruter kan mærkes korrekt.
     node_ids = list(instance.vertices)
     distances = {
@@ -37,14 +41,15 @@ def graph_representation(
         for source in node_ids
         for target in node_ids
     }
-    scale = max(map_size, 1e-12)
+    scale = map_size
     node_count = len(node_ids)
+    max_score = max(instance.scores.values(), default=0.0)
     # Budget og antal noder kopieres til hver node, så modellen får grafkontekst.
     features = [
         [
             instance.vertices[node][0] / scale,
             instance.vertices[node][1] / scale,
-            instance.scores[node] / 15.0,
+            instance.scores[node] / max_score if max_score > 0 else 0.0,
             float(node == instance.source),
             float(node == instance.sink),
             distances[instance.source, node] / scale,
@@ -55,7 +60,7 @@ def graph_representation(
                 / scale
             ),
             instance.budget / scale,
-            node_count / 100.0,
+            node_count / max_node_count,
         ]
         for node in node_ids
     ]
@@ -96,15 +101,27 @@ def create_training_dataset(
     ):
         raise ValueError("GRASP label tau must be a finite positive number.")
 
-    examples = []
+    prepared_solutions = []
     for solved in solved_instances:
         if training_source == "exact":
             solutions = [solved["exact"]]
-            solution_weights = [1.0]
         else:
             solutions = solved["grasp"]["best_solutions"][:k]
         if not solutions:
             continue
+        prepared_solutions.append((solved, solutions))
+
+    max_node_count = max(
+        (
+            len(solved["instance_object"].vertices)
+            for solved, _ in prepared_solutions
+        ),
+        default=1,
+    )
+    examples = []
+    for solved, solutions in prepared_solutions:
+        if training_source == "exact":
+            solution_weights = [1.0]
 
         if training_source != "exact":
             best_score = max(solution["score"] for solution in solutions)
@@ -125,6 +142,7 @@ def create_training_dataset(
             instance,
             solutions[0]["route"],
             map_size,
+            max_node_count,
         )
         selected_routes = [set(solution["route"]) for solution in solutions]
         graph["labels"] = [
@@ -138,6 +156,7 @@ def create_training_dataset(
         examples.append(
             {
                 "instance_id": solved["instance_id"],
+                "max_node_count": max_node_count,
                 "solution_count": len(solutions),
                 "source_scores": [solution["score"] for solution in solutions],
                 "solution_weights": solution_weights,

@@ -231,6 +231,7 @@ def _run_grasp_core(
     alpha: float,
     k: int,
     seed: int | None = None,
+    unique_solutions: list[dict] | None = None,
 ) -> tuple[list[int], float, list[list[int]], list[tuple[float, list[int]]], float]:
     """Find the best route and top-K routes; return total runtime for the full run."""
     start_time = perf_counter()
@@ -268,6 +269,14 @@ def _run_grasp_core(
         route_tuple = tuple(route)
         if route_tuple not in seen_routes:
             seen_routes.add(route_tuple)
+            if unique_solutions is not None:
+                unique_solutions.append(
+                    {
+                        "iteration": iteration + 1,
+                        "score": score,
+                        "route": route.copy(),
+                    }
+                )
             best_routes.append((score, route.copy())) # Tilføjer den nuværende rute og dens score til listen over bedste ruter, hvis den ikke allerede findes der
 
             # Sortér efter score (højeste først)
@@ -315,3 +324,30 @@ def run_grasp_with_runtime(
 ) -> tuple[list[int], float, list[list[int]], list[tuple[float, list[int]]], float]:
     """Return the legacy GRASP results with total runtime for all iterations."""
     return _run_grasp_core(instance, iterations, alpha, k, seed)
+
+
+def run_grasp_with_unique_solutions(
+    instance: Instance,
+    iterations: int,
+    alpha: float,
+    k: int,
+    seed: int | None = None,
+) -> tuple[
+    list[int],
+    float,
+    list[list[int]],
+    list[tuple[float, list[int]]],
+    float,
+    list[dict],
+]:
+    """Return each unique route in its first-discovery iteration order."""
+    unique_solutions = []
+    result = _run_grasp_core(
+        instance,
+        iterations,
+        alpha,
+        k,
+        seed,
+        unique_solutions,
+    )
+    return (*result, unique_solutions)

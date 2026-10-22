@@ -27,6 +27,7 @@ def load_gat_model(
         heads=gat_settings.get("heads", 4),
         dropout=gat_settings["dropout"],
         negative_slope=gat_settings["negative_slope"],
+        max_node_count=model_metadata.get("max_node_count", 100),
     )
     model_architecture = {
         "hidden_channels": model_metadata["hidden_channels"],
@@ -56,7 +57,12 @@ def predict_relevance(
 ) -> dict[int, float]:
     """Use a preloaded model to estimate each node's relevance."""
     # Brug præcis de samme nodeegenskaber og kanter som under træningen.
-    graph = graph_representation(instance, [], map_size=map_size)
+    graph = graph_representation(
+        instance,
+        [],
+        map_size=map_size,
+        max_node_count=model.max_node_count,
+    )
     features = torch.tensor(graph["features"], dtype=torch.float32)
     edge_index = torch.tensor(graph["edges"], dtype=torch.long).t().contiguous()
     edge_features = torch.tensor(graph["edge_features"], dtype=torch.float32)

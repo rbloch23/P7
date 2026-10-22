@@ -105,6 +105,7 @@ class GraphAttentionNetwork(nn.Module):
         heads: int = 4,
         dropout: float = 0.0,
         negative_slope: float = 0.2,
+        max_node_count: int = 100,
     ) -> None:
         super().__init__()
         if not 0.0 <= dropout < 1.0:
@@ -118,6 +119,7 @@ class GraphAttentionNetwork(nn.Module):
         self.heads = heads
         self.dropout = dropout
         self.negative_slope = negative_slope
+        self.max_node_count = max_node_count
         self.attention1 = GraphAttentionLayer(
             input_channels,
             hidden_channels,

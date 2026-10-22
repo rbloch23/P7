@@ -46,41 +46,90 @@ def load_scenarios(files: list[Path]) -> list[tuple[str, Instance]]:
 def select_scenarios(
     scenarios: list[tuple[str, Instance]],
     selection: dict,
+    tmax_basis: str = "endpoint_distance",
+    map_size: float = 100.0,
 ) -> list[tuple[str, Instance]]:
     """Vælg alle scenarier eller filtrér efter nodeantal og tmax-forhold."""
     # Konfigurationen vælger listen før løsere og træningsdatasæt afvikles.
     mode = selection["mode"]
-    if mode == "all":
-        return scenarios
-    if mode != "criteria":
+    if mode not in {"all", "criteria"}:
         raise ValueError(f"Ukendt scenarieudvalgstilstand: {mode}")
+    if tmax_basis not in {"endpoint_distance", "map_size"}:
+        raise ValueError(
+            "tmax_basis must be either 'endpoint_distance' or 'map_size'."
+        )
+    if map_size <= 0:
+        raise ValueError("map_size must be positive.")
+
+    selected_basis = selection.get("tmax_basis")
+    if selected_basis not in {None, "endpoint_distance", "map_size"}:
+        raise ValueError(
+            "selection.tmax_basis must be 'endpoint_distance', 'map_size', "
+            "or null."
+        )
+    instance_ids = set(selection.get("instance_ids", []))
+    selected = []
+    for scenario in scenarios:
+        scenario_basis = _scenario_tmax_basis(scenario[0], tmax_basis)
+        if selected_basis is not None and scenario_basis != selected_basis:
+            continue
+        selected.append(scenario)
+
+    if mode == "all":
+        return [
+            scenario
+            for scenario in selected
+            if not instance_ids or scenario[0] in instance_ids
+        ]
 
     node_counts = set(selection.get("node_counts", []))
     tmax_ratios = selection.get("tmax_ratios", [])
-    if not node_counts and not tmax_ratios:
+    if (
+        mode == "criteria"
+        and not instance_ids
+        and not node_counts
+        and not tmax_ratios
+        and selected_basis is None
+    ):
         raise ValueError(
-            "criteria-udvalg kræver mindst én node_count eller tmax_ratio."
+            "criteria-udvalg kræver mindst ét instance_id, node_count eller "
+            "tmax_ratio eller tmax_basis."
         )
 
-    selected = []
-    for scenario in scenarios:
+    filtered = []
+    for scenario in selected:
+        if instance_ids and scenario[0] not in instance_ids:
+            continue
         instance = scenario[1]
         if node_counts and len(instance.vertices) not in node_counts:
             continue
         if tmax_ratios:
-            endpoint_distance = math.dist(
-                instance.vertices[instance.source],
-                instance.vertices[instance.sink],
+            scenario_basis = _scenario_tmax_basis(scenario[0], tmax_basis)
+            ratio_base = (
+                math.dist(
+                    instance.vertices[instance.source],
+                    instance.vertices[instance.sink],
+                )
+                if scenario_basis == "endpoint_distance"
+                else map_size
             )
             if not any(
                 math.isclose(
                     instance.budget,
-                    ratio * endpoint_distance,
+                    ratio * ratio_base,
                     rel_tol=0.0,
                     abs_tol=0.011,
                 )
                 for ratio in tmax_ratios
             ):
                 continue
-        selected.append(scenario)
-    return selected
+        filtered.append(scenario)
+    return filtered
+
+
+def _scenario_tmax_basis(instance_id: str, default_basis: str) -> str:
+    """Read the ratio basis from new filenames; fall back for older scenario IDs."""
+    for basis in ("endpoint_distance", "map_size"):
+        if f"_basis_{basis}_tmax_" in instance_id:
+            return basis
+    return default_basis

@@ -1,1766 +1,1766 @@
 {
   "training": [
     {
-      "instance_id": "train_n120_tmax2.5_0001",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0001.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0001",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0001.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0002",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0002.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0002",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0002.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0003",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0003.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0003",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0003.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0004",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0004.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0004",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0004.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0005",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0005.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0005",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0005.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0006",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0006.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0006",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0006.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0007",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0007.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0007",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0007.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0008",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0008.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0008",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0008.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0009",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0009.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0009",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0009.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0010",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0010.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0010",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0010.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0011",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0011.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0011",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0011.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0012",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0012.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0012",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0012.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0013",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0013.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0013",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0013.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0014",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0014.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0014",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0014.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0015",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0015.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0015",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0015.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0016",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0016.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0016",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0016.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0017",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0017.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0017",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0017.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0018",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0018.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0018",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0018.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0019",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0019.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0019",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0019.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0020",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0020.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0020",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0020.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0021",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0021.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0021",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0021.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0022",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0022.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0022",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0022.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0023",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0023.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0023",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0023.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0024",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0024.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0024",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0024.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0025",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0025.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0025",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0025.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0026",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0026.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0026",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0026.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0027",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0027.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0027",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0027.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0028",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0028.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0028",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0028.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0029",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0029.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0029",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0029.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0030",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0030.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0030",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0030.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0031",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0031.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0031",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0031.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0032",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0032.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0032",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0032.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0033",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0033.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0033",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0033.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0034",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0034.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0034",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0034.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0035",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0035.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0035",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0035.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0036",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0036.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0036",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0036.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0037",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0037.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0037",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0037.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0038",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0038.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0038",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0038.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0039",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0039.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0039",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0039.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0040",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0040.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0040",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0040.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0041",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0041.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0041",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0041.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0042",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0042.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0042",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0042.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0043",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0043.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0043",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0043.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0044",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0044.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0044",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0044.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0045",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0045.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0045",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0045.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0046",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0046.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0046",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0046.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0047",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0047.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0047",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0047.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0048",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0048.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0048",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0048.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0049",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0049.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0049",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0049.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0050",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0050.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0050",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0050.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0051",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0051.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0051",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0051.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0052",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0052.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0052",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0052.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0053",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0053.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0053",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0053.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0054",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0054.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0054",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0054.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0055",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0055.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0055",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0055.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0056",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0056.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0056",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0056.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0057",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0057.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0057",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0057.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0058",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0058.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0058",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0058.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0059",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0059.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0059",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0059.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0060",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0060.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0060",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0060.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0061",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0061.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0061",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0061.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0062",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0062.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0062",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0062.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0063",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0063.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0063",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0063.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0064",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0064.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0064",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0064.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0065",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0065.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0065",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0065.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0066",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0066.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0066",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0066.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0067",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0067.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0067",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0067.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0068",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0068.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0068",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0068.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0069",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0069.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0069",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0069.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0070",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0070.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0070",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0070.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0071",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0071.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0071",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0071.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0072",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0072.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0072",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0072.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0073",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0073.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0073",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0073.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0074",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0074.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0074",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0074.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0075",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0075.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0075",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0075.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0076",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0076.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0076",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0076.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0077",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0077.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0077",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0077.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0078",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0078.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0078",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0078.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0079",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0079.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0079",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0079.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0080",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0080.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0080",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0080.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0081",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0081.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0081",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0081.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0082",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0082.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0082",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0082.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0083",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0083.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0083",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0083.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0084",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0084.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0084",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0084.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0085",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0085.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0085",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0085.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0086",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0086.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0086",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0086.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0087",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0087.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0087",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0087.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0088",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0088.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0088",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0088.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0089",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0089.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0089",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0089.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0090",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0090.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0090",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0090.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0091",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0091.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0091",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0091.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0092",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0092.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0092",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0092.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0093",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0093.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0093",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0093.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0094",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0094.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0094",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0094.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0095",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0095.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0095",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0095.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0096",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0096.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0096",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0096.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0097",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0097.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0097",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0097.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0098",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0098.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0098",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0098.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0099",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0099.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0099",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0099.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0100",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0100.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0100",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0100.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0101",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0101.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0101",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0101.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0102",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0102.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0102",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0102.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0103",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0103.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0103",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0103.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0104",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0104.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0104",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0104.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0105",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0105.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0105",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0105.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0106",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0106.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0106",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0106.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0107",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0107.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0107",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0107.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0108",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0108.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0108",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0108.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0109",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0109.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0109",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0109.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0110",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0110.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0110",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0110.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0111",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0111.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0111",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0111.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0112",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0112.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0112",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0112.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0113",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0113.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0113",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0113.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0114",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0114.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0114",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0114.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0115",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0115.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0115",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0115.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0116",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0116.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0116",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0116.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0117",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0117.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0117",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0117.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0118",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0118.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0118",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0118.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0119",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0119.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0119",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0119.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0120",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0120.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0120",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0120.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0121",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0121.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0121",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0121.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0122",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0122.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0122",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0122.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0123",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0123.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0123",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0123.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0124",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0124.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0124",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0124.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0125",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0125.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0125",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0125.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0126",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0126.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0126",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0126.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0127",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0127.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0127",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0127.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0128",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0128.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0128",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0128.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0129",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0129.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0129",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0129.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0130",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0130.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0130",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0130.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0131",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0131.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0131",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0131.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0132",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0132.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0132",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0132.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0133",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0133.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0133",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0133.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0134",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0134.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0134",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0134.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0135",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0135.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0135",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0135.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0136",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0136.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0136",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0136.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0137",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0137.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0137",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0137.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0138",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0138.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0138",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0138.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0139",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0139.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0139",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0139.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0140",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0140.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0140",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0140.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0141",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0141.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0141",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0141.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0142",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0142.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0142",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0142.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0143",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0143.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0143",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0143.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0144",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0144.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0144",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0144.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0145",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0145.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0145",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0145.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0146",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0146.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0146",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0146.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0147",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0147.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0147",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0147.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0148",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0148.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0148",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0148.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0149",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0149.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0149",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0149.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0150",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0150.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0150",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0150.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0151",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0151.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0151",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0151.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0152",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0152.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0152",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0152.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0153",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0153.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0153",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0153.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0154",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0154.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0154",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0154.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0155",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0155.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0155",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0155.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0156",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0156.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0156",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0156.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0157",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0157.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0157",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0157.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0158",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0158.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0158",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0158.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0159",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0159.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0159",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0159.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0160",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0160.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0160",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0160.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0161",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0161.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0161",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0161.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0162",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0162.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0162",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0162.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0163",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0163.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0163",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0163.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0164",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0164.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0164",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0164.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0165",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0165.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0165",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0165.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0166",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0166.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0166",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0166.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0167",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0167.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0167",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0167.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0168",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0168.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0168",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0168.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0169",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0169.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0169",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0169.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0170",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0170.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0170",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0170.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0171",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0171.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0171",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0171.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0172",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0172.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0172",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0172.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0173",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0173.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0173",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0173.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0174",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0174.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0174",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0174.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0175",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0175.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0175",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0175.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0176",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0176.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0176",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0176.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0177",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0177.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0177",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0177.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0178",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0178.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0178",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0178.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0179",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0179.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0179",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0179.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0180",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0180.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0180",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0180.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0181",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0181.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0181",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0181.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0182",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0182.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0182",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0182.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0183",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0183.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0183",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0183.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0184",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0184.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0184",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0184.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0185",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0185.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0185",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0185.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0186",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0186.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0186",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0186.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0187",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0187.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0187",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0187.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0188",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0188.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0188",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0188.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0189",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0189.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0189",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0189.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0190",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0190.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0190",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0190.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0191",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0191.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0191",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0191.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0192",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0192.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0192",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0192.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0193",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0193.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0193",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0193.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0194",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0194.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0194",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0194.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0195",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0195.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0195",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0195.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0196",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0196.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0196",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0196.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0197",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0197.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0197",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0197.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0198",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0198.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0198",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0198.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0199",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0199.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0199",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0199.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0200",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0200.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0200",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0200.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0201",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0201.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0201",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0201.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0202",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0202.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0202",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0202.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0203",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0203.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0203",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0203.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0204",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0204.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0204",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0204.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0205",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0205.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0205",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0205.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0206",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0206.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0206",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0206.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0207",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0207.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0207",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0207.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0208",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0208.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0208",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0208.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0209",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0209.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0209",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0209.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0210",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0210.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0210",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0210.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0211",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0211.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0211",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0211.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0212",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0212.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0212",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0212.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0213",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0213.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0213",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0213.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0214",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0214.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0214",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0214.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0215",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0215.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0215",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0215.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0216",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0216.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0216",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0216.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0217",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0217.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0217",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0217.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0218",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0218.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0218",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0218.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0219",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0219.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0219",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0219.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0220",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0220.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0220",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0220.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0221",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0221.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0221",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0221.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0222",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0222.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0222",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0222.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0223",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0223.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0223",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0223.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0224",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0224.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0224",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0224.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0225",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0225.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0225",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0225.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0226",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0226.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0226",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0226.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0227",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0227.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0227",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0227.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0228",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0228.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0228",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0228.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0229",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0229.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0229",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0229.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0230",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0230.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0230",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0230.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0231",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0231.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0231",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0231.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0232",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0232.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0232",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0232.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0233",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0233.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0233",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0233.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0234",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0234.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0234",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0234.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0235",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0235.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0235",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0235.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0236",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0236.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0236",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0236.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0237",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0237.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0237",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0237.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0238",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0238.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0238",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0238.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0239",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0239.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0239",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0239.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0240",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0240.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0240",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0240.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0241",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0241.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0241",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0241.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0242",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0242.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0242",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0242.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0243",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0243.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0243",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0243.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0244",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0244.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0244",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0244.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0245",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0245.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0245",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0245.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0246",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0246.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0246",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0246.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0247",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0247.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0247",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0247.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0248",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0248.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0248",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0248.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0249",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0249.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0249",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0249.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0250",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0250.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0250",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0250.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0251",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0251.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0251",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0251.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0252",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0252.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0252",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0252.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0253",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0253.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0253",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0253.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0254",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0254.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0254",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0254.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0255",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0255.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0255",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0255.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0256",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0256.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0256",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0256.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0257",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0257.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0257",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0257.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0258",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0258.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0258",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0258.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0259",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0259.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0259",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0259.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0260",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0260.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0260",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0260.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0261",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0261.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0261",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0261.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0262",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0262.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0262",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0262.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0263",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0263.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0263",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0263.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0264",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0264.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0264",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0264.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0265",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0265.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0265",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0265.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0266",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0266.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0266",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0266.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0267",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0267.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0267",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0267.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0268",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0268.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0268",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0268.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0269",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0269.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0269",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0269.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0270",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0270.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0270",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0270.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0271",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0271.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0271",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0271.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0272",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0272.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0272",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0272.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0273",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0273.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0273",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0273.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0274",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0274.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0274",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0274.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0275",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0275.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0275",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0275.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0276",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0276.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0276",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0276.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0277",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0277.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0277",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0277.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0278",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0278.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0278",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0278.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0279",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0279.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0279",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0279.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0280",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0280.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0280",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0280.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0281",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0281.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0281",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0281.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0282",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0282.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0282",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0282.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0283",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0283.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0283",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0283.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0284",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0284.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0284",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0284.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0285",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0285.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0285",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0285.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0286",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0286.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0286",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0286.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0287",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0287.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0287",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0287.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0288",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0288.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0288",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0288.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0289",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0289.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0289",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0289.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0290",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0290.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0290",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0290.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0291",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0291.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0291",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0291.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0292",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0292.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0292",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0292.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0293",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0293.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0293",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0293.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0294",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0294.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0294",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0294.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0295",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0295.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0295",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0295.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0296",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0296.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0296",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0296.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0297",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0297.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0297",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0297.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0298",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0298.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0298",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0298.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0299",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0299.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0299",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0299.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0300",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0300.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0300",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0300.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0301",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0301.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0301",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0301.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0302",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0302.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0302",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0302.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0303",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0303.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0303",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0303.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0304",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0304.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0304",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0304.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0305",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0305.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0305",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0305.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0306",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0306.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0306",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0306.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0307",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0307.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0307",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0307.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0308",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0308.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0308",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0308.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0309",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0309.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0309",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0309.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0310",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0310.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0310",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0310.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0311",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0311.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0311",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0311.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0312",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0312.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0312",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0312.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0313",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0313.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0313",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0313.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0314",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0314.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0314",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0314.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0315",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0315.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0315",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0315.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0316",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0316.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0316",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0316.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0317",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0317.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0317",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0317.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0318",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0318.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0318",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0318.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0319",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0319.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0319",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0319.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0320",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0320.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0320",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0320.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0321",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0321.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0321",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0321.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0322",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0322.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0322",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0322.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0323",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0323.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0323",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0323.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0324",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0324.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0324",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0324.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0325",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0325.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0325",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0325.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0326",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0326.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0326",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0326.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0327",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0327.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0327",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0327.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0328",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0328.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0328",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0328.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0329",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0329.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0329",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0329.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0330",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0330.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0330",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0330.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0331",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0331.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0331",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0331.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0332",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0332.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0332",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0332.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0333",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0333.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0333",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0333.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0334",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0334.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0334",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0334.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0335",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0335.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0335",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0335.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0336",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0336.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0336",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0336.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0337",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0337.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0337",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0337.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0338",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0338.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0338",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0338.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0339",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0339.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0339",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0339.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0340",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0340.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0340",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0340.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0341",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0341.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0341",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0341.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0342",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0342.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0342",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0342.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0343",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0343.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0343",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0343.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0344",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0344.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0344",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0344.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0345",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0345.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0345",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0345.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0346",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0346.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0346",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0346.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0347",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0347.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0347",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0347.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0348",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0348.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0348",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0348.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0349",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0349.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0349",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0349.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0350",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0350.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0350",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0350.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0351",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0351.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0351",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0351.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0352",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0352.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0352",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0352.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0353",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0353.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0353",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0353.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0354",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0354.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0354",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0354.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0355",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0355.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0355",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0355.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0356",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0356.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0356",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0356.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0357",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0357.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0357",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0357.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0358",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0358.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0358",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0358.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0359",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0359.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0359",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0359.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0360",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0360.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0360",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0360.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0361",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0361.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0361",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0361.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0362",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0362.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0362",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0362.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0363",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0363.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0363",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0363.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0364",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0364.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0364",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0364.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0365",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0365.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0365",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0365.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0366",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0366.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0366",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0366.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0367",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0367.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0367",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0367.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0368",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0368.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0368",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0368.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0369",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0369.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0369",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0369.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0370",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0370.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0370",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0370.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0371",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0371.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0371",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0371.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0372",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0372.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0372",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0372.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0373",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0373.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0373",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0373.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0374",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0374.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0374",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0374.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0375",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0375.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0375",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0375.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0376",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0376.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0376",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0376.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0377",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0377.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0377",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0377.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0378",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0378.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0378",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0378.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0379",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0379.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0379",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0379.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0380",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0380.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0380",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0380.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0381",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0381.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0381",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0381.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0382",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0382.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0382",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0382.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0383",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0383.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0383",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0383.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0384",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0384.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0384",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0384.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0385",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0385.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0385",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0385.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0386",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0386.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0386",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0386.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0387",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0387.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0387",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0387.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0388",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0388.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0388",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0388.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0389",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0389.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0389",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0389.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0390",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0390.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0390",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0390.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0391",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0391.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0391",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0391.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0392",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0392.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0392",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0392.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0393",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0393.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0393",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0393.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0394",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0394.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0394",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0394.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0395",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0395.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0395",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0395.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0396",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0396.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0396",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0396.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0397",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0397.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0397",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0397.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0398",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0398.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0398",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0398.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0399",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0399.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0399",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0399.txt"
     },
     {
-      "instance_id": "train_n120_tmax2.5_0400",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_tmax2.5_0400.txt"
+      "instance_id": "train_n120_basis_map_size_tmax_2_0400",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n120_basis_map_size_tmax_2_0400.txt"
     }
   ],
   "testing": [
     {
-      "instance_id": "test_n120_tmax2.5_0001",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0001.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0001",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0001.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0002",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0002.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0002",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0002.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0003",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0003.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0003",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0003.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0004",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0004.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0004",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0004.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0005",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0005.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0005",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0005.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0006",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0006.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0006",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0006.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0007",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0007.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0007",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0007.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0008",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0008.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0008",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0008.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0009",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0009.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0009",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0009.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0010",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0010.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0010",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0010.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0011",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0011.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0011",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0011.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0012",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0012.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0012",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0012.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0013",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0013.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0013",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0013.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0014",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0014.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0014",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0014.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0015",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0015.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0015",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0015.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0016",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0016.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0016",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0016.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0017",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0017.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0017",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0017.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0018",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0018.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0018",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0018.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0019",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0019.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0019",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0019.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0020",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0020.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0020",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0020.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0021",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0021.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0021",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0021.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0022",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0022.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0022",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0022.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0023",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0023.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0023",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0023.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0024",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0024.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0024",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0024.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0025",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0025.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0025",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0025.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0026",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0026.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0026",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0026.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0027",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0027.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0027",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0027.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0028",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0028.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0028",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0028.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0029",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0029.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0029",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0029.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0030",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0030.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0030",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0030.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0031",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0031.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0031",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0031.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0032",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0032.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0032",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0032.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0033",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0033.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0033",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0033.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0034",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0034.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0034",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0034.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0035",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0035.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0035",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0035.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0036",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0036.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0036",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0036.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0037",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0037.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0037",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0037.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0038",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0038.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0038",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0038.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0039",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0039.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0039",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0039.txt"
     },
     {
-      "instance_id": "test_n120_tmax2.5_0040",
-      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_tmax2.5_0040.txt"
+      "instance_id": "test_n120_basis_map_size_tmax_2_0040",
+      "path": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/testing/test_n120_basis_map_size_tmax_2_0040.txt"
     }
   ]
 }

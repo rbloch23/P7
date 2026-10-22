@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import tempfile
 from pathlib import Path
@@ -19,6 +20,10 @@ from main.op_gnn.evaluation import (
     evaluate_gat_exact,
     summarize_comparison,
 )
+from main.op_gnn.grasp_iteration_analysis import (
+    build_grasp_iteration_analysis,
+    plot_grasp_iteration_analysis,
+)
 from main.op_gnn.gat_training import train_gat
 from main.op_gnn.scenario_generation import (
     generate_scenario_groups,
@@ -32,9 +37,21 @@ from main.op_gnn.solvers.exact import solve_instance_exact
 from main.op_gnn.solvers.grasp import solve_instance_grasp
 from main.op_gnn.vertex_pruning import load_gat_model
 from main.setup.load_instance import Instance
+from main.setup.grasp_solver import run_grasp_with_unique_solutions
 
 
-STAGE_ORDER = ("scenarios", "solve", "dataset", "train", "evaluate", "plot")
+STAGE_ORDER = (
+    "scenarios",
+    "solve",
+    "grasp_analysis",
+    "dataset",
+    "train",
+    "evaluate",
+    "plot",
+)
+DEFAULT_ALL_STAGES = tuple(
+    stage for stage in STAGE_ORDER if stage != "grasp_analysis"
+)
 AVAILABLE_SOLVERS = {"exact", "grasp"}
 AVAILABLE_SUBTOUR_CONSTRAINTS = {"mtz", "lazy_sec"}
 
@@ -126,6 +143,97 @@ def _validate_solver_dependencies(settings: dict, selected_stages: list[str]) ->
                 "Training plots need an Exact or GRASP result as their score "
                 "reference; include one in solver_selection.solve.training."
             )
+    if "grasp_analysis" in selected_stages:
+        analysis_settings = settings["grasp_analysis"]
+        for field in ("iterations", "k_values"):
+            values = analysis_settings[field]
+            if (
+                not isinstance(values, list)
+                or not values
+                or any(type(value) is not int or value <= 0 for value in values)
+                or len(values) != len(set(values))
+            ):
+                raise ValueError(
+                    f"grasp_analysis.{field} must be a non-empty list of "
+                    "unique positive integers."
+                )
+        if analysis_settings["split"] not in {"training", "testing"}:
+            raise ValueError(
+                "grasp_analysis.split must be either 'training' or 'testing'."
+            )
+        analysis_selection = analysis_settings.get("selection", {"mode": "all"})
+        if not isinstance(analysis_selection, dict):
+            raise ValueError("grasp_analysis.selection must be an object.")
+        if analysis_selection.get("mode") not in {"all", "criteria"}:
+            raise ValueError(
+                "grasp_analysis.selection.mode must be 'all' or 'criteria'."
+            )
+        selected_basis = analysis_selection.get("tmax_basis")
+        if selected_basis not in {None, "endpoint_distance", "map_size"}:
+            raise ValueError(
+                "grasp_analysis.selection.tmax_basis must be "
+                "'endpoint_distance', 'map_size', or null."
+            )
+        instance_ids = analysis_selection.get("instance_ids", [])
+        if (
+            not isinstance(instance_ids, list)
+            or any(not isinstance(instance_id, str) for instance_id in instance_ids)
+            or len(instance_ids) != len(set(instance_ids))
+        ):
+            raise ValueError(
+                "grasp_analysis.selection.instance_ids must be a list of "
+                "unique strings."
+            )
+        for field in ("node_counts", "tmax_ratios"):
+            values = analysis_selection.get(field, [])
+            if not isinstance(values, list):
+                raise ValueError(
+                    f"grasp_analysis.selection.{field} must be a list."
+                )
+            if field == "node_counts" and any(
+                type(value) is not int or value <= 0 for value in values
+            ):
+                raise ValueError(
+                    "grasp_analysis.selection.node_counts must contain "
+                    "positive integers."
+                )
+            if field == "tmax_ratios" and any(
+                not isinstance(value, (int, float))
+                or isinstance(value, bool)
+                or not math.isfinite(value)
+                or value <= 0
+                for value in values
+            ):
+                raise ValueError(
+                    "grasp_analysis.selection.tmax_ratios must contain "
+                    "positive numbers."
+                )
+        first_n = analysis_selection.get("first_n", 0)
+        if type(first_n) is not int or first_n < 0:
+            raise ValueError(
+                "grasp_analysis.selection.first_n must be a non-negative integer."
+            )
+        if (
+            analysis_selection["mode"] == "criteria"
+            and not instance_ids
+            and not analysis_selection.get("node_counts")
+            and not analysis_selection.get("tmax_ratios")
+            and selected_basis is None
+        ):
+            raise ValueError(
+                "grasp_analysis.selection in criteria mode requires at least "
+                "one instance ID, node count, tmax ratio, or tmax basis."
+            )
+    if "scenarios" in selected_stages:
+        scenario_settings = settings["scenario"]
+        tmax_basis = scenario_settings.get("tmax_basis", "endpoint_distance")
+        if tmax_basis not in {"endpoint_distance", "map_size"}:
+            raise ValueError(
+                "scenario.tmax_basis must be either 'endpoint_distance' "
+                "or 'map_size'."
+            )
+        if scenario_settings["map_size"] <= 0:
+            raise ValueError("scenario.map_size must be positive.")
 
 
 def _scenario_sets(settings: dict) -> tuple[list, list]:
@@ -150,6 +258,7 @@ def _scenario_sets(settings: dict) -> tuple[list, list]:
             scenario_settings["map_size"],
             scenario_settings["seed"],
             "train",
+            scenario_settings.get("tmax_basis", "endpoint_distance"),
         )
         testing_files = generate_scenario_groups(
             configured_path(scenario_settings["testing_directory"]),
@@ -159,6 +268,7 @@ def _scenario_sets(settings: dict) -> tuple[list, list]:
             scenario_settings["map_size"],
             scenario_settings["seed"] + scenario_settings["training_count"],
             "test",
+            scenario_settings.get("tmax_basis", "endpoint_distance"),
         )
     else:
         training_files, testing_files = split_scenario_files(
@@ -172,10 +282,14 @@ def _scenario_sets(settings: dict) -> tuple[list, list]:
     training = select_scenarios(
         load_scenarios(training_files),
         scenario_settings["training_selection"],
+        scenario_settings.get("tmax_basis", "endpoint_distance"),
+        scenario_settings["map_size"],
     )
     testing = select_scenarios(
         load_scenarios(testing_files),
         scenario_settings["testing_selection"],
+        scenario_settings.get("tmax_basis", "endpoint_distance"),
+        scenario_settings["map_size"],
     )
     return training, testing
 
@@ -423,6 +537,8 @@ def _run_dataset_stage(
     training_subset = select_scenarios(
         training_scenarios,
         settings["training_subset"],
+        settings["scenario"].get("tmax_basis", "endpoint_distance"),
+        settings["scenario"]["map_size"],
     )
     selected_ids = {instance_id for instance_id, _ in training_subset}
     instance_by_id = dict(training_scenarios)
@@ -672,6 +788,167 @@ def _run_plot_stage(
             )
 
 
+def _run_grasp_analysis_stage(
+    settings: dict,
+    manifest: dict,
+    results_directory: Path,
+    plots_directory: Path,
+) -> Path:
+    """Run one cumulative GRASP trajectory per instance and plot requested ranks."""
+    analysis_settings = settings["grasp_analysis"]
+    split_name = analysis_settings["split"]
+    iteration_counts = sorted(analysis_settings["iterations"])
+    k_values = sorted(analysis_settings["k_values"])
+    max_iterations = iteration_counts[-1]
+    grasp_settings = settings["grasp"]
+    records = manifest[split_name]
+    all_scenarios = _load_scenarios(records)
+    scenario_settings = settings["scenario"]
+    analysis_selection = analysis_settings.get("selection", {"mode": "all"})
+    scenarios = select_scenarios(
+        all_scenarios,
+        analysis_selection,
+        scenario_settings.get("tmax_basis", "endpoint_distance"),
+        scenario_settings["map_size"],
+    )
+    requested_ids = set(analysis_selection.get("instance_ids", []))
+    available_ids = {instance_id for instance_id, _ in all_scenarios}
+    missing_ids = requested_ids - available_ids
+    if missing_ids:
+        raise ValueError(
+            "grasp_analysis.selection.instance_ids are not present in the "
+            f"{split_name} split: {', '.join(sorted(missing_ids))}."
+        )
+    first_n = analysis_selection.get("first_n", 0)
+    if first_n:
+        scenarios = scenarios[:first_n]
+    if not scenarios:
+        raise ValueError(
+            f"grasp_analysis selection produced no scenarios from the "
+            f"{split_name!r} split."
+        )
+    scenario_paths = {
+        record["instance_id"]: record["path"] for record in records
+    }
+    split_indices = {
+        instance_id: index
+        for index, (instance_id, _) in enumerate(all_scenarios)
+    }
+    solved_by_id = {
+        solved["instance_id"]: solved
+        for solved in _load_solved_instances(results_directory, split_name)
+    }
+    cache_directory = results_directory / "grasp_iteration_analysis" / split_name
+    cache_directory.mkdir(parents=True, exist_ok=True)
+    instances = []
+
+    for instance_id, instance in scenarios:
+        index = split_indices[instance_id]
+        seed = grasp_settings["seed"] + index
+        parameters = {
+            "instance_file": scenario_paths[instance_id],
+            "instance": {
+                "vertices": [
+                    [node, list(coordinates)]
+                    for node, coordinates in instance.vertices.items()
+                ],
+                "scores": [[node, score] for node, score in instance.scores.items()],
+                "source": instance.source,
+                "sink": instance.sink,
+                "budget": instance.budget,
+            },
+            "alpha": grasp_settings["alpha"],
+            "seed": seed,
+        }
+        cache_path = cache_directory / f"{instance_id}.json"
+        cached = (
+            json.loads(cache_path.read_text(encoding="utf-8"))
+            if cache_path.exists()
+            else None
+        )
+        if (
+            cached is not None
+            and cached.get("parameters") == parameters
+            and cached.get("completed_iterations", 0) >= max_iterations
+        ):
+            unique_solutions = cached["unique_solutions"]
+            print(
+                f"[grasp_analysis] Reusing {instance_id} trajectory "
+                f"through {cached['completed_iterations']} iterations.",
+                flush=True,
+            )
+        else:
+            print(
+                f"[grasp_analysis] Running {max_iterations} iterations for "
+                f"instance {index + 1}/{len(scenarios)}: {instance_id}",
+                flush=True,
+            )
+            grasp_result = run_grasp_with_unique_solutions(
+                instance,
+                max_iterations,
+                grasp_settings["alpha"],
+                1,
+                seed,
+            )
+            unique_solutions = grasp_result[-1]
+            cache_data = {
+                "parameters": parameters,
+                "completed_iterations": max_iterations,
+                "unique_solutions": unique_solutions,
+            }
+            with tempfile.NamedTemporaryFile(
+                mode="w",
+                encoding="utf-8",
+                dir=cache_directory,
+                prefix=f".{instance_id}.",
+                suffix=".tmp",
+                delete=False,
+            ) as temporary_file:
+                temporary_path = Path(temporary_file.name)
+                temporary_file.write(json.dumps(cache_data, indent=2))
+            os.replace(temporary_path, cache_path)
+
+        saved_result = solved_by_id.get(instance_id, {})
+        saved_parameters = saved_result.get("solve_parameters", {})
+        exact_result = (
+            saved_result.get("exact")
+            if (
+                saved_result.get("instance_file") == scenario_paths[instance_id]
+                and saved_parameters.get("instance") == parameters["instance"]
+            )
+            else None
+        )
+        instances.append(
+            {
+                "instance_id": instance_id,
+                "unique_solutions": unique_solutions,
+                "exact": exact_result,
+            }
+        )
+
+    analysis = build_grasp_iteration_analysis(
+        instances,
+        iteration_counts,
+        k_values,
+    )
+    plot_path = plot_grasp_iteration_analysis(
+        analysis,
+        plots_directory / "grasp_iteration_analysis" / f"{split_name}.png",
+    )
+    analysis_path = (
+        results_directory
+        / "grasp_iteration_analysis"
+        / f"{split_name}_analysis.json"
+    )
+    analysis_path.parent.mkdir(parents=True, exist_ok=True)
+    analysis_path.write_text(json.dumps(analysis, indent=2), encoding="utf-8")
+    print(
+        f"[grasp_analysis] Saved plot to {plot_path} and data to {analysis_path}.",
+        flush=True,
+    )
+    return plot_path
+
+
 def run_experiment(
     settings_path: str | Path = DEFAULT_SETTINGS_PATH,
     stages: list[str] | None = None,
@@ -680,7 +957,7 @@ def run_experiment(
     settings = load_settings(settings_path)
     selected_stages = stages or settings["experiment"]["stages"]
     if "all" in selected_stages:
-        selected_stages = list(STAGE_ORDER)
+        selected_stages = list(DEFAULT_ALL_STAGES)
     _validate_solver_dependencies(settings, selected_stages)
     paths = settings["paths"]
     manifest_path = configured_path(paths["scenario_manifest"])
@@ -690,6 +967,7 @@ def run_experiment(
     results_directory = configured_path(paths["results"])
     plots_directory = configured_path(paths["plots"])
     metadata = None
+    grasp_analysis_plot = None
 
     for stage in STAGE_ORDER:
         if stage not in selected_stages:
@@ -701,6 +979,13 @@ def run_experiment(
             manifest = _load_scenario_manifest(manifest_path)
             if stage == "solve":
                 _run_solve_stage(settings, manifest, results_directory)
+            elif stage == "grasp_analysis":
+                grasp_analysis_plot = _run_grasp_analysis_stage(
+                    settings,
+                    manifest,
+                    results_directory,
+                    plots_directory,
+                )
             elif stage == "dataset":
                 _run_dataset_stage(
                     settings,
@@ -748,6 +1033,9 @@ def run_experiment(
         "metadata": metadata,
         "results_directory": str(results_directory),
         "plots_directory": str(plots_directory),
+        "grasp_analysis_plot": (
+            str(grasp_analysis_plot) if grasp_analysis_plot is not None else None
+        ),
     }
 
 

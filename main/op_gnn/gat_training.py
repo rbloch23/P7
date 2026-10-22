@@ -99,6 +99,10 @@ def train_gat(
 
     # Samme seed giver reproducerbar initialisering og træningsrækkefølge.
     torch.manual_seed(gat_settings["seed"])
+    max_node_count = max(
+        (example.get("max_node_count", 100) for example in examples),
+        default=100,
+    )
     model = GraphAttentionNetwork(
         input_channels=len(FEATURE_NAMES),
         edge_channels=len(EDGE_FEATURE_NAMES),
@@ -106,6 +110,7 @@ def train_gat(
         heads=gat_settings.get("heads", 4),
         dropout=gat_settings["dropout"],
         negative_slope=gat_settings["negative_slope"],
+        max_node_count=max_node_count,
     )
     optimizer = torch.optim.Adam(
         model.parameters(),
@@ -191,6 +196,7 @@ def train_gat(
         "validation_example_count": len(validation_examples),
         "feature_names": FEATURE_NAMES,
         "edge_feature_names": EDGE_FEATURE_NAMES,
+        "max_node_count": max_node_count,
         "num_layers": 2,
         "hidden_channels": gat_settings["hidden_channels"],
         "heads": gat_settings.get("heads", 4),

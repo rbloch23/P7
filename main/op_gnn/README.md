@@ -1,8 +1,9 @@
 # GAT-eksperimenter til Orienteering Problem
 
 Alle indstillinger findes i `settings.json`. Vælg trin i `experiment.stages`:
-`scenarios`, `solve`, `dataset`, `train`, `evaluate` og `plot`. `all` kører dem i
-den rækkefølge. Eksempel:
+`scenarios`, `solve`, `grasp_analysis`, `dataset`, `train`, `evaluate` og
+`plot`. `all` kører standardtrinnene i rækkefølge; `grasp_analysis` køres
+separat, da det kan kræve en længere GRASP-kørsel. Eksempel:
 
 ```json
 "experiment": {
@@ -19,6 +20,7 @@ kommandolinjen:
 ```sh
 python -m main.op_gnn.experiment_runner --stage dataset
 python -m main.op_gnn.experiment_runner --stage evaluate --settings sti/til/settings.json
+python -m main.op_gnn.experiment_runner --stage grasp_analysis
 ```
 
 Gentag `--stage` for at køre flere trin i den faste rækkefølge:
@@ -45,18 +47,27 @@ når `plotting.enabled` er `false`.
 
 `scenario.mode` vælger generering eller indlæsning. Ved indlæsning fordeler
 `scenario.split_method` enten filer fra hver sin mappe eller fra én fælles mappe.
+`scenario.tmax_basis` vælger, hvad `tmax_ratios` skalerer: `"endpoint_distance"`
+(standard) bruger afstanden mellem start og mål, mens `"map_size"` bruger
+`scenario.map_size`. Nye scenariefilnavne indeholder basis, fx
+`train_n60_basis_endpoint_distance_tmax_2_0001.txt` eller
+`train_n60_basis_map_size_tmax_2_0001.txt`, så de to filtyper ikke overskriver
+hinanden.
 Ved generering danner den kartesiske kombination af `scenario.node_counts` og
 `scenario.tmax_ratios` én instansgruppe per kombination. Med `[60, 80, 100]` og
 `[2.0, 3.0]` dannes således seks grupper. `training_count` og `testing_count`
 angiver antal instanser **per gruppe**. Filnavnene indeholder nodeantal og
-tmax-forhold, fx `train_n60_tmax2_0001.txt`.
+tmax-basis/forhold.
 
 `scenario.training_selection`, `scenario.testing_selection` og
 `training_subset` understøtter `mode: "all"` eller `mode: "criteria"`.
 Kriterietilstanden filtrerer på `node_counts` og `tmax_ratios`; hvis kun ét
-felt har værdier, fungerer det andet som wildcard. `tmax_ratios` matches mod
-instansens budget divideret med afstanden mellem start og mål, med tolerance
-for budgettets afrunding i instansfilen. `training_selection` og
+felt har værdier, fungerer det andet som wildcard. Alle tre selectors
+understøtter også `tmax_basis: "endpoint_distance"` eller `"map_size"` som
+filtrering efter scenariefiltype; `null` vælger begge. `tmax_ratios` matches
+mod instansens budget divideret med basis, der er gemt i filnavnet, med
+tolerance for budgettets afrunding i instansfilen. Filer fra ældre datasæt uden
+basis-markør bruger `scenario.tmax_basis`. `training_selection` og
 `testing_selection` afgrænser scenarierne før løsningen, mens
 `training_subset` afgrænser de allerede løste træningsinstanser, der bruges til
 datasættet.
@@ -75,6 +86,25 @@ Exact-kørsler; `"lazy_sec"` er standard og tilføjer subtour cuts efter behov.
 `grasp.k` bestemmer antallet af GRASP-ruter, der kan blive træningsmål.
 `grasp.tau` styrer, hvor kraftigt scoreforskelle påvirker rutevægtene
 (standardværdi `50.0`; skal være positiv).
+Kør `--stage grasp_analysis` for at sammenligne GRASP-løsningernes kvalitet
+ved flere iterationsgrænser. `grasp_analysis.iterations` angiver grænserne, `grasp_analysis.k_values`
+angiver løsningsrangene, og `split` vælger `training` eller `testing`.
+`grasp_analysis.selection` kan begrænse dette split med `mode: "criteria"`,
+`instance_ids`, `node_counts`, `tmax_ratios` og `tmax_basis`; kriterierne
+kombineres. `tmax_basis: "endpoint_distance"` eller `"map_size"` vælger netop
+den filtype, og `null` vælger begge.
+`first_n` begrænser derefter til de første N valgte scenarier (`0` betyder alle).
+Hvis `tmax_basis` ikke angives i selector, bruges basis-markøren i filnavnet;
+ældre filer bruger `scenario.tmax_basis`. GRASP køres én gang per valgt instans
+op til den største
+iterationsgrænse; unikke ruter gemmes i deres første opdagelsesrækkefølge, så
+flere grænser og k-værdier genbruger samme kørsel. Hvert punkt viser
+gennemsnittet af `100 * score / reference_score` for den k'te bedste unikke
+rute fundet indtil grænsen; hvis k unikke ruter endnu ikke er fundet, tæller
+instansen som 0 indtil ruten findes. Reference er Exact, hvis et Exact-resultat
+allerede findes; ellers bruges den bedste GRASP-score fra hele kørslen. Resultatet er
+en PNG under `paths.plots/grasp_iteration_analysis/` med tilhørende data under
+`paths.results/grasp_iteration_analysis/`.
 GRASP-runtime i resultaterne måles nu for hele kaldet, inklusive alle
 konfigurerede iterationer.
 For `k_best_grasp` samles de valgte ruter i ét grafeksempel per instans.
@@ -86,8 +116,11 @@ features og kanter og reducerer antallet af træningseksempler.
 `keep_training_dataset` styrer, om JSON-datasættet bevares efter vellykket
 træning (`true`, standard) eller slettes. Hvis træningen fejler, beholdes filen
 til fejlsøgning eller genkørsel.
-GAT-modellen bruger normaliserede koordinater, præmie, start-/slutafstand,
-gennemsnitsafstand, rutebudget og nodeantal som nodefeatures. Parvise,
+GAT-modellen bruger normaliserede koordinater, præmie (divideret med instansens
+højeste node-score), start-/slutafstand, gennemsnitsafstand, rutebudget og
+nodeantal (divideret med det højeste nodeantal i træningsdatasættet) som
+nodefeatures. Den gemte model bruger samme nodeantalsnormalisering under
+inferens. Parvise,
 normaliserede afstande indgår som edge-features. Modellen har to edge-aware
 attention-lag: første lag bruger fire heads, og andet lag samler til den
 konfigurerede skjulte bredde. Bredde, heads, epoker, læringsrate, weight decay,

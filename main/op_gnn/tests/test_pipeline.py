@@ -19,6 +19,7 @@ from main.op_gnn.experiment_runner import (
     _run_training_stage,
     run_experiment,
 )
+from main.op_gnn.grasp_iteration_analysis import build_grasp_iteration_analysis
 from main.op_gnn.gat_training import train_gat
 from main.op_gnn.scenario_generation import (
     generate_scenario_groups,
@@ -72,6 +73,20 @@ class ExperimentPipelineTests(unittest.TestCase):
             sink=4,
             budget=3.0,
         )
+        larger_instance = Instance(
+            vertices={
+                1: (0.0, 0.0),
+                2: (1.0, 0.0),
+                3: (1.0, 1.0),
+                4: (2.0, 0.0),
+                5: (2.0, 1.0),
+                6: (3.0, 0.0),
+            },
+            scores={1: 0.0, 2: 5.0, 3: 7.0, 4: 10.0, 5: 4.0, 6: 0.0},
+            source=1,
+            sink=6,
+            budget=5.0,
+        )
         examples = create_training_dataset(
             [
                 {
@@ -83,7 +98,16 @@ class ExperimentPipelineTests(unittest.TestCase):
                             {"score": 55.0, "route": [1, 3, 4]},
                         ]
                     },
-                }
+                },
+                {
+                    "instance_id": "larger_scenario",
+                    "instance_object": larger_instance,
+                    "grasp": {
+                        "best_solutions": [
+                            {"score": 10.0, "route": [1, 4, 6]}
+                        ]
+                    },
+                },
             ],
             "k_best_grasp",
             k=2,
@@ -91,10 +115,15 @@ class ExperimentPipelineTests(unittest.TestCase):
             tau=50.0,
         )
 
-        self.assertEqual(len(examples), 1)
+        self.assertEqual(len(examples), 2)
         self.assertEqual(examples[0]["solution_count"], 2)
         self.assertEqual(examples[0]["source_scores"], [5.0, 55.0])
         self.assertEqual(examples[0]["tau"], 50.0)
+        self.assertEqual(examples[0]["max_node_count"], 6)
+        self.assertAlmostEqual(examples[0]["features"][1][2], 5.0 / 6.0)
+        self.assertAlmostEqual(examples[0]["features"][2][2], 1.0)
+        self.assertAlmostEqual(examples[0]["features"][0][9], 4.0 / 6.0)
+        self.assertAlmostEqual(examples[1]["features"][0][9], 1.0)
         lower_score_weight = math.exp(-1) / (1 + math.exp(-1))
         higher_score_weight = 1 / (1 + math.exp(-1))
         self.assertAlmostEqual(
@@ -540,9 +569,43 @@ class ExperimentPipelineTests(unittest.TestCase):
                 (source_x - sink_x) ** 2 + (source_y - sink_y) ** 2
             ) ** 0.5
 
-            self.assertEqual(instance_id, "test_0001")
+            self.assertEqual(
+                instance_id,
+                "test_basis_endpoint_distance_tmax_2_0001",
+            )
             self.assertEqual(len(instance.vertices), 4)
             self.assertAlmostEqual(instance.budget, 2.0 * endpoint_distance, delta=0.02)
+
+    def test_scenario_generation_can_scale_tmax_by_map_size(self) -> None:
+        """Budget uses the configured map side when that tmax basis is selected."""
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temporary_directory:
+            generated = generate_scenarios(
+                temporary_directory,
+                count=1,
+                node_count=4,
+                tmax_ratio=2.0,
+                map_size=10.0,
+                seed=7,
+                prefix="map_size",
+                tmax_basis="map_size",
+            )
+            endpoint_generated = generate_scenarios(
+                temporary_directory,
+                count=1,
+                node_count=4,
+                tmax_ratio=2.0,
+                map_size=10.0,
+                seed=7,
+                prefix="map_size",
+                tmax_basis="endpoint_distance",
+            )
+            _, instance = load_scenarios(generated)[0]
+            _, endpoint_instance = load_scenarios(endpoint_generated)[0]
+
+        self.assertNotEqual(generated[0].name, endpoint_generated[0].name)
+        self.assertIn("_basis_map_size_tmax_2_", generated[0].stem)
+        self.assertAlmostEqual(instance.budget, 20.0, delta=0.02)
+        self.assertNotAlmostEqual(endpoint_instance.budget, instance.budget)
 
     def test_graph_contains_complete_edges_and_solver_labels(self) -> None:
         """Hver rettet nodekant findes, og rutevalgte noder får positive labels."""
@@ -607,6 +670,132 @@ class ExperimentPipelineTests(unittest.TestCase):
 
         self.assertEqual([instance_id for instance_id, _ in selected], ["n4_t3"])
 
+    def test_scenario_subset_uses_map_size_tmax_basis(self) -> None:
+        """Criteria selection interprets tmax ratios against map_size when set."""
+        scenarios = [
+            (
+                "map_ratio",
+                Instance(
+                    {1: (0.0, 0.0), 2: (1.0, 0.0), 3: (2.0, 0.0)},
+                    {1: 0.0, 2: 1.0, 3: 0.0},
+                    3,
+                    1,
+                    20.0,
+                ),
+            ),
+            (
+                "endpoint_ratio",
+                Instance(
+                    {1: (0.0, 0.0), 2: (1.0, 0.0), 3: (2.0, 0.0)},
+                    {1: 0.0, 2: 1.0, 3: 0.0},
+                    3,
+                    1,
+                    4.0,
+                ),
+            ),
+        ]
+
+        selected = select_scenarios(
+            scenarios,
+            {"mode": "criteria", "tmax_ratios": [2.0]},
+            tmax_basis="map_size",
+            map_size=10.0,
+        )
+
+        self.assertEqual([instance_id for instance_id, _ in selected], ["map_ratio"])
+
+    def test_scenario_selection_filters_ratio_basis_by_filename(self) -> None:
+        """The basis marker lets filters distinguish generated file types."""
+        scenarios = [
+            (
+                "train_basis_endpoint_distance_tmax_2_0001",
+                Instance(
+                    {1: (0.0, 0.0), 2: (1.0, 0.0), 3: (2.0, 0.0)},
+                    {1: 0.0, 2: 1.0, 3: 0.0},
+                    3,
+                    1,
+                    4.0,
+                ),
+            ),
+            (
+                "train_basis_map_size_tmax_2_0001",
+                Instance(
+                    {1: (0.0, 0.0), 2: (1.0, 0.0), 3: (2.0, 0.0)},
+                    {1: 0.0, 2: 1.0, 3: 0.0},
+                    3,
+                    1,
+                    20.0,
+                ),
+            ),
+        ]
+
+        selected = select_scenarios(
+            scenarios,
+            {
+                "mode": "criteria",
+                "tmax_basis": "map_size",
+                "tmax_ratios": [2.0],
+            },
+            tmax_basis="endpoint_distance",
+            map_size=10.0,
+        )
+
+        self.assertEqual(
+            [instance_id for instance_id, _ in selected],
+            ["train_basis_map_size_tmax_2_0001"],
+        )
+
+    def test_scenario_selection_can_filter_by_instance_id_and_node_count(self) -> None:
+        """Detailed scenario filters are combined within a split."""
+        scenarios = [
+            (
+                "selected",
+                Instance(
+                    {1: (0.0, 0.0), 2: (1.0, 0.0), 3: (2.0, 0.0)},
+                    {1: 0.0, 2: 1.0, 3: 0.0},
+                    3,
+                    1,
+                    2.0,
+                ),
+            ),
+            (
+                "same_size_not_selected",
+                Instance(
+                    {1: (0.0, 0.0), 2: (1.0, 0.0), 3: (2.0, 0.0)},
+                    {1: 0.0, 2: 1.0, 3: 0.0},
+                    3,
+                    1,
+                    2.0,
+                ),
+            ),
+            (
+                "different_size",
+                Instance(
+                    {
+                        1: (0.0, 0.0),
+                        2: (1.0, 0.0),
+                        3: (2.0, 0.0),
+                        4: (3.0, 0.0),
+                    },
+                    {1: 0.0, 2: 1.0, 3: 1.0, 4: 0.0},
+                    4,
+                    1,
+                    3.0,
+                ),
+            ),
+        ]
+
+        selected = select_scenarios(
+            scenarios,
+            {
+                "mode": "criteria",
+                "instance_ids": ["selected", "different_size"],
+                "node_counts": [3],
+            },
+        )
+
+        self.assertEqual([instance_id for instance_id, _ in selected], ["selected"])
+
     def test_scenario_generation_creates_each_node_count_and_tmax_group(self) -> None:
         """Generér én gruppe for hver kombination af n og tmax."""
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temporary_directory:
@@ -627,7 +816,7 @@ class ExperimentPipelineTests(unittest.TestCase):
             {3, 4},
         )
         self.assertEqual(
-            {path.stem.split("_tmax")[1].split("_")[0] for path in generated},
+            {path.stem.rsplit("_tmax_", 1)[1].split("_")[0] for path in generated},
             {"2", "3"},
         )
 
@@ -798,6 +987,195 @@ class ExperimentPipelineTests(unittest.TestCase):
 
         self.assertEqual(result[4], 3.5)
 
+    def test_grasp_iteration_analysis_tracks_kth_unique_solution_quality(self) -> None:
+        """Rank quality improves cumulatively and prefers Exact as its reference."""
+        analysis = build_grasp_iteration_analysis(
+            [
+                {
+                    "instance_id": "exact_instance",
+                    "exact": {"score": 100.0},
+                    "unique_solutions": [
+                        {"iteration": 1, "score": 80.0, "route": [1, 2, 4]},
+                        {"iteration": 2, "score": 40.0, "route": [1, 3, 4]},
+                        {"iteration": 4, "score": 70.0, "route": [1, 2, 3, 4]},
+                    ],
+                },
+                {
+                    "instance_id": "grasp_reference_instance",
+                    "unique_solutions": [
+                        {"iteration": 1, "score": 40.0, "route": [1, 3, 4]},
+                        {"iteration": 2, "score": 30.0, "route": [1, 2, 4]},
+                        {"iteration": 4, "score": 50.0, "route": [1, 2, 3, 4]},
+                    ],
+                },
+                {
+                    "instance_id": "late_second_solution",
+                    "exact": {"score": 100.0},
+                    "unique_solutions": [
+                        {"iteration": 1, "score": 80.0, "route": [1, 2, 4]},
+                        {"iteration": 4, "score": 60.0, "route": [1, 3, 4]},
+                    ],
+                },
+            ],
+            iteration_counts=[2, 4],
+            k_values=[1, 2],
+        )
+
+        self.assertEqual(
+            [row["reference_method"] for row in analysis["instances"]],
+            ["exact", "grasp", "exact"],
+        )
+        rank_two_values = [
+            row["mean_1_minus_gap_percent"]
+            for row in analysis["series"]
+            if row["k"] == 2
+        ]
+        self.assertAlmostEqual(rank_two_values[0], 100.0 / 3)
+        self.assertEqual(rank_two_values[1], 70.0)
+
+    def test_grasp_analysis_stage_runs_once_and_reuses_ordered_trajectory(self) -> None:
+        """The stage runs through the largest iteration count once, independent of k."""
+        unique_solutions = [
+            {"iteration": 1, "score": 8.0, "route": [1, 2, 4]},
+            {"iteration": 2, "score": 4.0, "route": [1, 3, 4]},
+            {"iteration": 4, "score": 6.0, "route": [1, 2, 3, 4]},
+        ]
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp_dir:
+            directory = Path(temp_dir)
+            instance_path = directory / "instance.txt"
+            instance_path.write_text(
+                "3\n0 0 0\n1 0 8\n2 0 4\n3 0 0\n",
+                encoding="utf-8",
+            )
+            manifest_path = directory / "manifest.json"
+            manifest_path.write_text(
+                json.dumps(
+                    {
+                        "training": [],
+                        "testing": [
+                            {
+                                "instance_id": "case",
+                                "path": str(instance_path),
+                            },
+                            {
+                                "instance_id": "other_case",
+                                "path": str(instance_path),
+                            },
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            results_directory = directory / "results"
+            testing_results = results_directory / "testing"
+            testing_results.mkdir(parents=True)
+            (testing_results / "case.json").write_text(
+                json.dumps(
+                    {
+                        "instance_id": "case",
+                        "instance_file": str(instance_path),
+                        "solve_parameters": {
+                            "instance": {
+                                "vertices": [
+                                    [1, [0.0, 0.0]],
+                                    [2, [1.0, 0.0]],
+                                    [3, [2.0, 0.0]],
+                                    [4, [3.0, 0.0]],
+                                ],
+                                "scores": [
+                                    [1, 0.0],
+                                    [2, 8.0],
+                                    [3, 4.0],
+                                    [4, 0.0],
+                                ],
+                                "source": 1,
+                                "sink": 4,
+                                "budget": 3.0,
+                            }
+                        },
+                        "exact": {"score": 10.0},
+                    }
+                ),
+                encoding="utf-8",
+            )
+            settings_path = directory / "settings.json"
+            settings_path.write_text(
+                json.dumps(
+                    {
+                        "experiment": {"stages": ["grasp_analysis"]},
+                        "solver_selection": {},
+                        "grasp": {"alpha": 0.2, "seed": 7},
+                        "grasp_analysis": {
+                            "iterations": [2, 4],
+                            "k_values": [1, 2],
+                            "split": "testing",
+                            "selection": {
+                                "mode": "criteria",
+                                "instance_ids": ["case"],
+                            },
+                        },
+                        "scenario": {
+                            "map_size": 10.0,
+                            "tmax_basis": "endpoint_distance",
+                        },
+                        "plotting": {"split": "testing"},
+                        "paths": {
+                            "scenario_manifest": str(manifest_path),
+                            "dataset": str(directory / "dataset.json"),
+                            "model": str(directory / "model.pt"),
+                            "metadata": str(directory / "metadata.json"),
+                            "results": str(results_directory),
+                            "plots": str(directory / "plots"),
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            with patch(
+                "main.op_gnn.experiment_runner.run_grasp_with_unique_solutions",
+                return_value=(
+                    [1, 2, 4],
+                    8.0,
+                    [],
+                    [],
+                    0.01,
+                    unique_solutions,
+                ),
+            ) as grasp_runner:
+                first_result = run_experiment(
+                    settings_path,
+                    ["grasp_analysis"],
+                )
+                second_result = run_experiment(
+                    settings_path,
+                    ["grasp_analysis"],
+                )
+
+            grasp_runner.assert_called_once()
+            self.assertEqual(grasp_runner.call_args.args[1], 4)
+            self.assertEqual(grasp_runner.call_args.args[3], 1)
+            self.assertEqual(
+                first_result["grasp_analysis_plot"],
+                second_result["grasp_analysis_plot"],
+            )
+            self.assertTrue(Path(first_result["grasp_analysis_plot"]).exists())
+            data = json.loads(
+                (
+                    results_directory
+                    / "grasp_iteration_analysis"
+                    / "testing_analysis.json"
+                ).read_text(encoding="utf-8")
+            )
+            self.assertEqual(
+                [
+                    row["mean_1_minus_gap_percent"]
+                    for row in data["series"]
+                    if row["k"] == 2
+                ],
+                [40.0, 60.0],
+            )
+
     def test_gat_training_checkpoint_and_vertex_pruning(self) -> None:
         """Træn modellen, genindlæs vægte og fjern lavest scorede knuder."""
         # En minimal graf holder træningstesten hurtig, men dækker lagring og inference.
@@ -808,11 +1186,17 @@ class ExperimentPipelineTests(unittest.TestCase):
             sink=3,
             budget=4.0,
         )
-        graph = graph_representation(instance, [1, 2, 3], map_size=2.0)
+        graph = graph_representation(
+            instance,
+            [1, 2, 3],
+            map_size=2.0,
+            max_node_count=6,
+        )
         example = {
             "instance_id": "tiny",
             "solution_rank": 1,
             "source_score": 5.0,
+            "max_node_count": 6,
             **graph,
         }
         second_example = {
@@ -860,6 +1244,8 @@ class ExperimentPipelineTests(unittest.TestCase):
             )
 
         self.assertEqual(set(probabilities), {1, 2, 3})
+        self.assertEqual(gat_model.max_node_count, 6)
+        self.assertEqual(metadata["max_node_count"], 6)
         self.assertEqual(metadata["epochs_trained"], 2)
         self.assertEqual(metadata["best_epoch"], 1)
         self.assertEqual(len(metadata["validation_losses"]), 2)

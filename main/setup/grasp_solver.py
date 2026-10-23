@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 import random
 from math import dist
 from time import perf_counter
@@ -7,6 +8,12 @@ from time import perf_counter
 from main.setup.load_instance import Instance
 from main.setup.route_length import route_length
 from main.setup.route_score import route_score
+from main.setup.solver_time_limit import SolverTimeLimitExceeded
+
+
+def _check_time_limit(deadline: float | None, start_time: float) -> None:
+    if deadline is not None and perf_counter() >= deadline:
+        raise SolverTimeLimitExceeded(perf_counter() - start_time)
 
 
 def _best_insertion(route, node, vertices):
@@ -26,17 +33,27 @@ def _best_insertion(route, node, vertices):
     return best_delta, best_pos # Returnerer den bedste ændring i ruten og den bedste position for indsættelse
 
 
-def _construct(instance, alpha, rng):
+def _construct(
+    instance,
+    alpha,
+    rng,
+    deadline: float | None = None,
+    start_time: float | None = None,
+):
     route = [instance.source, instance.sink] # Initialiserer ruten med kun source og sink
 
     unvisited = (set(instance.vertices) - {instance.source, instance.sink}) # Initialiserer mængden af ubesøgte vertecies som alle noder undtagen source og sink
 
     while unvisited: # Kører indtil der ikke er flere ubesøgte vertecies
+        if start_time is not None:
+            _check_time_limit(deadline, start_time)
         candidates = [] # Initialiserer en tom liste til at holde kandidater for indsættelse
 
         current_length = route_length(route, instance.vertices) # Beregner den nuværende længde af ruten ved hjælp af route_length-funktionen
 
         for node in unvisited: # Itererer gennem alle ubesøgte vertecies
+            if start_time is not None:
+                _check_time_limit(deadline, start_time)
             delta, pos = _best_insertion(route, node, instance.vertices) # Beregner ændringen i ruten ved at indsætte den ubesøgte node på den bedste position
 
             if current_length + delta <= instance.budget: # Hvis den nye længde af ruten efter indsættelse af den ubesøgte node ikke overskrider budgettet, tilføjes node, gain og pos til kandidater
@@ -65,10 +82,17 @@ def _construct(instance, alpha, rng):
     return route
 
 
-def _local_search(route, instance):
+def _local_search(
+    route,
+    instance,
+    deadline: float | None = None,
+    start_time: float | None = None,
+):
     improved = True
 
     while improved:
+        if start_time is not None:
+            _check_time_limit(deadline, start_time)
         improved = False
 
         current_score = route_score(route, instance.scores, instance.sink, instance.source) # Beregn den nuværende score for ruten ved hjælp af route_score-funktionen
@@ -77,6 +101,8 @@ def _local_search(route, instance):
         unvisited = (set(instance.vertices) - set(route) - {instance.source, instance.sink}) # Initialiserer mængden af ubesøgte vertecies som alle noder undtagen dem, der allerede er i ruten, source og sink
 
         for node in unvisited: # Itererer gennem alle ubesøgte vertecies
+            if start_time is not None:
+                _check_time_limit(deadline, start_time)
 
             delta, pos = _best_insertion(route, node, instance.vertices) # Beregner ændringen i ruten ved at indsætte den ubesøgte node på den bedste position
 
@@ -102,6 +128,8 @@ def _local_search(route, instance):
 
         for old_node in visited: # Itererer gennem alle besøgte vertecies
             for new_node in unvisited: # Itererer gennem alle ubesøgte vertecies
+                if start_time is not None:
+                    _check_time_limit(deadline, start_time)
 
                 candidate = route[:]
 
@@ -137,6 +165,8 @@ def _local_search(route, instance):
 
         for pos in range(1, len(route) - 1): # Itererer gennem alle positioner i ruten undtagen source og sink
 
+            if start_time is not None:
+                _check_time_limit(deadline, start_time)
             node = route[pos] # Henter den nuværende node i ruten
 
             u = route[pos - 1]
@@ -173,6 +203,8 @@ def _local_search(route, instance):
             best_candidate_score = current_score # Initialiserer den bedste kandidat-score til den nuværende score
 
             for node in available_nodes: # Itererer gennem alle tilgængelige ubesøgte vertecies
+                if start_time is not None:
+                    _check_time_limit(deadline, start_time)
 
                 delta, pos = _best_insertion(reduced_route, node, instance.vertices) # Beregner ændringen i ruten ved at indsætte den ubesøgte node på den bedste position i den reducerede rute
 
@@ -202,6 +234,8 @@ def _local_search(route, instance):
 
         for i in range(1, n - 2): # Itererer gennem alle positioner i ruten undtagen source og sink, og stopper to positioner før slutningen for at sikre, at der er mindst to noder til at udføre 2-opt swap
             for j in range(i + 1, n - 1):
+                if start_time is not None:
+                    _check_time_limit(deadline, start_time)
 
                 candidate = ( # Opretter en kandidat-rute ved at udføre en 2-opt swap mellem positionerne i og j i den nuværende rute
                     route[:i]
@@ -232,9 +266,21 @@ def _run_grasp_core(
     k: int,
     seed: int | None = None,
     unique_solutions: list[dict] | None = None,
+    time_limit_seconds: float | None = None,
 ) -> tuple[list[int], float, list[list[int]], list[tuple[float, list[int]]], float]:
     """Find the best route and top-K routes; return total runtime for the full run."""
+    if time_limit_seconds is not None and (
+        isinstance(time_limit_seconds, bool)
+        or not math.isfinite(time_limit_seconds)
+        or time_limit_seconds <= 0.0
+    ):
+        raise ValueError("time_limit_seconds must be a finite positive number.")
     start_time = perf_counter()
+    deadline = (
+        start_time + time_limit_seconds
+        if time_limit_seconds is not None
+        else None
+    )
     rng = random.Random(seed)
 
     best_route = [instance.source, instance.sink]
@@ -248,8 +294,24 @@ def _run_grasp_core(
     seen_routes = set()
 
     for iteration in range(iterations):
-        route = _construct(instance, alpha, rng) # Konstruktion af en rute ved hjælp af GRASP-algoritmen med den givne alpha og random number generator
-        route = _local_search(route, instance) # Forbedring af ruten ved hjælp af lokal søgning
+        _check_time_limit(deadline, start_time)
+        if deadline is None:
+            route = _construct(instance, alpha, rng)
+            route = _local_search(route, instance)
+        else:
+            route = _construct(
+                instance,
+                alpha,
+                rng,
+                deadline,
+                start_time,
+            )
+            route = _local_search(
+                route,
+                instance,
+                deadline,
+                start_time,
+            )
 
         score = route_score( # Beregner scoren for den endelige rute ved hjælp af route_score-funktionen
             route,
@@ -288,6 +350,7 @@ def _run_grasp_core(
             # Behold kun de k bedste
             best_routes = best_routes[:k]
 
+    _check_time_limit(deadline, start_time)
     result = (
         best_route,
         best_score,
@@ -321,9 +384,17 @@ def run_grasp_with_runtime(
     alpha: float,
     k: int,
     seed: int | None = None,
+    time_limit_seconds: float | None = None,
 ) -> tuple[list[int], float, list[list[int]], list[tuple[float, list[int]]], float]:
     """Return the legacy GRASP results with total runtime for all iterations."""
-    return _run_grasp_core(instance, iterations, alpha, k, seed)
+    return _run_grasp_core(
+        instance,
+        iterations,
+        alpha,
+        k,
+        seed,
+        time_limit_seconds=time_limit_seconds,
+    )
 
 
 def run_grasp_with_unique_solutions(

@@ -120,6 +120,7 @@ class GraphAttentionNetwork(nn.Module):
         self.dropout = dropout
         self.negative_slope = negative_slope
         self.max_node_count = max_node_count
+        self.input_channels = input_channels
         self.attention1 = GraphAttentionLayer(
             input_channels,
             hidden_channels,
@@ -128,6 +129,11 @@ class GraphAttentionNetwork(nn.Module):
             dropout,
             negative_slope,
             concatenate_heads=True,
+        )
+        self.residual1 = nn.Linear(
+            input_channels,
+            hidden_channels * heads,
+            bias=False,
         )
         self.attention2 = GraphAttentionLayer(
             hidden_channels * heads,
@@ -138,7 +144,15 @@ class GraphAttentionNetwork(nn.Module):
             negative_slope=negative_slope,
             concatenate_heads=False,
         )
-        self.output_projection = nn.Linear(hidden_channels, 1)
+        self.residual2 = nn.Linear(
+            hidden_channels * heads,
+            hidden_channels,
+            bias=False,
+        )
+        self.output_projection = nn.Linear(
+            hidden_channels + input_channels,
+            1,
+        )
 
     def forward(
         self,
@@ -147,15 +161,20 @@ class GraphAttentionNetwork(nn.Module):
         edge_features: Tensor,
     ) -> Tensor:
         """Returnér ét råt klassifikationslogit for hver knude."""
-        hidden = functional.elu(
+        original_features = features
+        layer1_output = functional.elu(
             self.attention1(features, edge_index, edge_features)
+            + self.residual1(features)
         )
-        hidden = functional.dropout(
-            hidden,
+        attention_input = functional.dropout(
+            layer1_output,
             p=self.dropout,
             training=self.training,
         )
         hidden = functional.elu(
-            self.attention2(hidden, edge_index, edge_features)
+            self.attention2(attention_input, edge_index, edge_features)
+            + self.residual2(layer1_output)
         )
-        return self.output_projection(hidden).squeeze(-1)
+        return self.output_projection(
+            torch.cat((hidden, original_features), dim=-1)
+        ).squeeze(-1)

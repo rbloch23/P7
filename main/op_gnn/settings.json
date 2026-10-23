@@ -6,12 +6,12 @@
   },
   "scenario": {
     "mode": "generate",
-    "node_counts": [120],
-    "tmax_ratios": [2],
+    "node_counts": [60],
+    "tmax_ratios": [2.5],
     "tmax_basis": "map_size",
     "map_size": 100.0,
-    "training_count": 400,
-    "testing_count": 3,
+    "training_count": 200,
+    "testing_count": 40,
     "training_directory": "op_gnn/scenarios/training",
     "testing_directory": "op_gnn/scenarios/testing",
     "input_directory": "op_gnn/testing/tmax_2/nodes_80",
@@ -35,16 +35,18 @@
     "training_source": "k_best_grasp",
     "solve": {
       "training": ["grasp"],
-      "testing": ["grasp"]
+      "testing": ["grasp","exact"]
     },
     "evaluation": [
       "grasp",
+      "exact",
       "gat_exact"
     ]
   },
   "exact_solver": {
     "subtour_constraints": "lazy_sec"
   },
+  "solver_time_limit_seconds": 60,
   "grasp": {
     "iterations": 100,
     "alpha": 0.2,
@@ -79,20 +81,22 @@
     "seed": 42
   },
   "training_subset": {
-    "mode": "all",
+    "mode": "criteria",
     "node_counts": [60],
     "tmax_ratios": [2.5],
-    "tmax_basis": null
+    "tmax_basis": "map_size"
   },
-  "keep_training_dataset": false,
+  "keep_training_dataset": true,
   "pruning": {
-    "k": 30
+    "method": "percentage",
+    "k": 31,
+    "importance_threshold": 0.3
   },
   "plotting": {
     "enabled": false,
     "split": "testing",
     "instance_ids": [],
-    "first_n": 0
+    "first_n": 20
   },
   "paths": {
     "scenario_manifest": "op_gnn/output/scenario_manifest.json",

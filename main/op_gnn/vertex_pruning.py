@@ -1,5 +1,8 @@
 """Brug GAT-forudsigelser til at danne en mindre instans før Exact Solver."""
 
+from __future__ import annotations
+
+import math
 from math import floor
 
 import torch
@@ -78,22 +81,57 @@ def predict_relevance(
 def prune_vertices(
     instance: Instance,
     probabilities: dict[int, float],
-    k_percentage: float,
+    k_percentage: float | None = None,
+    *,
+    method: str = "percentage",
+    importance_threshold: float | None = None,
 ) -> tuple[Instance, set[int]]:
-    """Fjern k-procent af alle knuder med lavest sandsynlighed, bortset fra endepunkterne."""
-    if not 0 <= k_percentage <= 100:
-        raise ValueError("k_percentage skal være mellem 0 og 100.")
-    removal_count = floor(len(instance.vertices) * k_percentage / 100)
+    """Prune by lowest-score percentage or by a strict importance threshold."""
+    if method == "percentage":
+        if (
+            k_percentage is None
+            or isinstance(k_percentage, bool)
+            or not math.isfinite(k_percentage)
+            or not 0 <= k_percentage <= 100
+        ):
+            raise ValueError("k_percentage skal være mellem 0 og 100.")
+    elif method == "threshold":
+        if (
+            importance_threshold is None
+            or isinstance(importance_threshold, bool)
+            or not math.isfinite(importance_threshold)
+            or not 0.0 <= importance_threshold <= 1.0
+        ):
+            raise ValueError(
+                "importance_threshold skal være mellem 0 og 1."
+            )
+    else:
+        raise ValueError("Pruning method must be 'percentage' or 'threshold'.")
+
     # Kilde og mål er nødvendige for en gyldig rute og bevares uanset score.
-    removable_nodes = sorted(
-        (
+    candidates = [
+        node
+        for node in instance.vertices
+        if node not in {instance.source, instance.sink}
+    ]
+    if method == "percentage":
+        if k_percentage is None:
+            raise RuntimeError("Percentage pruning requires k_percentage.")
+        removable_nodes = sorted(
+            candidates,
+            key=lambda node: (probabilities[node], node),
+        )
+        removal_count = floor(len(instance.vertices) * k_percentage / 100)
+        removed_nodes = set(removable_nodes[:removal_count])
+    else:
+        if importance_threshold is None:
+            raise RuntimeError("Threshold pruning requires importance_threshold.")
+        removed_nodes = {
             node
-            for node in instance.vertices
-            if node not in {instance.source, instance.sink}
-        ),
-        key=lambda node: (probabilities[node], node),
-    )
-    removed_nodes = set(removable_nodes[:removal_count])
+            for node in candidates
+            if probabilities[node] < importance_threshold
+        }
+
     retained_nodes = set(instance.vertices) - removed_nodes
     # Originale node-id'er bibeholdes, så ruten kan tegnes på den fulde instans.
     reduced_instance = Instance(

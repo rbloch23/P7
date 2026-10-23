@@ -9,6 +9,7 @@ from typing import TypedDict
 from main.setup.load_instance import Instance, load_instance
 from main.setup.route_length import route_length
 from main.setup.route_score import route_score
+from main.setup.solver_time_limit import SolverTimeLimitExceeded
 
 
 class ExactResult(TypedDict):
@@ -51,6 +52,7 @@ def _find_selected_cycles(
 def solve_exact(
     instance: Instance,
     subtour_constraints: str = "lazy_sec",
+    time_limit_seconds: float | None = None,
 ) -> ExactResult:
     """Solve one instance exactly using Gurobi.
 
@@ -60,6 +62,12 @@ def solve_exact(
         raise ValueError(
             "subtour_constraints must be either 'mtz' or 'lazy_sec'."
         )
+    if time_limit_seconds is not None and (
+        isinstance(time_limit_seconds, bool)
+        or not math.isfinite(time_limit_seconds)
+        or time_limit_seconds <= 0.0
+    ):
+        raise ValueError("time_limit_seconds must be a finite positive number.")
 
     # Tiden dækker modelopbygning, optimering og udtræk af den endelige rute.
     start_time = perf_counter()
@@ -69,13 +77,21 @@ def solve_exact(
     except ImportError as exc:
         raise RuntimeError("The exact solver requires the optional gurobipy package") from exc
 
+    def check_time_limit() -> None:
+        if (
+            time_limit_seconds is not None
+            and perf_counter() - start_time >= time_limit_seconds
+        ):
+            raise SolverTimeLimitExceeded(perf_counter() - start_time)
+
+    check_time_limit()
     nodes = list(instance.vertices)
-    arcs = {
-        (i, j): math.dist(instance.vertices[i], instance.vertices[j])
-        for i in nodes
-        for j in nodes
-        if i != j
-    }
+    arcs = {}
+    for i in nodes:
+        check_time_limit()
+        for j in nodes:
+            if i != j:
+                arcs[i, j] = math.dist(instance.vertices[i], instance.vertices[j])
     model = gp.Model("Orienteering")
     model.Params.OutputFlag = 0
     x = model.addVars(arcs, vtype=GRB.BINARY, name="x")
@@ -105,6 +121,8 @@ def solve_exact(
         == 0
     )
     for node in nodes:
+        if time_limit_seconds is not None:
+            check_time_limit()
         if node in {instance.source, instance.sink}:
             continue
         model.addConstr(gp.quicksum(x[i, node] for i in nodes if i != node) == y[node])
@@ -115,11 +133,18 @@ def solve_exact(
     )
     if subtour_constraints == "mtz":
         for i, j in arcs:
+            if time_limit_seconds is not None:
+                check_time_limit()
             if i != instance.source and j != instance.source:
                 model.addConstr(
                     order[i] - order[j] + len(nodes) * x[i, j]
                     <= len(nodes) - 1
                 )
+        if time_limit_seconds is not None:
+            remaining_time = time_limit_seconds - (perf_counter() - start_time)
+            if remaining_time <= 0.0:
+                raise SolverTimeLimitExceeded(perf_counter() - start_time)
+            model.Params.TimeLimit = remaining_time
         model.optimize()
     else:
         model.Params.LazyConstraints = 1
@@ -144,7 +169,17 @@ def solve_exact(
                     <= len(cycle) - 1
                 )
 
+        if time_limit_seconds is not None:
+            remaining_time = time_limit_seconds - (perf_counter() - start_time)
+            if remaining_time <= 0.0:
+                raise SolverTimeLimitExceeded(perf_counter() - start_time)
+            model.Params.TimeLimit = remaining_time
         model.optimize(add_subtour_constraints)
+    runtime = perf_counter() - start_time
+    if time_limit_seconds is not None and (
+        model.Status == GRB.TIME_LIMIT or runtime > time_limit_seconds
+    ):
+        raise SolverTimeLimitExceeded(runtime)
     if model.SolCount == 0:
         raise RuntimeError(f"Gurobi found no feasible solution (status {model.Status})")
 
@@ -165,7 +200,7 @@ def solve_exact(
         "score": route_score(route, instance.scores, instance.sink, instance.source),
         "length": route_distance,
         "remaining_budget": instance.budget - route_distance,
-        "runtime": perf_counter() - start_time,
+        "runtime": runtime,
         "objective": model.ObjVal,
         "optimal": model.Status == GRB.OPTIMAL,
         "mip_gap": model.MIPGap,

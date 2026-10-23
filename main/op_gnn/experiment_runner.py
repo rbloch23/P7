@@ -36,6 +36,7 @@ from main.op_gnn.scenario_loading import (
 from main.op_gnn.solvers.exact import solve_instance_exact
 from main.op_gnn.solvers.grasp import solve_instance_grasp
 from main.op_gnn.vertex_pruning import load_gat_model
+from main.setup.solver_time_limit import SolverTimeLimitExceeded
 from main.setup.load_instance import Instance
 from main.setup.grasp_solver import run_grasp_with_unique_solutions
 
@@ -78,6 +79,16 @@ def _configured_solvers(settings: dict, split_name: str) -> list[str]:
 
 def _validate_solver_dependencies(settings: dict, selected_stages: list[str]) -> None:
     """Fail early if selected downstream stages require solvers that will not run."""
+    time_limit_seconds = settings.get("solver_time_limit_seconds")
+    if "solve" in selected_stages and time_limit_seconds is not None and (
+        not isinstance(time_limit_seconds, (int, float))
+        or isinstance(time_limit_seconds, bool)
+        or not math.isfinite(time_limit_seconds)
+        or time_limit_seconds <= 0.0
+    ):
+        raise ValueError(
+            "solver_time_limit_seconds must be null or a finite positive number."
+        )
     subtour_constraints = settings.get("exact_solver", {}).get(
         "subtour_constraints",
         "lazy_sec",
@@ -134,6 +145,45 @@ def _validate_solver_dependencies(settings: dict, selected_stages: list[str]) ->
             raise ValueError(
                 "Evaluation needs 'exact' or 'grasp' as a comparison reference."
             )
+    needs_gat_pruning = (
+        "evaluate" in selected_stages
+        and "gat_exact" in settings["solver_selection"]["evaluation"]
+    ) or (
+        "plot" in selected_stages
+        and settings["plotting"]["enabled"]
+        and settings["plotting"]["split"] in {"training", "both"}
+    )
+    if needs_gat_pruning:
+        pruning_settings = settings["pruning"]
+        pruning_method = pruning_settings.get("method", "percentage")
+        if pruning_method not in {"percentage", "threshold"}:
+            raise ValueError(
+                "pruning.method must be either 'percentage' or 'threshold'."
+            )
+        if pruning_method == "percentage":
+            percentage = pruning_settings.get("k")
+            if (
+                not isinstance(percentage, (int, float))
+                or isinstance(percentage, bool)
+                or not math.isfinite(percentage)
+                or not 0 <= percentage <= 100
+            ):
+                raise ValueError(
+                    "pruning.k must be a number between 0 and 100 when "
+                    "pruning.method is 'percentage'."
+                )
+        else:
+            threshold = pruning_settings.get("importance_threshold")
+            if (
+                not isinstance(threshold, (int, float))
+                or isinstance(threshold, bool)
+                or not math.isfinite(threshold)
+                or not 0 <= threshold <= 1
+            ):
+                raise ValueError(
+                    "pruning.importance_threshold must be a number between "
+                    "0 and 1 when pruning.method is 'threshold'."
+                )
     if "plot" in selected_stages and settings["plotting"]["split"] in {
         "training",
         "both",
@@ -390,6 +440,7 @@ def _solve_scenarios(
         "subtour_constraints",
         "lazy_sec",
     )
+    time_limit_seconds = settings.get("solver_time_limit_seconds")
     solved_instances = []
 
     for index, (instance_id, instance) in enumerate(scenarios):
@@ -422,21 +473,34 @@ def _solve_scenarios(
                 "runtime_measurement": "total_run",
             } if "grasp" in selected_solvers else None,
         }
+        if time_limit_seconds is not None:
+            solve_parameters["solver_time_limit_seconds"] = time_limit_seconds
         if result_path.exists():
             saved = json.loads(result_path.read_text(encoding="utf-8"))
             required_fields = {"score", "route", "length", "remaining_budget", "runtime"}
+
+            def has_solver_outcome(solver: str) -> bool:
+                result = saved.get(solver)
+                if (
+                    isinstance(result, dict)
+                    and required_fields.issubset(result)
+                    and (
+                        solver != "grasp"
+                        or isinstance(result.get("best_solutions"), list)
+                    )
+                ):
+                    return True
+                skipped = saved.get("skipped_solvers", {}).get(solver)
+                return (
+                    isinstance(skipped, dict)
+                    and skipped.get("reason") == "time_limit_exceeded"
+                    and skipped.get("time_limit_seconds") == time_limit_seconds
+                )
+
             is_complete = (
                 saved.get("instance_id") == instance_id
                 and saved.get("instance_file") == scenario_paths[instance_id]
-                and all(
-                    isinstance(saved.get(solver), dict)
-                    and required_fields.issubset(saved[solver])
-                    for solver in selected_solvers
-                )
-                and (
-                    "grasp" not in selected_solvers
-                    or isinstance(saved["grasp"].get("best_solutions"), list)
-                )
+                and all(has_solver_outcome(solver) for solver in selected_solvers)
             )
             saved_parameters = saved.get("solve_parameters")
             if is_complete and saved_parameters == solve_parameters:
@@ -458,21 +522,51 @@ def _solve_scenarios(
             "instance_file": scenario_paths[instance_id],
             "solve_parameters": solve_parameters,
         }
+        skipped_solvers = {}
         if "exact" in selected_solvers:
-            exact_result = solve_instance_exact(
-                instance,
-                subtour_constraints,
-            )
-            exact_result["instance"] = instance_id
-            solved["exact"] = exact_result
+            try:
+                exact_result = solve_instance_exact(
+                    instance,
+                    subtour_constraints,
+                    time_limit_seconds,
+                )
+            except SolverTimeLimitExceeded as exc:
+                skipped_solvers["exact"] = {
+                    "reason": "time_limit_exceeded",
+                    "runtime_seconds": exc.runtime_seconds,
+                    "time_limit_seconds": time_limit_seconds,
+                }
+                print(
+                    f"[solve] Skipping exact result for {instance_id}: "
+                    f"time limit exceeded after {exc.runtime_seconds:.3f}s.",
+                    flush=True,
+                )
+            else:
+                exact_result["instance"] = instance_id
+                solved["exact"] = exact_result
         if "grasp" in selected_solvers:
-            solved["grasp"] = solve_instance_grasp(
-                instance,
-                iterations=grasp_settings["iterations"],
-                alpha=grasp_settings["alpha"],
-                k=grasp_settings["k"],
-                seed=grasp_settings["seed"] + index,
-            )
+            try:
+                solved["grasp"] = solve_instance_grasp(
+                    instance,
+                    iterations=grasp_settings["iterations"],
+                    alpha=grasp_settings["alpha"],
+                    k=grasp_settings["k"],
+                    seed=grasp_settings["seed"] + index,
+                    time_limit_seconds=time_limit_seconds,
+                )
+            except SolverTimeLimitExceeded as exc:
+                skipped_solvers["grasp"] = {
+                    "reason": "time_limit_exceeded",
+                    "runtime_seconds": exc.runtime_seconds,
+                    "time_limit_seconds": time_limit_seconds,
+                }
+                print(
+                    f"[solve] Skipping grasp result for {instance_id}: "
+                    f"time limit exceeded after {exc.runtime_seconds:.3f}s.",
+                    flush=True,
+                )
+        if skipped_solvers:
+            solved["skipped_solvers"] = skipped_solvers
         solved_instances.append(solved)
         with tempfile.NamedTemporaryFile(
             mode="w",
@@ -625,13 +719,41 @@ def _persist_evaluation(
         "lazy_sec",
     )
     comparison = []
+    evaluation_manifest_instances = []
+    skipped_evaluation_instances = []
+    evaluation_reference_methods = set(evaluation_methods) & {"exact", "grasp"}
+    eligible_solved_instances = []
+    for solved in solved_instances:
+        skipped_solvers = solved.get("skipped_solvers", {})
+        timed_out_solvers = sorted(
+            solver
+            for solver in evaluation_reference_methods
+            if skipped_solvers.get(solver, {}).get("reason")
+            == "time_limit_exceeded"
+        )
+        if timed_out_solvers:
+            skipped_evaluation_instances.append(
+                {
+                    "instance_id": solved["instance_id"],
+                    "reason": "solver_time_limit_exceeded",
+                    "timed_out_solvers": timed_out_solvers,
+                }
+            )
+            print(
+                f"[evaluate] Skipping {solved['instance_id']}: "
+                f"{', '.join(timed_out_solvers)} exceeded the solve time limit.",
+                flush=True,
+            )
+            continue
+        eligible_solved_instances.append(solved)
+
     gat_model = (
         load_gat_model(str(model_path), gat_settings)
-        if "gat_exact" in evaluation_methods and solved_instances
+        if "gat_exact" in evaluation_methods and eligible_solved_instances
         else None
     )
 
-    for solved in solved_instances:
+    for solved in eligible_solved_instances:
         instance_id = solved["instance_id"]
         print(
             f"[evaluate] Testing instance "
@@ -657,9 +779,25 @@ def _persist_evaluation(
             results["gat_exact"] = evaluate_gat_exact(
                 scenario_by_id[instance_id],
                 gat_model,
-                pruning_settings["k"],
+                pruning_settings.get("k"),
                 settings["scenario"]["map_size"],
                 subtour_constraints,
+                pruning_method=pruning_settings.get("method", "percentage"),
+                importance_threshold=pruning_settings.get(
+                    "importance_threshold"
+                ),
+            )
+            gat_result = results["gat_exact"]
+            evaluation_manifest_instances.append(
+                {
+                    "instance_id": instance_id,
+                    "pruned_node_count": gat_result["pruned_node_count"],
+                    "pruned_nodes": gat_result["removed_nodes"],
+                    "node_importance": {
+                        str(node): importance
+                        for node, importance in gat_result["node_importance"].items()
+                    },
+                }
             )
         results = add_percentage_gaps(results)
         solved.update(results)
@@ -683,13 +821,34 @@ def _persist_evaluation(
         )
     comparison_output = {
         "gap_reference": "exact" if "exact" in evaluation_methods else "grasp",
-        "summary": summarize_comparison(comparison),
+        "summary": (
+            summarize_comparison(comparison)
+            if comparison
+            else {"instance_count": 0, "methods": {}}
+        ),
         "instances": comparison,
+        "skipped_instances": skipped_evaluation_instances,
     }
     (results_directory / "comparison.json").write_text(
         json.dumps(comparison_output, indent=2),
         encoding="utf-8",
     )
+    if "gat_exact" in evaluation_methods:
+        evaluation_manifest = {
+            "method": "gat_exact",
+            "pruning": {
+                "method": pruning_settings.get("method", "percentage"),
+                "k": pruning_settings.get("k"),
+                "importance_threshold": pruning_settings.get(
+                    "importance_threshold"
+                ),
+            },
+            "instances": evaluation_manifest_instances,
+        }
+        (results_directory / "evaluation_manifest.json").write_text(
+            json.dumps(evaluation_manifest, indent=2),
+            encoding="utf-8",
+        )
     return comparison
 
 
@@ -762,11 +921,18 @@ def _run_plot_stage(
                 solved["gat_exact"] = evaluate_gat_exact(
                     instance,
                     gat_model,
-                    settings["pruning"]["k"],
+                    settings["pruning"].get("k"),
                     settings["scenario"]["map_size"],
                     settings.get("exact_solver", {}).get(
                         "subtour_constraints",
                         "lazy_sec",
+                    ),
+                    pruning_method=settings["pruning"].get(
+                        "method",
+                        "percentage",
+                    ),
+                    importance_threshold=settings["pruning"].get(
+                        "importance_threshold"
                     ),
                 )
                 gap_results = {

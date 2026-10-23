@@ -76,6 +76,16 @@ datasættet.
 uafhængigt, hvilke løsere der køres for hvert split. Vælg `"exact"`, `"grasp"`
 eller begge i listen. Dataset-, evaluerings- og plottrin kræver deres relevante
 solverresultater; runneren giver en forklarende fejl, hvis en valgt solver mangler.
+`solver_time_limit_seconds` sætter en valgfri vægurtidsgrænse for hver solver
+under `solve` (`null` deaktiverer grænsen). En solver, der når grænsen, stoppes,
+og kun dens resultat udelades; andre valgte solveres resultater for samme instans
+gemmes stadig. Oversprungne resultater registreres i `skipped_solvers` og
+genbruges ved genkørsel med samme indstillinger. Senere trin, der kræver et
+manglende resultat, rapporterer en fejl i stedet for at behandle instansen som
+komplet. Under evaluering udelades en hel instans fra sammenligning, resumé og
+evalueringsmanifest, hvis en reference-solver valgt i
+`solver_selection.evaluation` blev afbrudt af tidsgrænsen. De udeladte instanser
+og solvernavne registreres i `comparison.json` under `skipped_instances`.
 `exact_solver.subtour_constraints` vælger mellem `"mtz"` og `"lazy_sec"` for
 Exact-kørsler; `"lazy_sec"` er standard og tilføjer SEC-subtour cuts via Gurobi
 callback, når en incumbent indeholder en disconnected cycle.
@@ -123,8 +133,11 @@ nodefeatures. Den gemte model bruger samme nodeantalsnormalisering under
 inferens. Parvise,
 normaliserede afstande indgår som edge-features. Modellen har to edge-aware
 attention-lag: første lag bruger fire heads, og andet lag samler til den
-konfigurerede skjulte bredde. Bredde, heads, epoker, læringsrate, weight decay,
-dropout, attentionens negative hældning og seed styres af `gat`. Træningen
+konfigurerede skjulte bredde. Begge lag har projekterede residualforbindelser,
+og nodeklassifikatoren modtager også de oprindelige nodefeatures direkte, så
+node-specifik information kan bevares gennem attention-lagene. Bredde, heads,
+epoker, læringsrate, weight decay, dropout, attentionens negative hældning og
+seed styres af `gat`. Træningen
 reserverer `validation_fraction` af instanserne til validering (standard 0.2)
 og stopper, hvis validation loss ikke forbedres med mindst `min_delta` i
 `patience` epoker i træk. Modellen gemmes med vægtene fra den bedste
@@ -132,10 +145,14 @@ valideringsepoke. Alle eksempler fra samme instans holdes i samme split;
 der kræves derfor mindst to træningsinstanser. `patience` er som standard 20,
 og `min_delta` er som standard 0.0001.
 
-GAT-modellen træner en nodeklassifikator, gemmes sammen med metadata og fjerner
-de `pruning.k` procent af alle knuder med lavest forudsagt relevans; antal
-fjernede knuder rundes ned, og kilde og mål bevares altid. `pruning.k` skal være
-mellem 0 og 100.
+GAT-modellen træner en nodeklassifikator og gemmes sammen med metadata.
+`pruning.method` vælger mellem `"percentage"` og `"threshold"`. Den eksisterende
+procentmetode (`"percentage"`) fjerner `pruning.k` procent af knuderne med
+lavest forudsagt relevans; antal fjernede knuder rundes ned. `"threshold"`
+fjerner knuder med forudsagt relevans under `pruning.importance_threshold`
+(mellem 0 og 1). For eksempel fjerner `"method": "threshold"` og
+`"importance_threshold": 0.4` noder med forudsagt sandsynlighed under 0.4.
+Kilde og mål bevares altid i begge metoder.
 
 `solver_selection.evaluation` vælger testresultaterne blandt `exact`, `grasp`
 og `gat_exact`. Exact er reference for procentgabet, hvis det er valgt;
@@ -150,7 +167,9 @@ metode: antal instanser, gennemsnitlig objektivscore, gennemsnitligt og
 median-scoregab, gennemsnitlig og median runtime samt gennemsnitligt resterende
 budget. Sammenfatningen inkluderer også speedup og score-match mod den anvendte
 reference, når der findes parrede resultater. `gap_reference` angiver om
-procentgabet måles mod Exact eller GRASP.
+procentgabet måles mod Exact eller GRASP. Når `gat_exact` evalueres, gemmes også
+`evaluation_manifest.json` med antal og ID'er for de prunede noder samt GAT's
+importance-score for hver node i hver testinstans.
 Plots kan slås til/fra og begrænses til valgte instansnavne eller de første N.
 Når `plotting.split` er `training` eller `both`, beregnes GAT+Exact også for
 træningsinstanserne, der skal tegnes.

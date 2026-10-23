@@ -14,9 +14,11 @@ from main.setup.load_instance import Instance
 def evaluate_gat_exact(
     instance: Instance,
     model: GraphAttentionNetwork,
-    pruning_k_percentage: float,
+    pruning_k_percentage: float | None,
     map_size: float,
     subtour_constraints: str = "lazy_sec",
+    pruning_method: str = "percentage",
+    importance_threshold: float | None = None,
 ) -> dict:
     """Time GAT inference, pruning, and Exact after the model has been loaded."""
     start_time = perf_counter()
@@ -29,11 +31,17 @@ def evaluate_gat_exact(
         instance,
         probabilities,
         pruning_k_percentage,
+        method=pruning_method,
+        importance_threshold=importance_threshold,
     )
     # Exact Solver modtager kun de beholdte noder, men resultat-ID'er forbliver originale.
     result = solve_instance_exact(reduced_instance, subtour_constraints)
     result["runtime"] = perf_counter() - start_time
     result["removed_nodes"] = sorted(removed_nodes)
+    result["pruned_node_count"] = len(removed_nodes)
+    result["node_importance"] = {
+        node: probabilities[node] for node in instance.vertices
+    }
     result["retained_node_count"] = len(reduced_instance.vertices)
     return result
 

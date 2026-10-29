@@ -1,6 +1,6 @@
 {
   "parameters": {
-    "instance_file": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_basis_map_size_tmax_2.5_0008.txt",
+    "instance_file": "C:\\Users\\runeb\\Documents\\GitHub\\P7\\main\\op_gnn\\scenarios\\training\\train_n80_basis_map_size_tmax_2.5_0008.txt",
     "instance": {
       "vertices": [
         [
@@ -897,7 +897,7 @@
   "unique_solutions": [
     {
       "iteration": 1,
-      "score": 313.21500000000003,
+      "score": 313.215,
       "route": [
         1,
         61,
@@ -976,7 +976,7 @@
     },
     {
       "iteration": 3,
-      "score": 322.29400000000004,
+      "score": 322.294,
       "route": [
         1,
         61,
@@ -1098,7 +1098,7 @@
     },
     {
       "iteration": 6,
-      "score": 285.85400000000004,
+      "score": 285.854,
       "route": [
         1,
         61,
@@ -1135,7 +1135,7 @@
     },
     {
       "iteration": 8,
-      "score": 261.04900000000004,
+      "score": 261.049,
       "route": [
         1,
         61,
@@ -1214,7 +1214,7 @@
     },
     {
       "iteration": 11,
-      "score": 312.7950000000001,
+      "score": 312.795,
       "route": [
         1,
         61,
@@ -1296,7 +1296,7 @@
     },
     {
       "iteration": 16,
-      "score": 284.20700000000005,
+      "score": 284.207,
       "route": [
         1,
         61,
@@ -1367,7 +1367,7 @@
     },
     {
       "iteration": 21,
-      "score": 276.95200000000006,
+      "score": 276.952,
       "route": [
         1,
         61,
@@ -1444,7 +1444,7 @@
     },
     {
       "iteration": 23,
-      "score": 282.17300000000006,
+      "score": 282.173,
       "route": [
         1,
         61,
@@ -1482,7 +1482,7 @@
     },
     {
       "iteration": 25,
-      "score": 303.10800000000006,
+      "score": 303.108,
       "route": [
         1,
         61,
@@ -1558,7 +1558,7 @@
     },
     {
       "iteration": 38,
-      "score": 276.04400000000004,
+      "score": 276.044,
       "route": [
         1,
         61,
@@ -1629,7 +1629,7 @@
     },
     {
       "iteration": 41,
-      "score": 291.07500000000005,
+      "score": 291.075,
       "route": [
         1,
         61,
@@ -1667,7 +1667,7 @@
     },
     {
       "iteration": 42,
-      "score": 272.69700000000006,
+      "score": 272.697,
       "route": [
         1,
         61,
@@ -1781,7 +1781,7 @@
     },
     {
       "iteration": 47,
-      "score": 279.4410000000001,
+      "score": 279.44100000000003,
       "route": [
         1,
         61,
@@ -1817,7 +1817,7 @@
     },
     {
       "iteration": 70,
-      "score": 279.05100000000004,
+      "score": 279.051,
       "route": [
         1,
         61,
@@ -1854,7 +1854,7 @@
     },
     {
       "iteration": 83,
-      "score": 281.29800000000006,
+      "score": 281.298,
       "route": [
         1,
         61,
@@ -1889,7 +1889,7 @@
     },
     {
       "iteration": 95,
-      "score": 273.4440000000001,
+      "score": 273.444,
       "route": [
         1,
         61,
@@ -1924,7 +1924,7 @@
     },
     {
       "iteration": 106,
-      "score": 279.85200000000003,
+      "score": 279.852,
       "route": [
         1,
         61,
@@ -1999,7 +1999,7 @@
     },
     {
       "iteration": 119,
-      "score": 275.65100000000007,
+      "score": 275.651,
       "route": [
         1,
         61,
@@ -2034,7 +2034,7 @@
     },
     {
       "iteration": 136,
-      "score": 284.8380000000001,
+      "score": 284.838,
       "route": [
         1,
         61,
@@ -2072,7 +2072,7 @@
     },
     {
       "iteration": 138,
-      "score": 283.37800000000004,
+      "score": 283.378,
       "route": [
         1,
         61,
@@ -2182,7 +2182,7 @@
     },
     {
       "iteration": 207,
-      "score": 271.20200000000006,
+      "score": 271.202,
       "route": [
         1,
         61,
@@ -2214,7 +2214,7 @@
     },
     {
       "iteration": 209,
-      "score": 274.3070000000001,
+      "score": 274.307,
       "route": [
         1,
         61,

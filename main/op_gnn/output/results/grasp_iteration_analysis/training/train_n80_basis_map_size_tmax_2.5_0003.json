@@ -1,6 +1,6 @@
 {
   "parameters": {
-    "instance_file": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_basis_map_size_tmax_2.5_0003.txt",
+    "instance_file": "C:\\Users\\runeb\\Documents\\GitHub\\P7\\main\\op_gnn\\scenarios\\training\\train_n80_basis_map_size_tmax_2.5_0003.txt",
     "instance": {
       "vertices": [
         [
@@ -897,7 +897,7 @@
   "unique_solutions": [
     {
       "iteration": 1,
-      "score": 239.15099999999995,
+      "score": 239.151,
       "route": [
         1,
         61,
@@ -926,7 +926,7 @@
     },
     {
       "iteration": 2,
-      "score": 238.40699999999998,
+      "score": 238.407,
       "route": [
         1,
         61,
@@ -955,7 +955,7 @@
     },
     {
       "iteration": 4,
-      "score": 231.55999999999995,
+      "score": 231.56,
       "route": [
         1,
         61,
@@ -984,7 +984,7 @@
     },
     {
       "iteration": 5,
-      "score": 238.65899999999993,
+      "score": 238.659,
       "route": [
         1,
         61,
@@ -1013,7 +1013,7 @@
     },
     {
       "iteration": 19,
-      "score": 247.81099999999998,
+      "score": 247.811,
       "route": [
         1,
         61,
@@ -1043,7 +1043,7 @@
     },
     {
       "iteration": 23,
-      "score": 238.40699999999998,
+      "score": 238.407,
       "route": [
         1,
         61,
@@ -1072,7 +1072,7 @@
     },
     {
       "iteration": 29,
-      "score": 244.89399999999995,
+      "score": 244.894,
       "route": [
         1,
         61,
@@ -1102,7 +1102,7 @@
     },
     {
       "iteration": 32,
-      "score": 227.44599999999997,
+      "score": 227.446,
       "route": [
         1,
         61,
@@ -1130,7 +1130,7 @@
     },
     {
       "iteration": 106,
-      "score": 235.07099999999997,
+      "score": 235.071,
       "route": [
         1,
         61,
@@ -1187,7 +1187,7 @@
     },
     {
       "iteration": 149,
-      "score": 238.40699999999998,
+      "score": 238.407,
       "route": [
         1,
         61,

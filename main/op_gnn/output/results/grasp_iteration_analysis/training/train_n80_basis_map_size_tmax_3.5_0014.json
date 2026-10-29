@@ -1,6 +1,6 @@
 {
   "parameters": {
-    "instance_file": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n80_basis_map_size_tmax_3.5_0014.txt",
+    "instance_file": "C:\\Users\\runeb\\Documents\\GitHub\\P7\\main\\op_gnn\\scenarios\\training\\train_n80_basis_map_size_tmax_3.5_0014.txt",
     "instance": {
       "vertices": [
         [
@@ -891,13 +891,13 @@
       "budget": 350.0
     },
     "alpha": 0.2,
-    "seed": 155
+    "seed": 95
   },
   "completed_iterations": 400,
   "unique_solutions": [
     {
       "iteration": 1,
-      "score": 387.58299999999997,
+      "score": 387.583,
       "route": [
         1,
         60,
@@ -940,49 +940,8 @@
       ]
     },
     {
-      "iteration": 2,
-      "score": 342.63900000000007,
-      "route": [
-        1,
-        60,
-        71,
-        64,
-        52,
-        21,
-        44,
-        58,
-        79,
-        12,
-        59,
-        66,
-        37,
-        33,
-        34,
-        46,
-        6,
-        56,
-        72,
-        23,
-        54,
-        10,
-        75,
-        63,
-        15,
-        30,
-        68,
-        55,
-        29,
-        25,
-        19,
-        42,
-        62,
-        9,
-        80
-      ]
-    },
-    {
       "iteration": 6,
-      "score": 389.08299999999997,
+      "score": 389.083,
       "route": [
         1,
         60,
@@ -1022,6 +981,47 @@
         48,
         22,
         5,
+        80
+      ]
+    },
+    {
+      "iteration": 39,
+      "score": 342.639,
+      "route": [
+        1,
+        60,
+        71,
+        64,
+        52,
+        21,
+        44,
+        58,
+        79,
+        12,
+        59,
+        66,
+        37,
+        33,
+        34,
+        46,
+        6,
+        56,
+        72,
+        23,
+        54,
+        10,
+        75,
+        63,
+        15,
+        30,
+        68,
+        55,
+        29,
+        25,
+        19,
+        42,
+        62,
+        9,
         80
       ]
     }

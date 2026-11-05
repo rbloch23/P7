@@ -146,3 +146,67 @@ def plot_grasp_iteration_analysis(
     figure.savefig(destination, dpi=160)
     plt.close(figure)
     return destination
+
+
+def build_grasp_visited_points_analysis(instances: list[dict]) -> dict:
+    """Aggregate distinct points visited by the k best unique solutions."""
+    k_values = list(range(1, 11))
+    mean_visited_points = []
+
+    for k in k_values:
+        visited_counts = []
+        for instance in instances:
+            best_solutions = sorted(
+                instance["unique_solutions"],
+                key=lambda solution: solution["score"],
+                reverse=True,
+            )[:k]
+            visited_points = {
+                point
+                for solution in best_solutions
+                for point in solution["route"]
+            }
+            visited_counts.append(len(visited_points))
+
+        mean_visited_points.append(
+            sum(visited_counts) / len(visited_counts)
+            if visited_counts
+            else None
+        )
+
+    return {
+        "k_values": k_values,
+        "mean_visited_points": mean_visited_points,
+        "instance_count": len(instances),
+    }
+
+
+def plot_grasp_visited_points_analysis(
+    instances: list[dict],
+    output_path: str | Path,
+) -> Path:
+    """Plot the mean cumulative distinct-point count for k=1 through 10."""
+    import matplotlib.pyplot as plt
+
+    analysis = build_grasp_visited_points_analysis(instances)
+    destination = Path(output_path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    figure, axes = plt.subplots(figsize=(8, 5))
+    values = [
+        math.nan if value is None else value
+        for value in analysis["mean_visited_points"]
+    ]
+    axes.plot(
+        analysis["k_values"],
+        values,
+        marker="o",
+    )
+    axes.set_xlabel("k (number of best unique GRASP solutions)")
+    axes.set_ylabel("Mean number of distinct visited points")
+    axes.set_title("Distinct visited points across the k best GRASP solutions")
+    axes.set_xticks(analysis["k_values"])
+    axes.grid(True, alpha=0.3)
+    figure.tight_layout()
+    figure.savefig(destination, dpi=160)
+    plt.close(figure)
+    return destination

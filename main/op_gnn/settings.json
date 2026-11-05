@@ -6,8 +6,8 @@
   },
   "scenario": {
     "mode": "generate",
-    "node_counts": [80, 100, 120, 140, 160],
-    "tmax_ratios": [2.5, 3.0, 3.5],
+    "node_counts": [80],
+    "tmax_ratios": [2.5],
     "tmax_basis": "map_size",
     "map_size": 100.0,
     "training_count": 20,
@@ -55,14 +55,14 @@
     "tau": 50.0
   },
   "grasp_analysis": {
-    "iterations": [10, 25, 50, 75, 100, 150, 200, 300, 400],
+    "iterations": [100],
     "k_values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
     "split": "training",
     "selection": {
       "mode": "criteria",
       "instance_ids": [],
-      "node_counts": [80, 100, 120, 140, 160],
-      "tmax_ratios": [2.5, 3.0, 3.5],
+      "node_counts": [80],
+      "tmax_ratios": [2.5],
       "tmax_basis": null,
       "first_n": 0
     }

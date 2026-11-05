@@ -21,7 +21,11 @@ from main.op_gnn.experiment_runner import (
     _run_training_stage,
     run_experiment,
 )
-from main.op_gnn.grasp_iteration_analysis import build_grasp_iteration_analysis
+from main.op_gnn.grasp_iteration_analysis import (
+    build_grasp_iteration_analysis,
+    build_grasp_visited_points_analysis,
+    plot_grasp_visited_points_analysis,
+)
 from main.op_gnn.gat_training import train_gat
 from main.op_gnn.gat_model import GraphAttentionNetwork
 from main.op_gnn.scenario_generation import (
@@ -1338,6 +1342,37 @@ class ExperimentPipelineTests(unittest.TestCase):
         self.assertAlmostEqual(rank_two_values[0], 100.0 / 3)
         self.assertEqual(rank_two_values[1], 70.0)
 
+    def test_grasp_visited_points_analysis_counts_cumulative_unique_routes(self) -> None:
+        """The k curve unions points across each instance's k best solutions."""
+        instances = [
+            {
+                "unique_solutions": [
+                    {"score": 8.0, "route": [1, 2, 4]},
+                    {"score": 10.0, "route": [1, 3, 4]},
+                    {"score": 6.0, "route": [1, 5, 4]},
+                ],
+            },
+            {
+                "unique_solutions": [
+                    {"score": 5.0, "route": [7, 8]},
+                    {"score": 4.0, "route": [7, 9]},
+                ],
+            },
+        ]
+
+        analysis = build_grasp_visited_points_analysis(instances)
+
+        self.assertEqual(analysis["k_values"], list(range(1, 11)))
+        self.assertEqual(analysis["mean_visited_points"][:3], [2.5, 3.5, 4.0])
+        self.assertEqual(analysis["mean_visited_points"][2:], [4.0] * 8)
+
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp_dir:
+            plot_path = plot_grasp_visited_points_analysis(
+                instances,
+                Path(temp_dir) / "visited_points.png",
+            )
+            self.assertTrue(plot_path.is_file())
+
     def test_grasp_analysis_stage_runs_once_and_reuses_ordered_trajectory(self) -> None:
         """The stage runs through the largest iteration count once, independent of k."""
         unique_solutions = [
@@ -1456,6 +1491,10 @@ class ExperimentPipelineTests(unittest.TestCase):
                     settings_path,
                     ["grasp_analysis"],
                 )
+                grasp_test_result = run_experiment(
+                    settings_path,
+                    ["grasp_test"],
+                )
 
             grasp_runner.assert_called_once()
             self.assertEqual(grasp_runner.call_args.args[1], 4)
@@ -1465,6 +1504,8 @@ class ExperimentPipelineTests(unittest.TestCase):
                 second_result["grasp_analysis_plot"],
             )
             self.assertTrue(Path(first_result["grasp_analysis_plot"]).exists())
+            self.assertEqual(grasp_test_result["stages"], ["grasp_test"])
+            self.assertTrue(Path(grasp_test_result["grasp_test_plot"]).exists())
             data = json.loads(
                 (
                     results_directory
@@ -1479,6 +1520,18 @@ class ExperimentPipelineTests(unittest.TestCase):
                     if row["k"] == 2
                 ],
                 [40.0, 60.0],
+            )
+            visited_points_data = json.loads(
+                (
+                    results_directory
+                    / "grasp_visited_points"
+                    / "testing_analysis.json"
+                ).read_text(encoding="utf-8")
+            )
+            self.assertEqual(visited_points_data["k_values"], list(range(1, 11)))
+            self.assertEqual(
+                visited_points_data["mean_visited_points"][:3],
+                [3.0, 4.0, 4.0],
             )
 
     def test_gat_training_checkpoint_and_vertex_pruning(self) -> None:

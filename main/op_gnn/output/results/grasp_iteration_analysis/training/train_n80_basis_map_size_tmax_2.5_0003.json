@@ -1,6 +1,6 @@
 {
   "parameters": {
-    "instance_file": "C:\\Users\\runeb\\Documents\\GitHub\\P7\\main\\op_gnn\\scenarios\\training\\train_n80_basis_map_size_tmax_2.5_0003.txt",
+    "instance_file": "C:\\Users\\jense\\Documents\\GitHub\\P7\\main\\op_gnn\\scenarios\\training\\train_n80_basis_map_size_tmax_2.5_0003.txt",
     "instance": {
       "vertices": [
         [
@@ -893,11 +893,11 @@
     "alpha": 0.2,
     "seed": 44
   },
-  "completed_iterations": 400,
+  "completed_iterations": 100,
   "unique_solutions": [
     {
       "iteration": 1,
-      "score": 239.151,
+      "score": 239.15099999999995,
       "route": [
         1,
         61,
@@ -926,7 +926,7 @@
     },
     {
       "iteration": 2,
-      "score": 238.407,
+      "score": 238.40699999999998,
       "route": [
         1,
         61,
@@ -955,7 +955,7 @@
     },
     {
       "iteration": 4,
-      "score": 231.56,
+      "score": 231.55999999999995,
       "route": [
         1,
         61,
@@ -984,7 +984,7 @@
     },
     {
       "iteration": 5,
-      "score": 238.659,
+      "score": 238.65899999999993,
       "route": [
         1,
         61,
@@ -1013,7 +1013,7 @@
     },
     {
       "iteration": 19,
-      "score": 247.811,
+      "score": 247.81099999999998,
       "route": [
         1,
         61,
@@ -1043,7 +1043,7 @@
     },
     {
       "iteration": 23,
-      "score": 238.407,
+      "score": 238.40699999999998,
       "route": [
         1,
         61,
@@ -1072,7 +1072,7 @@
     },
     {
       "iteration": 29,
-      "score": 244.894,
+      "score": 244.89399999999995,
       "route": [
         1,
         61,
@@ -1102,7 +1102,7 @@
     },
     {
       "iteration": 32,
-      "score": 227.446,
+      "score": 227.44599999999997,
       "route": [
         1,
         61,
@@ -1121,92 +1121,6 @@
         19,
         45,
         21,
-        8,
-        3,
-        18,
-        48,
-        80
-      ]
-    },
-    {
-      "iteration": 106,
-      "score": 235.071,
-      "route": [
-        1,
-        61,
-        33,
-        76,
-        24,
-        50,
-        36,
-        62,
-        47,
-        75,
-        10,
-        16,
-        64,
-        68,
-        45,
-        42,
-        2,
-        73,
-        8,
-        3,
-        18,
-        48,
-        80
-      ]
-    },
-    {
-      "iteration": 124,
-      "score": 228.493,
-      "route": [
-        1,
-        61,
-        33,
-        47,
-        75,
-        46,
-        32,
-        10,
-        16,
-        62,
-        64,
-        68,
-        76,
-        24,
-        50,
-        36,
-        21,
-        8,
-        3,
-        18,
-        48,
-        80
-      ]
-    },
-    {
-      "iteration": 149,
-      "score": 238.407,
-      "route": [
-        1,
-        61,
-        33,
-        47,
-        75,
-        32,
-        10,
-        16,
-        64,
-        62,
-        68,
-        76,
-        24,
-        50,
-        36,
-        21,
-        45,
-        42,
         8,
         3,
         18,

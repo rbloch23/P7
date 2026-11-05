@@ -22,7 +22,9 @@ from main.op_gnn.evaluation import (
 )
 from main.op_gnn.grasp_iteration_analysis import (
     build_grasp_iteration_analysis,
+    build_grasp_visited_points_analysis,
     plot_grasp_iteration_analysis,
+    plot_grasp_visited_points_analysis,
 )
 from main.op_gnn.gat_training import train_gat
 from main.op_gnn.scenario_generation import (
@@ -45,13 +47,14 @@ STAGE_ORDER = (
     "scenarios",
     "solve",
     "grasp_analysis",
+    "grasp_test",
     "dataset",
     "train",
     "evaluate",
     "plot",
 )
 DEFAULT_ALL_STAGES = tuple(
-    stage for stage in STAGE_ORDER if stage != "grasp_analysis"
+    stage for stage in STAGE_ORDER if stage not in {"grasp_analysis", "grasp_test"}
 )
 AVAILABLE_SOLVERS = {"exact", "grasp"}
 AVAILABLE_SUBTOUR_CONSTRAINTS = {"mtz", "lazy_sec"}
@@ -193,9 +196,14 @@ def _validate_solver_dependencies(settings: dict, selected_stages: list[str]) ->
                 "Training plots need an Exact or GRASP result as their score "
                 "reference; include one in solver_selection.solve.training."
             )
-    if "grasp_analysis" in selected_stages:
+    if {"grasp_analysis", "grasp_test"} & set(selected_stages):
         analysis_settings = settings["grasp_analysis"]
-        for field in ("iterations", "k_values"):
+        fields = (
+            ("iterations", "k_values")
+            if "grasp_analysis" in selected_stages
+            else ("iterations",)
+        )
+        for field in fields:
             values = analysis_settings[field]
             if (
                 not isinstance(values, list)
@@ -959,9 +967,11 @@ def _run_grasp_analysis_stage(
     manifest: dict,
     results_directory: Path,
     plots_directory: Path,
+    visited_points_only: bool = False,
 ) -> Path:
     """Run one cumulative GRASP trajectory per instance and plot requested ranks."""
     analysis_settings = settings["grasp_analysis"]
+    stage_name = "grasp_test" if visited_points_only else "grasp_analysis"
     split_name = analysis_settings["split"]
     iteration_counts = sorted(analysis_settings["iterations"])
     k_values = sorted(analysis_settings["k_values"])
@@ -1039,13 +1049,13 @@ def _run_grasp_analysis_stage(
         ):
             unique_solutions = cached["unique_solutions"]
             print(
-                f"[grasp_analysis] Reusing {instance_id} trajectory "
+                f"[{stage_name}] Reusing {instance_id} trajectory "
                 f"through {cached['completed_iterations']} iterations.",
                 flush=True,
             )
         else:
             print(
-                f"[grasp_analysis] Running {max_iterations} iterations for "
+                f"[{stage_name}] Running {max_iterations} iterations for "
                 f"instance {index + 1}/{len(scenarios)}: {instance_id}",
                 flush=True,
             )
@@ -1092,24 +1102,36 @@ def _run_grasp_analysis_stage(
             }
         )
 
-    analysis = build_grasp_iteration_analysis(
-        instances,
-        iteration_counts,
-        k_values,
-    )
-    plot_path = plot_grasp_iteration_analysis(
-        analysis,
-        plots_directory / "grasp_iteration_analysis" / f"{split_name}.png",
-    )
-    analysis_path = (
-        results_directory
-        / "grasp_iteration_analysis"
-        / f"{split_name}_analysis.json"
-    )
+    if visited_points_only:
+        analysis = build_grasp_visited_points_analysis(instances)
+        plot_path = plot_grasp_visited_points_analysis(
+            instances,
+            plots_directory / "grasp_visited_points" / f"{split_name}.png",
+        )
+        analysis_path = (
+            results_directory
+            / "grasp_visited_points"
+            / f"{split_name}_analysis.json"
+        )
+    else:
+        analysis = build_grasp_iteration_analysis(
+            instances,
+            iteration_counts,
+            k_values,
+        )
+        plot_path = plot_grasp_iteration_analysis(
+            analysis,
+            plots_directory / "grasp_iteration_analysis" / f"{split_name}.png",
+        )
+        analysis_path = (
+            results_directory
+            / "grasp_iteration_analysis"
+            / f"{split_name}_analysis.json"
+        )
     analysis_path.parent.mkdir(parents=True, exist_ok=True)
     analysis_path.write_text(json.dumps(analysis, indent=2), encoding="utf-8")
     print(
-        f"[grasp_analysis] Saved plot to {plot_path} and data to {analysis_path}.",
+        f"[{stage_name}] Saved plot to {plot_path} and data to {analysis_path}.",
         flush=True,
     )
     return plot_path
@@ -1134,6 +1156,7 @@ def run_experiment(
     plots_directory = configured_path(paths["plots"])
     metadata = None
     grasp_analysis_plot = None
+    grasp_test_plot = None
 
     for stage in STAGE_ORDER:
         if stage not in selected_stages:
@@ -1151,6 +1174,14 @@ def run_experiment(
                     manifest,
                     results_directory,
                     plots_directory,
+                )
+            elif stage == "grasp_test":
+                grasp_test_plot = _run_grasp_analysis_stage(
+                    settings,
+                    manifest,
+                    results_directory,
+                    plots_directory,
+                    visited_points_only=True,
                 )
             elif stage == "dataset":
                 _run_dataset_stage(
@@ -1201,6 +1232,9 @@ def run_experiment(
         "plots_directory": str(plots_directory),
         "grasp_analysis_plot": (
             str(grasp_analysis_plot) if grasp_analysis_plot is not None else None
+        ),
+        "grasp_test_plot": (
+            str(grasp_test_plot) if grasp_test_plot is not None else None
         ),
     }
 

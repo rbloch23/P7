@@ -60,6 +60,39 @@ AVAILABLE_SOLVERS = {"exact", "grasp"}
 AVAILABLE_SUBTOUR_CONSTRAINTS = {"mtz", "lazy_sec"}
 
 
+def _importance_thresholds(settings: dict) -> list[float]:
+    """Expand the configured threshold list or numeric sequence."""
+    configured = settings["plotting"].get(
+        "importance_thresholds",
+        [index / 10 for index in range(11)],
+    )
+    if isinstance(configured, list):
+        return configured
+    if not isinstance(configured, dict) or configured.get("function") != "sequence":
+        raise ValueError(
+            "plotting.importance_thresholds must be a list or a sequence object."
+        )
+    start = configured.get("start")
+    stop = configured.get("stop")
+    step = configured.get("step")
+    if any(
+        not isinstance(value, (int, float))
+        or isinstance(value, bool)
+        or not math.isfinite(value)
+        for value in (start, stop, step)
+    ) or step <= 0 or start > stop:
+        raise ValueError(
+            "importance_thresholds sequence requires finite start/stop values "
+            "with start <= stop and a positive step."
+        )
+    thresholds = []
+    current = float(start)
+    while current <= stop + step * 1e-9:
+        thresholds.append(round(min(current, float(stop)), 12))
+        current += step
+    return thresholds
+
+
 def _configured_solvers(settings: dict, split_name: str) -> list[str]:
     """Return and validate the solvers selected for one scenario split."""
     solve_settings = settings["solver_selection"].get("solve", {})
@@ -266,11 +299,6 @@ def _validate_solver_dependencies(settings: dict, selected_stages: list[str]) ->
                     "grasp_analysis.selection.tmax_ratios must contain "
                     "positive numbers."
                 )
-        first_n = analysis_selection.get("first_n", 0)
-        if type(first_n) is not int or first_n < 0:
-            raise ValueError(
-                "grasp_analysis.selection.first_n must be a non-negative integer."
-            )
         if (
             analysis_selection["mode"] == "criteria"
             and not instance_ids
@@ -878,8 +906,6 @@ def _selected_split(
         scenarios = [
             scenario for scenario in scenarios if scenario[0] in selected_ids
         ]
-    else:
-        scenarios = scenarios[: plot_settings["first_n"]]
     return scenarios, [solved_by_id[instance_id] for instance_id, _ in scenarios]
 
 
@@ -894,6 +920,9 @@ def _run_plot_stage(
     if not settings["plotting"]["enabled"]:
         return
     from main.op_gnn.plotting import plot_solutions
+    from main.op_gnn.plotting import plot_exact_route_retention_by_threshold
+    from main.op_gnn.plotting import plot_importance_score_distribution
+    from main.op_gnn.plotting import plot_node_importance_by_threshold
 
     selected_split = settings["plotting"]["split"]
     split_names = (
@@ -913,53 +942,142 @@ def _run_plot_stage(
             if split_name == "training" and scenarios
             else None
         )
-        for index, (instance_id, instance) in enumerate(scenarios, start=1):
-            print(
-                f"[plot] {split_name} instance "
-                f"{index}/{len(scenarios)}: {instance_id}",
-                flush=True,
-            )
-            solved = next(
-                result for result in solved_instances
-                if result["instance_id"] == instance_id
-            )
-            if split_name == "training":
-                if gat_model is None:
-                    raise RuntimeError("GAT model was not loaded for training plots.")
-                solved["gat_exact"] = evaluate_gat_exact(
+        if settings["plotting"].get("individual_instances", True):
+            for index, (instance_id, instance) in enumerate(scenarios, start=1):
+                print(
+                    f"[plot] {split_name} instance "
+                    f"{index}/{len(scenarios)}: {instance_id}",
+                    flush=True,
+                )
+                solved = next(
+                    result for result in solved_instances
+                    if result["instance_id"] == instance_id
+                )
+                if split_name == "training":
+                    if gat_model is None:
+                        raise RuntimeError("GAT model was not loaded for training plots.")
+                    solved["gat_exact"] = evaluate_gat_exact(
+                        instance,
+                        gat_model,
+                        settings["pruning"].get("k"),
+                        settings["scenario"]["map_size"],
+                        settings.get("exact_solver", {}).get(
+                            "subtour_constraints",
+                            "lazy_sec",
+                        ),
+                        pruning_method=settings["pruning"].get(
+                            "method",
+                            "percentage",
+                        ),
+                        importance_threshold=settings["pruning"].get(
+                            "importance_threshold"
+                        ),
+                    )
+                    gap_results = {
+                        method: solved[method]
+                        for method in ("exact", "grasp")
+                        if method in solved
+                    }
+                    gap_results["gat_exact"] = solved["gat_exact"]
+                    add_percentage_gaps(gap_results)
+                    (results_directory / "training" / f"{instance_id}.json").write_text(
+                        json.dumps(solved, indent=2),
+                        encoding="utf-8",
+                    )
+                plot_solutions(
+                    instance_id,
                     instance,
-                    gat_model,
-                    settings["pruning"].get("k"),
-                    settings["scenario"]["map_size"],
-                    settings.get("exact_solver", {}).get(
-                        "subtour_constraints",
-                        "lazy_sec",
-                    ),
-                    pruning_method=settings["pruning"].get(
-                        "method",
-                        "percentage",
-                    ),
-                    importance_threshold=settings["pruning"].get(
-                        "importance_threshold"
-                    ),
+                    solved,
+                    plots_directory / split_name,
                 )
-                gap_results = {
-                    method: solved[method]
-                    for method in ("exact", "grasp")
-                    if method in solved
-                }
-                gap_results["gat_exact"] = solved["gat_exact"]
-                add_percentage_gaps(gap_results)
-                (results_directory / "training" / f"{instance_id}.json").write_text(
-                    json.dumps(solved, indent=2),
-                    encoding="utf-8",
-                )
-            plot_solutions(
-                instance_id,
-                instance,
-                solved,
-                plots_directory / split_name,
+    if "testing" in split_names:
+        all_testing_scenarios = _load_scenarios(manifest["testing"])
+        all_testing_results = {
+            result["instance_id"]: result
+            for result in _load_solved_instances(results_directory, "testing")
+        }
+        missing_results = [
+            instance_id
+            for instance_id, _ in all_testing_scenarios
+            if (
+                "exact" not in all_testing_results.get(instance_id, {})
+                or "gat_exact" not in all_testing_results.get(instance_id, {})
             )
+        ]
+        if missing_results:
+            raise ValueError(
+                "Exact-route retention requires exact and gat_exact results for "
+                f"all testing instances; missing: {', '.join(missing_results)}."
+            )
+        retention_instances = [
+            {
+                "instance_id": instance_id,
+                "source": instance.source,
+                "sink": instance.sink,
+                "exact": all_testing_results[instance_id]["exact"],
+                "gat_exact": all_testing_results[instance_id]["gat_exact"],
+            }
+            for instance_id, instance in all_testing_scenarios
+        ]
+        plot_exact_route_retention_by_threshold(
+            retention_instances,
+            _importance_thresholds(settings),
+            plots_directory / "testing" / "exact_route_retention_testing_instances.png",
+            settings["plotting"].get("chord_distance_weighting"),
+        )
+        plot_importance_score_distribution(
+            [
+                {
+                    "instance_id": instance_id,
+                    "node_importance": all_testing_results[instance_id][
+                        "gat_exact"
+                    ]["node_importance"],
+                }
+                for instance_id, _ in all_testing_scenarios
+            ],
+            _importance_thresholds(settings),
+            plots_directory / "testing" / "importance_score_distribution.png",
+        )
+        if settings["plotting"].get("individual_analysis_plots", False):
+            thresholds = _importance_thresholds(settings)
+            for instance in retention_instances:
+                instance_directory = (
+                    plots_directory / "testing" / instance["instance_id"]
+                )
+                plot_exact_route_retention_by_threshold(
+                    [instance],
+                    thresholds,
+                    instance_directory / (
+                        f"exact_route_retention_{instance['instance_id']}.png"
+                    ),
+                    settings["plotting"].get("chord_distance_weighting"),
+                )
+                plot_importance_score_distribution(
+                    [
+                        {
+                            "instance_id": instance["instance_id"],
+                            "node_importance": instance["gat_exact"][
+                                "node_importance"
+                            ],
+                        }
+                    ],
+                    thresholds,
+                    instance_directory / "importance_score_distribution.png",
+                )
+                plot_node_importance_by_threshold(
+                    {
+                        "instance_id": instance["instance_id"],
+                        "node_importance": instance["gat_exact"][
+                            "node_importance"
+                        ],
+                    },
+                    thresholds,
+                    instance_directory / (
+                        f"node_importance_by_threshold_"
+                        f"{instance['instance_id']}.png"
+                    ),
+                    settings["plotting"].get("chord_distance_weighting"),
+                )
 
 
 def _run_grasp_analysis_stage(
@@ -995,9 +1113,6 @@ def _run_grasp_analysis_stage(
             "grasp_analysis.selection.instance_ids are not present in the "
             f"{split_name} split: {', '.join(sorted(missing_ids))}."
         )
-    first_n = analysis_selection.get("first_n", 0)
-    if first_n:
-        scenarios = scenarios[:first_n]
     if not scenarios:
         raise ValueError(
             f"grasp_analysis selection produced no scenarios from the "

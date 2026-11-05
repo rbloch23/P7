@@ -1748,9 +1748,10 @@ class ExperimentPipelineTests(unittest.TestCase):
 
                 "plotting": {
                     "enabled": True,
+                    "individual_instances": True,
+                    "individual_analysis_plots": False,
                     "split": "testing",
                     "instance_ids": [],
-                    "first_n": 1,
                 },
                 "paths": {
                     "scenario_manifest": str(output_directory / "manifest.json"),
@@ -1783,7 +1784,7 @@ class ExperimentPipelineTests(unittest.TestCase):
             run_experiment(settings_path, ["plot"])
             self.assertEqual(
                 len(list(Path(settings["paths"]["plots"]).glob("**/*.png"))),
-                4,
+                6,
             )
 
 

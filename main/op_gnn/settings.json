@@ -6,12 +6,12 @@
   },
   "scenario": {
     "mode": "generate",
-    "node_counts": [80],
-    "tmax_ratios": [2.5],
+    "node_counts": [50],
+    "tmax_ratios": [2],
     "tmax_basis": "map_size",
     "map_size": 100.0,
-    "training_count": 20,
-    "testing_count": 0,
+    "training_count": 40,
+    "testing_count": 10,
     "training_directory": "op_gnn/scenarios/training",
     "testing_directory": "op_gnn/scenarios/testing",
     "input_directory": "op_gnn/testing/tmax_2/nodes_80",
@@ -46,7 +46,7 @@
   "exact_solver": {
     "subtour_constraints": "lazy_sec"
   },
-  "solver_time_limit_seconds": 60,
+  "solver_time_limit_seconds": null,
   "grasp": {
     "iterations": 100,
     "alpha": 0.2,
@@ -63,8 +63,7 @@
       "instance_ids": [],
       "node_counts": [80],
       "tmax_ratios": [2.5],
-      "tmax_basis": null,
-      "first_n": 0
+      "tmax_basis": null
     }
   },
   "gat": {
@@ -82,8 +81,8 @@
   },
   "training_subset": {
     "mode": "criteria",
-    "node_counts": [60],
-    "tmax_ratios": [2.5],
+    "node_counts": [50],
+    "tmax_ratios": [2],
     "tmax_basis": "map_size"
   },
   "keep_training_dataset": true,
@@ -93,10 +92,23 @@
     "importance_threshold": 0.3
   },
   "plotting": {
-    "enabled": false,
+    "enabled": true,
+    "individual_instances": false,
+    "individual_analysis_plots": true,
     "split": "testing",
     "instance_ids": [],
-    "first_n": 20
+    "chord_distance_weighting": {
+      "enabled": true,
+      "function": "exponential",
+      "strength": 3.0,
+      "exponent": 2.0
+    },
+    "importance_thresholds": {
+      "function": "sequence",
+      "start": 0.0,
+      "stop": 1.0,
+      "step": 0.02
+    }
   },
   "paths": {
     "scenario_manifest": "op_gnn/output/scenario_manifest.json",

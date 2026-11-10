@@ -7,7 +7,11 @@ from time import perf_counter
 
 from main.op_gnn.gat_model import GraphAttentionNetwork
 from main.op_gnn.solvers.exact import solve_instance_exact
-from main.op_gnn.vertex_pruning import predict_relevance, prune_vertices
+from main.op_gnn.vertex_pruning import (
+    predict_relevance,
+    prune_vertices,
+    select_elbow_threshold,
+)
 from main.setup.load_instance import Instance
 
 
@@ -19,6 +23,7 @@ def evaluate_gat_exact(
     subtour_constraints: str = "lazy_sec",
     pruning_method: str = "percentage",
     importance_threshold: float | None = None,
+    elbow_weighting: dict | None = None,
 ) -> dict:
     """Time GAT inference, pruning, and Exact after the model has been loaded."""
     start_time = perf_counter()
@@ -33,6 +38,7 @@ def evaluate_gat_exact(
         pruning_k_percentage,
         method=pruning_method,
         importance_threshold=importance_threshold,
+        elbow_weighting=elbow_weighting,
     )
     # Exact Solver modtager kun de beholdte noder, men resultat-ID'er forbliver originale.
     result = solve_instance_exact(reduced_instance, subtour_constraints)
@@ -43,6 +49,12 @@ def evaluate_gat_exact(
         node: probabilities[node] for node in instance.vertices
     }
     result["retained_node_count"] = len(reduced_instance.vertices)
+    if pruning_method == "elbow":
+        result["selected_importance_threshold"] = select_elbow_threshold(
+            instance,
+            probabilities,
+            elbow_weighting,
+        )
     return result
 
 

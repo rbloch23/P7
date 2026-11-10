@@ -6,12 +6,12 @@
   },
   "scenario": {
     "mode": "generate",
-    "node_counts": [50],
+    "node_counts": [100],
     "tmax_ratios": [2],
     "tmax_basis": "map_size",
     "map_size": 100.0,
-    "training_count": 40,
-    "testing_count": 10,
+    "training_count": 200,
+    "testing_count": 50,
     "training_directory": "op_gnn/scenarios/training",
     "testing_directory": "op_gnn/scenarios/testing",
     "input_directory": "op_gnn/testing/tmax_2/nodes_80",
@@ -35,18 +35,17 @@
     "training_source": "k_best_grasp",
     "solve": {
       "training": ["grasp"],
-      "testing": ["grasp","exact"]
+      "testing": ["grasp"]
     },
     "evaluation": [
       "grasp",
-      "exact",
       "gat_exact"
     ]
   },
   "exact_solver": {
     "subtour_constraints": "lazy_sec"
   },
-  "solver_time_limit_seconds": null,
+  "solver_time_limit_seconds": 300,
   "grasp": {
     "iterations": 100,
     "alpha": 0.2,
@@ -81,26 +80,31 @@
   },
   "training_subset": {
     "mode": "criteria",
-    "node_counts": [50],
+    "node_counts": [100],
     "tmax_ratios": [2],
     "tmax_basis": "map_size"
   },
   "keep_training_dataset": false,
   "pruning": {
-    "method": "percentage",
+    "method": "elbow",
     "k": 31,
-    "importance_threshold": 0.3
+    "importance_threshold": 0.3,
+    "elbow_weighting": {
+      "function": "power",
+      "strength": 7.0,
+      "exponent": 2.0
+    }
   },
   "plotting": {
     "enabled": true,
     "individual_instances": false,
-    "individual_analysis_plots": true,
+    "individual_analysis_plots": false,
     "split": "testing",
     "instance_ids": [],
     "chord_distance_weighting": {
       "enabled": true,
-      "function": "exponential",
-      "strength": 3.0,
+      "function": "power",
+      "strength": 7.0,
       "exponent": 2.0
     },
     "importance_thresholds": {

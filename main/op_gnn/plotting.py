@@ -46,6 +46,56 @@ def plot_solutions(
     return plot_paths
 
 
+def plot_solution_score_runtime_boxplots(
+    comparison: dict,
+    output_path: str | Path,
+) -> Path:
+    """Plot score and runtime distributions for each comparison method."""
+    method_values: dict[str, dict[str, list[float]]] = {}
+    for instance in comparison.get("instances", []):
+        for method, result in instance.get("methods", {}).items():
+            method_values.setdefault(
+                method,
+                {"scores": [], "runtimes": []},
+            )
+            method_values[method]["scores"].append(result["objective_score"])
+            method_values[method]["runtimes"].append(result["runtime"])
+    if not method_values:
+        raise ValueError("Comparison contains no method results to plot.")
+
+    import matplotlib.pyplot as plt
+
+    methods = sorted(method_values)
+    destination = Path(output_path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    figure, axes = plt.subplots(
+        2,
+        1,
+        figsize=(9, 8),
+        sharex=True,
+    )
+    axes[0].boxplot(
+        [method_values[method]["scores"] for method in methods],
+        tick_labels=methods,
+    )
+    axes[0].set_ylabel("Solution score")
+    axes[0].set_title("Solution score distribution by solve")
+    axes[0].grid(True, axis="y", alpha=0.3)
+    axes[1].boxplot(
+        [method_values[method]["runtimes"] for method in methods],
+        tick_labels=methods,
+    )
+    axes[1].set_xlabel("Solve method")
+    axes[1].set_ylabel("Runtime (seconds)")
+    axes[1].set_title("Runtime distribution by solve")
+    axes[1].grid(True, axis="y", alpha=0.3)
+    figure.suptitle("Solution scores and runtimes across testing instances")
+    figure.tight_layout()
+    figure.savefig(destination, dpi=160)
+    plt.close(figure)
+    return destination
+
+
 def _chord_distance_weights(
     thresholds: list[float],
     weighting: dict | None,

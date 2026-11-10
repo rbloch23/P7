@@ -78,6 +78,89 @@ def predict_relevance(
     }
 
 
+def select_elbow_threshold(
+    instance: Instance,
+    probabilities: dict[int, float],
+    weighting: dict | None = None,
+) -> float:
+    """Select a pruning threshold using weighted distance to the chord."""
+    candidates = [
+        node
+        for node in instance.vertices
+        if node not in {instance.source, instance.sink}
+    ]
+    scores = sorted({probabilities[node] for node in candidates})
+    thresholds = sorted(
+        {
+            0.0,
+            *(math.nextafter(score, 1.0) for score in scores),
+            1.0,
+        }
+    )
+    if len(thresholds) < 3:
+        return 0.0
+
+    pruned_percentages = [
+        100.0
+        * sum(probabilities[node] < threshold for node in candidates)
+        / len(instance.vertices)
+        for threshold in thresholds
+    ]
+    x_span = thresholds[-1] - thresholds[0]
+    y_span = pruned_percentages[-1] - pruned_percentages[0]
+    if x_span == 0.0:
+        return 0.0
+
+    weighting = weighting or {}
+    function = weighting.get("function", "power")
+    strength = (
+        weighting.get("strength", 1.0)
+        if weighting.get("enabled", True)
+        else 0.0
+    )
+    exponent = (weighting or {}).get("exponent", 1.0)
+    if (
+        function not in {"linear", "power", "exponential"}
+        or not isinstance(strength, (int, float))
+        or isinstance(strength, bool)
+        or not math.isfinite(strength)
+        or strength < 0
+        or not isinstance(exponent, (int, float))
+        or isinstance(exponent, bool)
+        or not math.isfinite(exponent)
+        or exponent <= 0
+    ):
+        raise ValueError(
+            "Invalid elbow weighting; use linear, power, or exponential "
+            "with non-negative strength and positive exponent."
+        )
+
+    distances = []
+    for threshold, percentage in zip(thresholds, pruned_percentages):
+        normalized_x = (threshold - thresholds[0]) / x_span
+        normalized_y = (
+            0.0 if y_span == 0.0
+            else (percentage - pruned_percentages[0]) / y_span
+        )
+        distance = abs(normalized_y - normalized_x) / math.sqrt(2.0)
+        lower_fraction = 1.0 - normalized_x
+        if function == "linear":
+            emphasis = lower_fraction
+        elif function == "power":
+            emphasis = lower_fraction ** exponent
+        else:
+            emphasis = (
+                math.exp(exponent * lower_fraction) - 1.0
+            ) / (math.exp(exponent) - 1.0)
+        distances.append(distance * (1.0 + strength * emphasis))
+
+    elbow_index = max(
+        range(1, len(thresholds) - 1),
+        key=distances.__getitem__,
+    )
+    return thresholds[elbow_index]
+
+
 def prune_vertices(
     instance: Instance,
     probabilities: dict[int, float],
@@ -85,8 +168,9 @@ def prune_vertices(
     *,
     method: str = "percentage",
     importance_threshold: float | None = None,
+    elbow_weighting: dict | None = None,
 ) -> tuple[Instance, set[int]]:
-    """Prune by lowest-score percentage or by a strict importance threshold."""
+    """Prune by percentage, threshold, or weighted chord-distance elbow."""
     if method == "percentage":
         if (
             k_percentage is None
@@ -105,8 +189,10 @@ def prune_vertices(
             raise ValueError(
                 "importance_threshold skal være mellem 0 og 1."
             )
-    else:
-        raise ValueError("Pruning method must be 'percentage' or 'threshold'.")
+    elif method != "elbow":
+        raise ValueError(
+            "Pruning method must be 'percentage', 'threshold', or 'elbow'."
+        )
 
     # Kilde og mål er nødvendige for en gyldig rute og bevares uanset score.
     candidates = [
@@ -123,13 +209,22 @@ def prune_vertices(
         )
         removal_count = floor(len(instance.vertices) * k_percentage / 100)
         removed_nodes = set(removable_nodes[:removal_count])
-    else:
+    elif method == "threshold":
         if importance_threshold is None:
             raise RuntimeError("Threshold pruning requires importance_threshold.")
         removed_nodes = {
             node
             for node in candidates
             if probabilities[node] < importance_threshold
+        }
+    else:
+        elbow_threshold = select_elbow_threshold(
+            instance,
+            probabilities,
+            elbow_weighting,
+        )
+        removed_nodes = {
+            node for node in candidates if probabilities[node] < elbow_threshold
         }
 
     retained_nodes = set(instance.vertices) - removed_nodes

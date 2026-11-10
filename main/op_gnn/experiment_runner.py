@@ -192,9 +192,9 @@ def _validate_solver_dependencies(settings: dict, selected_stages: list[str]) ->
     if needs_gat_pruning:
         pruning_settings = settings["pruning"]
         pruning_method = pruning_settings.get("method", "percentage")
-        if pruning_method not in {"percentage", "threshold"}:
+        if pruning_method not in {"percentage", "threshold", "elbow"}:
             raise ValueError(
-                "pruning.method must be either 'percentage' or 'threshold'."
+                "pruning.method must be 'percentage', 'threshold', or 'elbow'."
             )
         if pruning_method == "percentage":
             percentage = pruning_settings.get("k")
@@ -208,7 +208,7 @@ def _validate_solver_dependencies(settings: dict, selected_stages: list[str]) ->
                     "pruning.k must be a number between 0 and 100 when "
                     "pruning.method is 'percentage'."
                 )
-        else:
+        elif pruning_method == "threshold":
             threshold = pruning_settings.get("importance_threshold")
             if (
                 not isinstance(threshold, (int, float))
@@ -220,6 +220,39 @@ def _validate_solver_dependencies(settings: dict, selected_stages: list[str]) ->
                     "pruning.importance_threshold must be a number between "
                     "0 and 1 when pruning.method is 'threshold'."
                 )
+        else:
+            elbow_weighting = pruning_settings.get("elbow_weighting", {})
+            if not isinstance(elbow_weighting, dict):
+                raise ValueError("pruning.elbow_weighting must be an object.")
+            if elbow_weighting.get("function", "power") not in {
+                "linear",
+                "power",
+                "exponential",
+            }:
+                raise ValueError(
+                    "pruning.elbow_weighting.function must be linear, power, "
+                    "or exponential."
+                )
+            for name, condition in (
+                (
+                    "strength",
+                    lambda value: value >= 0,
+                ),
+                (
+                    "exponent",
+                    lambda value: value > 0,
+                ),
+            ):
+                value = elbow_weighting.get(name, 1.0)
+                if (
+                    not isinstance(value, (int, float))
+                    or isinstance(value, bool)
+                    or not math.isfinite(value)
+                    or not condition(value)
+                ):
+                    raise ValueError(
+                        f"pruning.elbow_weighting.{name} is invalid."
+                    )
     if "plot" in selected_stages and settings["plotting"]["split"] in {
         "training",
         "both",
@@ -822,6 +855,7 @@ def _persist_evaluation(
                 importance_threshold=pruning_settings.get(
                     "importance_threshold"
                 ),
+                elbow_weighting=pruning_settings.get("elbow_weighting"),
             )
             gat_result = results["gat_exact"]
             evaluation_manifest_instances.append(
@@ -923,6 +957,7 @@ def _run_plot_stage(
     from main.op_gnn.plotting import plot_exact_route_retention_by_threshold
     from main.op_gnn.plotting import plot_importance_score_distribution
     from main.op_gnn.plotting import plot_node_importance_by_threshold
+    from main.op_gnn.plotting import plot_solution_score_runtime_boxplots
 
     selected_split = settings["plotting"]["split"]
     split_names = (
@@ -972,6 +1007,9 @@ def _run_plot_stage(
                         importance_threshold=settings["pruning"].get(
                             "importance_threshold"
                         ),
+                        elbow_weighting=settings["pruning"].get(
+                            "elbow_weighting"
+                        ),
                     )
                     gap_results = {
                         method: solved[method]
@@ -991,24 +1029,22 @@ def _run_plot_stage(
                     plots_directory / split_name,
                 )
     if "testing" in split_names:
+        comparison_path = results_directory / "comparison.json"
+        if comparison_path.exists():
+            plot_solution_score_runtime_boxplots(
+                json.loads(comparison_path.read_text(encoding="utf-8")),
+                plots_directory / "testing" / "solution_score_runtime_boxplots.png",
+            )
         all_testing_scenarios = _load_scenarios(manifest["testing"])
         all_testing_results = {
             result["instance_id"]: result
             for result in _load_solved_instances(results_directory, "testing")
         }
-        missing_results = [
+        missing_exact_results = [
             instance_id
             for instance_id, _ in all_testing_scenarios
-            if (
-                "exact" not in all_testing_results.get(instance_id, {})
-                or "gat_exact" not in all_testing_results.get(instance_id, {})
-            )
+            if "exact" not in all_testing_results.get(instance_id, {})
         ]
-        if missing_results:
-            raise ValueError(
-                "Exact-route retention requires exact and gat_exact results for "
-                f"all testing instances; missing: {', '.join(missing_results)}."
-            )
         retention_instances = [
             {
                 "instance_id": instance_id,
@@ -1018,27 +1054,45 @@ def _run_plot_stage(
                 "gat_exact": all_testing_results[instance_id]["gat_exact"],
             }
             for instance_id, instance in all_testing_scenarios
+            if (
+                "exact" in all_testing_results.get(instance_id, {})
+                and "gat_exact" in all_testing_results.get(instance_id, {})
+            )
         ]
-        plot_exact_route_retention_by_threshold(
-            retention_instances,
-            _importance_thresholds(settings),
-            plots_directory / "testing" / "exact_route_retention_testing_instances.png",
-            settings["plotting"].get("chord_distance_weighting"),
-        )
-        plot_importance_score_distribution(
-            [
-                {
-                    "instance_id": instance_id,
-                    "node_importance": all_testing_results[instance_id][
-                        "gat_exact"
-                    ]["node_importance"],
-                }
-                for instance_id, _ in all_testing_scenarios
-            ],
-            _importance_thresholds(settings),
-            plots_directory / "testing" / "importance_score_distribution.png",
-        )
-        if settings["plotting"].get("individual_analysis_plots", False):
+        if missing_exact_results:
+            print(
+                "[plot] Skipping exact-route retention plots because exact "
+                "solutions are unavailable for: "
+                f"{', '.join(missing_exact_results)}",
+                flush=True,
+            )
+        elif retention_instances:
+            plot_exact_route_retention_by_threshold(
+                retention_instances,
+                _importance_thresholds(settings),
+                plots_directory / "testing" / "exact_route_retention_testing_instances.png",
+                settings["plotting"].get("chord_distance_weighting"),
+            )
+        gat_instances = [
+            {
+                "instance_id": instance_id,
+                "node_importance": all_testing_results[instance_id][
+                    "gat_exact"
+                ]["node_importance"],
+            }
+            for instance_id, _ in all_testing_scenarios
+            if "gat_exact" in all_testing_results.get(instance_id, {})
+        ]
+        if gat_instances:
+            plot_importance_score_distribution(
+                gat_instances,
+                _importance_thresholds(settings),
+                plots_directory / "testing" / "importance_score_distribution.png",
+            )
+        if (
+            settings["plotting"].get("individual_analysis_plots", False)
+            and not missing_exact_results
+        ):
             thresholds = _importance_thresholds(settings)
             for instance in retention_instances:
                 instance_directory = (

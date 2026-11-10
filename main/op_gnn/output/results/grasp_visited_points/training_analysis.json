@@ -1,0 +1,275 @@
+{
+  "iteration_counts": [
+    50,
+    100,
+    200,
+    400
+  ],
+  "k_values": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "series": [
+    {
+      "iterations": 50,
+      "k": 1,
+      "mean_visited_point_index": 98.79835658103582,
+      "instance_count": 250
+    },
+    {
+      "iterations": 50,
+      "k": 2,
+      "mean_visited_point_index": 109.31109453415819,
+      "instance_count": 250
+    },
+    {
+      "iterations": 50,
+      "k": 3,
+      "mean_visited_point_index": 116.05062792886802,
+      "instance_count": 250
+    },
+    {
+      "iterations": 50,
+      "k": 4,
+      "mean_visited_point_index": 121.48036815499,
+      "instance_count": 250
+    },
+    {
+      "iterations": 50,
+      "k": 5,
+      "mean_visited_point_index": 126.44685531127314,
+      "instance_count": 250
+    },
+    {
+      "iterations": 50,
+      "k": 6,
+      "mean_visited_point_index": 130.50384280229719,
+      "instance_count": 250
+    },
+    {
+      "iterations": 50,
+      "k": 7,
+      "mean_visited_point_index": 133.13003522204298,
+      "instance_count": 250
+    },
+    {
+      "iterations": 50,
+      "k": 8,
+      "mean_visited_point_index": 135.28804906175014,
+      "instance_count": 250
+    },
+    {
+      "iterations": 50,
+      "k": 9,
+      "mean_visited_point_index": 137.6116875727434,
+      "instance_count": 250
+    },
+    {
+      "iterations": 50,
+      "k": 10,
+      "mean_visited_point_index": 140.30955704524905,
+      "instance_count": 250
+    },
+    {
+      "iterations": 100,
+      "k": 1,
+      "mean_visited_point_index": 99.36442197153143,
+      "instance_count": 250
+    },
+    {
+      "iterations": 100,
+      "k": 2,
+      "mean_visited_point_index": 108.42997105707592,
+      "instance_count": 250
+    },
+    {
+      "iterations": 100,
+      "k": 3,
+      "mean_visited_point_index": 114.71160547814307,
+      "instance_count": 250
+    },
+    {
+      "iterations": 100,
+      "k": 4,
+      "mean_visited_point_index": 118.97267914174034,
+      "instance_count": 250
+    },
+    {
+      "iterations": 100,
+      "k": 5,
+      "mean_visited_point_index": 122.71991478980627,
+      "instance_count": 250
+    },
+    {
+      "iterations": 100,
+      "k": 6,
+      "mean_visited_point_index": 126.73953459791572,
+      "instance_count": 250
+    },
+    {
+      "iterations": 100,
+      "k": 7,
+      "mean_visited_point_index": 128.92563085304633,
+      "instance_count": 250
+    },
+    {
+      "iterations": 100,
+      "k": 8,
+      "mean_visited_point_index": 131.73450150134033,
+      "instance_count": 250
+    },
+    {
+      "iterations": 100,
+      "k": 9,
+      "mean_visited_point_index": 134.58415067647238,
+      "instance_count": 250
+    },
+    {
+      "iterations": 100,
+      "k": 10,
+      "mean_visited_point_index": 135.67004186029493,
+      "instance_count": 250
+    },
+    {
+      "iterations": 200,
+      "k": 1,
+      "mean_visited_point_index": 99.78863933777895,
+      "instance_count": 250
+    },
+    {
+      "iterations": 200,
+      "k": 2,
+      "mean_visited_point_index": 108.14950175975291,
+      "instance_count": 250
+    },
+    {
+      "iterations": 200,
+      "k": 3,
+      "mean_visited_point_index": 113.31833965005991,
+      "instance_count": 250
+    },
+    {
+      "iterations": 200,
+      "k": 4,
+      "mean_visited_point_index": 117.18756815288026,
+      "instance_count": 250
+    },
+    {
+      "iterations": 200,
+      "k": 5,
+      "mean_visited_point_index": 121.76868962434041,
+      "instance_count": 250
+    },
+    {
+      "iterations": 200,
+      "k": 6,
+      "mean_visited_point_index": 123.90446793044819,
+      "instance_count": 250
+    },
+    {
+      "iterations": 200,
+      "k": 7,
+      "mean_visited_point_index": 127.09963010032538,
+      "instance_count": 250
+    },
+    {
+      "iterations": 200,
+      "k": 8,
+      "mean_visited_point_index": 129.19078172968943,
+      "instance_count": 250
+    },
+    {
+      "iterations": 200,
+      "k": 9,
+      "mean_visited_point_index": 131.6683231553746,
+      "instance_count": 250
+    },
+    {
+      "iterations": 200,
+      "k": 10,
+      "mean_visited_point_index": 132.8450511036651,
+      "instance_count": 250
+    },
+    {
+      "iterations": 400,
+      "k": 1,
+      "mean_visited_point_index": 100.0,
+      "instance_count": 250
+    },
+    {
+      "iterations": 400,
+      "k": 2,
+      "mean_visited_point_index": 107.51967732851945,
+      "instance_count": 250
+    },
+    {
+      "iterations": 400,
+      "k": 3,
+      "mean_visited_point_index": 113.61820250726372,
+      "instance_count": 250
+    },
+    {
+      "iterations": 400,
+      "k": 4,
+      "mean_visited_point_index": 117.1684628352906,
+      "instance_count": 250
+    },
+    {
+      "iterations": 400,
+      "k": 5,
+      "mean_visited_point_index": 119.94803354154698,
+      "instance_count": 250
+    },
+    {
+      "iterations": 400,
+      "k": 6,
+      "mean_visited_point_index": 122.28323692550097,
+      "instance_count": 250
+    },
+    {
+      "iterations": 400,
+      "k": 7,
+      "mean_visited_point_index": 125.22474063409847,
+      "instance_count": 250
+    },
+    {
+      "iterations": 400,
+      "k": 8,
+      "mean_visited_point_index": 127.29119468016457,
+      "instance_count": 250
+    },
+    {
+      "iterations": 400,
+      "k": 9,
+      "mean_visited_point_index": 128.7557989276841,
+      "instance_count": 250
+    },
+    {
+      "iterations": 400,
+      "k": 10,
+      "mean_visited_point_index": 130.76833893382602,
+      "instance_count": 250
+    }
+  ],
+  "mean_visited_point_index": [
+    98.79835658103582,
+    109.31109453415819,
+    116.05062792886802,
+    121.48036815499,
+    126.44685531127314,
+    130.50384280229719,
+    133.13003522204298,
+    135.28804906175014,
+    137.6116875727434,
+    140.30955704524905
+  ],
+  "instance_count": 250
+}

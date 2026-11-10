@@ -40,7 +40,10 @@ from main.op_gnn.scenario_loading import (
 from main.op_gnn.solvers.exact import solve_instance_exact
 from main.op_gnn.solvers.grasp import solve_instance_grasp
 from main.op_gnn.vertex_pruning import load_gat_model
-from main.setup.solver_time_limit import SolverTimeLimitExceeded
+from main.setup.solver_time_limit import (
+    SolverTimeLimitExceeded,
+    run_with_timeout,
+)
 from main.setup.load_instance import Instance
 from main.setup.grasp_solver import run_grasp_with_unique_solutions
 
@@ -117,14 +120,32 @@ def _configured_solvers(settings: dict, split_name: str) -> list[str]:
     return selected
 
 
+def _grasp_settings(settings: dict, split_name: str) -> dict:
+    """Return shared GRASP settings with optional split-specific overrides."""
+    shared = settings["grasp"]
+    overrides = shared.get(split_name, {})
+    if not isinstance(overrides, dict):
+        raise ValueError(f"grasp.{split_name} must be an object.")
+    resolved = {
+        key: value
+        for key, value in shared.items()
+        if key not in {"training", "testing"}
+    }
+    resolved.update(overrides)
+    return resolved
+
+
 def _validate_solver_dependencies(settings: dict, selected_stages: list[str]) -> None:
     """Fail early if selected downstream stages require solvers that will not run."""
     time_limit_seconds = settings.get("solver_time_limit_seconds")
-    if "solve" in selected_stages and time_limit_seconds is not None and (
+    if {"solve", "evaluate"} & set(selected_stages) and (
+        time_limit_seconds is not None
+        and (
         not isinstance(time_limit_seconds, (int, float))
         or isinstance(time_limit_seconds, bool)
         or not math.isfinite(time_limit_seconds)
         or time_limit_seconds <= 0.0
+        )
     ):
         raise ValueError(
             "solver_time_limit_seconds must be null or a finite positive number."
@@ -506,7 +527,7 @@ def _solve_scenarios(
     split_directory = results_directory / split_name
     split_directory.mkdir(parents=True, exist_ok=True)
     scenario_paths = {record["instance_id"]: record["path"] for record in records}
-    grasp_settings = settings["grasp"]
+    grasp_settings = _grasp_settings(settings, split_name)
     selected_solvers = _configured_solvers(settings, split_name)
     exact_solver_settings = settings.get("exact_solver", {})
     subtour_constraints = exact_solver_settings.get(
@@ -619,13 +640,16 @@ def _solve_scenarios(
                 solved["exact"] = exact_result
         if "grasp" in selected_solvers:
             try:
-                solved["grasp"] = solve_instance_grasp(
-                    instance,
-                    iterations=grasp_settings["iterations"],
-                    alpha=grasp_settings["alpha"],
-                    k=grasp_settings["k"],
-                    seed=grasp_settings["seed"] + index,
-                    time_limit_seconds=time_limit_seconds,
+                solved["grasp"] = run_with_timeout(
+                    lambda: solve_instance_grasp(
+                        instance,
+                        iterations=grasp_settings["iterations"],
+                        alpha=grasp_settings["alpha"],
+                        k=grasp_settings["k"],
+                        seed=grasp_settings["seed"] + index,
+                        time_limit_seconds=None,
+                    ),
+                    time_limit_seconds,
                 )
             except SolverTimeLimitExceeded as exc:
                 skipped_solvers["grasp"] = {
@@ -736,9 +760,9 @@ def _run_dataset_stage(
     examples = create_training_dataset(
         selected_solutions,
         training_source,
-        settings["grasp"]["k"],
+        _grasp_settings(settings, "training")["k"],
         settings["scenario"]["map_size"],
-        settings["grasp"].get("tau", 50.0),
+        _grasp_settings(settings, "training").get("tau", 50.0),
     )
     print(
         f"[dataset] Created {len(examples)} training examples.",
@@ -763,7 +787,7 @@ def _run_training_stage(
         examples,
         settings["gat"],
         settings["solver_selection"]["training_source"],
-        settings["grasp"]["k"],
+        _grasp_settings(settings, "training")["k"],
         selected_ids,
         dataset_path,
         model_path,
@@ -849,18 +873,44 @@ def _persist_evaluation(
         if "gat_exact" in evaluation_methods:
             if gat_model is None:
                 raise RuntimeError("GAT model was not loaded for evaluation.")
-            results["gat_exact"] = evaluate_gat_exact(
-                scenario_by_id[instance_id],
-                gat_model,
-                pruning_settings.get("k"),
-                settings["scenario"]["map_size"],
-                subtour_constraints,
-                pruning_method=pruning_settings.get("method", "percentage"),
-                importance_threshold=pruning_settings.get(
-                    "importance_threshold"
-                ),
-                elbow_weighting=pruning_settings.get("elbow_weighting"),
-            )
+            try:
+                evaluation_kwargs = {
+                    "pruning_method": pruning_settings.get("method", "percentage"),
+                    "importance_threshold": pruning_settings.get(
+                        "importance_threshold"
+                    ),
+                }
+                if pruning_settings.get("elbow_weighting") is not None:
+                    evaluation_kwargs["elbow_weighting"] = pruning_settings[
+                        "elbow_weighting"
+                    ]
+                if settings.get("solver_time_limit_seconds") is not None:
+                    evaluation_kwargs["time_limit_seconds"] = settings[
+                        "solver_time_limit_seconds"
+                    ]
+                results["gat_exact"] = evaluate_gat_exact(
+                    scenario_by_id[instance_id],
+                    gat_model,
+                    pruning_settings.get("k"),
+                    settings["scenario"]["map_size"],
+                    subtour_constraints,
+                    **evaluation_kwargs,
+                )
+            except SolverTimeLimitExceeded as exc:
+                skipped_evaluation_instances.append(
+                    {
+                        "instance_id": instance_id,
+                        "reason": "solver_time_limit_exceeded",
+                        "timed_out_solvers": ["gat_exact"],
+                        "runtime_seconds": exc.runtime_seconds,
+                    }
+                )
+                print(
+                    f"[evaluate] Skipping {instance_id}: gat_exact exceeded "
+                    "the solver time limit.",
+                    flush=True,
+                )
+                continue
             gat_result = results["gat_exact"]
             evaluation_manifest_instances.append(
                 {
@@ -961,6 +1011,7 @@ def _run_plot_stage(
     from main.op_gnn.plotting import plot_exact_route_retention_by_threshold
     from main.op_gnn.plotting import plot_importance_score_distribution
     from main.op_gnn.plotting import plot_node_importance_by_threshold
+    from main.op_gnn.plotting import plot_average_node_importance_by_threshold
     from main.op_gnn.plotting import plot_solution_score_runtime_boxplots
 
     selected_split = settings["plotting"]["split"]
@@ -1083,6 +1134,13 @@ def _run_plot_stage(
                 "node_importance": all_testing_results[instance_id][
                     "gat_exact"
                 ]["node_importance"],
+                "pruning_threshold": all_testing_results[instance_id][
+                    "gat_exact"
+                ].get("selected_importance_threshold"),
+                "exact_route": all_testing_results[instance_id].get(
+                    "exact",
+                    {},
+                ).get("route", []),
             }
             for instance_id, _ in all_testing_scenarios
             if "gat_exact" in all_testing_results.get(instance_id, {})
@@ -1093,30 +1151,27 @@ def _run_plot_stage(
                 _importance_thresholds(settings),
                 plots_directory / "testing" / "importance_score_distribution.png",
             )
+            plot_average_node_importance_by_threshold(
+                gat_instances,
+                _importance_thresholds(settings),
+                plots_directory / "testing" / (
+                    "node_importance_by_threshold_testing_instances.png"
+                ),
+                settings["plotting"].get("chord_distance_weighting"),
+            )
         if (
             settings["plotting"].get("individual_analysis_plots", False)
-            and not missing_exact_results
         ):
             thresholds = _importance_thresholds(settings)
-            for instance in retention_instances:
+            for instance in gat_instances:
                 instance_directory = (
                     plots_directory / "testing" / instance["instance_id"]
-                )
-                plot_exact_route_retention_by_threshold(
-                    [instance],
-                    thresholds,
-                    instance_directory / (
-                        f"exact_route_retention_{instance['instance_id']}.png"
-                    ),
-                    settings["plotting"].get("chord_distance_weighting"),
                 )
                 plot_importance_score_distribution(
                     [
                         {
                             "instance_id": instance["instance_id"],
-                            "node_importance": instance["gat_exact"][
-                                "node_importance"
-                            ],
+                            "node_importance": instance["node_importance"],
                         }
                     ],
                     thresholds,
@@ -1125,9 +1180,8 @@ def _run_plot_stage(
                 plot_node_importance_by_threshold(
                     {
                         "instance_id": instance["instance_id"],
-                        "node_importance": instance["gat_exact"][
-                            "node_importance"
-                        ],
+                        "node_importance": instance["node_importance"],
+                        "exact_route": instance.get("exact_route", []),
                     },
                     thresholds,
                     instance_directory / (
@@ -1135,7 +1189,22 @@ def _run_plot_stage(
                         f"{instance['instance_id']}.png"
                     ),
                     settings["plotting"].get("chord_distance_weighting"),
+                    instance.get("pruning_threshold"),
                 )
+            if not missing_exact_results:
+                for instance in retention_instances:
+                    instance_directory = (
+                        plots_directory / "testing" / instance["instance_id"]
+                    )
+                    plot_exact_route_retention_by_threshold(
+                        [instance],
+                        thresholds,
+                        instance_directory / (
+                            "exact_route_retention_"
+                            f"{instance['instance_id']}.png"
+                        ),
+                        settings["plotting"].get("chord_distance_weighting"),
+                    )
 
 
 def _run_grasp_analysis_stage(
@@ -1159,7 +1228,7 @@ def _run_grasp_analysis_stage(
     iteration_counts = sorted(analysis_settings["iterations"])
     k_values = sorted(analysis_settings["k_values"])
     max_iterations = iteration_counts[-1]
-    grasp_settings = settings["grasp"]
+    grasp_settings = _grasp_settings(settings, split_name)
     records = manifest[split_name]
     all_scenarios = _load_scenarios(records)
     scenario_settings = settings["scenario"]
@@ -1299,10 +1368,14 @@ def _run_grasp_analysis_stage(
             / f"{split_name}_analysis.json"
         )
     elif visited_points_only:
-        analysis = build_grasp_visited_points_analysis(instances)
+        analysis = build_grasp_visited_points_analysis(
+            instances,
+            iteration_counts,
+        )
         plot_path = plot_grasp_visited_points_analysis(
             instances,
             plots_directory / "grasp_visited_points" / f"{split_name}.png",
+            iteration_counts,
         )
         analysis_path = (
             results_directory

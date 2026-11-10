@@ -1,4 +1,15 @@
-"""Shared timeout exception for solver calls."""
+"""Shared wall-clock timeout handling for solver calls."""
+
+from __future__ import annotations
+
+import signal
+import math
+from collections.abc import Callable
+from time import perf_counter
+from typing import TypeVar
+
+
+Result = TypeVar("Result")
 
 
 class SolverTimeLimitExceeded(TimeoutError):
@@ -9,3 +20,32 @@ class SolverTimeLimitExceeded(TimeoutError):
         super().__init__(
             f"Solver exceeded its time limit after {runtime_seconds:.3f} seconds."
         )
+
+
+def run_with_timeout(
+    solver: Callable[[], Result],
+    time_limit_seconds: float | None,
+) -> Result:
+    """Run any solver with one shared wall-clock timeout."""
+    if time_limit_seconds is None:
+        return solver()
+    if (
+        isinstance(time_limit_seconds, bool)
+        or not isinstance(time_limit_seconds, (int, float))
+        or not math.isfinite(time_limit_seconds)
+        or time_limit_seconds <= 0
+    ):
+        raise ValueError("time_limit_seconds must be a finite positive number.")
+
+    start_time = perf_counter()
+
+    def handle_timeout(_signum: int, _frame: object) -> None:
+        raise SolverTimeLimitExceeded(perf_counter() - start_time)
+
+    previous_handler = signal.signal(signal.SIGALRM, handle_timeout)
+    signal.setitimer(signal.ITIMER_REAL, float(time_limit_seconds))
+    try:
+        return solver()
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous_handler)

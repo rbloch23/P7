@@ -215,45 +215,71 @@ def plot_grasp_solution_count_analysis(
     return destination
 
 
-def build_grasp_visited_points_analysis(instances: list[dict]) -> dict:
-    """Aggregate the normalized distinct points visited by k best solutions."""
+def build_grasp_visited_points_analysis(
+    instances: list[dict],
+    iteration_counts: list[int] | None = None,
+) -> dict:
+    """Aggregate visited-point indices relative to each instance's best route."""
     k_values = list(range(1, 11))
-    mean_visited_point_index = []
+    iteration_counts = iteration_counts or [None]
+    series = []
 
-    for k in k_values:
-        visited_indices = []
-        for instance in instances:
-            best_solutions = sorted(
-                instance["unique_solutions"],
-                key=lambda solution: solution["score"],
-                reverse=True,
-            )[:k]
-            visited_points = {
-                point
-                for solution in best_solutions
-                for point in solution["route"]
-            }
-            total_node_count = instance.get("node_count", 0)
-            if total_node_count == 0:
-                total_node_count = len(
-                    {
-                        node
-                        for solution in instance["unique_solutions"]
-                        for node in solution["route"]
-                    }
+    for iteration_count in iteration_counts:
+        for k in k_values:
+            visited_indices = []
+            for instance in instances:
+                all_solutions = instance["unique_solutions"]
+                best_solution = max(
+                    all_solutions,
+                    key=lambda solution: solution["score"],
+                    default=None,
                 )
-            if total_node_count:
-                visited_indices.append(len(visited_points) / total_node_count)
+                best_solution_node_count = (
+                    len(set(best_solution["route"])) if best_solution else 0
+                )
+                available_solutions = [
+                    solution
+                    for solution in all_solutions
+                    if iteration_count is None
+                    or solution.get("iteration", 0) <= iteration_count
+                ]
+                best_solutions = sorted(
+                    available_solutions,
+                    key=lambda solution: solution["score"],
+                    reverse=True,
+                )[:k]
+                visited_points = {
+                    point
+                    for solution in best_solutions
+                    for point in solution["route"]
+                }
+                if best_solution_node_count:
+                    visited_indices.append(
+                        100.0 * len(visited_points) / best_solution_node_count
+                    )
+            series.append(
+                {
+                    "iterations": iteration_count,
+                    "k": k,
+                    "mean_visited_point_index": (
+                        sum(visited_indices) / len(visited_indices)
+                        if visited_indices
+                        else None
+                    ),
+                    "instance_count": len(visited_indices),
+                }
+            )
 
-        mean_visited_point_index.append(
-            sum(visited_indices) / len(visited_indices)
-            if visited_indices
-            else None
-        )
-
+    first_iteration_series = [
+        row["mean_visited_point_index"]
+        for row in series
+        if row["iterations"] == iteration_counts[0]
+    ]
     return {
+        "iteration_counts": iteration_counts,
         "k_values": k_values,
-        "mean_visited_point_index": mean_visited_point_index,
+        "series": series,
+        "mean_visited_point_index": first_iteration_series,
         "instance_count": len(instances),
     }
 
@@ -261,28 +287,50 @@ def build_grasp_visited_points_analysis(instances: list[dict]) -> dict:
 def plot_grasp_visited_points_analysis(
     instances: list[dict],
     output_path: str | Path,
+    iteration_counts: list[int] | None = None,
 ) -> Path:
-    """Plot the mean cumulative visited-point index for k=1 through 10."""
+    """Plot one mean cumulative visited-point index curve per iteration count."""
     import matplotlib.pyplot as plt
 
-    analysis = build_grasp_visited_points_analysis(instances)
+    analysis = build_grasp_visited_points_analysis(instances, iteration_counts)
     destination = Path(output_path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     figure, axes = plt.subplots(figsize=(8, 5))
-    values = [
-        math.nan if value is None else value
-        for value in analysis["mean_visited_point_index"]
-    ]
-    axes.plot(
-        analysis["k_values"],
-        values,
-        marker="o",
-    )
+    for iteration_count in analysis["iteration_counts"]:
+        values = [
+            math.nan
+            if row["mean_visited_point_index"] is None
+            else row["mean_visited_point_index"]
+            for row in analysis["series"]
+            if row["iterations"] == iteration_count
+        ]
+        axes.plot(
+            analysis["k_values"],
+            values,
+            marker="o",
+            label=(
+                "All available iterations"
+                if iteration_count is None
+                else f"{iteration_count} GRASP iterations"
+            ),
+        )
     axes.set_xlabel("k (number of best unique GRASP solutions)")
-    axes.set_ylabel("Mean visited-point index")
-    axes.set_title("Normalized distinct visited points across k best GRASP solutions")
+    axes.set_ylabel("Mean visited-point index (%)")
+    axes.set_title("Distinct visited points across k best GRASP solutions")
     axes.set_xticks(analysis["k_values"])
+    finite_values = [
+        row["mean_visited_point_index"]
+        for row in analysis["series"]
+        if row["mean_visited_point_index"] is not None
+    ]
+    minimum = min(finite_values, default=0.0)
+    maximum = max(finite_values, default=100.0)
+    axes.set_ylim(
+        max(0.0, minimum * 0.95),
+        max(100.0, maximum) * 1.05,
+    )
     axes.grid(True, alpha=0.3)
+    axes.legend()
     figure.tight_layout()
     figure.savefig(destination, dpi=160)
     plt.close(figure)

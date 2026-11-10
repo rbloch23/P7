@@ -1363,14 +1363,13 @@ class ExperimentPipelineTests(unittest.TestCase):
         analysis = build_grasp_visited_points_analysis(instances)
 
         self.assertEqual(analysis["k_values"], list(range(1, 11)))
-        self.assertEqual(
+        for actual, expected in zip(
             analysis["mean_visited_point_index"][:3],
-            [19.0 / 30.0, 9.0 / 10.0, 1.0],
-        )
-        self.assertEqual(
-            analysis["mean_visited_point_index"][2:],
-            [1.0] * 8,
-        )
+            [100.0, 100.0 * 17.0 / 12.0, 100.0 * 19.0 / 12.0],
+        ):
+            self.assertAlmostEqual(actual, expected)
+        for actual in analysis["mean_visited_point_index"][2:]:
+            self.assertAlmostEqual(actual, 100.0 * 19.0 / 12.0)
 
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp_dir:
             plot_path = plot_grasp_visited_points_analysis(
@@ -1535,10 +1534,11 @@ class ExperimentPipelineTests(unittest.TestCase):
                 ).read_text(encoding="utf-8")
             )
             self.assertEqual(visited_points_data["k_values"], list(range(1, 11)))
-            self.assertEqual(
+            for actual, expected in zip(
                 visited_points_data["mean_visited_point_index"][:3],
-                [0.75, 1.0, 1.0],
-            )
+                [100.0, 100.0 * 4.0 / 3.0, 100.0 * 4.0 / 3.0],
+            ):
+                self.assertAlmostEqual(actual, expected)
 
     def test_gat_training_checkpoint_and_vertex_pruning(self) -> None:
         """Træn modellen, genindlæs vægte og fjern lavest scorede knuder."""
@@ -1790,7 +1790,7 @@ class ExperimentPipelineTests(unittest.TestCase):
             run_experiment(settings_path, ["plot"])
             self.assertEqual(
                 len(list(Path(settings["paths"]["plots"]).glob("**/*.png"))),
-                6,
+                8,
             )
 
 

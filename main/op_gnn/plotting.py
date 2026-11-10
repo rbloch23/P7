@@ -398,6 +398,7 @@ def plot_node_importance_by_threshold(
     thresholds: list[float],
     output_path: str | Path,
     chord_distance_weighting: dict | None = None,
+    pruning_threshold: float | None = None,
 ) -> Path:
     """Plot node IDs ordered by importance against the threshold axis."""
     if not thresholds:
@@ -412,6 +413,7 @@ def plot_node_importance_by_threshold(
     importance_items.sort(key=lambda item: (item[1], item[0]))
     node_ids = [node for node, _ in importance_items]
     scores = [score for _, score in importance_items]
+    exact_route_nodes = set(instance.get("exact_route", []))
     pruned_percentages = [
         100.0 * sum(score < threshold for score in scores) / len(scores)
         for threshold in thresholds
@@ -453,14 +455,38 @@ def plot_node_importance_by_threshold(
         sharex=True,
         gridspec_kw={"height_ratios": [3, 1]},
     )
-    for position, score in enumerate(scores):
+    for position, (node_id, score) in enumerate(zip(node_ids, scores)):
+        node_color = (
+            "tab:orange" if node_id in exact_route_nodes else "tab:blue"
+        )
         axes.plot(
             [thresholds[0], score],
             [position, position],
-            color="tab:blue",
+            color=node_color,
             linewidth=1.0,
         )
-    axes.scatter(scores, range(len(node_ids)), color="tab:blue", s=18)
+    axes.scatter(
+        scores,
+        range(len(node_ids)),
+        color=[
+            "tab:orange" if node_id in exact_route_nodes else "tab:blue"
+            for node_id in node_ids
+        ],
+        s=18,
+    )
+    if exact_route_nodes:
+        axes.plot(
+            [],
+            [],
+            color="tab:orange",
+            label="Node in exact solution",
+        )
+        axes.plot(
+            [],
+            [],
+            color="tab:blue",
+            label="Node not in exact solution",
+        )
     for threshold in thresholds:
         axes.axvline(
             threshold,
@@ -488,6 +514,7 @@ def plot_node_importance_by_threshold(
         f"testing instance {instance['instance_id']}"
     )
     axes.grid(True, axis="y", alpha=0.2)
+    axes.legend(loc="upper left")
     distance_axes.plot(
         thresholds,
         distances,
@@ -504,10 +531,118 @@ def plot_node_importance_by_threshold(
             zorder=5,
             label=f"Elbow: {thresholds[elbow_index]:.3g}",
         )
+    if pruning_threshold is not None:
+        axes.axvline(
+            pruning_threshold,
+            color="tab:green",
+            linewidth=1.5,
+            label=f"Pruning threshold: {pruning_threshold:.3g}",
+        )
+        nearest_index = min(
+            range(len(thresholds)),
+            key=lambda index: abs(thresholds[index] - pruning_threshold),
+        )
+        distance_axes.scatter(
+            [pruning_threshold],
+            [distances[nearest_index]],
+            color="tab:green",
+            marker="x",
+            s=55,
+            zorder=6,
+            label=f"Pruning threshold: {pruning_threshold:.3g}",
+        )
     distance_axes.set_xlabel("Importance threshold")
     distance_axes.set_ylabel("Distance to chord")
     distance_axes.set_xticks(thresholds)
     distance_axes.grid(True, axis="y", alpha=0.2)
+    distance_axes.legend(loc="upper left")
+    figure.tight_layout()
+    figure.savefig(destination, dpi=160)
+    plt.close(figure)
+    return destination
+
+
+def plot_average_node_importance_by_threshold(
+    instances: list[dict],
+    thresholds: list[float],
+    output_path: str | Path,
+    chord_distance_weighting: dict | None = None,
+) -> Path:
+    """Plot mean pruning and chord distance across all instances."""
+    if not instances:
+        raise ValueError("At least one instance is required for the plot.")
+    pruning_percentages = [
+        sum(
+            100.0
+            * sum(
+                importance < threshold
+                for importance in instance["node_importance"].values()
+            )
+            / len(instance["node_importance"])
+            for instance in instances
+        )
+        / len(instances)
+        for threshold in thresholds
+    ]
+    x_start, x_end = thresholds[0], thresholds[-1]
+    x_span = x_end - x_start
+    y_span = pruning_percentages[-1] - pruning_percentages[0]
+    distances = [
+        abs(
+            (
+                0.0
+                if y_span == 0
+                else (value - pruning_percentages[0]) / y_span
+            )
+            - (threshold - x_start) / x_span
+        )
+        / math.sqrt(2.0)
+        for threshold, value in zip(thresholds, pruning_percentages)
+    ] if x_span else [math.nan] * len(thresholds)
+    weights = _chord_distance_weights(thresholds, chord_distance_weighting)
+    distances = [distance * weight for distance, weight in zip(distances, weights)]
+    elbow_index = (
+        max(range(1, len(thresholds) - 1), key=distances.__getitem__)
+        if len(thresholds) >= 3 and x_span
+        else None
+    )
+
+    import matplotlib.pyplot as plt
+
+    destination = Path(output_path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    figure, (axes, distance_axes) = plt.subplots(
+        2, 1, figsize=(8, 8), sharex=True, gridspec_kw={"height_ratios": [3, 1]}
+    )
+    axes.plot(thresholds, pruning_percentages, marker="o", label="Mean nodes pruned")
+    distance_axes.plot(
+        thresholds,
+        distances,
+        color="tab:red",
+        marker="d",
+        linestyle="--",
+        label="Mean distance to pruning chord",
+    )
+    if elbow_index is not None:
+        for target_axes, values in (
+            (axes, pruning_percentages),
+            (distance_axes, distances),
+        ):
+            target_axes.scatter(
+                [thresholds[elbow_index]],
+                [values[elbow_index]],
+                color="tab:red",
+                zorder=5,
+                label=f"Elbow: {thresholds[elbow_index]:.3g}",
+            )
+    axes.set_ylabel("Mean nodes pruned (%)")
+    axes.set_title("Mean node pruning and distance to chord across instances")
+    distance_axes.set_xlabel("Importance threshold")
+    distance_axes.set_ylabel("Distance to chord")
+    axes.set_xticks(thresholds)
+    axes.grid(True, alpha=0.25)
+    distance_axes.grid(True, alpha=0.25)
+    axes.legend(loc="upper left")
     distance_axes.legend(loc="upper left")
     figure.tight_layout()
     figure.savefig(destination, dpi=160)

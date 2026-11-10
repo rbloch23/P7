@@ -64,11 +64,11 @@ def solve_exact(
         )
     if time_limit_seconds is not None and (
         isinstance(time_limit_seconds, bool)
+        or not isinstance(time_limit_seconds, (int, float))
         or not math.isfinite(time_limit_seconds)
         or time_limit_seconds <= 0.0
     ):
         raise ValueError("time_limit_seconds must be a finite positive number.")
-
     # Tiden dækker modelopbygning, optimering og udtræk af den endelige rute.
     start_time = perf_counter()
     try:
@@ -77,23 +77,16 @@ def solve_exact(
     except ImportError as exc:
         raise RuntimeError("The exact solver requires the optional gurobipy package") from exc
 
-    def check_time_limit() -> None:
-        if (
-            time_limit_seconds is not None
-            and perf_counter() - start_time >= time_limit_seconds
-        ):
-            raise SolverTimeLimitExceeded(perf_counter() - start_time)
-
-    check_time_limit()
     nodes = list(instance.vertices)
     arcs = {}
     for i in nodes:
-        check_time_limit()
         for j in nodes:
             if i != j:
                 arcs[i, j] = math.dist(instance.vertices[i], instance.vertices[j])
     model = gp.Model("Orienteering")
     model.Params.OutputFlag = 0
+    if time_limit_seconds is not None:
+        model.Params.TimeLimit = float(time_limit_seconds)
     x = model.addVars(arcs, vtype=GRB.BINARY, name="x")
     y = model.addVars(nodes, vtype=GRB.BINARY, name="y")
     if subtour_constraints == "mtz":
@@ -121,8 +114,6 @@ def solve_exact(
         == 0
     )
     for node in nodes:
-        if time_limit_seconds is not None:
-            check_time_limit()
         if node in {instance.source, instance.sink}:
             continue
         model.addConstr(gp.quicksum(x[i, node] for i in nodes if i != node) == y[node])
@@ -133,18 +124,11 @@ def solve_exact(
     )
     if subtour_constraints == "mtz":
         for i, j in arcs:
-            if time_limit_seconds is not None:
-                check_time_limit()
             if i != instance.source and j != instance.source:
                 model.addConstr(
                     order[i] - order[j] + len(nodes) * x[i, j]
                     <= len(nodes) - 1
                 )
-        if time_limit_seconds is not None:
-            remaining_time = time_limit_seconds - (perf_counter() - start_time)
-            if remaining_time <= 0.0:
-                raise SolverTimeLimitExceeded(perf_counter() - start_time)
-            model.Params.TimeLimit = remaining_time
         model.optimize()
     else:
         model.Params.LazyConstraints = 1
@@ -169,15 +153,10 @@ def solve_exact(
                     <= len(cycle) - 1
                 )
 
-        if time_limit_seconds is not None:
-            remaining_time = time_limit_seconds - (perf_counter() - start_time)
-            if remaining_time <= 0.0:
-                raise SolverTimeLimitExceeded(perf_counter() - start_time)
-            model.Params.TimeLimit = remaining_time
         model.optimize(add_subtour_constraints)
     runtime = perf_counter() - start_time
-    if time_limit_seconds is not None and (
-        model.Status == GRB.TIME_LIMIT or runtime > time_limit_seconds
+    if model.Status == GRB.TIME_LIMIT or (
+        time_limit_seconds is not None and runtime >= time_limit_seconds
     ):
         raise SolverTimeLimitExceeded(runtime)
     if model.SolCount == 0:

@@ -85,7 +85,7 @@
     "tmax_ratios": [2],
     "tmax_basis": "map_size"
   },
-  "keep_training_dataset": true,
+  "keep_training_dataset": false,
   "pruning": {
     "method": "percentage",
     "k": 31,

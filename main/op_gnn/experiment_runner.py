@@ -22,8 +22,10 @@ from main.op_gnn.evaluation import (
 )
 from main.op_gnn.grasp_iteration_analysis import (
     build_grasp_iteration_analysis,
+    build_grasp_solution_count_analysis,
     build_grasp_visited_points_analysis,
     plot_grasp_iteration_analysis,
+    plot_grasp_solution_count_analysis,
     plot_grasp_visited_points_analysis,
 )
 from main.op_gnn.gat_training import train_gat
@@ -48,13 +50,15 @@ STAGE_ORDER = (
     "solve",
     "grasp_analysis",
     "grasp_test",
+    "grasp_count",
     "dataset",
     "train",
     "evaluate",
     "plot",
 )
 DEFAULT_ALL_STAGES = tuple(
-    stage for stage in STAGE_ORDER if stage not in {"grasp_analysis", "grasp_test"}
+    stage for stage in STAGE_ORDER
+    if stage not in {"grasp_analysis", "grasp_test", "grasp_count"}
 )
 AVAILABLE_SOLVERS = {"exact", "grasp"}
 AVAILABLE_SUBTOUR_CONSTRAINTS = {"mtz", "lazy_sec"}
@@ -262,11 +266,11 @@ def _validate_solver_dependencies(settings: dict, selected_stages: list[str]) ->
                 "Training plots need an Exact or GRASP result as their score "
                 "reference; include one in solver_selection.solve.training."
             )
-    if {"grasp_analysis", "grasp_test"} & set(selected_stages):
+    if {"grasp_analysis", "grasp_test", "grasp_count"} & set(selected_stages):
         analysis_settings = settings["grasp_analysis"]
         fields = (
             ("iterations", "k_values")
-            if "grasp_analysis" in selected_stages
+            if {"grasp_analysis", "grasp_count"} & set(selected_stages)
             else ("iterations",)
         )
         for field in fields:
@@ -1140,10 +1144,17 @@ def _run_grasp_analysis_stage(
     results_directory: Path,
     plots_directory: Path,
     visited_points_only: bool = False,
+    count_only: bool = False,
 ) -> Path:
     """Run one cumulative GRASP trajectory per instance and plot requested ranks."""
     analysis_settings = settings["grasp_analysis"]
-    stage_name = "grasp_test" if visited_points_only else "grasp_analysis"
+    stage_name = (
+        "grasp_count"
+        if count_only
+        else "grasp_test"
+        if visited_points_only
+        else "grasp_analysis"
+    )
     split_name = analysis_settings["split"]
     iteration_counts = sorted(analysis_settings["iterations"])
     k_values = sorted(analysis_settings["k_values"])
@@ -1268,10 +1279,26 @@ def _run_grasp_analysis_stage(
                 "instance_id": instance_id,
                 "unique_solutions": unique_solutions,
                 "exact": exact_result,
+                "node_count": len(instance.vertices),
             }
         )
 
-    if visited_points_only:
+    if count_only:
+        analysis = build_grasp_solution_count_analysis(
+            instances,
+            iteration_counts,
+            k_values,
+        )
+        plot_path = plot_grasp_solution_count_analysis(
+            analysis,
+            plots_directory / "grasp_solution_count" / f"{split_name}.png",
+        )
+        analysis_path = (
+            results_directory
+            / "grasp_solution_count"
+            / f"{split_name}_analysis.json"
+        )
+    elif visited_points_only:
         analysis = build_grasp_visited_points_analysis(instances)
         plot_path = plot_grasp_visited_points_analysis(
             instances,
@@ -1312,7 +1339,10 @@ def run_experiment(
 ) -> dict:
     """Kør de angivne trin; spring øvrige trin over og genbrug tidligere artefakter."""
     settings = load_settings(settings_path)
-    selected_stages = stages or settings["experiment"]["stages"]
+    selected_stages = [
+        stage.replace("-", "_")
+        for stage in (stages or settings["experiment"]["stages"])
+    ]
     if "all" in selected_stages:
         selected_stages = list(DEFAULT_ALL_STAGES)
     _validate_solver_dependencies(settings, selected_stages)
@@ -1326,6 +1356,7 @@ def run_experiment(
     metadata = None
     grasp_analysis_plot = None
     grasp_test_plot = None
+    grasp_count_plot = None
 
     for stage in STAGE_ORDER:
         if stage not in selected_stages:
@@ -1351,6 +1382,14 @@ def run_experiment(
                     results_directory,
                     plots_directory,
                     visited_points_only=True,
+                )
+            elif stage == "grasp_count":
+                grasp_count_plot = _run_grasp_analysis_stage(
+                    settings,
+                    manifest,
+                    results_directory,
+                    plots_directory,
+                    count_only=True,
                 )
             elif stage == "dataset":
                 _run_dataset_stage(
@@ -1405,6 +1444,9 @@ def run_experiment(
         "grasp_test_plot": (
             str(grasp_test_plot) if grasp_test_plot is not None else None
         ),
+        "grasp_count_plot": (
+            str(grasp_count_plot) if grasp_count_plot is not None else None
+        ),
     }
 
 
@@ -1414,7 +1456,7 @@ def main() -> None:
     parser.add_argument("--settings", type=Path, default=DEFAULT_SETTINGS_PATH)
     parser.add_argument(
         "--stage",
-        choices=(*STAGE_ORDER, "all"),
+        choices=(*STAGE_ORDER, "grasp-count", "all"),
         action="append",
         help="Kør kun dette trin; kan angives flere gange.",
     )

@@ -1,6 +1,6 @@
 {
   "parameters": {
-    "instance_file": "C:\\Users\\jense\\Documents\\GitHub\\P7\\main\\op_gnn\\scenarios\\training\\train_n50_basis_map_size_tmax_2_0012.txt",
+    "instance_file": "/Users/quezha/Documents/GitHub/P7/main/op_gnn/scenarios/training/train_n50_basis_map_size_tmax_2_0012.txt",
     "instance": {
       "vertices": [
         [
@@ -563,7 +563,7 @@
     "alpha": 0.2,
     "seed": 53
   },
-  "completed_iterations": 100,
+  "completed_iterations": 400,
   "unique_solutions": [
     {
       "iteration": 1,
@@ -924,6 +924,30 @@
         3,
         16,
         25,
+        26,
+        13,
+        6,
+        50
+      ]
+    },
+    {
+      "iteration": 263,
+      "score": 187.37700000000004,
+      "route": [
+        1,
+        47,
+        43,
+        38,
+        32,
+        27,
+        21,
+        17,
+        45,
+        15,
+        22,
+        3,
+        25,
+        16,
         26,
         13,
         6,

@@ -6,11 +6,11 @@
   },
   "scenario": {
     "mode": "generate",
-    "node_counts": [100],
-    "tmax_ratios": [2],
+    "node_counts": [50,100],
+    "tmax_ratios": [2,2.5],
     "tmax_basis": "map_size",
     "map_size": 100.0,
-    "training_count": 200,
+    "training_count": 250,
     "testing_count": 50,
     "training_directory": "op_gnn/scenarios/training",
     "testing_directory": "op_gnn/scenarios/testing",
@@ -54,14 +54,14 @@
     "tau": 50.0
   },
   "grasp_analysis": {
-    "iterations": [100],
+    "iterations": [50,100,200,400],
     "k_values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
     "split": "training",
     "selection": {
       "mode": "criteria",
       "instance_ids": [],
-      "node_counts": [80],
-      "tmax_ratios": [2.5],
+      "node_counts": [50,100],
+      "tmax_ratios": [2.0,2.5],
       "tmax_basis": null
     }
   },

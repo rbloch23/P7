@@ -1339,7 +1339,7 @@ class ExperimentPipelineTests(unittest.TestCase):
             for row in analysis["series"]
             if row["k"] == 2
         ]
-        self.assertAlmostEqual(rank_two_values[0], 100.0 / 3)
+        self.assertAlmostEqual(rank_two_values[0], 50.0)
         self.assertEqual(rank_two_values[1], 70.0)
 
     def test_grasp_visited_points_analysis_counts_cumulative_unique_routes(self) -> None:
@@ -1363,8 +1363,14 @@ class ExperimentPipelineTests(unittest.TestCase):
         analysis = build_grasp_visited_points_analysis(instances)
 
         self.assertEqual(analysis["k_values"], list(range(1, 11)))
-        self.assertEqual(analysis["mean_visited_points"][:3], [2.5, 3.5, 4.0])
-        self.assertEqual(analysis["mean_visited_points"][2:], [4.0] * 8)
+        self.assertEqual(
+            analysis["mean_visited_point_index"][:3],
+            [19.0 / 30.0, 9.0 / 10.0, 1.0],
+        )
+        self.assertEqual(
+            analysis["mean_visited_point_index"][2:],
+            [1.0] * 8,
+        )
 
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp_dir:
             plot_path = plot_grasp_visited_points_analysis(
@@ -1530,8 +1536,8 @@ class ExperimentPipelineTests(unittest.TestCase):
             )
             self.assertEqual(visited_points_data["k_values"], list(range(1, 11)))
             self.assertEqual(
-                visited_points_data["mean_visited_points"][:3],
-                [3.0, 4.0, 4.0],
+                visited_points_data["mean_visited_point_index"][:3],
+                [0.75, 1.0, 1.0],
             )
 
     def test_gat_training_checkpoint_and_vertex_pruning(self) -> None:

@@ -1,0 +1,263 @@
+{
+  "metric": "percentage of instances with at least k unique solutions",
+  "iteration_counts": [
+    50,
+    100,
+    200,
+    400
+  ],
+  "k_values": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "series": [
+    {
+      "iterations": 50,
+      "k": 1,
+      "instance_percentage": 100.0,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 50,
+      "k": 2,
+      "instance_percentage": 95.2,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 50,
+      "k": 3,
+      "instance_percentage": 86.7,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 50,
+      "k": 4,
+      "instance_percentage": 79.2,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 50,
+      "k": 5,
+      "instance_percentage": 73.3,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 50,
+      "k": 6,
+      "instance_percentage": 66.2,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 50,
+      "k": 7,
+      "instance_percentage": 61.7,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 50,
+      "k": 8,
+      "instance_percentage": 57.5,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 50,
+      "k": 9,
+      "instance_percentage": 52.8,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 50,
+      "k": 10,
+      "instance_percentage": 48.2,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 100,
+      "k": 1,
+      "instance_percentage": 100.0,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 100,
+      "k": 2,
+      "instance_percentage": 95.2,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 100,
+      "k": 3,
+      "instance_percentage": 86.8,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 100,
+      "k": 4,
+      "instance_percentage": 79.6,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 100,
+      "k": 5,
+      "instance_percentage": 74.3,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 100,
+      "k": 6,
+      "instance_percentage": 68.1,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 100,
+      "k": 7,
+      "instance_percentage": 63.5,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 100,
+      "k": 8,
+      "instance_percentage": 60.1,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 100,
+      "k": 9,
+      "instance_percentage": 55.3,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 100,
+      "k": 10,
+      "instance_percentage": 52.9,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 200,
+      "k": 1,
+      "instance_percentage": 100.0,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 200,
+      "k": 2,
+      "instance_percentage": 95.2,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 200,
+      "k": 3,
+      "instance_percentage": 87.0,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 200,
+      "k": 4,
+      "instance_percentage": 79.6,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 200,
+      "k": 5,
+      "instance_percentage": 74.5,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 200,
+      "k": 6,
+      "instance_percentage": 68.6,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 200,
+      "k": 7,
+      "instance_percentage": 64.6,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 200,
+      "k": 8,
+      "instance_percentage": 61.3,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 200,
+      "k": 9,
+      "instance_percentage": 57.1,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 200,
+      "k": 10,
+      "instance_percentage": 53.9,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 400,
+      "k": 1,
+      "instance_percentage": 100.0,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 400,
+      "k": 2,
+      "instance_percentage": 95.2,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 400,
+      "k": 3,
+      "instance_percentage": 87.1,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 400,
+      "k": 4,
+      "instance_percentage": 79.7,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 400,
+      "k": 5,
+      "instance_percentage": 74.8,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 400,
+      "k": 6,
+      "instance_percentage": 69.0,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 400,
+      "k": 7,
+      "instance_percentage": 65.0,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 400,
+      "k": 8,
+      "instance_percentage": 61.8,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 400,
+      "k": 9,
+      "instance_percentage": 57.8,
+      "instance_count": 1000
+    },
+    {
+      "iterations": 400,
+      "k": 10,
+      "instance_percentage": 55.0,
+      "instance_count": 1000
+    }
+  ]
+}

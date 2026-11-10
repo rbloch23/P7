@@ -2,3 +2,8 @@ main/op_gnn/output/results/evaluation_manifest.json
 main/op_gnn/output/results/comparison.json
 main/op_gnn/output/models/training_metadata.json
 main/op_gnn/output/models/gat_model.pt
+/main/op_gnn/output/results/training
+/main/op_gnn/output/results/grasp_iteration_analysis
+/main/op_gnn/scenarios
+/main/op_gnn/output/results/testing
+main/op_gnn/output/scenario_manifest.json

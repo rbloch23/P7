@@ -66,7 +66,7 @@ def _construct(
         g_max = max(g for _, g, _ in candidates) # Finder den maksimale gain blandt kandidaterne
         g_min = min(g for _, g, _ in candidates) # Finder den minimale gain blandt kandidaterne
 
-        threshold = g_max - alpha * (g_max - g_min) # Beregner tærskelværdien for gain baseret på alpha-parameteren
+        threshold = g_max*alpha # Beregner tærskelværdien for gain baseret på alpha-parameteren
 
         rcl = [ # Opretter en liste over kandidater, der har gain større end eller lig med tærskelværdien
             (node, pos)

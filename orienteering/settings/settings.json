@@ -1,0 +1,146 @@
+{
+  "schema_version": 3,
+  "map_size": 100.0,
+  "experiment": {
+    "stages": [
+      "all"
+    ]
+  },
+  "generation": {
+    "node_counts": [
+      100
+    ],
+    "tmax_ratios": [
+      2
+    ],
+    "training_count": 50,
+    "testing_count": 10,
+    "seed": 42,
+    "training_directory": "instances/training",
+    "testing_directory": "instances/testing"
+  },
+  "solve": {
+    "training": {
+      "input": {
+        "mode": "grid",
+        "n": [
+          100
+        ],
+        "tmax": [
+          2.0
+        ]
+      },
+      "solvers": [
+        "grasp"
+      ]
+    },
+    "testing": {
+      "input": {
+        "mode": "grid",
+        "n": [
+          100
+        ],
+        "tmax": [
+          2.0
+        ]
+      },
+      "solvers": [
+        "grasp",
+        "exact"
+      ]
+    },
+    "grasp": {
+      "iterations": 50,
+      "alpha": 0.2,
+      "seed": 42,
+      "k": 10,
+      "tau": 50.0,
+      "training": {
+        "iterations": 200,
+        "k": 3
+      },
+      "testing": {
+        "iterations": 400,
+        "k": 1
+      }
+    },
+    "exact": {
+      "subtour_constraints": "lazy_sec"
+    },
+    "time_limit_seconds": 120,
+    "timeout_policy": "exclude"
+  },
+  "train": {
+    "labels": "k_best_grasp",
+    "keep_dataset": false,
+    "model": {
+      "hidden_channels": 16,
+      "heads": 4,
+      "epochs": 100,
+      "patience": 20,
+      "min_delta": 0.0001,
+      "validation_fraction": 0.2,
+      "learning_rate": 0.01,
+      "weight_decay": 0.0001,
+      "dropout": 0.1,
+      "negative_slope": 0.2,
+      "seed": 42,
+      "pos_weight": 2.0
+    }
+  },
+  "evaluation": {
+    "methods": [
+      "grasp",
+      "gat_exact",
+      "exact"
+    ],
+    "pruning": {
+      "method": "elbow",
+      "elbow_weighting": {
+        "function": "linear",
+        "strength": 0.0,
+        "exponent": 2.0
+      },
+      "peak_selection": "first_significant",
+      "min_peak_height_fraction": 0.75,
+      "min_peak_prominence_fraction": 0.0,
+      "min_left_peak_prominence_fraction": 0.1,
+      "min_right_peak_prominence_fraction": 0.0
+    }
+  },
+  "analysis": {
+    "iterations": [
+      50,
+      100,
+      200,
+      400
+    ],
+    "k_values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "split": "training"
+  },
+  "plotting": {
+    "split": "testing",
+    "input": {
+      "mode": "grid",
+      "n": [
+        100
+      ],
+      "tmax": [
+        2
+      ]
+    },
+    "bins": 20
+  },
+  "output_directory": "output/experiment"
+}

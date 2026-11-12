@@ -1,0 +1,457 @@
+{
+  "training": [
+    {
+      "instance_id": "train_n100_tmax_2_0001",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0001.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0002",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0002.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0003",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0003.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0004",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0004.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0005",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0005.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0006",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0006.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0007",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0007.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0008",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0008.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0009",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0009.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0010",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0010.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0011",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0011.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0012",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0012.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0013",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0013.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0014",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0014.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0015",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0015.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0016",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0016.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0017",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0017.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0018",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0018.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0019",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0019.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0020",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0020.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0021",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0021.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0022",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0022.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0023",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0023.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0024",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0024.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0025",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0025.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0026",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0026.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0027",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0027.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0028",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0028.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0029",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0029.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0030",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0030.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0031",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0031.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0032",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0032.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0033",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0033.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0034",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0034.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0035",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0035.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0036",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0036.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0037",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0037.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0038",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0038.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0039",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0039.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0040",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0040.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0041",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0041.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0042",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0042.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0043",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0043.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0044",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0044.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0045",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0045.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0046",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0046.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0047",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0047.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0048",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0048.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0049",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0049.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0050",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0050.txt"
+    }
+  ],
+  "testing": [
+    {
+      "instance_id": "test_n100_tmax_2_0001",
+      "path": "instances/testing/tmax_2/n_100/test_n100_tmax_2_0001.txt"
+    },
+    {
+      "instance_id": "test_n100_tmax_2_0002",
+      "path": "instances/testing/tmax_2/n_100/test_n100_tmax_2_0002.txt"
+    },
+    {
+      "instance_id": "test_n100_tmax_2_0003",
+      "path": "instances/testing/tmax_2/n_100/test_n100_tmax_2_0003.txt"
+    },
+    {
+      "instance_id": "test_n100_tmax_2_0004",
+      "path": "instances/testing/tmax_2/n_100/test_n100_tmax_2_0004.txt"
+    },
+    {
+      "instance_id": "test_n100_tmax_2_0005",
+      "path": "instances/testing/tmax_2/n_100/test_n100_tmax_2_0005.txt"
+    },
+    {
+      "instance_id": "test_n100_tmax_2_0006",
+      "path": "instances/testing/tmax_2/n_100/test_n100_tmax_2_0006.txt"
+    },
+    {
+      "instance_id": "test_n100_tmax_2_0007",
+      "path": "instances/testing/tmax_2/n_100/test_n100_tmax_2_0007.txt"
+    },
+    {
+      "instance_id": "test_n100_tmax_2_0008",
+      "path": "instances/testing/tmax_2/n_100/test_n100_tmax_2_0008.txt"
+    },
+    {
+      "instance_id": "test_n100_tmax_2_0009",
+      "path": "instances/testing/tmax_2/n_100/test_n100_tmax_2_0009.txt"
+    },
+    {
+      "instance_id": "test_n100_tmax_2_0010",
+      "path": "instances/testing/tmax_2/n_100/test_n100_tmax_2_0010.txt"
+    }
+  ],
+  "schema_version": 3,
+  "input_schema": 3,
+  "kind": "solved_inputs",
+  "provenance": {
+    "schema_version": 3,
+    "implementation_version": "consolidated-map-size-v3",
+    "inputs": "6d57d57e210e60a0a0af070538337f5e8c7daeefdac94686a4112f2ae13feaae",
+    "settings": "2f9205b0e63c0a61c37f3211159256391e5fdc2520d9b067d68ef23bfefba9ec"
+  },
+  "training_selection": [
+    {
+      "instance_id": "train_n100_tmax_2_0001",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0001.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0002",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0002.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0003",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0003.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0004",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0004.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0005",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0005.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0006",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0006.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0007",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0007.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0008",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0008.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0009",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0009.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0010",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0010.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0011",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0011.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0012",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0012.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0013",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0013.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0014",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0014.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0015",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0015.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0016",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0016.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0017",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0017.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0018",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0018.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0019",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0019.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0020",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0020.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0021",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0021.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0022",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0022.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0023",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0023.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0024",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0024.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0025",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0025.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0026",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0026.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0027",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0027.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0028",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0028.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0029",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0029.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0030",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0030.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0031",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0031.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0032",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0032.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0033",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0033.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0034",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0034.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0035",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0035.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0036",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0036.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0037",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0037.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0038",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0038.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0039",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0039.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0040",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0040.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0041",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0041.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0042",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0042.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0043",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0043.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0044",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0044.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0045",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0045.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0046",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0046.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0047",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0047.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0048",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0048.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0049",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0049.txt"
+    },
+    {
+      "instance_id": "train_n100_tmax_2_0050",
+      "path": "instances/training/tmax_2/n_100/train_n100_tmax_2_0050.txt"
+    }
+  ]
+}

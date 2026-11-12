@@ -1,0 +1,211 @@
+"""Three grouped plotting stages; never solves or runs model inference."""
+from __future__ import annotations
+from collections import defaultdict
+from pathlib import Path
+import json
+from orienteering.core.paths import scenario_group
+from orienteering.core.config import PLOT_STAGES
+PLOT_TYPES = (
+    'plot_instance',
+    'plot_exact',
+    'plot_grasp',
+    'plot_gat_exact',
+    'plot_score_boxplot',
+    'plot_runtime_boxplot',
+    'plot_importance_distribution',
+    'plot_node_importance',
+    'plot_average_importance',
+    'plot_route_retention',
+)
+from orienteering.core.artifacts import (require_complete, validate_solutions, provenance,
+    file_fingerprint, require_provenance, atomic_json)
+from orienteering.instances.data import load_input
+
+
+def _diagnostic(iid, instance, row):
+    exact = row.get('exact', {})
+    proven = bool(exact.get('optimal', False))
+    gat = row['gat_exact']
+    return {'instance_id': iid, 'source': instance.source, 'sink': instance.sink,
+            'node_importance': gat['node_importance'],
+            'pruning_threshold': gat.get('selected_importance_threshold'),
+            'exact_route': exact.get('route', []) if proven else [],
+            'exact_route_is_optimal': proven}
+
+
+def _load_selected(settings, split, stage, results_directory, model_path, selected_ids=None):
+    from orienteering.pipeline.runner import _load_solved_instances
+    records, scenarios = load_input(settings, 'plot', split)
+    if selected_ids is not None:
+        records = [v for v in records if v['instance_id'] in selected_ids]
+        scenarios = [(iid, inst) for iid, inst in scenarios if iid in selected_ids]
+    if stage == 'plot_instance':
+        return [(iid, instance, {}) for iid, instance in scenarios]
+    ids = {iid for iid, _ in scenarios}
+    rows = _load_solved_instances(results_directory, split, ids)
+    require_complete(ids, rows, 'Selected plot results; run solve/evaluate first')
+    by_id = {row['instance_id']: row for row in rows}
+    # A folder may contain byte-equivalent copies. Validate the selected instance
+    # payload and solver settings, without treating its new directory as content.
+    canonical = [{**r, 'path': by_id[r['instance_id']]['instance_file']} for r in records]
+    from orienteering.core.config import configured_path
+    manifest_path = configured_path(settings['paths']['scenario_manifest'])
+    if not manifest_path.is_file():
+        raise ValueError('Saved plots require the solve-stage manifest. Run solve first.')
+    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+    solve_indices = {r['instance_id']: index for index, r in enumerate(manifest[split])}
+    if not ids <= set(solve_indices):
+        raise ValueError('Selected plot instances are not in the saved solve inventory. Run solve for them first.')
+    validate_solutions(rows, scenarios, canonical, settings, split, solve_indices=solve_indices)
+    method = {'plot_exact': 'exact', 'plot_grasp': 'grasp', 'plot_gat_exact': 'gat_exact'}.get(stage)
+    needs_gat = stage in {'plot_gat_exact', 'plot_importance_distribution',
+                         'plot_node_importance', 'plot_average_importance', 'plot_route_retention'}
+    for row in rows:
+        iid = row['instance_id']
+        if method and method not in row:
+            raise ValueError(f'{iid}: no saved {method} solution. Run solve/evaluate or change the selection.')
+        if needs_gat and 'gat_exact' not in row:
+            raise ValueError(f'{iid}: no saved GAT importance scores. Run evaluate first.')
+        if stage == 'plot_route_retention' and 'exact' not in row:
+            raise ValueError(f'{iid}: route retention requires a saved Exact route.')
+        if needs_gat or (stage in {'plot_score_boxplot', 'plot_runtime_boxplot'} and 'gat_exact' in row):
+            expected = provenance({'solve_parameters': row['solve_parameters'],
+                'model_sha256': file_fingerprint(model_path)},
+                {'methods': settings['solver_selection']['evaluation'], 'pruning': settings['pruning'],
+                 'timeout_policy': settings.get('timeout_policy', 'exclude'),
+                 'time_limit': settings.get('solver_time_limit_seconds')})
+            require_provenance(row.get('evaluation_provenance'), expected, 'Saved evaluation')
+    return [(iid, instance, by_id[iid]) for iid, instance in scenarios]
+
+
+def _render_plot_type(settings, stage, model_path, results_directory, plots_directory, selected_ids=None):
+    """Preflight the full selection, then write only the requested plot type."""
+    from orienteering.plotting import charts
+    from orienteering.plotting.routes import plot_instance
+    if stage not in PLOT_TYPES:
+        raise ValueError('Unknown internal plot renderer.')
+    split = settings['plotting'].get('split', 'testing')
+    splits = ('training', 'testing') if split == 'both' else (split,)
+    selected = {s: _load_selected(settings, s, stage, results_directory, model_path, selected_ids) for s in splits}
+    thresholds = [i / 100 for i in range(101)]  # Diagnostic grid, not histogram bins.
+    pruning = settings['pruning']
+    weighting = {**(pruning.get('elbow_weighting') or {}), **{key: pruning[key] for key in (
+        'peak_selection', 'min_peak_height_fraction', 'min_peak_prominence_fraction',
+        'min_left_peak_prominence_fraction', 'min_right_peak_prominence_fraction') if key in pruning}}
+    paths = []
+    for split, entries in selected.items():
+        groups = defaultdict(list)
+        for iid, instance, row in entries:
+            groups[scenario_group(instance, settings['scenario']['map_size'])].append((iid, instance, row))
+        for group, group_entries in sorted(groups.items()):
+            destination = Path(plots_directory) / split / group
+            if stage in {'plot_instance', 'plot_exact', 'plot_grasp', 'plot_gat_exact', 'plot_node_importance'}:
+                for iid, instance, row in group_entries:
+                    name = stage.removeprefix('plot_')
+                    path = destination / iid / (name + '.png')
+                    if stage == 'plot_node_importance':
+                        diagnostic = _diagnostic(iid, instance, row)
+                        paths.append(charts.plot_node_importance_by_threshold(
+                            diagnostic,
+                            thresholds,
+                            path,
+                            weighting,
+                            diagnostic['pruning_threshold'],
+                        ))
+                    else:
+                        method = stage.removeprefix('plot_')
+                        result = row.get(method, {})
+                        paths.append(plot_instance(instance, path, route=result.get('route'),
+                            title=f'{iid}: {method}', faded_nodes=set(result.get('removed_nodes', []))))
+            else:
+                path = destination / (stage.removeprefix('plot_') + '.png')
+                if stage in {'plot_score_boxplot', 'plot_runtime_boxplot'}:
+                    comparison = {'instances': [{'instance_id': iid,
+                        'methods': {method: {
+                            **(row[method]),
+                            'objective_score': row[method]['score'],
+                            'reference_proven_optimal': bool(row[method].get('optimal', False)),
+                        } for method in ('exact', 'grasp', 'gat_exact') if method in row}}
+                        for iid, _, row in group_entries]}
+                    renderer = charts.plot_solution_score_boxplot if stage == 'plot_score_boxplot' else charts.plot_solution_runtime_boxplot
+                    paths.append(renderer(comparison, path))
+                elif stage == 'plot_route_retention':
+                    retention = [{'instance_id': iid, 'source': instance.source, 'sink': instance.sink,
+                        'exact': row['exact'], 'gat_exact': row['gat_exact']} for iid, instance, row in group_entries]
+                    paths.append(charts.plot_exact_route_retention_by_threshold(
+                        retention,
+                        thresholds,
+                        path,
+                        weighting,
+                    ))
+                else:
+                    diagnostics = [_diagnostic(iid, instance, row) for iid, instance, row in group_entries]
+                    if stage == 'plot_importance_distribution':
+                        paths.append(charts.plot_importance_score_distribution(
+                            diagnostics,
+                            path,
+                            settings['plotting'].get('bins', 20),
+                        ))
+                    elif stage == 'plot_average_importance':
+                        paths.append(charts.plot_average_node_importance_by_threshold(
+                            diagnostics,
+                            thresholds,
+                            path,
+                            weighting,
+                        ))
+                atomic_json(str(path) + '.selection.json', {'stage': stage, 'split': split,
+                    'input': settings['plotting'].get('input', {'mode': 'grid'}),
+                    'instance_ids': [iid for iid, _, _ in group_entries]})
+    for path in paths:
+        print(f'[{stage}] Saved {path}', flush=True)
+    return paths
+
+
+def run_plot(settings, stage, model_path, results_directory, plots_directory):
+    """Run one of three plot groups, or all three through the plot alias.
+
+    Missing optional saved methods are explicitly skipped. Stale results and
+    corrupt inputs remain errors. No solving or inference is performed.
+    """
+    import copy
+    from orienteering.pipeline.runner import _load_solved_instances
+    groups = {
+        'plot_instances': ('plot_instance', 'plot_exact', 'plot_grasp', 'plot_gat_exact'),
+        'plot_instance_analytics': ('plot_node_importance',),
+        'plot_general_analytics': ('plot_score_boxplot', 'plot_runtime_boxplot',
+            'plot_importance_distribution', 'plot_average_importance', 'plot_route_retention'),
+    }
+    if stage == 'plot':
+        return [path for group in PLOT_STAGES for path in run_plot(settings, group, model_path, results_directory, plots_directory)]
+    if stage not in groups:
+        raise ValueError('Choose plot_instances, plot_instance_analytics, plot_general_analytics, or plot.')
+    split = settings['plotting'].get('split', 'testing')
+    splits = ('training', 'testing') if split == 'both' else (split,)
+    paths = []
+    for split in splits:
+        local = copy.deepcopy(settings)
+        local['plotting']['split'] = split
+        records, scenarios = load_input(local, 'plot', split)
+        ids = {iid for iid, _ in scenarios}
+        rows = _load_solved_instances(results_directory, split, ids)
+        by_id = {row['instance_id']: row for row in rows}
+        for kind in groups[stage]:
+            required = {'plot_exact': {'exact'}, 'plot_grasp': {'grasp'},
+                'plot_gat_exact': {'gat_exact'}, 'plot_node_importance': {'gat_exact'},
+                'plot_importance_distribution': {'gat_exact'}, 'plot_average_importance': {'gat_exact'},
+                'plot_route_retention': {'exact', 'gat_exact'}}.get(kind, set())
+            eligible = {iid for iid in ids if kind == 'plot_instance' or
+                (iid in by_id and (required <= by_id[iid].keys()) and
+                 (required or any(m in by_id[iid] for m in ('exact', 'grasp', 'gat_exact'))))}
+            if not eligible:
+                print(f'[{stage}] {split}: skipping {kind}; no compatible saved observations.', flush=True)
+                continue
+            if eligible != ids:
+                print(
+                    f'[{stage}] {split}: {kind} uses {len(eligible)}/{len(ids)} instances; missing saved methods skipped.',
+                    flush=True,
+                )
+            # Keep the public selection unchanged; restrict the loaded records
+            # internally without reintroducing user-facing instance-ID settings.
+            paths.extend(_render_plot_type(local, kind, model_path, results_directory, plots_directory, eligible))
+    return paths

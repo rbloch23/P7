@@ -1,0 +1,368 @@
+# adjacent_peak_relative_v1
+"""End-to-end GAT evaluation, reference semantics, coverage and paired comparisons."""
+from __future__ import annotations
+from statistics import mean, median
+from time import perf_counter
+from orienteering.solvers.exact import solve_instance_exact
+from orienteering.model.pruning import predict_relevance, prune_vertices, select_elbow_threshold
+from orienteering.core.runtime import SolverTimeLimitExceeded
+from orienteering.instances.data import validate_route
+import json
+from pathlib import Path
+from orienteering.core.artifacts import (
+    SCHEMA_VERSION,
+    atomic_json,
+    dataset_signature,
+    file_fingerprint,
+    fingerprint,
+    provenance,
+    require_complete,
+    require_provenance,
+    validate_solutions,
+)
+from orienteering.core.config import configured_path
+from orienteering.core.artifacts import solution_file
+from orienteering.model.pruning import load_gat_model
+from orienteering.instances.data import InfeasibleInstanceError
+
+def evaluate_gat_exact(instance, model, pruning_k_percentage, map_size, subtour_constraints='lazy_sec', pruning_method='percentage', importance_threshold=None, elbow_weighting=None, time_limit_seconds=None, *, progress_prefix=None, peak_options=None):
+    elbow_weighting = {**(elbow_weighting or {}), **(peak_options or {})}
+    start = perf_counter()
+    if progress_prefix:
+        print(f'{progress_prefix} | GAT_EXACT | predicting node importance...', flush=True)
+    probabilities = predict_relevance(instance, model, map_size)
+    if progress_prefix:
+        print(f'{progress_prefix} | GAT_EXACT | pruning nodes...', flush=True)
+    threshold = select_elbow_threshold(instance, probabilities, elbow_weighting) if pruning_method == 'elbow' else importance_threshold
+    (reduced, removed) = prune_vertices(
+        instance,
+        probabilities,
+        pruning_k_percentage,
+        method='threshold' if pruning_method == 'elbow' else pruning_method,
+        importance_threshold=threshold,
+        elbow_weighting=elbow_weighting,
+    )
+    details = {
+        'removed_nodes': sorted(removed),
+        'pruned_node_count': len(removed),
+        'node_importance': probabilities,
+        'retained_node_count': len(reduced.vertices),
+        'source': instance.source,
+        'sink': instance.sink,
+        'pruning_method': pruning_method,
+    }
+    if threshold is not None:
+        details['selected_importance_threshold'] = threshold
+    if progress_prefix:
+        threshold_text = f' | threshold={threshold:.6g}' if threshold is not None else ''
+        print(
+            f'{progress_prefix} | GAT_EXACT | retained={len(reduced.vertices)}/{len(instance.vertices)}, removed={len(removed)}{threshold_text}',
+            flush=True,
+        )
+    try:
+        remaining = None if time_limit_seconds is None else time_limit_seconds - (perf_counter() - start)
+        if remaining is not None and remaining <= 0:
+            metrics = validate_route(reduced, [reduced.source, reduced.sink])
+            raise SolverTimeLimitExceeded(
+                perf_counter() - start,
+                {
+                    'route': [reduced.source, reduced.sink],
+                    'score': metrics.score,
+                    'objective': metrics.score,
+                    'length': metrics.length,
+                    'remaining_budget': metrics.remaining_budget,
+                    'optimal': False,
+                    'status': 'time_limit',
+                    'timed_out': True,
+                    'has_incumbent': True,
+                },
+            )
+        if progress_prefix:
+            print(f'{progress_prefix} | GAT_EXACT | solving pruned instance with EXACT...', flush=True)
+        result = solve_instance_exact(reduced, subtour_constraints, remaining)
+    except SolverTimeLimitExceeded as exc:
+        if exc.incumbent is not None:
+            exc.incumbent.update(details)
+            exc.incumbent['runtime'] = perf_counter() - start
+        raise SolverTimeLimitExceeded(perf_counter() - start, exc.incumbent) from exc
+    result.update(details)
+    result['runtime'] = perf_counter() - start
+    return result
+
+def add_percentage_gaps(results):
+    reference = 'exact' if 'exact' in results else 'grasp'
+    if reference not in results:
+        raise ValueError('A reference solver is required.')
+    score = results[reference]['score']
+    proven = reference == 'exact' and results[reference].get('optimal', False)
+    for r in results.values():
+        r.update({
+            'gap_percent': 100.0 * (score - r['score']) / score if score else 0.0 if r['score'] == 0 else None,
+            'gap_reference': reference,
+            'gap_kind': 'optimality_gap' if proven else 'relative_score_difference',
+            'reference_proven_optimal': proven,
+            'zero_reference_policy': 'zero_if_both_zero; otherwise_undefined',
+        })
+    return results
+
+def summarize_comparison(instances):
+    summary = {}
+    for method in sorted({m for row in instances for m in row['methods']}):
+        rows = [r['methods'][method] for r in instances if method in r['methods']]
+        gaps = [r['gap_percent'] for r in rows if r.get('gap_percent') is not None]
+        runtimes = [r['runtime'] for r in rows]
+        item = {
+            'instance_count': len(rows),
+            'mean_objective_score': mean((r['objective_score'] for r in rows)),
+            'mean_gap_percent': mean(gaps) if gaps else None,
+            'median_gap_percent': median(gaps) if gaps else None,
+            'gap_denominator': len(gaps),
+            'undefined_gap_count': len(rows) - len(gaps),
+            'mean_runtime_seconds': mean(runtimes),
+            'median_runtime_seconds': median(runtimes),
+            'mean_remaining_budget': mean((r['remaining_budget'] for r in rows)),
+        }
+        paired = []
+        for row in instances:
+            ref = 'exact' if 'exact' in row['methods'] else 'grasp'
+            if method != ref and method in row['methods'] and (ref in row['methods']):
+                paired.append((ref, row['methods'][ref], row['methods'][method]))
+        if paired:
+            labels = {p[0] for p in paired}
+            label = next(iter(labels)) if len(labels) == 1 else 'reference'
+            speedups = [r['runtime'] / c['runtime'] for (_, r, c) in paired if c['runtime'] > 0]
+            if speedups:
+                item[f'mean_speedup_vs_{label}'] = mean(speedups)
+            item['speedup_denominator'] = len(speedups)
+            item['paired_instance_count'] = len(paired)
+            matches = sum((abs(r['objective_score'] - c['objective_score']) <= 1e-09 for (_, r, c) in paired))
+            item[f'{label}_match_count'] = matches
+            item[f'{label}_match_rate'] = matches / len(paired)
+        summary[method] = item
+    return {'instance_count': len(instances), 'methods': summary}
+
+def _persist_evaluation(scenarios, solved_instances, settings, model_path, results_directory):
+    stage_start = perf_counter()
+    print('[evaluate] Validating testing inputs and saved solver results...', flush=True)
+    directory = Path(results_directory)
+    methods = settings['solver_selection']['evaluation']
+    policy = settings.get('timeout_policy', 'exclude')
+    require_complete([iid for (iid, _) in scenarios], solved_instances, 'Testing results')
+    manifest = json.loads(configured_path(settings['paths']['scenario_manifest']).read_text(encoding='utf-8'))
+    validate_solutions(solved_instances, scenarios, manifest['testing'], settings, 'testing')
+    total = len(solved_instances)
+    print(
+        f"[evaluate] Ready: {total} testing instances | methods={', '.join(methods)} | timeout policy={policy}",
+        flush=True,
+    )
+    if 'gat_exact' in methods and scenarios:
+        print('[evaluate] Loading GAT model...', flush=True)
+    model = load_gat_model(str(model_path), settings['gat']) if 'gat_exact' in methods and scenarios else None
+    if model is not None:
+        require_provenance(model.artifact_provenance, dataset_signature(settings, manifest), 'GAT checkpoint')
+        if model.training_settings_fingerprint != fingerprint(settings['gat']):
+            raise ValueError('Training settings changed. Rerun train.')
+    if model is not None:
+        print('[evaluate] GAT model loaded and compatibility checks passed.', flush=True)
+    instances = dict(scenarios)
+    paired = []
+    available = []
+    attempts = []
+    skipped = []
+    pruning_records = []
+    coverage = {m: {
+        'attempted_count': 0,
+        'completed_count': 0,
+        'timeout_count': 0,
+        'feasible_count': 0,
+        'failed_count': 0,
+        'infeasible_count': 0,
+    } for m in methods}
+    for (position, solved) in enumerate(solved_instances, 1):
+        iid = solved['instance_id']
+        instance = instances[iid]
+        prefix = f'[evaluate] [{position}/{total}] [testing] {iid}'
+        instance_start = perf_counter()
+        print(
+            f'{prefix} | starting instance | n={len(instance.vertices)}, budget={instance.budget:.6g}',
+            flush=True,
+        )
+        results = {}
+        outcomes = {}
+        for method in methods:
+            method_start = perf_counter()
+            if method != 'gat_exact':
+                print(
+                    f'{prefix} | {method.upper()} | reading saved solve-stage result (not solving again)...',
+                    flush=True,
+                )
+                outcome = dict(solved.get('solver_outcomes', {}).get(method, {}))
+                if not outcome:
+                    raise ValueError(f'Missing outcome: {iid}/{method}. Rerun solve.')
+                if method in solved and (policy == 'keep_incumbent' or not outcome.get('timed_out')):
+                    results[method] = dict(solved[method])
+            else:
+                print(f'{prefix} | GAT_EXACT | evaluating...', flush=True)
+                p = settings['pruning']
+                try:
+                    result = evaluate_gat_exact(
+                        instance,
+                        model,
+                        p.get('k'),
+                        settings['scenario']['map_size'],
+                        settings['exact_solver'].get('subtour_constraints', 'lazy_sec'),
+                        pruning_method=p.get('method', 'percentage'),
+                        importance_threshold=p.get('importance_threshold'),
+                        elbow_weighting=p.get('elbow_weighting'),
+                        time_limit_seconds=settings.get('solver_time_limit_seconds'),
+                        progress_prefix=prefix,
+                        peak_options={key: settings['pruning'][key] for key in ('peak_selection', 'min_peak_height_fraction', 'min_peak_prominence_fraction', 'min_left_peak_prominence_fraction', 'min_right_peak_prominence_fraction') if key in settings['pruning']},
+                    )
+                    results[method] = result
+                    outcome = {
+                        'status': result.get('status', 'completed'),
+                        'timed_out': False,
+                        'has_incumbent': True,
+                        'runtime': result['runtime'],
+                    }
+                except SolverTimeLimitExceeded as exc:
+                    outcome = {
+                        'status': 'time_limit',
+                        'timed_out': True,
+                        'has_incumbent': exc.incumbent is not None,
+                        'runtime': exc.runtime_seconds,
+                    }
+                    if exc.incumbent is not None:
+                        outcome['incumbent'] = exc.incumbent
+                        if policy == 'keep_incumbent':
+                            results[method] = exc.incumbent
+                except InfeasibleInstanceError as exc:
+                    outcome = {
+                        'status': 'infeasible',
+                        'has_incumbent': False,
+                        'timed_out': False,
+                        'message': str(exc),
+                    }
+                except RuntimeError as exc:
+                    outcome = {
+                        'status': 'failed',
+                        'has_incumbent': False,
+                        'timed_out': False,
+                        'message': str(exc),
+                    }
+            details_text = ''
+            if method in results:
+                details_text = f" | score={results[method]['score']:.6g}"
+            if outcome.get('timed_out'):
+                incumbent_text = 'feasible incumbent saved' if outcome.get('has_incumbent') else 'no feasible incumbent'
+                details_text += f' | {incumbent_text}'
+            if outcome.get('message'):
+                details_text += f" | {outcome['message']}"
+            eligibility = 'included in available results' if method in results else 'excluded from available results'
+            source_text = 'saved result reused' if method != 'gat_exact' else 'evaluation outcome'
+            print(
+                f"{prefix} | {method.upper()} | {outcome.get('status', 'recorded')} | {source_text} | elapsed={perf_counter() - method_start:.2f}s{details_text} | {eligibility}",
+                flush=True,
+            )
+            outcomes[method] = outcome
+            c = coverage[method]
+            c['attempted_count'] += 1
+            c['timeout_count'] += int(outcome.get('timed_out', False))
+            c['feasible_count'] += int(outcome.get('has_incumbent', False))
+            c['failed_count'] += int(outcome.get('status') == 'failed')
+            c['infeasible_count'] += int(outcome.get('status') == 'infeasible')
+            c['completed_count'] += int(outcome.get('has_incumbent', False) and (not outcome.get('timed_out', False)))
+            if method in results:
+                validate_route(instance, results[method]['route'], results[method]['score'])
+        if 'exact' in results or 'grasp' in results:
+            add_percentage_gaps(results)
+        else:
+            for r in results.values():
+                r.update({'gap_percent': None, 'gap_kind': 'no_reference', 'reference_proven_optimal': False})
+        row = {
+            'instance_id': iid,
+            'methods': {m: {'runtime': r['runtime'], 'objective_score': r['score'], 'remaining_budget': r['remaining_budget'], 'gap_percent': r.get('gap_percent'), 'gap_kind': r.get('gap_kind'), 'reference_proven_optimal': r.get('reference_proven_optimal', False), 'status': r.get('status', 'completed')} for m, r in results.items()},
+        }
+        available.append(row)
+        if set(results) == set(methods):
+            paired.append(row)
+        else:
+            skipped.append({
+                'instance_id': iid,
+                'reason': 'incomplete_paired_comparison',
+                'unavailable_methods': sorted(set(methods) - set(results)),
+                'timed_out_solvers': sorted((m for m, o in outcomes.items() if o.get('timed_out'))),
+            })
+        solved.update(results)
+        if 'gat_exact' not in results:
+            solved.pop('gat_exact', None)
+        solved['evaluation_outcomes'] = outcomes
+        solved['evaluation_provenance'] = provenance(
+            {
+                'solve_parameters': solved['solve_parameters'],
+                'model_sha256': file_fingerprint(model_path) if model is not None else None,
+            },
+            {
+                'methods': methods,
+                'pruning': settings['pruning'],
+                'timeout_policy': policy,
+                'time_limit': settings.get('solver_time_limit_seconds'),
+            },
+        )
+        atomic_json(
+            solution_file(directory, 'testing', solved, settings, instance=instance, for_write=True),
+            solved,
+        )
+        attempts.append({'instance_id': iid, 'outcomes': outcomes})
+        gat = results.get('gat_exact', outcomes.get('gat_exact', {}).get('incumbent'))
+        if gat and 'node_importance' in gat:
+            pruning_records.append({
+                'instance_id': iid,
+                'source': instance.source,
+                'sink': instance.sink,
+                'pruned_node_count': gat['pruned_node_count'],
+                'pruned_nodes': gat['removed_nodes'],
+                'selected_importance_threshold': gat.get('selected_importance_threshold'),
+                'node_importance': gat['node_importance'],
+            })
+        pair_status = 'complete paired comparison' if set(results) == set(methods) else 'incomplete paired comparison'
+        print(
+            f'{prefix} | instance finished | progress={100.0 * position / total:.1f}% | instance elapsed={perf_counter() - instance_start:.2f}s | {pair_status}',
+            flush=True,
+        )
+    print('[evaluate] Writing comparison summary and evaluation artifacts...', flush=True)
+    for c in coverage.values():
+        n = c['attempted_count']
+        c['completion_rate'] = c['completed_count'] / n if n else None
+        c['timeout_rate'] = c['timeout_count'] / n if n else None
+    atomic_json(
+        directory / 'comparison.json',
+        {
+            'schema_version': SCHEMA_VERSION,
+            'timeout_policy': policy,
+            'attempted_instance_count': len(scenarios),
+            'coverage': coverage,
+            'summary': summarize_comparison(paired),
+            'instances': paired,
+            'skipped_instances': skipped,
+            'all_available_summary': summarize_comparison(available),
+            'all_available_instances': available,
+            'attempted_outcomes': attempts,
+            'metric_policy': 'summary uses complete pairs; all_available_summary uses policy-eligible results per method; undefined gaps excluded with denominators',
+        },
+    )
+    if 'gat_exact' in methods:
+        atomic_json(
+            directory / 'evaluation_manifest.json',
+            {
+                'schema_version': SCHEMA_VERSION,
+                'method': 'gat_exact',
+                'pruning': settings['pruning'],
+                'instances': pruning_records,
+            },
+        )
+    print(
+        f'[evaluate] Finished: {total}/{total} instances processed | complete pairs={len(paired)} | incomplete pairs={len(skipped)} | elapsed={perf_counter() - stage_start:.2f}s',
+        flush=True,
+    )
+    return paired

@@ -1,0 +1,11 @@
+{
+  "selection": {
+    "n": [
+      100
+    ],
+    "tmax": [
+      "2"
+    ],
+    "training_count": 160
+  }
+}

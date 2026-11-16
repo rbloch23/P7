@@ -7,7 +7,4 @@ main/op_gnn/output/models/gat_model.pt
 /main/op_gnn/scenarios
 /main/op_gnn/output/results/testing
 main/op_gnn/output/scenario_manifest.json
-/orienteering/instances
 /orienteering/output/experiment/plots
-/orienteering/output/experiment/results/training
-/orienteering/output/experiment/results/testing

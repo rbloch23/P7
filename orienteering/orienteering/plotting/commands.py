@@ -59,7 +59,7 @@ def _load_selected(settings, split, stage, results_directory, model_path, select
     if not ids <= set(solve_indices):
         raise ValueError('Selected plot instances are not in the saved solve inventory. Run solve for them first.')
     validate_solutions(rows, scenarios, canonical, settings, split, solve_indices=solve_indices)
-    method = {'plot_exact': 'exact', 'plot_grasp': 'grasp', 'plot_gat_exact': 'gat_exact'}.get(stage)
+    method = stage.removeprefix('plot_') if stage.startswith('plot_grasp_') else {'plot_exact': 'exact', 'plot_grasp': 'grasp', 'plot_gat_exact': 'gat_exact'}.get(stage)
     needs_gat = stage in {'plot_gat_exact', 'plot_importance_distribution',
                          'plot_node_importance', 'plot_node_importance_no_peaks', 'plot_average_importance', 'plot_route_retention'}
     for row in rows:
@@ -84,7 +84,7 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
     """Preflight the full selection, then write only the requested plot type."""
     from orienteering.plotting import charts
     from orienteering.plotting.routes import plot_instance
-    if stage not in PLOT_TYPES:
+    if stage not in PLOT_TYPES and not stage.startswith('plot_grasp_'):
         raise ValueError('Unknown internal plot renderer.')
     split = settings['plotting'].get('split', 'testing')
     splits = ('training', 'testing') if split == 'both' else (split,)
@@ -101,7 +101,7 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
             groups[scenario_group(instance, settings['scenario']['map_size'])].append((iid, instance, row))
         for group, group_entries in sorted(groups.items()):
             destination = Path(plots_directory) / split / group
-            if stage in {'plot_instance', 'plot_exact', 'plot_grasp', 'plot_gat_exact', 'plot_node_importance', 'plot_node_importance_no_peaks'}:
+            if stage in {'plot_instance', 'plot_exact', 'plot_grasp', 'plot_gat_exact', 'plot_node_importance', 'plot_node_importance_no_peaks'} or stage.startswith('plot_grasp_'):
                 for iid, instance, row in group_entries:
                     name = stage.removeprefix('plot_')
                     path = destination / iid / (name + '.png')
@@ -129,7 +129,7 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
                             **(row[method]),
                             'objective_score': row[method]['score'],
                             'reference_proven_optimal': bool(row[method].get('optimal', False)),
-                        } for method in ('exact', 'grasp', 'gat_exact') if method in row}}
+                        } for method in row if method in {'exact', 'grasp', 'gat_exact'} or method.startswith('grasp_')}}
                         for iid, _, row in group_entries]}
                     renderer = {
                         'plot_score_boxplot': charts.plot_solution_score_boxplot,
@@ -199,19 +199,25 @@ def run_plot(settings, stage, model_path, results_directory, plots_directory):
         ids = {iid for iid, _ in scenarios}
         rows = _load_solved_instances(results_directory, split, ids)
         by_id = {row['instance_id']: row for row in rows}
-        for kind in groups[stage]:
+        from orienteering.solvers.methods import grasp_methods
+        kinds = [item for kind in groups[stage] for item in
+                 ([kind, *('plot_' + m for m in grasp_methods(settings, split) if m != 'grasp')]
+                  if kind == 'plot_grasp' else [kind])]
+        for kind in kinds:
             required = {'plot_exact': {'exact'}, 'plot_grasp': {'grasp'},
                 'plot_gat_exact': {'gat_exact'}, 'plot_node_importance': {'gat_exact'},
                 'plot_node_importance_no_peaks': {'gat_exact'},
                 'plot_importance_distribution': {'gat_exact'}, 'plot_average_importance': {'gat_exact'},
                 'plot_route_retention': {'exact', 'gat_exact'},
                   'plot_gap_runtime_scatter': {'exact'}}.get(kind, set())
+            if kind.startswith('plot_grasp_'):
+                required = {kind.removeprefix('plot_')}
             eligible = {iid for iid in ids if kind == 'plot_instance' or
                 (iid in by_id and (required <= by_id[iid].keys()) and
-                 (required or any(m in by_id[iid] for m in ('exact', 'grasp', 'gat_exact'))))}
+                 (required or any(m in by_id[iid] for m in ('exact', 'grasp', 'gat_exact')) or any(m.startswith('grasp_') for m in by_id[iid])))}
             if kind == 'plot_gap_runtime_scatter':
                 eligible = {iid for iid in eligible if any(
-                    method in by_id[iid] for method in ('grasp', 'gat_exact'))}
+                    method == 'gat_exact' or method == 'grasp' or method.startswith('grasp_') for method in by_id[iid])}
             if not eligible:
                 print(f'[{stage}] {split}: skipping {kind}; no compatible saved observations.', flush=True)
                 continue

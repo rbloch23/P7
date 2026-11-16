@@ -218,65 +218,6 @@ When training with a model selector, it must match the actual eligible inputs.
 
 Run the lightweight regression checks with `python -m unittest discover -s tests -v`.
 
-## Evaluate multiple GRASP variants
-
-Run a standalone parameter sweep on the testing inputs selected by
-`solve.testing.input`, without loading/training a GAT or overwriting baseline solves:
-
-```bash
-python run.py --stage evaluate_grasp --grasp-alphas 0.1 0.2 0.5 --grasp-iterations 100 400 1000
-```
-
-This evaluates all nine alpha/iteration combinations on every selected testing
-instance. Duplicate values are removed. Alpha must be in [0,1] and iterations
-must be positive integers. Both CLI lists are required together.
-The testing GRASP seed and k are held fixed across variants; the existing
-per-solver time limit and timeout policy apply independently to each run.
-Runtime includes GRASP construction and local search, with instances in memory.
-This is a single-seed comparison, not a multi-seed statistical evaluation.
-
-Alternatively add the following key inside the existing `evaluation` object:
-
-```json
-"grasp_variants": {
-  "alphas": [0.1, 0.2, 0.5],
-  "iterations": [100, 400, 1000]
-}
-```
-
-Then `python run.py --stage evaluate_grasp` runs the sweep alone, or the usual
-`python run.py --stage evaluate` runs the configured baseline evaluation followed
-by the sweep. The latter still requires all usual baseline evaluation inputs,
-including a compatible GAT if gat_exact is enabled. CLI lists override the grid
-in settings. With no grid configured, normal evaluation is unchanged.
-`--n` and `--tmax` remain plotting selectors; they do not change sweep inputs.
-
-Outputs are isolated under:
-
-- `output/results/grasp_variants/<run-fingerprint>/comparison.json`: per-instance
-  routes, scores, runtimes, parameters, outcomes, gaps and runtime improvements.
-- The same folder's `summary.json`: per-variant means, coverage/timeout counts,
-  and common instance IDs. Per-group summaries are also saved under testing/Tmax/n.
-- `output/plots/grasp_variants/<run-fingerprint>/testing/tmax_*/n_*/grasp_variants_gap_runtime_scatter.png`:
-  one dot per instance per variant, with a distinct labelled series per variant.
-  A comparison JSON sidecar preserves all plotted values and instance IDs.
-
-Saved Exact results are reused only after existing compatibility checks. If
-Exact is unavailable, scores and runtimes are still recorded, but Exact-relative
-metrics are null and no dot is drawn. No new Exact solves are started.
-Gap is `100*(exact_score-score)/abs(exact_score)`; runtime improvement is
-`100*(exact_runtime-runtime)/exact_runtime`. Positive gap means worse reward;
-positive runtime improvement means faster. Saved Exact incumbents are not assumed
-optimal; the proof flag is recorded. Zero-reference/undefined metrics remain null
-(except zero gap when both scores are zero).
-
-Summaries use available results per variant and report their denominators, since
-timeouts can produce unequal coverage. Use `common_instance_ids` for a paired
-comparison. Timeout incumbents are included only with `keep_incumbent`.
-Sweeps rerun on invocation, replacing outputs for the same parameter/input/reference
-fingerprint; they do not alter training labels, baseline results, or GAT checkpoints.
-Existing baseline plot commands are unchanged; sweep plots are generated separately.
-
 ## Separate score and runtime boxplots
 
 `python run.py --stage plot_general_analytics` produces two independent images
@@ -287,3 +228,74 @@ zero-reference handling and timeout policies are unchanged. The zero-reference
 horizontal guide remains. The runtime plot continues to show Exact alongside
 the other methods. JSON sidecars retain all computed method values, including
 Exact, and explicitly list displayed and hidden methods. No solving is required.
+
+## Named GRASP methods in the normal pipeline
+
+The old `evaluate_grasp` sweep and `--grasp-alphas`/`--grasp-iterations` flags
+have been removed. Variants are now solved once by `solve`, cached alongside
+Exact and baseline GRASP, and reused by evaluation and all standard comparisons.
+Remove `evaluate_grasp` from experiment.stages and evaluation.grasp_variants
+from old settings. Old standalone sweep artifacts are not imported.
+
+Add this key INSIDE your existing `solve` object:
+
+```json
+"grasp_variants": [
+  {"name": "fast", "alpha": 0.1, "iterations": 100},
+  {"name": "thorough", "alpha": 0.3, "iterations": 1000}
+]
+```
+
+The methods are `grasp`, `grasp_fast`, and `grasp_thorough`. Each variant inherits
+unspecified seed, k, tau, alpha and iterations from the existing split-specific
+baseline settings. The normal per-instance seed offset is applied independently
+to each method. This list defines explicit settings, not a Cartesian product.
+Use `[]` or null to disable extra methods. A split-to-list object is also supported:
+`"grasp_variants": {"training": [], "testing": [{"name":"fast","alpha":0.1,"iterations":100}]}`.
+
+In solve.training.solvers and solve.testing.solvers, `"grasp"` means baseline
+plus all variants for that split. You may instead list explicit method names
+(e.g. `["grasp_fast", "grasp_thorough"]`) to run only those variants.
+`evaluation.methods` expands `"grasp"` the same way and otherwise accepts explicit
+names. Standard route plots, score/runtime boxplots, scatterplots, comparison
+JSON, coverage and summary tables preserve each method separately. Exact remains
+hidden only in the score boxplot, not in computations or runtime plots.
+
+```bash
+python run.py --stage solve
+python run.py --stage evaluate
+python run.py --stage plot_general_analytics
+python run.py --stage plot_instances
+```
+
+Evaluation/plotting do not rerun GRASP. Each method has its own timeout outcome,
+incumbent, runtime and parameter record in the normal per-instance solution JSON.
+The usual timeout policy and time-limit retry rules apply. Adding/removing/changing
+variants invalidates the shared solve configuration: rerun solve before downstream
+stages. This can recompute other methods in that split as well. Do not expect old
+standalone sweep results to satisfy the new saved-result schema.
+
+### Use a variant for GAT training labels
+
+Keep train.labels as `grasp` or `k_best_grasp`, and optionally add inside `train`:
+
+```json
+"grasp_method": "grasp_thorough"
+```
+
+The selected method must have been solved on the training inputs. Its saved routes,
+k and tau are used for labels and dataset provenance. Default is baseline `grasp`;
+variants are not silently pooled or selected by best score. Exact labels are unchanged.
+Changing the label method requires rebuilding training data and retraining.
+Standalone grasp_analysis/grasp_test/grasp_count retain their own existing experiment
+settings; they are not automatically multiplied by the solve variants.
+
+### Optional spatial features are integrated
+
+The previously supplied optional-feature patch is already applied in this package;
+do not apply it again. Toggle `train.model.features.neighbour_reward.enabled` and
+`train.model.features.budget_slack.enabled` independently. Both default false.
+Neighbour scales `[0.05,0.15,0.30]` are relative to map_size. Changing enabled
+features/scales requires retraining. Checkpoint feature/schema compatibility checks
+remain active. Use separate output directories to preserve baseline and enriched
+models with identical n/Tmax/count names.

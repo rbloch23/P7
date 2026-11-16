@@ -29,9 +29,14 @@ FEATURE_NAMES = [
     'node_count_scaled',
 ]
 EDGE_FEATURE_NAMES = ['distance_scaled']
+from orienteering.model.node_features import feature_config, extra_feature_names, extra_node_features
+
+def node_feature_names(raw=None):
+    return FEATURE_NAMES + extra_feature_names(raw)
+
 DEFAULT_GRASP_TAU = 50.0
 
-def graph_representation(instance: Instance, route: list[int], map_size: float=100.0, max_node_count: int=100) -> dict:
+def graph_representation(instance: Instance, route: list[int], map_size: float=100.0, max_node_count: int=100, feature_settings=None) -> dict:
     """Kod noder, fuldt rettede kanter og rute-medlemskab som superviserede data."""
     node_ids = list(instance.vertices)
     distances = {(source, target): math.dist(instance.vertices[source], instance.vertices[target]) for source in node_ids for target in node_ids}
@@ -50,6 +55,9 @@ def graph_representation(instance: Instance, route: list[int], map_size: float=1
         instance.budget / scale,
         node_count / max_node_count,
     ] for node in node_ids]
+    feature_settings = feature_config(feature_settings)
+    extras = extra_node_features(instance, node_ids, distances, map_size, feature_settings)
+    features = [base + extra for base, extra in zip(features, extras)]
     edges = [[source_index, target_index] for source_index in range(len(node_ids)) for target_index in range(len(node_ids))]
     edge_features = [[distances[node_ids[source_index], node_ids[target_index]] / scale] for source_index, target_index in edges]
     route_nodes = set(route)
@@ -62,11 +70,12 @@ def graph_representation(instance: Instance, route: list[int], map_size: float=1
         'edges': edges,
         'edge_features': edge_features,
         'labels': labels,
-        'feature_names': FEATURE_NAMES,
+        'feature_names': node_feature_names(feature_settings),
+        'feature_settings': feature_settings,
         'edge_feature_names': EDGE_FEATURE_NAMES,
     }
 
-def create_training_dataset(solved_instances: list[dict], training_source: str, k: int, map_size: float=100.0, tau: float=DEFAULT_GRASP_TAU) -> list[dict]:
+def create_training_dataset(solved_instances: list[dict], training_source: str, k: int, map_size: float=100.0, tau: float=DEFAULT_GRASP_TAU, feature_settings=None) -> list[dict]:
     """Create one graph per instance with quality-weighted node labels."""
     prepared_solutions = []
     for solved in solved_instances:
@@ -88,7 +97,7 @@ def create_training_dataset(solved_instances: list[dict], training_source: str, 
             total_weight = sum(unnormalized_weights)
             solution_weights = [weight / total_weight for weight in unnormalized_weights]
         instance = solved['instance_object']
-        graph = graph_representation(instance, solutions[0]['route'], map_size, max_node_count)
+        graph = graph_representation(instance, solutions[0]['route'], map_size, max_node_count, feature_settings)
         selected_routes = [set(solution['route']) for solution in solutions]
         graph['labels'] = [sum((weight for route, weight in zip(selected_routes, solution_weights) if node in route)) for node in instance.vertices]
         graph.pop('edges')
@@ -122,7 +131,8 @@ def _run_dataset_stage(settings, manifest, results_directory, dataset_path):
     require_complete([r['instance_id'] for r in records], rows, 'Training results')
     validate_solutions(rows, scenarios, manifest['training'], settings, 'training')
     source = settings['solver_selection']['training_source']
-    method = 'exact' if source == 'exact' else 'grasp'
+    from orienteering.solvers.methods import label_method, grasp_methods
+    method = 'exact' if source == 'exact' else label_method(settings)
     eligible = []
     instances = dict(scenarios)
     for row in rows:
@@ -132,8 +142,10 @@ def _run_dataset_stage(settings, manifest, results_directory, dataset_path):
             continue
         else:
             raise ValueError('Training labels unavailable for ' + row['instance_id'] + '. Run solve with the label solver enabled.')
-    g = _grasp_settings(settings, 'training')
-    examples = create_training_dataset(eligible, source, g['k'], settings['scenario']['map_size'], g['tau'])
+    g = grasp_methods(settings, 'training')[label_method(settings)]
+    if method != 'exact' and method != 'grasp':
+        eligible = [{**row, 'grasp': row[method]} for row in eligible]
+    examples = create_training_dataset(eligible, source, g['k'], settings['scenario']['map_size'], g['tau'], settings['gat'].get('features'))
     manifest['training_selection'] = records
     atomic_json(configured_path(settings['paths']['scenario_manifest']), manifest)
     atomic_json(dataset_path, examples)

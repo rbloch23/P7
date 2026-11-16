@@ -357,7 +357,7 @@ def plot_gap_runtime_scatter(comparison, output_path):
         exact = methods.get('exact', {})
         reference_score = exact.get('objective_score')
         reference_runtime = exact.get('runtime')
-        for method in ('grasp', 'gat_exact'):
+        for method in sorted(m for m in methods if m == 'grasp' or m.startswith('grasp_') or m == 'gat_exact'):
             result = methods.get(method)
             if result is None:
                 continue
@@ -395,7 +395,8 @@ def plot_gap_runtime_scatter(comparison, output_path):
                 'exact_status': exact.get('status'), 'method_status': result.get('status'),
             })
     figure, axes = plt.subplots()
-    for method, label in (('grasp', 'GRASP'), ('gat_exact', 'GAT pruning + Exact')):
+    for method in sorted({row['method'] for row in observations}):
+        label = 'GAT pruning + Exact' if method == 'gat_exact' else method
         points = [row for row in observations if row['method'] == method]
         if points:
             axes.scatter([row['runtime_improvement_percent'] for row in points],

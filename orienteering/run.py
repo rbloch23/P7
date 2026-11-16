@@ -41,19 +41,7 @@ def main():
     parser.add_argument('--model-n', type=int, nargs='+', help='Node counts used to train the saved model.')
     parser.add_argument('--model-tmax', type=float, nargs='+', help='Tmax ratios used to train the saved model.')
     parser.add_argument('--model-training-count', type=int, help='Eligible training instances before validation split.')
-    parser.add_argument('--grasp-alphas', type=float, nargs='+', help='GRASP evaluation alpha grid, e.g. 0.1 0.2 0.5.')
-    parser.add_argument('--grasp-iterations', type=int, nargs='+', help='GRASP evaluation iteration grid, e.g. 100 400 1000.')
     args = parser.parse_args()
-    if (args.grasp_alphas is None) != (args.grasp_iterations is None):
-        parser.error('--grasp-alphas and --grasp-iterations must be supplied together.')
-    grasp_variants = ({'alphas': args.grasp_alphas, 'iterations': args.grasp_iterations}
-                      if args.grasp_alphas is not None else None)
-    if grasp_variants is not None:
-        from orienteering.analysis.grasp_variants import variants_from_config
-        try:
-            variants_from_config(grasp_variants)
-        except ValueError as error:
-            parser.error(str(error))
     supplied = (args.model_n is not None, args.model_tmax is not None,
                 args.model_training_count is not None)
     if any(supplied) and not all(supplied):
@@ -74,12 +62,12 @@ def main():
     if args.profile:
         profiler = cProfile.Profile()
         try:
-            result = profiler.runcall(run_experiment, path, args.stage, plot_input, args.plot_split, model_selection, grasp_variants)
+            result = profiler.runcall(run_experiment, path, args.stage, plot_input, args.plot_split, model_selection)
         finally:
             profiler.dump_stats(str(args.profile))
             profiler.print_stats(sort='cumulative')
     else:
-        result = run_experiment(path, args.stage, plot_input, args.plot_split, model_selection, grasp_variants)
+        result = run_experiment(path, args.stage, plot_input, args.plot_split, model_selection)
     print(json.dumps(result, indent=2))
     return 0
 if __name__ == '__main__':

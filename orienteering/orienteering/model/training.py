@@ -10,7 +10,8 @@ if TYPE_CHECKING:
     import torch
     from torch import nn
     from orienteering.model.network import GraphAttentionNetwork
-from orienteering.model.graphs import EDGE_FEATURE_NAMES, FEATURE_NAMES
+from orienteering.model.graphs import EDGE_FEATURE_NAMES, FEATURE_NAMES, node_feature_names
+from orienteering.model.node_features import feature_config
 from orienteering.core.artifacts import atomic_json, atomic_torch_save, SCHEMA_VERSION, fingerprint
 
 def _example_tensors(example: dict) -> tuple[torch.Tensor, ...]:
@@ -43,6 +44,13 @@ def _validation_loss(model: GraphAttentionNetwork, examples: list[dict], loss_fu
 
 def train_gat(examples: list[dict], gat_settings: dict, training_source: str, k: int, selected_instance_ids: list[str], dataset_path: str | Path, model_path: str | Path, metadata_path: str | Path, artifact_provenance: dict | None=None) -> dict:
     """Train with positive-weighted BCE, instance-disjoint validation and early stopping."""
+    feature_settings = feature_config(gat_settings.get('features'))
+    feature_names = node_feature_names(feature_settings)
+    if not examples or any(example.get('feature_names') != feature_names or
+                           feature_config(example.get('feature_settings')) != feature_settings or
+                           any(len(row) != len(feature_names) for row in example['features'])
+                           for example in examples):
+        raise ValueError('Training feature settings/schema mismatch. Rebuild the dataset with train.')
     positive_weight = _positive_weight(gat_settings)
     patience = gat_settings.get('patience', 20)
     min_delta = gat_settings.get('min_delta', 0.0001)
@@ -68,7 +76,7 @@ def train_gat(examples: list[dict], gat_settings: dict, training_source: str, k:
     torch.manual_seed(gat_settings['seed'])
     max_node_count = max((example.get('max_node_count', 100) for example in examples), default=100)
     model = GraphAttentionNetwork(
-        input_channels=len(FEATURE_NAMES),
+        input_channels=len(feature_names),
         edge_channels=len(EDGE_FEATURE_NAMES),
         hidden_channels=gat_settings['hidden_channels'],
         heads=gat_settings.get('heads', 4),
@@ -162,7 +170,8 @@ def train_gat(examples: list[dict], gat_settings: dict, training_source: str, k:
         'validation_instance_ids': sorted(validation_ids),
         'training_example_count_after_split': len(training_examples),
         'validation_example_count': len(validation_examples),
-        'feature_names': FEATURE_NAMES,
+        'feature_names': feature_names,
+        'feature_settings': feature_settings,
         'edge_feature_names': EDGE_FEATURE_NAMES,
         'max_node_count': max_node_count,
         'num_layers': 2,
@@ -206,6 +215,7 @@ def _run_training_stage(settings, dataset_path, model_path, metadata_path):
     """Preserve the consolidated project's input selection and provenance flow."""
     _positive_weight(settings['gat'])
     from orienteering.core.config import configured_path, _grasp_settings
+    from orienteering.solvers.methods import grasp_methods, label_method
     from orienteering.core.artifacts import validate_dataset_file
     from orienteering.model.graphs import _run_dataset_stage
     manifest = json.loads(configured_path(settings['paths']['scenario_manifest']).read_text(encoding='utf-8'))
@@ -220,7 +230,7 @@ def _run_training_stage(settings, dataset_path, model_path, metadata_path):
         examples,
         settings['gat'],
         settings['solver_selection']['training_source'],
-        _grasp_settings(settings, 'training')['k'],
+        grasp_methods(settings, 'training')[label_method(settings)]['k'],
         sorted({example['instance_id'] for example in examples}),
         dataset_path,
         model_path,

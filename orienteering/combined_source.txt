@@ -1,5 +1,5 @@
 ORIENTEERING SOURCE HANDOFF
-Source only. All prior features retained. Separate score/runtime boxplots; Exact hidden only from score visualization.
+Source only. Named solve-stage GRASP methods; previous plotting, model selection and optional features integrated.
 
 FILE: README.md
 BEGIN README.md
@@ -224,65 +224,6 @@ When training with a model selector, it must match the actual eligible inputs.
 
 Run the lightweight regression checks with `python -m unittest discover -s tests -v`.
 
-## Evaluate multiple GRASP variants
-
-Run a standalone parameter sweep on the testing inputs selected by
-`solve.testing.input`, without loading/training a GAT or overwriting baseline solves:
-
-```bash
-python run.py --stage evaluate_grasp --grasp-alphas 0.1 0.2 0.5 --grasp-iterations 100 400 1000
-```
-
-This evaluates all nine alpha/iteration combinations on every selected testing
-instance. Duplicate values are removed. Alpha must be in [0,1] and iterations
-must be positive integers. Both CLI lists are required together.
-The testing GRASP seed and k are held fixed across variants; the existing
-per-solver time limit and timeout policy apply independently to each run.
-Runtime includes GRASP construction and local search, with instances in memory.
-This is a single-seed comparison, not a multi-seed statistical evaluation.
-
-Alternatively add the following key inside the existing `evaluation` object:
-
-```json
-"grasp_variants": {
-  "alphas": [0.1, 0.2, 0.5],
-  "iterations": [100, 400, 1000]
-}
-```
-
-Then `python run.py --stage evaluate_grasp` runs the sweep alone, or the usual
-`python run.py --stage evaluate` runs the configured baseline evaluation followed
-by the sweep. The latter still requires all usual baseline evaluation inputs,
-including a compatible GAT if gat_exact is enabled. CLI lists override the grid
-in settings. With no grid configured, normal evaluation is unchanged.
-`--n` and `--tmax` remain plotting selectors; they do not change sweep inputs.
-
-Outputs are isolated under:
-
-- `output/results/grasp_variants/<run-fingerprint>/comparison.json`: per-instance
-  routes, scores, runtimes, parameters, outcomes, gaps and runtime improvements.
-- The same folder's `summary.json`: per-variant means, coverage/timeout counts,
-  and common instance IDs. Per-group summaries are also saved under testing/Tmax/n.
-- `output/plots/grasp_variants/<run-fingerprint>/testing/tmax_*/n_*/grasp_variants_gap_runtime_scatter.png`:
-  one dot per instance per variant, with a distinct labelled series per variant.
-  A comparison JSON sidecar preserves all plotted values and instance IDs.
-
-Saved Exact results are reused only after existing compatibility checks. If
-Exact is unavailable, scores and runtimes are still recorded, but Exact-relative
-metrics are null and no dot is drawn. No new Exact solves are started.
-Gap is `100*(exact_score-score)/abs(exact_score)`; runtime improvement is
-`100*(exact_runtime-runtime)/exact_runtime`. Positive gap means worse reward;
-positive runtime improvement means faster. Saved Exact incumbents are not assumed
-optimal; the proof flag is recorded. Zero-reference/undefined metrics remain null
-(except zero gap when both scores are zero).
-
-Summaries use available results per variant and report their denominators, since
-timeouts can produce unequal coverage. Use `common_instance_ids` for a paired
-comparison. Timeout incumbents are included only with `keep_incumbent`.
-Sweeps rerun on invocation, replacing outputs for the same parameter/input/reference
-fingerprint; they do not alter training labels, baseline results, or GAT checkpoints.
-Existing baseline plot commands are unchanged; sweep plots are generated separately.
-
 ## Separate score and runtime boxplots
 
 `python run.py --stage plot_general_analytics` produces two independent images
@@ -293,8 +234,107 @@ zero-reference handling and timeout policies are unchanged. The zero-reference
 horizontal guide remains. The runtime plot continues to show Exact alongside
 the other methods. JSON sidecars retain all computed method values, including
 Exact, and explicitly list displayed and hidden methods. No solving is required.
+
+## Named GRASP methods in the normal pipeline
+
+The old `evaluate_grasp` sweep and `--grasp-alphas`/`--grasp-iterations` flags
+have been removed. Variants are now solved once by `solve`, cached alongside
+Exact and baseline GRASP, and reused by evaluation and all standard comparisons.
+Remove `evaluate_grasp` from experiment.stages and evaluation.grasp_variants
+from old settings. Old standalone sweep artifacts are not imported.
+
+Add this key INSIDE your existing `solve` object:
+
+```json
+"grasp_variants": [
+  {"name": "fast", "alpha": 0.1, "iterations": 100},
+  {"name": "thorough", "alpha": 0.3, "iterations": 1000}
+]
+```
+
+The methods are `grasp`, `grasp_fast`, and `grasp_thorough`. Each variant inherits
+unspecified seed, k, tau, alpha and iterations from the existing split-specific
+baseline settings. The normal per-instance seed offset is applied independently
+to each method. This list defines explicit settings, not a Cartesian product.
+Use `[]` or null to disable extra methods. A split-to-list object is also supported:
+`"grasp_variants": {"training": [], "testing": [{"name":"fast","alpha":0.1,"iterations":100}]}`.
+
+In solve.training.solvers and solve.testing.solvers, `"grasp"` means baseline
+plus all variants for that split. You may instead list explicit method names
+(e.g. `["grasp_fast", "grasp_thorough"]`) to run only those variants.
+`evaluation.methods` expands `"grasp"` the same way and otherwise accepts explicit
+names. Standard route plots, score/runtime boxplots, scatterplots, comparison
+JSON, coverage and summary tables preserve each method separately. Exact remains
+hidden only in the score boxplot, not in computations or runtime plots.
+
+```bash
+python run.py --stage solve
+python run.py --stage evaluate
+python run.py --stage plot_general_analytics
+python run.py --stage plot_instances
+```
+
+Evaluation/plotting do not rerun GRASP. Each method has its own timeout outcome,
+incumbent, runtime and parameter record in the normal per-instance solution JSON.
+The usual timeout policy and time-limit retry rules apply. Adding/removing/changing
+variants invalidates the shared solve configuration: rerun solve before downstream
+stages. This can recompute other methods in that split as well. Do not expect old
+standalone sweep results to satisfy the new saved-result schema.
+
+### Use a variant for GAT training labels
+
+Keep train.labels as `grasp` or `k_best_grasp`, and optionally add inside `train`:
+
+```json
+"grasp_method": "grasp_thorough"
+```
+
+The selected method must have been solved on the training inputs. Its saved routes,
+k and tau are used for labels and dataset provenance. Default is baseline `grasp`;
+variants are not silently pooled or selected by best score. Exact labels are unchanged.
+Changing the label method requires rebuilding training data and retraining.
+Standalone grasp_analysis/grasp_test/grasp_count retain their own existing experiment
+settings; they are not automatically multiplied by the solve variants.
+
+### Optional spatial features are integrated
+
+The previously supplied optional-feature patch is already applied in this package;
+do not apply it again. Toggle `train.model.features.neighbour_reward.enabled` and
+`train.model.features.budget_slack.enabled` independently. Both default false.
+Neighbour scales `[0.05,0.15,0.30]` are relative to map_size. Changing enabled
+features/scales requires retraining. Checkpoint feature/schema compatibility checks
+remain active. Use separate output directories to preserve baseline and enriched
+models with identical n/Tmax/count names.
 ```
 END README.md
+
+FILE: grasp.json
+BEGIN grasp.json
+```json
+{"type": "scatter", "data": {"labels": [], "datasets": [{"label": "", "data": [{"x": 0.0, "y": 0.0}], "pointRadius": 8.06225774829855, "backgroundColor": "#008000", "borderColor": "#000000", "pointBackgroundColor": "#008000", "pointBorderColor": "#000000"}, {"label": "", "data": [{"x": 1.0, "y": 1.0}], "pointRadius": 13.228756555322953, "backgroundColor": "#87ceeb", "borderColor": "#000000", "pointBackgroundColor": "#87ceeb", "pointBorderColor": "#000000"}, {"label": "", "data": [{"x": 2.0, "y": 0.0}], "pointRadius": 8.06225774829855, "backgroundColor": "#ffa500", "borderColor": "#000000", "pointBackgroundColor": "#ffa500", "pointBorderColor": "#000000"}]}, "options": {"scales": {"x": {"type": "linear", "title": {"display": true, "text": "x", "font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}, "display": true, "grid": {"display": true, "color": "#e5e7eb", "lineWidth": 1.0}, "border": {"display": true, "width": 1.0}, "ticks": {"font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}}, "y": {"type": "linear", "title": {"display": true, "text": "y", "font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}, "display": true, "grid": {"display": true, "color": "#e5e7eb", "lineWidth": 1.0}, "border": {"display": true, "width": 1.0}, "ticks": {"font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}}}, "plugins": {"title": {"display": true, "text": "unit: grasp\nScore: 1.00  Length: 2.83  Budget: 200.00"}, "legend": {"display": false}, "tooltip": {"enabled": true, "backgroundColor": "#ffffff", "titleColor": "#000000", "bodyColor": "#000000", "borderColor": "#e5e7eb", "borderWidth": 1, "cornerRadius": 6, "caretSize": 5, "caretPadding": 2, "displayColors": true, "padding": 6, "position": "average", "xAlign": "center", "yAlign": "center", "titleAlign": "left", "bodyAlign": "left", "footerAlign": "left", "titleSpacing": 2, "titleMarginBottom": 6, "bodySpacing": 2, "footerSpacing": 2, "footerMarginTop": 6, "multiKeyBackground": "#ffffff", "boxWidth": 12, "boxHeight": 12, "pointStyle": "rectRounded", "usePointStyle": true}}, "font": {"family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif", "size": 12, "weight": "400"}, "layout": {"backgroundColor": "#ffffff", "padding": 0}, "animation": {"duration": 1000, "easing": "easeInOutQuart", "delay": 0}, "responsive": true, "maintainAspectRatio": false}}
+```
+END grasp.json
+
+FILE: grasp_deep.json
+BEGIN grasp_deep.json
+```json
+{"type": "scatter", "data": {"labels": [], "datasets": [{"label": "", "data": [{"x": 0.0, "y": 0.0}], "pointRadius": 8.06225774829855, "backgroundColor": "#008000", "borderColor": "#000000", "pointBackgroundColor": "#008000", "pointBorderColor": "#000000"}, {"label": "", "data": [{"x": 1.0, "y": 1.0}], "pointRadius": 13.228756555322953, "backgroundColor": "#87ceeb", "borderColor": "#000000", "pointBackgroundColor": "#87ceeb", "pointBorderColor": "#000000"}, {"label": "", "data": [{"x": 2.0, "y": 0.0}], "pointRadius": 8.06225774829855, "backgroundColor": "#ffa500", "borderColor": "#000000", "pointBackgroundColor": "#ffa500", "pointBorderColor": "#000000"}]}, "options": {"scales": {"x": {"type": "linear", "title": {"display": true, "text": "x", "font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}, "display": true, "grid": {"display": true, "color": "#e5e7eb", "lineWidth": 1.0}, "border": {"display": true, "width": 1.0}, "ticks": {"font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}}, "y": {"type": "linear", "title": {"display": true, "text": "y", "font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}, "display": true, "grid": {"display": true, "color": "#e5e7eb", "lineWidth": 1.0}, "border": {"display": true, "width": 1.0}, "ticks": {"font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}}}, "plugins": {"title": {"display": true, "text": "unit: grasp_deep\nScore: 1.00  Length: 2.83  Budget: 200.00"}, "legend": {"display": false}, "tooltip": {"enabled": true, "backgroundColor": "#ffffff", "titleColor": "#000000", "bodyColor": "#000000", "borderColor": "#e5e7eb", "borderWidth": 1, "cornerRadius": 6, "caretSize": 5, "caretPadding": 2, "displayColors": true, "padding": 6, "position": "average", "xAlign": "center", "yAlign": "center", "titleAlign": "left", "bodyAlign": "left", "footerAlign": "left", "titleSpacing": 2, "titleMarginBottom": 6, "bodySpacing": 2, "footerSpacing": 2, "footerMarginTop": 6, "multiKeyBackground": "#ffffff", "boxWidth": 12, "boxHeight": 12, "pointStyle": "rectRounded", "usePointStyle": true}}, "font": {"family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif", "size": 12, "weight": "400"}, "layout": {"backgroundColor": "#ffffff", "padding": 0}, "animation": {"duration": 1000, "easing": "easeInOutQuart", "delay": 0}, "responsive": true, "maintainAspectRatio": false}}
+```
+END grasp_deep.json
+
+FILE: grasp_fast.json
+BEGIN grasp_fast.json
+```json
+{"type": "scatter", "data": {"labels": [], "datasets": [{"label": "", "data": [{"x": 0.0, "y": 0.0}], "pointRadius": 8.06225774829855, "backgroundColor": "#008000", "borderColor": "#000000", "pointBackgroundColor": "#008000", "pointBorderColor": "#000000"}, {"label": "", "data": [{"x": 1.0, "y": 1.0}], "pointRadius": 13.228756555322953, "backgroundColor": "#87ceeb", "borderColor": "#000000", "pointBackgroundColor": "#87ceeb", "pointBorderColor": "#000000"}, {"label": "", "data": [{"x": 2.0, "y": 0.0}], "pointRadius": 8.06225774829855, "backgroundColor": "#ffa500", "borderColor": "#000000", "pointBackgroundColor": "#ffa500", "pointBorderColor": "#000000"}]}, "options": {"scales": {"x": {"type": "linear", "title": {"display": true, "text": "x", "font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}, "display": true, "grid": {"display": true, "color": "#e5e7eb", "lineWidth": 1.0}, "border": {"display": true, "width": 1.0}, "ticks": {"font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}}, "y": {"type": "linear", "title": {"display": true, "text": "y", "font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}, "display": true, "grid": {"display": true, "color": "#e5e7eb", "lineWidth": 1.0}, "border": {"display": true, "width": 1.0}, "ticks": {"font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}}}, "plugins": {"title": {"display": true, "text": "unit: grasp_fast\nScore: 1.00  Length: 2.83  Budget: 200.00"}, "legend": {"display": false}, "tooltip": {"enabled": true, "backgroundColor": "#ffffff", "titleColor": "#000000", "bodyColor": "#000000", "borderColor": "#e5e7eb", "borderWidth": 1, "cornerRadius": 6, "caretSize": 5, "caretPadding": 2, "displayColors": true, "padding": 6, "position": "average", "xAlign": "center", "yAlign": "center", "titleAlign": "left", "bodyAlign": "left", "footerAlign": "left", "titleSpacing": 2, "titleMarginBottom": 6, "bodySpacing": 2, "footerSpacing": 2, "footerMarginTop": 6, "multiKeyBackground": "#ffffff", "boxWidth": 12, "boxHeight": 12, "pointStyle": "rectRounded", "usePointStyle": true}}, "font": {"family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif", "size": 12, "weight": "400"}, "layout": {"backgroundColor": "#ffffff", "padding": 0}, "animation": {"duration": 1000, "easing": "easeInOutQuart", "delay": 0}, "responsive": true, "maintainAspectRatio": false}}
+```
+END grasp_fast.json
+
+FILE: instance.json
+BEGIN instance.json
+```json
+{"type": "scatter", "data": {"labels": [], "datasets": [{"label": "", "data": [{"x": 0.0, "y": 0.0}], "pointRadius": 8.06225774829855, "backgroundColor": "#008000", "borderColor": "#000000", "pointBackgroundColor": "#008000", "pointBorderColor": "#000000"}, {"label": "", "data": [{"x": 1.0, "y": 1.0}], "pointRadius": 13.228756555322953, "backgroundColor": "#87ceeb", "borderColor": "#000000", "pointBackgroundColor": "#87ceeb", "pointBorderColor": "#000000"}, {"label": "", "data": [{"x": 2.0, "y": 0.0}], "pointRadius": 8.06225774829855, "backgroundColor": "#ffa500", "borderColor": "#000000", "pointBackgroundColor": "#ffa500", "pointBorderColor": "#000000"}]}, "options": {"scales": {"x": {"type": "linear", "title": {"display": true, "text": "x", "font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}, "display": true, "grid": {"display": true, "color": "#e5e7eb", "lineWidth": 1.0}, "border": {"display": true, "width": 1.0}, "ticks": {"font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}}, "y": {"type": "linear", "title": {"display": true, "text": "y", "font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}, "display": true, "grid": {"display": true, "color": "#e5e7eb", "lineWidth": 1.0}, "border": {"display": true, "width": 1.0}, "ticks": {"font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}}}, "plugins": {"title": {"display": true, "text": "unit: instance\nBudget: 200.00"}, "legend": {"display": false}, "tooltip": {"enabled": true, "backgroundColor": "#ffffff", "titleColor": "#000000", "bodyColor": "#000000", "borderColor": "#e5e7eb", "borderWidth": 1, "cornerRadius": 6, "caretSize": 5, "caretPadding": 2, "displayColors": true, "padding": 6, "position": "average", "xAlign": "center", "yAlign": "center", "titleAlign": "left", "bodyAlign": "left", "footerAlign": "left", "titleSpacing": 2, "titleMarginBottom": 6, "bodySpacing": 2, "footerSpacing": 2, "footerMarginTop": 6, "multiKeyBackground": "#ffffff", "boxWidth": 12, "boxHeight": 12, "pointStyle": "rectRounded", "usePointStyle": true}}, "font": {"family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif", "size": 12, "weight": "400"}, "layout": {"backgroundColor": "#ffffff", "padding": 0}, "animation": {"duration": 1000, "easing": "easeInOutQuart", "delay": 0}, "responsive": true, "maintainAspectRatio": false}}
+```
+END instance.json
 
 FILE: orienteering/__init__.py
 BEGIN orienteering/__init__.py
@@ -622,6 +662,7 @@ BEGIN orienteering/core/artifacts.py
 ```python
 """Atomic persistence, fingerprints and cross-stage artifact compatibility."""
 from __future__ import annotations
+from orienteering.solvers.methods import grasp_methods, label_method
 import hashlib
 import json
 import os
@@ -705,6 +746,9 @@ def solve_parameters(settings, split, index, instance):
         'instance': instance_payload(instance),
         'solvers': solvers,
         'grasp': {**g, 'seed': g['seed'] + index} if 'grasp' in solvers else None,
+        **({'grasp_variants': {m: {**g, 'seed': g['seed'] + index}
+             for m, g in grasp_methods(settings, split).items()
+             if m != 'grasp' and m in solvers}} if any(m.startswith('grasp_') for m in solvers) else {}),
         'exact_solver': settings.get('exact_solver', {}) if 'exact' in solvers else None,
         'time_limit': settings.get('solver_time_limit_seconds'),
         'timeout_policy': settings.get('timeout_policy', 'exclude'),
@@ -781,7 +825,7 @@ def validate_solutions(rows, scenarios, records, settings, split, *, allow_runti
                 raise ValueError(f'Stale solver result: {iid}/{method}. Rerun solve.')
             if _runtime_retry_required(row, method, expected) and (not allow_runtime_retry):
                 raise ValueError(f'Timed-out solver result has a different runtime limit: {iid}/{method}. Rerun solve to retry this solver.')
-        for method in ('exact', 'grasp'):
+        for method in expected['solvers']:
             if method in row:
                 validate_route(instances[iid], row[method]['route'], row[method]['score'])
                 for candidate in row[method].get('best_solutions', []):
@@ -794,11 +838,12 @@ def validate_solutions(rows, scenarios, records, settings, split, *, allow_runti
 
 def dataset_signature(settings, manifest):
     from orienteering.instances.data import source_spec
+    from orienteering.model.node_features import feature_config, extra_feature_names
     selected = manifest.get('training_selection')
     if selected is None:
         raise ValueError('No training selection inventory. Run train first.')
     directory = configured_path(settings['paths']['results']) / 'training'
-    source = 'exact' if settings['solver_selection']['training_source'] == 'exact' else 'grasp'
+    source = 'exact' if settings['solver_selection']['training_source'] == 'exact' else label_method(settings)
     signatures = {}
     for record in selected:
         iid = record['instance_id']
@@ -814,10 +859,12 @@ def dataset_signature(settings, manifest):
     return provenance(
         signatures,
         {
+            **({'node_feature_settings': feature_config(settings['gat'].get('features'))}
+               if extra_feature_names(settings['gat'].get('features')) else {}),
             'source': source,
             'input': content_input_spec(source_spec(settings, 'train')),
             'map_size': settings['scenario']['map_size'],
-            'grasp': _grasp_settings(settings, 'training'),
+            'grasp': grasp_methods(settings, 'training')[label_method(settings)],
             'version': 3,
         },
     )
@@ -869,6 +916,8 @@ def normalise(public):
     solve = p['solve']
     train = p['train']
     evaluation = p['evaluation']
+    if evaluation.get('grasp_variants') is not None:
+        raise ValueError('Move evaluation.grasp_variants to named solve.grasp_variants entries; the old sweep is retired.')
     plot = p.get('plotting', {'split': 'testing', 'input': {'mode': 'grid'}, 'bins': 20})
     output = p.get('output_directory', 'output')
     output = Path(output)
@@ -923,7 +972,7 @@ class GraspConfig:
 
 
 PLOT_STAGES = ('plot_instances', 'plot_instance_analytics', 'plot_general_analytics')
-STAGE_ORDER = ('scenarios', 'solve', 'grasp_analysis', 'grasp_test', 'grasp_count', 'train', 'evaluate', 'evaluate_grasp') + PLOT_STAGES + ('plot_elbow_no_peaks',)
+STAGE_ORDER = ('scenarios', 'solve', 'grasp_analysis', 'grasp_test', 'grasp_count', 'train', 'evaluate') + PLOT_STAGES + ('plot_elbow_no_peaks',)
 DEFAULT_ALL_STAGES = ('scenarios', 'solve', 'train', 'evaluate')
 
 AVAILABLE_SOLVERS = {'exact', 'grasp'}
@@ -934,7 +983,8 @@ def _configured_solvers(settings: dict, split_name: str) -> list[str]:
     """Return and validate the solvers selected for one scenario split."""
     solve_settings = settings['solver_selection'].get('solve', {})
     selected = solve_settings.get(split_name, ['exact', 'grasp'])
-    return selected
+    from orienteering.solvers.methods import expand_methods
+    return expand_methods(selected, settings, split_name)
 
 def _grasp_settings(settings, split_name):
     from dataclasses import asdict
@@ -1259,6 +1309,75 @@ def _run_scenario_stage(settings, manifest_path):
 ```
 END orienteering/instances/generation.py
 
+FILE: orienteering/model/checkpoints.py
+BEGIN orienteering/model/checkpoints.py
+```python
+"""Deterministic checkpoint names and explicit parameter-based selection."""
+from __future__ import annotations
+from decimal import Decimal
+import json
+from pathlib import Path
+
+
+def _number(value):
+    value = Decimal(str(value))
+    if not value.is_finite() or value <= 0:
+        raise ValueError('Model n, Tmax and training count must be positive and finite.')
+    return format(value.normalize(), 'f')
+
+
+def canonical_selection(selection):
+    if set(selection) != {'n', 'tmax', 'training_count'}:
+        raise ValueError('Model selection requires n, tmax and training_count together.')
+    ns, ratios = selection['n'], selection['tmax']
+    if not isinstance(ns, (list, tuple)) or not ns or not isinstance(ratios, (list, tuple)) or not ratios:
+        raise ValueError('Model n and tmax must be nonempty lists.')
+    if any(isinstance(n, bool) or int(n) != n or n <= 0 for n in ns):
+        raise ValueError('Model n values must be positive integers.')
+    count = selection['training_count']
+    if isinstance(count, bool) or int(count) != count or count <= 0:
+        raise ValueError('Model training_count must be a positive integer.')
+    return {'n': sorted(set(int(n) for n in ns)),
+            'tmax': sorted(set(_number(r) for r in ratios), key=Decimal),
+            'training_count': int(count)}
+
+
+def selection_from_examples(examples):
+    if not examples:
+        raise ValueError('Cannot name a model without eligible training examples.')
+    # Feature 8 is budget/map_size, i.e. the actual Tmax ratio, not a folder label.
+    return canonical_selection({
+        'n': [len(example['node_ids']) for example in examples],
+        'tmax': [example['features'][0][8] for example in examples],
+        'training_count': len({example['instance_id'] for example in examples}),
+    })
+
+
+def checkpoint_path(directory, selection):
+    selected = canonical_selection(selection)
+    ns = '-'.join(map(str, selected['n']))
+    ratios = '-'.join(selected['tmax'])
+    return Path(directory) / f"gat_n_{ns}_tmax_{ratios}_train_{selected['training_count']}.pt"
+
+
+def resolve_checkpoint(legacy_path, selection=None):
+    legacy_path = Path(legacy_path)
+    if selection is not None:
+        path = checkpoint_path(legacy_path.parent, selection)
+        if not path.is_file():
+            raise FileNotFoundError(f'No saved model matches these parameters: {path}')
+        return path
+    pointer = legacy_path.parent / 'active_model.json'
+    if pointer.is_file():
+        selected = json.loads(pointer.read_text(encoding='utf-8'))['selection']
+        path = checkpoint_path(legacy_path.parent, selected)
+        if not path.is_file():
+            raise FileNotFoundError(f'Active checkpoint is missing: {path}')
+        return path
+    return legacy_path  # Older gat_model.pt remains readable through existing checks.
+```
+END orienteering/model/checkpoints.py
+
 FILE: orienteering/model/graphs.py
 BEGIN orienteering/model/graphs.py
 ```python
@@ -1293,9 +1412,14 @@ FEATURE_NAMES = [
     'node_count_scaled',
 ]
 EDGE_FEATURE_NAMES = ['distance_scaled']
+from orienteering.model.node_features import feature_config, extra_feature_names, extra_node_features
+
+def node_feature_names(raw=None):
+    return FEATURE_NAMES + extra_feature_names(raw)
+
 DEFAULT_GRASP_TAU = 50.0
 
-def graph_representation(instance: Instance, route: list[int], map_size: float=100.0, max_node_count: int=100) -> dict:
+def graph_representation(instance: Instance, route: list[int], map_size: float=100.0, max_node_count: int=100, feature_settings=None) -> dict:
     """Kod noder, fuldt rettede kanter og rute-medlemskab som superviserede data."""
     node_ids = list(instance.vertices)
     distances = {(source, target): math.dist(instance.vertices[source], instance.vertices[target]) for source in node_ids for target in node_ids}
@@ -1314,6 +1438,9 @@ def graph_representation(instance: Instance, route: list[int], map_size: float=1
         instance.budget / scale,
         node_count / max_node_count,
     ] for node in node_ids]
+    feature_settings = feature_config(feature_settings)
+    extras = extra_node_features(instance, node_ids, distances, map_size, feature_settings)
+    features = [base + extra for base, extra in zip(features, extras)]
     edges = [[source_index, target_index] for source_index in range(len(node_ids)) for target_index in range(len(node_ids))]
     edge_features = [[distances[node_ids[source_index], node_ids[target_index]] / scale] for source_index, target_index in edges]
     route_nodes = set(route)
@@ -1326,11 +1453,12 @@ def graph_representation(instance: Instance, route: list[int], map_size: float=1
         'edges': edges,
         'edge_features': edge_features,
         'labels': labels,
-        'feature_names': FEATURE_NAMES,
+        'feature_names': node_feature_names(feature_settings),
+        'feature_settings': feature_settings,
         'edge_feature_names': EDGE_FEATURE_NAMES,
     }
 
-def create_training_dataset(solved_instances: list[dict], training_source: str, k: int, map_size: float=100.0, tau: float=DEFAULT_GRASP_TAU) -> list[dict]:
+def create_training_dataset(solved_instances: list[dict], training_source: str, k: int, map_size: float=100.0, tau: float=DEFAULT_GRASP_TAU, feature_settings=None) -> list[dict]:
     """Create one graph per instance with quality-weighted node labels."""
     prepared_solutions = []
     for solved in solved_instances:
@@ -1352,7 +1480,7 @@ def create_training_dataset(solved_instances: list[dict], training_source: str, 
             total_weight = sum(unnormalized_weights)
             solution_weights = [weight / total_weight for weight in unnormalized_weights]
         instance = solved['instance_object']
-        graph = graph_representation(instance, solutions[0]['route'], map_size, max_node_count)
+        graph = graph_representation(instance, solutions[0]['route'], map_size, max_node_count, feature_settings)
         selected_routes = [set(solution['route']) for solution in solutions]
         graph['labels'] = [sum((weight for route, weight in zip(selected_routes, solution_weights) if node in route)) for node in instance.vertices]
         graph.pop('edges')
@@ -1386,7 +1514,8 @@ def _run_dataset_stage(settings, manifest, results_directory, dataset_path):
     require_complete([r['instance_id'] for r in records], rows, 'Training results')
     validate_solutions(rows, scenarios, manifest['training'], settings, 'training')
     source = settings['solver_selection']['training_source']
-    method = 'exact' if source == 'exact' else 'grasp'
+    from orienteering.solvers.methods import label_method, grasp_methods
+    method = 'exact' if source == 'exact' else label_method(settings)
     eligible = []
     instances = dict(scenarios)
     for row in rows:
@@ -1396,8 +1525,10 @@ def _run_dataset_stage(settings, manifest, results_directory, dataset_path):
             continue
         else:
             raise ValueError('Training labels unavailable for ' + row['instance_id'] + '. Run solve with the label solver enabled.')
-    g = _grasp_settings(settings, 'training')
-    examples = create_training_dataset(eligible, source, g['k'], settings['scenario']['map_size'], g['tau'])
+    g = grasp_methods(settings, 'training')[label_method(settings)]
+    if method != 'exact' and method != 'grasp':
+        eligible = [{**row, 'grasp': row[method]} for row in eligible]
+    examples = create_training_dataset(eligible, source, g['k'], settings['scenario']['map_size'], g['tau'], settings['gat'].get('features'))
     manifest['training_selection'] = records
     atomic_json(configured_path(settings['paths']['scenario_manifest']), manifest)
     atomic_json(dataset_path, examples)
@@ -1509,6 +1640,72 @@ class GraphAttentionNetwork(nn.Module):
 ```
 END orienteering/model/network.py
 
+FILE: orienteering/model/node_features.py
+BEGIN orienteering/model/node_features.py
+```python
+"""Optional, label-free spatial reward context and budget feasibility features."""
+import math
+
+DEFAULT_SCALES = [0.05, 0.15, 0.30]
+
+
+def feature_config(raw=None):
+    raw = {} if raw is None else raw
+    if not isinstance(raw, dict) or set(raw) - {'neighbour_reward', 'budget_slack'}:
+        raise ValueError('features accepts neighbour_reward and budget_slack only.')
+    reward = raw.get('neighbour_reward', {})
+    slack = raw.get('budget_slack', {})
+    if not isinstance(reward, dict) or set(reward) - {'enabled', 'scales'}:
+        raise ValueError('neighbour_reward accepts enabled and scales only.')
+    if not isinstance(slack, dict) or set(slack) - {'enabled'}:
+        raise ValueError('budget_slack accepts enabled only.')
+    enabled, use_slack = reward.get('enabled', False), slack.get('enabled', False)
+    if not isinstance(enabled, bool) or not isinstance(use_slack, bool):
+        raise ValueError('Feature enabled settings must be true or false.')
+    scales = reward.get('scales', DEFAULT_SCALES)
+    if not isinstance(scales, (list, tuple)) or (enabled and not scales):
+        raise ValueError('Neighbour reward scales must be a nonempty list.')
+    if any(isinstance(s, bool) or not isinstance(s, (int, float)) or not math.isfinite(s) or s <= 0 for s in scales):
+        raise ValueError('Neighbour reward scales must be finite positive numbers.')
+    scales = sorted(set(float(s) for s in scales))
+    return {'neighbour_reward': {'enabled': enabled, 'scales': scales if enabled else []},
+            'budget_slack': {'enabled': use_slack}}
+
+
+def extra_feature_names(raw=None):
+    config = feature_config(raw)
+    names = ['neighbour_reward_sigma_' + repr(s) for s in config['neighbour_reward']['scales']]
+    if config['budget_slack']['enabled']:
+        names.append('budget_slack')
+    return names
+
+
+def extra_node_features(instance, node_ids, distances, map_size, raw=None):
+    config = feature_config(raw)
+    if not math.isfinite(map_size) or map_size <= 0:
+        raise ValueError('map_size must be positive and finite.')
+    if config['budget_slack']['enabled'] and (not math.isfinite(instance.budget) or instance.budget <= 0):
+        raise ValueError('Budget slack requires a positive finite budget.')
+    # Endpoints cannot contribute collectible reward, even in loaded instances.
+    rewards = {j: max(0.0, instance.scores[j]) if j not in {instance.source, instance.sink} else 0.0
+               for j in node_ids}
+    maximum = max(rewards.values(), default=0.0)
+    result = []
+    for i in node_ids:
+        values = []
+        for sigma in config['neighbour_reward']['scales']:
+            # Sum, not mean: preserves the collective value of a dense cluster.
+            values.append(math.fsum((rewards[j] / maximum) *
+                          math.exp(-0.5 * ((distances[i, j] / map_size) / sigma) ** 2)
+                          for j in node_ids if j != i) if maximum > 0 else 0.0)
+        if config['budget_slack']['enabled']:
+            values.append((instance.budget - distances[instance.source, i] -
+                           distances[i, instance.sink]) / instance.budget)
+        result.append(values)
+    return result
+```
+END orienteering/model/node_features.py
+
 FILE: orienteering/model/pruning.py
 BEGIN orienteering/model/pruning.py
 ```python
@@ -1517,7 +1714,8 @@ BEGIN orienteering/model/pruning.py
 from __future__ import annotations
 import math
 from math import floor
-from orienteering.model.graphs import EDGE_FEATURE_NAMES, FEATURE_NAMES, graph_representation
+from orienteering.model.graphs import EDGE_FEATURE_NAMES, FEATURE_NAMES, graph_representation, node_feature_names
+from orienteering.model.node_features import feature_config
 from typing import TYPE_CHECKING
 from orienteering.instances.data import Instance
 
@@ -1656,13 +1854,18 @@ def load_gat_model(model_path: str, gat_settings: dict) -> GraphAttentionNetwork
     from orienteering.model.network import GraphAttentionNetwork
     checkpoint = torch.load(model_path, map_location='cpu', weights_only=True)
     model_metadata = checkpoint['metadata']
+    configured_features = feature_config(gat_settings.get('features'))
+    saved_features = feature_config(model_metadata.get('feature_settings'))
+    if configured_features != saved_features:
+        raise ValueError('Checkpoint feature settings differ. Restore matching settings or retrain.')
+    feature_names = node_feature_names(saved_features)
     from orienteering.core.artifacts import SCHEMA_VERSION
     if model_metadata.get('schema_version') != SCHEMA_VERSION:
         raise ValueError('Legacy checkpoint: retrain.')
-    if model_metadata.get('feature_names') != FEATURE_NAMES or model_metadata.get('edge_feature_names') != EDGE_FEATURE_NAMES:
+    if model_metadata.get('feature_names') != feature_names or model_metadata.get('edge_feature_names') != EDGE_FEATURE_NAMES:
         raise ValueError('Incompatible feature schema.')
     model = GraphAttentionNetwork(
-        input_channels=len(FEATURE_NAMES),
+        input_channels=len(feature_names),
         edge_channels=len(EDGE_FEATURE_NAMES),
         hidden_channels=gat_settings['hidden_channels'],
         heads=gat_settings.get('heads', 4),
@@ -1687,6 +1890,7 @@ def load_gat_model(model_path: str, gat_settings: dict) -> GraphAttentionNetwork
     if model_architecture != configured_architecture:
         raise ValueError('GAT-indstillingerne passer ikke til den gemte model.')
     model.load_state_dict(checkpoint['state_dict'])
+    model.feature_settings = saved_features
     model.map_size = model_metadata['map_size']
     model.artifact_provenance = model_metadata.get('artifact_provenance')
     model.training_settings_fingerprint = model_metadata.get('training_settings_fingerprint')
@@ -1698,7 +1902,8 @@ def predict_relevance(instance: Instance, model: GraphAttentionNetwork, map_size
     import torch
     if not math.isclose(map_size, model.map_size, rel_tol=0.0, abs_tol=1e-12):
         raise ValueError('Inference scale differs from training.')
-    graph = graph_representation(instance, [], map_size=map_size, max_node_count=model.max_node_count)
+    graph = graph_representation(instance, [], map_size=map_size, max_node_count=model.max_node_count,
+                                 feature_settings=getattr(model, 'feature_settings', None))
     features = torch.tensor(graph['features'], dtype=torch.float32)
     edge_index = torch.tensor(graph['edges'], dtype=torch.long).t().contiguous()
     edge_features = torch.tensor(graph['edge_features'], dtype=torch.float32)
@@ -1749,7 +1954,8 @@ if TYPE_CHECKING:
     import torch
     from torch import nn
     from orienteering.model.network import GraphAttentionNetwork
-from orienteering.model.graphs import EDGE_FEATURE_NAMES, FEATURE_NAMES
+from orienteering.model.graphs import EDGE_FEATURE_NAMES, FEATURE_NAMES, node_feature_names
+from orienteering.model.node_features import feature_config
 from orienteering.core.artifacts import atomic_json, atomic_torch_save, SCHEMA_VERSION, fingerprint
 
 def _example_tensors(example: dict) -> tuple[torch.Tensor, ...]:
@@ -1782,6 +1988,13 @@ def _validation_loss(model: GraphAttentionNetwork, examples: list[dict], loss_fu
 
 def train_gat(examples: list[dict], gat_settings: dict, training_source: str, k: int, selected_instance_ids: list[str], dataset_path: str | Path, model_path: str | Path, metadata_path: str | Path, artifact_provenance: dict | None=None) -> dict:
     """Train with positive-weighted BCE, instance-disjoint validation and early stopping."""
+    feature_settings = feature_config(gat_settings.get('features'))
+    feature_names = node_feature_names(feature_settings)
+    if not examples or any(example.get('feature_names') != feature_names or
+                           feature_config(example.get('feature_settings')) != feature_settings or
+                           any(len(row) != len(feature_names) for row in example['features'])
+                           for example in examples):
+        raise ValueError('Training feature settings/schema mismatch. Rebuild the dataset with train.')
     positive_weight = _positive_weight(gat_settings)
     patience = gat_settings.get('patience', 20)
     min_delta = gat_settings.get('min_delta', 0.0001)
@@ -1807,7 +2020,7 @@ def train_gat(examples: list[dict], gat_settings: dict, training_source: str, k:
     torch.manual_seed(gat_settings['seed'])
     max_node_count = max((example.get('max_node_count', 100) for example in examples), default=100)
     model = GraphAttentionNetwork(
-        input_channels=len(FEATURE_NAMES),
+        input_channels=len(feature_names),
         edge_channels=len(EDGE_FEATURE_NAMES),
         hidden_channels=gat_settings['hidden_channels'],
         heads=gat_settings.get('heads', 4),
@@ -1901,7 +2114,8 @@ def train_gat(examples: list[dict], gat_settings: dict, training_source: str, k:
         'validation_instance_ids': sorted(validation_ids),
         'training_example_count_after_split': len(training_examples),
         'validation_example_count': len(validation_examples),
-        'feature_names': FEATURE_NAMES,
+        'feature_names': feature_names,
+        'feature_settings': feature_settings,
         'edge_feature_names': EDGE_FEATURE_NAMES,
         'max_node_count': max_node_count,
         'num_layers': 2,
@@ -1945,6 +2159,7 @@ def _run_training_stage(settings, dataset_path, model_path, metadata_path):
     """Preserve the consolidated project's input selection and provenance flow."""
     _positive_weight(settings['gat'])
     from orienteering.core.config import configured_path, _grasp_settings
+    from orienteering.solvers.methods import grasp_methods, label_method
     from orienteering.core.artifacts import validate_dataset_file
     from orienteering.model.graphs import _run_dataset_stage
     manifest = json.loads(configured_path(settings['paths']['scenario_manifest']).read_text(encoding='utf-8'))
@@ -1959,7 +2174,7 @@ def _run_training_stage(settings, dataset_path, model_path, metadata_path):
         examples,
         settings['gat'],
         settings['solver_selection']['training_source'],
-        _grasp_settings(settings, 'training')['k'],
+        grasp_methods(settings, 'training')[label_method(settings)]['k'],
         sorted({example['instance_id'] for example in examples}),
         dataset_path,
         model_path,
@@ -2122,7 +2337,8 @@ def _persist_evaluation(scenarios, solved_instances, settings, model_path, resul
     stage_start = perf_counter()
     print('[evaluate] Validating testing inputs and saved solver results...', flush=True)
     directory = Path(results_directory)
-    methods = settings['solver_selection']['evaluation']
+    from orienteering.solvers.methods import expand_methods
+    methods = expand_methods(settings['solver_selection']['evaluation'], settings, 'testing')
     policy = settings.get('timeout_policy', 'exclude')
     require_complete([iid for (iid, _) in scenarios], solved_instances, 'Testing results')
     manifest = json.loads(configured_path(settings['paths']['scenario_manifest']).read_text(encoding='utf-8'))
@@ -2425,6 +2641,8 @@ def _solve_scenarios(scenarios, records, split_name, settings, results_directory
                     row = saved
             except (ValueError, KeyError, TypeError):
                 pass
+        from orienteering.solvers.methods import grasp_methods
+        available_grasp = grasp_methods(settings, split_name)
         for method in selected:
             outcome = row['solver_outcomes'].get(method, {})
             retry_for_runtime = _runtime_retry_required(row, method, parameters)
@@ -2458,6 +2676,7 @@ def _solve_scenarios(scenarios, records, split_name, settings, results_directory
                         limit,
                     )
                 else:
+                    g = available_grasp[method]
                     result = solve_instance_grasp(
                         instance,
                         g['iterations'],
@@ -2597,13 +2816,9 @@ def _run_solve_stage(settings, manifest, results_directory):
     )
     return selected
 
-def run_experiment(settings_path=DEFAULT_SETTINGS_PATH, stages=None, plot_input=None, plot_split=None, model_selection=None, grasp_variants=None):
+def run_experiment(settings_path=DEFAULT_SETTINGS_PATH, stages=None, plot_input=None, plot_split=None, model_selection=None):
     """Run selected stages; generation never selects existing inputs."""
     settings = load_settings(settings_path)
-    if grasp_variants is not None:
-        from orienteering.analysis.grasp_variants import variants_from_config
-        variants_from_config(grasp_variants)
-        settings['_public'].setdefault('evaluation', {})['grasp_variants'] = grasp_variants
     if model_selection is not None:
         from orienteering.model.checkpoints import canonical_selection
         settings['_public']['train']['checkpoint'] = canonical_selection(model_selection)
@@ -2628,11 +2843,6 @@ def run_experiment(settings_path=DEFAULT_SETTINGS_PATH, stages=None, plot_input=
     if unknown:
         raise ValueError(f'Unknown stages: {sorted(unknown)}. Dataset assembly is part of train.')
     selected = list(dict.fromkeys([*DEFAULT_ALL_STAGES, *(s for s in requested if s != 'all')])) if 'all' in requested else requested
-    if 'evaluate' in selected and settings['_public'].get('evaluation', {}).get('grasp_variants') is not None:
-        selected = list(dict.fromkeys([*selected, 'evaluate_grasp']))
-    if 'evaluate_grasp' in selected:
-        from orienteering.analysis.grasp_variants import variants_from_config
-        variants_from_config(settings['_public'].get('evaluation', {}).get('grasp_variants') or {})
     paths = {k: configured_path(v) for k, v in settings['paths'].items()}
     metadata = None
     for stage in STAGE_ORDER:
@@ -2654,9 +2864,6 @@ def run_experiment(settings_path=DEFAULT_SETTINGS_PATH, stages=None, plot_input=
                 visited_points_only=stage == 'grasp_test',
                 count_only=stage == 'grasp_count',
             )
-        elif stage == 'evaluate_grasp':
-            from orienteering.analysis.grasp_variants import run_grasp_variants
-            run_grasp_variants(settings, paths['results'], paths['plots'])
         elif stage.startswith('plot_'):
             from orienteering.model.checkpoints import resolve_checkpoint
             paths['model'] = resolve_checkpoint(configured_path(settings['paths']['model']),
@@ -3055,7 +3262,7 @@ def plot_gap_runtime_scatter(comparison, output_path):
         exact = methods.get('exact', {})
         reference_score = exact.get('objective_score')
         reference_runtime = exact.get('runtime')
-        for method in ('grasp', 'gat_exact'):
+        for method in sorted(m for m in methods if m == 'grasp' or m.startswith('grasp_') or m == 'gat_exact'):
             result = methods.get(method)
             if result is None:
                 continue
@@ -3093,7 +3300,8 @@ def plot_gap_runtime_scatter(comparison, output_path):
                 'exact_status': exact.get('status'), 'method_status': result.get('status'),
             })
     figure, axes = plt.subplots()
-    for method, label in (('grasp', 'GRASP'), ('gat_exact', 'GAT pruning + Exact')):
+    for method in sorted({row['method'] for row in observations}):
+        label = 'GAT pruning + Exact' if method == 'gat_exact' else method
         points = [row for row in observations if row['method'] == method]
         if points:
             axes.scatter([row['runtime_improvement_percent'] for row in points],
@@ -3187,7 +3395,7 @@ def _load_selected(settings, split, stage, results_directory, model_path, select
     if not ids <= set(solve_indices):
         raise ValueError('Selected plot instances are not in the saved solve inventory. Run solve for them first.')
     validate_solutions(rows, scenarios, canonical, settings, split, solve_indices=solve_indices)
-    method = {'plot_exact': 'exact', 'plot_grasp': 'grasp', 'plot_gat_exact': 'gat_exact'}.get(stage)
+    method = stage.removeprefix('plot_') if stage.startswith('plot_grasp_') else {'plot_exact': 'exact', 'plot_grasp': 'grasp', 'plot_gat_exact': 'gat_exact'}.get(stage)
     needs_gat = stage in {'plot_gat_exact', 'plot_importance_distribution',
                          'plot_node_importance', 'plot_node_importance_no_peaks', 'plot_average_importance', 'plot_route_retention'}
     for row in rows:
@@ -3212,7 +3420,7 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
     """Preflight the full selection, then write only the requested plot type."""
     from orienteering.plotting import charts
     from orienteering.plotting.routes import plot_instance
-    if stage not in PLOT_TYPES:
+    if stage not in PLOT_TYPES and not stage.startswith('plot_grasp_'):
         raise ValueError('Unknown internal plot renderer.')
     split = settings['plotting'].get('split', 'testing')
     splits = ('training', 'testing') if split == 'both' else (split,)
@@ -3229,7 +3437,7 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
             groups[scenario_group(instance, settings['scenario']['map_size'])].append((iid, instance, row))
         for group, group_entries in sorted(groups.items()):
             destination = Path(plots_directory) / split / group
-            if stage in {'plot_instance', 'plot_exact', 'plot_grasp', 'plot_gat_exact', 'plot_node_importance', 'plot_node_importance_no_peaks'}:
+            if stage in {'plot_instance', 'plot_exact', 'plot_grasp', 'plot_gat_exact', 'plot_node_importance', 'plot_node_importance_no_peaks'} or stage.startswith('plot_grasp_'):
                 for iid, instance, row in group_entries:
                     name = stage.removeprefix('plot_')
                     path = destination / iid / (name + '.png')
@@ -3257,7 +3465,7 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
                             **(row[method]),
                             'objective_score': row[method]['score'],
                             'reference_proven_optimal': bool(row[method].get('optimal', False)),
-                        } for method in ('exact', 'grasp', 'gat_exact') if method in row}}
+                        } for method in row if method in {'exact', 'grasp', 'gat_exact'} or method.startswith('grasp_')}}
                         for iid, _, row in group_entries]}
                     renderer = {
                         'plot_score_boxplot': charts.plot_solution_score_boxplot,
@@ -3327,19 +3535,25 @@ def run_plot(settings, stage, model_path, results_directory, plots_directory):
         ids = {iid for iid, _ in scenarios}
         rows = _load_solved_instances(results_directory, split, ids)
         by_id = {row['instance_id']: row for row in rows}
-        for kind in groups[stage]:
+        from orienteering.solvers.methods import grasp_methods
+        kinds = [item for kind in groups[stage] for item in
+                 ([kind, *('plot_' + m for m in grasp_methods(settings, split) if m != 'grasp')]
+                  if kind == 'plot_grasp' else [kind])]
+        for kind in kinds:
             required = {'plot_exact': {'exact'}, 'plot_grasp': {'grasp'},
                 'plot_gat_exact': {'gat_exact'}, 'plot_node_importance': {'gat_exact'},
                 'plot_node_importance_no_peaks': {'gat_exact'},
                 'plot_importance_distribution': {'gat_exact'}, 'plot_average_importance': {'gat_exact'},
                 'plot_route_retention': {'exact', 'gat_exact'},
                   'plot_gap_runtime_scatter': {'exact'}}.get(kind, set())
+            if kind.startswith('plot_grasp_'):
+                required = {kind.removeprefix('plot_')}
             eligible = {iid for iid in ids if kind == 'plot_instance' or
                 (iid in by_id and (required <= by_id[iid].keys()) and
-                 (required or any(m in by_id[iid] for m in ('exact', 'grasp', 'gat_exact'))))}
+                 (required or any(m in by_id[iid] for m in ('exact', 'grasp', 'gat_exact')) or any(m.startswith('grasp_') for m in by_id[iid])))}
             if kind == 'plot_gap_runtime_scatter':
                 eligible = {iid for iid in eligible if any(
-                    method in by_id[iid] for method in ('grasp', 'gat_exact'))}
+                    method == 'gat_exact' or method == 'grasp' or method.startswith('grasp_') for method in by_id[iid])}
             if not eligible:
                 print(f'[{stage}] {split}: skipping {kind}; no compatible saved observations.', flush=True)
                 continue
@@ -3899,6 +4113,76 @@ def solve_instance_grasp(instance: Instance, iterations: int, alpha: float, k: i
 ```
 END orienteering/solvers/grasp.py
 
+FILE: orienteering/solvers/methods.py
+BEGIN orienteering/solvers/methods.py
+```python
+"""Named GRASP configurations shared by solve, evaluation, labels and plots."""
+import math
+import re
+from dataclasses import asdict
+
+
+def is_grasp(method):
+    return method == 'grasp' or method.startswith('grasp_')
+
+
+def grasp_methods(settings, split):
+    from orienteering.core.config import _grasp_settings, GraspConfig
+    base = _grasp_settings(settings, split)
+    variants = settings['_public']['solve'].get('grasp_variants', [])
+    if isinstance(variants, dict):
+        variants = variants.get(split, [])
+    if variants is None:
+        variants = []
+    if not isinstance(variants, list):
+        raise ValueError('solve.grasp_variants must be a list or split-to-list object.')
+    methods = {'grasp': base}
+    for variant in variants:
+        if not isinstance(variant, dict) or set(variant) - {'name','alpha','iterations','seed','k','tau'}:
+            raise ValueError('Each GRASP variant needs name and optional alpha/iterations/seed/k/tau.')
+        name = variant.get('name', '')
+        if not isinstance(name, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*', name):
+            raise ValueError('GRASP variant names must be nonempty filename-safe identifiers.')
+        method = 'grasp_' + name
+        if method in methods:
+            raise ValueError('Duplicate GRASP variant: ' + name)
+        parameters = {**base, **{k:v for k,v in variant.items() if k != 'name'}}
+        if any(isinstance(parameters[k], bool) or not isinstance(parameters[k], int) or parameters[k] <= 0
+               for k in ('iterations','k')):
+            raise ValueError('GRASP iterations and k must be positive integers.')
+        if isinstance(parameters['seed'], bool) or not isinstance(parameters['seed'], int):
+            raise ValueError('GRASP seed must be an integer.')
+        for key in ('alpha','tau'):
+            value = parameters[key]
+            if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value):
+                raise ValueError('GRASP alpha/tau must be finite numbers.')
+        if not 0 <= parameters['alpha'] <= 1 or parameters['tau'] <= 0:
+            raise ValueError('GRASP alpha must be in [0,1] and tau must be positive.')
+        methods[method] = asdict(GraspConfig.parse(parameters))
+    return methods
+
+
+def expand_methods(selected, settings, split):
+    available = grasp_methods(settings, split)
+    expanded = []
+    for method in selected:
+        if method == 'grasp':
+            expanded.extend(available)
+        elif is_grasp(method) and method not in available:
+            raise ValueError('Unknown GRASP method for ' + split + ': ' + method)
+        else:
+            expanded.append(method)
+    return list(dict.fromkeys(expanded))
+
+
+def label_method(settings):
+    method = settings['_public']['train'].get('grasp_method','grasp')
+    if method not in grasp_methods(settings,'training'):
+        raise ValueError('train.grasp_method is not a configured training GRASP method: ' + str(method))
+    return method
+```
+END orienteering/solvers/methods.py
+
 FILE: requirements-exact.txt
 BEGIN requirements-exact.txt
 ```text
@@ -3961,19 +4245,7 @@ def main():
     parser.add_argument('--model-n', type=int, nargs='+', help='Node counts used to train the saved model.')
     parser.add_argument('--model-tmax', type=float, nargs='+', help='Tmax ratios used to train the saved model.')
     parser.add_argument('--model-training-count', type=int, help='Eligible training instances before validation split.')
-    parser.add_argument('--grasp-alphas', type=float, nargs='+', help='GRASP evaluation alpha grid, e.g. 0.1 0.2 0.5.')
-    parser.add_argument('--grasp-iterations', type=int, nargs='+', help='GRASP evaluation iteration grid, e.g. 100 400 1000.')
     args = parser.parse_args()
-    if (args.grasp_alphas is None) != (args.grasp_iterations is None):
-        parser.error('--grasp-alphas and --grasp-iterations must be supplied together.')
-    grasp_variants = ({'alphas': args.grasp_alphas, 'iterations': args.grasp_iterations}
-                      if args.grasp_alphas is not None else None)
-    if grasp_variants is not None:
-        from orienteering.analysis.grasp_variants import variants_from_config
-        try:
-            variants_from_config(grasp_variants)
-        except ValueError as error:
-            parser.error(str(error))
     supplied = (args.model_n is not None, args.model_tmax is not None,
                 args.model_training_count is not None)
     if any(supplied) and not all(supplied):
@@ -3994,18 +4266,32 @@ def main():
     if args.profile:
         profiler = cProfile.Profile()
         try:
-            result = profiler.runcall(run_experiment, path, args.stage, plot_input, args.plot_split, model_selection, grasp_variants)
+            result = profiler.runcall(run_experiment, path, args.stage, plot_input, args.plot_split, model_selection)
         finally:
             profiler.dump_stats(str(args.profile))
             profiler.print_stats(sort='cumulative')
     else:
-        result = run_experiment(path, args.stage, plot_input, args.plot_split, model_selection, grasp_variants)
+        result = run_experiment(path, args.stage, plot_input, args.plot_split, model_selection)
     print(json.dumps(result, indent=2))
     return 0
 if __name__ == '__main__':
     raise SystemExit(main())
 ```
 END run.py
+
+FILE: runtime_boxplot.json
+BEGIN runtime_boxplot.json
+```json
+{"type": "line", "data": {"labels": [], "datasets": [{"label": "", "data": [{"x": 0.925, "y": 0.00015525800000659729}, {"x": 0.925, "y": 0.00015525800000659729}, {"x": 0.925, "y": 0.00015525800000659729}, {"x": 1.075, "y": 0.00015525800000659729}, {"x": 1.075, "y": 0.00015525800000659729}], "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 1, "y": 0.00015525800000659729}, {"x": 1, "y": 0.00015525800000659729}], "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 1, "y": 0.00015525800000659729}, {"x": 1, "y": 0.00015525800000659729}], "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 0.9625, "y": 0.00015525800000659729}, {"x": 1.0375, "y": 0.00015525800000659729}], "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 0.9625, "y": 0.00015525800000659729}, {"x": 1.0375, "y": 0.00015525800000659729}], "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 0.925, "y": 0.00015525800000659729}, {"x": 1.075, "y": 0.00015525800000659729}], "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#e3008c", "backgroundColor": "transparent", "pointBackgroundColor": "#e3008c", "pointBorderColor": "#e3008c", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [], "pointRadius": 3.0, "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0, "pointStyle": "circle"}]}, "options": {"scales": {"x": {"type": "linear", "title": {"display": true, "text": "Solve method", "font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}, "display": true, "grid": {"display": true, "color": "#e5e7eb", "lineWidth": 1.0}, "border": {"display": true, "width": 1.0}, "ticks": {"font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}}, "y": {"type": "linear", "title": {"display": true, "text": "Runtime (seconds)", "font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}, "display": true, "grid": {"display": true, "color": "#e5e7eb", "lineWidth": 1.0}, "border": {"display": true, "width": 1.0}, "ticks": {"font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}}}, "plugins": {"title": {"display": true, "text": "Runtime distribution by solve method"}, "legend": {"display": false}, "tooltip": {"enabled": true, "backgroundColor": "#ffffff", "titleColor": "#000000", "bodyColor": "#000000", "borderColor": "#e5e7eb", "borderWidth": 1, "cornerRadius": 6, "caretSize": 5, "caretPadding": 2, "displayColors": true, "padding": 6, "position": "average", "xAlign": "center", "yAlign": "center", "titleAlign": "left", "bodyAlign": "left", "footerAlign": "left", "titleSpacing": 2, "titleMarginBottom": 6, "bodySpacing": 2, "footerSpacing": 2, "footerMarginTop": 6, "multiKeyBackground": "#ffffff", "boxWidth": 12, "boxHeight": 12, "pointStyle": "rectRounded", "usePointStyle": true}}, "font": {"family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif", "size": 12, "weight": "400"}, "layout": {"backgroundColor": "#ffffff", "padding": 0}, "animation": {"duration": 1000, "easing": "easeInOutQuart", "delay": 0}, "responsive": true, "maintainAspectRatio": false}}
+```
+END runtime_boxplot.json
+
+FILE: scatter.json
+BEGIN scatter.json
+```json
+{"type": "scatter", "data": {"labels": [], "datasets": [{"label": "", "data": [{"x": 0.925, "y": -10.0}, {"x": 0.925, "y": -10.0}, {"x": 0.925, "y": -10.0}, {"x": 1.075, "y": -10.0}, {"x": 1.075, "y": -10.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 1, "y": -10.0}, {"x": 1, "y": -10.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 1, "y": -10.0}, {"x": 1, "y": -10.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 0.9625, "y": -10.0}, {"x": 1.0375, "y": -10.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 0.9625, "y": -10.0}, {"x": 1.0375, "y": -10.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 0.925, "y": -10.0}, {"x": 1.075, "y": -10.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#e3008c", "backgroundColor": "transparent", "pointBackgroundColor": "#e3008c", "pointBorderColor": "#e3008c", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [], "type": "line", "pointRadius": 3.0, "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0, "pointStyle": "circle"}, {"label": "", "data": [{"x": 1.925, "y": -20.0}, {"x": 1.925, "y": -20.0}, {"x": 1.925, "y": -20.0}, {"x": 2.075, "y": -20.0}, {"x": 2.075, "y": -20.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 2, "y": -20.0}, {"x": 2, "y": -20.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 2, "y": -20.0}, {"x": 2, "y": -20.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 1.9625, "y": -20.0}, {"x": 2.0375, "y": -20.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 1.9625, "y": -20.0}, {"x": 2.0375, "y": -20.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 1.925, "y": -20.0}, {"x": 2.075, "y": -20.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#e3008c", "backgroundColor": "transparent", "pointBackgroundColor": "#e3008c", "pointBorderColor": "#e3008c", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [], "type": "line", "pointRadius": 3.0, "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0, "pointStyle": "circle"}, {"label": "", "data": [{"x": 0.85, "y": 10.0}, {"x": 0.85, "y": 10.0}, {"x": 0.85, "y": 10.0}, {"x": 1.15, "y": 10.0}, {"x": 1.15, "y": 10.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 1, "y": 10.0}, {"x": 1, "y": 10.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 1, "y": 10.0}, {"x": 1, "y": 10.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 0.925, "y": 10}, {"x": 1.075, "y": 10}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 0.925, "y": 10}, {"x": 1.075, "y": 10}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 0.85, "y": 10.0}, {"x": 1.15, "y": 10.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#e3008c", "backgroundColor": "transparent", "pointBackgroundColor": "#e3008c", "pointBorderColor": "#e3008c", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [], "type": "line", "pointRadius": 3.0, "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0, "pointStyle": "circle"}, {"label": "", "data": [{"x": 1.85, "y": 3.0}, {"x": 1.85, "y": 3.0}, {"x": 1.85, "y": 3.0}, {"x": 2.15, "y": 3.0}, {"x": 2.15, "y": 3.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 2, "y": 3.0}, {"x": 2, "y": 3.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 2, "y": 3.0}, {"x": 2, "y": 3.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 1.925, "y": 3}, {"x": 2.075, "y": 3}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 1.925, "y": 3}, {"x": 2.075, "y": 3}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 1.85, "y": 3.0}, {"x": 2.15, "y": 3.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#e3008c", "backgroundColor": "transparent", "pointBackgroundColor": "#e3008c", "pointBorderColor": "#e3008c", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [], "type": "line", "pointRadius": 3.0, "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0, "pointStyle": "circle"}, {"label": "", "data": [{"x": 2.85, "y": 2.0}, {"x": 2.85, "y": 2.0}, {"x": 2.85, "y": 2.0}, {"x": 3.15, "y": 2.0}, {"x": 3.15, "y": 2.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 3, "y": 2.0}, {"x": 3, "y": 2.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 3, "y": 2.0}, {"x": 3, "y": 2.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 2.925, "y": 2}, {"x": 3.075, "y": 2}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 2.925, "y": 2}, {"x": 3.075, "y": 2}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 2.85, "y": 2.0}, {"x": 3.15, "y": 2.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#e3008c", "backgroundColor": "transparent", "pointBackgroundColor": "#e3008c", "pointBorderColor": "#e3008c", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [], "type": "line", "pointRadius": 3.0, "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0, "pointStyle": "circle"}, {"label": "", "data": [{"x": 0.925, "y": 0.0}, {"x": 0.925, "y": 0.0}, {"x": 0.925, "y": 0.0}, {"x": 1.075, "y": 0.0}, {"x": 1.075, "y": 0.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 1, "y": 0.0}, {"x": 1, "y": 0.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 1, "y": 0.0}, {"x": 1, "y": 0.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 0.9625, "y": 0.0}, {"x": 1.0375, "y": 0.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 0.9625, "y": 0.0}, {"x": 1.0375, "y": 0.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [{"x": 0.925, "y": 0.0}, {"x": 1.075, "y": 0.0}], "type": "line", "pointRadius": 2.0, "marker": "", "fill": false, "borderWidth": 1.0, "borderColor": "#e3008c", "backgroundColor": "transparent", "pointBackgroundColor": "#e3008c", "pointBorderColor": "#e3008c", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0}, {"label": "", "data": [], "type": "line", "pointRadius": 3.0, "fill": false, "borderWidth": 1.0, "borderColor": "#000000", "backgroundColor": "transparent", "pointBackgroundColor": "#000000", "pointBorderColor": "#000000", "pointHoverRadius": 6, "pointHitRadius": 10, "tension": 0, "pointStyle": "circle"}, {"label": "grasp_deep (n=1)", "data": [{"x": 60.0, "y": 10.0}], "type": "scatter", "pointRadius": 2.0, "backgroundColor": "#637cef", "borderColor": "#637cef", "pointBackgroundColor": "#637cef", "pointBorderColor": "#637cef"}, {"label": "grasp_fast (n=1)", "data": [{"x": 80.0, "y": 20.0}], "type": "scatter", "pointRadius": 2.0, "backgroundColor": "#e3008c", "borderColor": "#e3008c", "pointBackgroundColor": "#e3008c", "pointBorderColor": "#e3008c"}]}, "options": {"scales": {"x": {"type": "linear", "title": {"display": true, "text": "Runtime improvement vs Exact (%)", "font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}, "display": true, "grid": {"display": true, "color": "#e5e7eb", "lineWidth": 1.0}, "border": {"display": true, "width": 1.0}, "ticks": {"font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}}, "y": {"type": "linear", "title": {"display": true, "text": "Solution gap vs Exact (%)", "font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}, "display": true, "grid": {"display": true, "color": "#e5e7eb", "lineWidth": 1.0}, "border": {"display": true, "width": 1.0}, "ticks": {"font": {"size": 11, "family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif"}}}}, "plugins": {"title": {"display": true, "text": "Solution quality versus runtime improvement"}, "legend": {"display": true, "position": "top", "padding": 0, "labels": {"font": {"size": 12}, "pointStyle": "rectRounded", "usePointStyle": true}}, "tooltip": {"enabled": true, "backgroundColor": "#ffffff", "titleColor": "#000000", "bodyColor": "#000000", "borderColor": "#e5e7eb", "borderWidth": 1, "cornerRadius": 6, "caretSize": 5, "caretPadding": 2, "displayColors": true, "padding": 6, "position": "average", "xAlign": "center", "yAlign": "center", "titleAlign": "left", "bodyAlign": "left", "footerAlign": "left", "titleSpacing": 2, "titleMarginBottom": 6, "bodySpacing": 2, "footerSpacing": 2, "footerMarginTop": 6, "multiKeyBackground": "#ffffff", "boxWidth": 12, "boxHeight": 12, "pointStyle": "rectRounded", "usePointStyle": true}}, "font": {"family": "Segoe Sans, Segoe UI, Segoe UI Web (West European), -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, DejaVu Sans, Arial, Droid Sans Fallback, WenQuanYi Zen Hei, SimHei, IPAexGothic, Batang, Noto Sans Devanagari, TH SarabunPSK, sans-serif", "size": 12, "weight": "400"}, "layout": {"backgroundColor": "#ffffff", "padding": 0}, "animation": {"duration": 1000, "easing": "easeInOutQuart", "delay": 0}, "responsive": true, "maintainAspectRatio": false}}
+```
+END scatter.json
 
 FILE: settings/integration.json
 BEGIN settings/integration.json
@@ -4060,7 +4346,8 @@ BEGIN settings/integration.json
       "subtour_constraints": "lazy_sec"
     },
     "time_limit_seconds": 50,
-    "timeout_policy": "exclude"
+    "timeout_policy": "exclude",
+    "grasp_variants": []
   },
   "train": {
     "labels": "k_best_grasp",
@@ -4076,7 +4363,20 @@ BEGIN settings/integration.json
       "weight_decay": 0.0001,
       "dropout": 0.1,
       "negative_slope": 0.2,
-      "seed": 42
+      "seed": 42,
+      "features": {
+        "neighbour_reward": {
+          "enabled": false,
+          "scales": [
+            0.05,
+            0.15,
+            0.3
+          ]
+        },
+        "budget_slack": {
+          "enabled": false
+        }
+      }
     }
   },
   "evaluation": {
@@ -4149,7 +4449,8 @@ BEGIN settings/settings.json
       50
     ],
     "tmax_ratios": [
-      2,2.5
+      2,
+      2.5
     ],
     "training_count": 250,
     "testing_count": 50,
@@ -4204,7 +4505,8 @@ BEGIN settings/settings.json
       "subtour_constraints": "lazy_sec"
     },
     "time_limit_seconds": 120,
-    "timeout_policy": "exclude"
+    "timeout_policy": "exclude",
+    "grasp_variants": []
   },
   "train": {
     "labels": "k_best_grasp",
@@ -4221,7 +4523,20 @@ BEGIN settings/settings.json
       "dropout": 0.1,
       "negative_slope": 0.2,
       "seed": 45,
-      "pos_weight": 2.0
+      "pos_weight": 2.0,
+      "features": {
+        "neighbour_reward": {
+          "enabled": false,
+          "scales": [
+            0.05,
+            0.15,
+            0.3
+          ]
+        },
+        "budget_slack": {
+          "enabled": false
+        }
+      }
     }
   },
   "evaluation": {
@@ -4283,74 +4598,68 @@ BEGIN settings/settings.json
 ```
 END settings/settings.json
 
-FILE: orienteering/model/checkpoints.py
-BEGIN orienteering/model/checkpoints.py
+FILE: tests/test_boxplots.py
+BEGIN tests/test_boxplots.py
 ```python
-"""Deterministic checkpoint names and explicit parameter-based selection."""
-from __future__ import annotations
-from decimal import Decimal
-import json
-from pathlib import Path
+"""Isolated plotting fixtures, not experimental results."""
+import unittest
+from unittest.mock import patch
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from orienteering.plotting import charts
 
 
-def _number(value):
-    value = Decimal(str(value))
-    if not value.is_finite() or value <= 0:
-        raise ValueError('Model n, Tmax and training count must be positive and finite.')
-    return format(value.normalize(), 'f')
+class BoxplotTests(unittest.TestCase):
+    def render(self, comparison, metric):
+        captured = {}
+        def save(fig, path):
+            captured['figure'] = fig
+            return path
+        def sidecar(path, data):
+            captured['data'] = data
+        with patch.object(charts, '_save', save), patch.object(charts, 'atomic_json', sidecar):
+            charts._solution_boxplot(comparison, 'unit.png', metric)
+        return captured
 
+    def test_score_hides_exact_but_preserves_computations(self):
+        comparison = {'instances': [{'methods': {
+            'exact': {'objective_score': 100, 'runtime': 10},
+            'grasp': {'objective_score': 80, 'runtime': 2},
+            'gat_exact': {'objective_score': 90, 'runtime': 3},
+        }}]}
+        score = self.render(comparison, 'score')
+        runtime = self.render(comparison, 'runtime')
+        self.assertEqual(score['data']['methods'], runtime['data']['methods'])
+        self.assertEqual(score['data']['methods']['grasp']['deviations'], [-20])
+        self.assertEqual(score['data']['methods']['gat_exact']['deviations'], [-10])
+        self.assertEqual(score['data']['methods']['exact']['deviations'], [0])
+        self.assertEqual(score['data']['hidden_methods'], ['exact'])
+        self.assertEqual(runtime['data']['hidden_methods'], [])
+        self.assertNotIn('exact', [t.get_text() for t in score['figure'].axes[0].get_xticklabels()])
+        self.assertIn('exact', [t.get_text() for t in runtime['figure'].axes[0].get_xticklabels()])
+        self.assertIsNot(score['figure'], runtime['figure'])
+        plt.close('all')
 
-def canonical_selection(selection):
-    if set(selection) != {'n', 'tmax', 'training_count'}:
-        raise ValueError('Model selection requires n, tmax and training_count together.')
-    ns, ratios = selection['n'], selection['tmax']
-    if not isinstance(ns, (list, tuple)) or not ns or not isinstance(ratios, (list, tuple)) or not ratios:
-        raise ValueError('Model n and tmax must be nonempty lists.')
-    if any(isinstance(n, bool) or int(n) != n or n <= 0 for n in ns):
-        raise ValueError('Model n values must be positive integers.')
-    count = selection['training_count']
-    if isinstance(count, bool) or int(count) != count or count <= 0:
-        raise ValueError('Model training_count must be a positive integer.')
-    return {'n': sorted(set(int(n) for n in ns)),
-            'tmax': sorted(set(_number(r) for r in ratios), key=Decimal),
-            'training_count': int(count)}
+    def test_zero_and_missing_reference_unchanged(self):
+        comparison = {'instances': [
+            {'methods': {'exact': {'objective_score': 0, 'runtime': 1},
+                         'grasp': {'objective_score': 0, 'runtime': .1}}},
+            {'methods': {'grasp': {'objective_score': 1, 'runtime': .1}}},
+        ]}
+        score = self.render(comparison, 'score')
+        self.assertEqual(score['data']['methods']['grasp']['deviations'], [0])
+        self.assertEqual(score['data']['methods']['grasp']['undefined'], 1)
+        plt.close('all')
 
-
-def selection_from_examples(examples):
-    if not examples:
-        raise ValueError('Cannot name a model without eligible training examples.')
-    # Feature 8 is budget/map_size, i.e. the actual Tmax ratio, not a folder label.
-    return canonical_selection({
-        'n': [len(example['node_ids']) for example in examples],
-        'tmax': [example['features'][0][8] for example in examples],
-        'training_count': len({example['instance_id'] for example in examples}),
-    })
-
-
-def checkpoint_path(directory, selection):
-    selected = canonical_selection(selection)
-    ns = '-'.join(map(str, selected['n']))
-    ratios = '-'.join(selected['tmax'])
-    return Path(directory) / f"gat_n_{ns}_tmax_{ratios}_train_{selected['training_count']}.pt"
-
-
-def resolve_checkpoint(legacy_path, selection=None):
-    legacy_path = Path(legacy_path)
-    if selection is not None:
-        path = checkpoint_path(legacy_path.parent, selection)
-        if not path.is_file():
-            raise FileNotFoundError(f'No saved model matches these parameters: {path}')
-        return path
-    pointer = legacy_path.parent / 'active_model.json'
-    if pointer.is_file():
-        selected = json.loads(pointer.read_text(encoding='utf-8'))['selection']
-        path = checkpoint_path(legacy_path.parent, selected)
-        if not path.is_file():
-            raise FileNotFoundError(f'Active checkpoint is missing: {path}')
-        return path
-    return legacy_path  # Older gat_model.pt remains readable through existing checks.
+    def test_exact_only_score_is_empty_not_exact_box(self):
+        result = self.render({'instances': [{'methods': {
+            'exact': {'objective_score': 1, 'runtime': 1}}}]}, 'score')
+        self.assertEqual(result['data']['displayed_methods'], [])
+        self.assertEqual(result['data']['hidden_methods'], ['exact'])
+        plt.close('all')
 ```
-END orienteering/model/checkpoints.py
+END tests/test_boxplots.py
 
 FILE: tests/test_checkpoint_selection.py
 BEGIN tests/test_checkpoint_selection.py
@@ -4427,326 +4736,186 @@ if __name__ == '__main__':
 ```
 END tests/test_checkpoint_selection.py
 
-FILE: orienteering/analysis/grasp_variants.py
-BEGIN orienteering/analysis/grasp_variants.py
+FILE: tests/test_optional_features.py
+BEGIN tests/test_optional_features.py
 ```python
-"""Opt-in testing-set GRASP parameter grid, independent of training labels."""
-from __future__ import annotations
-from itertools import product
+"""Run from project root: python /path/to/patch/test_optional_features.py ."""
+import sys
 from pathlib import Path
-from statistics import mean
-import json
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import math
-from orienteering.core.artifacts import atomic_json, fingerprint, file_fingerprint
-from orienteering.core.config import _grasp_settings
-from orienteering.core.runtime import SolverTimeLimitExceeded
-from orienteering.instances.data import load_input, validate_route, InfeasibleInstanceError
-from orienteering.solvers.grasp import solve_instance_grasp
+import unittest
+from orienteering.instances.data import Instance
+from orienteering.model.graphs import graph_representation, create_training_dataset, FEATURE_NAMES
+from orienteering.model.node_features import feature_config
 
 
-def variants_from_config(config):
-    """Evaluate the Cartesian product, removing duplicate parameter pairs."""
-    alphas, iterations = config.get('alphas'), config.get('iterations')
-    if not isinstance(alphas, list) or not alphas or not isinstance(iterations, list) or not iterations:
-        raise ValueError('grasp_variants requires nonempty alphas and iterations lists.')
-    if any(isinstance(a, bool) or not isinstance(a, (int, float)) or not math.isfinite(a)
-           or not 0 <= a <= 1 for a in alphas):
-        raise ValueError('GRASP alpha values must be finite numbers between 0 and 1.')
-    if any(isinstance(i, bool) or not isinstance(i, int) or i <= 0 for i in iterations):
-        raise ValueError('GRASP iterations must be positive integers.')
-    return [{'id': f'grasp_alpha_{a!r}_iterations_{i}', 'alpha': a, 'iterations': i}
-            for a, i in product(sorted(set(float(a) for a in alphas)), sorted(set(iterations)))]
+class FeaturesTest(unittest.TestCase):
+    def setUp(self):
+        self.instance = Instance(vertices={1:(0,0),2:(20,20),3:(21,20),4:(90,90),5:(100,0)},
+                                 scores={1:0,2:10,3:10,4:10,5:0},source=1,sink=5,budget=200)
+
+    def config(self, reward, slack):
+        return {'neighbour_reward':{'enabled':reward,'scales':[.05,.15,.3]},
+                'budget_slack':{'enabled':slack}}
+
+    def test_all_toggle_combinations(self):
+        baseline=graph_representation(self.instance,[])
+        self.assertEqual(baseline['feature_names'],FEATURE_NAMES)
+        for reward in (False,True):
+            for slack in (False,True):
+                config=self.config(reward,slack)
+                self.assertEqual(feature_config(config),feature_config(feature_config(config)))
+                graph=graph_representation(self.instance,[],feature_settings=config)
+                self.assertEqual(len(graph['feature_names']),10+3*reward+slack)
+                for before,after in zip(baseline['features'],graph['features']):
+                    self.assertEqual(before,after[:10])
+                    self.assertTrue(all(math.isfinite(x) for x in after))
+
+    def test_cluster_and_self_exclusion(self):
+        graph=graph_representation(self.instance,[],feature_settings=self.config(True,False))
+        # Cluster neighbours receive more short-scale reward context than isolated node 4.
+        self.assertGreater(graph['features'][1][10],graph['features'][3][10])
+        expected=sum(math.exp(-.5*(math.dist(self.instance.vertices[2],self.instance.vertices[j])/5)**2)
+                     for j in (3,4))
+        self.assertAlmostEqual(graph['features'][1][10],expected)
+
+    def test_budget_slack(self):
+        graph=graph_representation(self.instance,[],feature_settings=self.config(False,True))
+        self.assertAlmostEqual(graph['features'][0][-1],.5)
+        i=Instance(vertices=self.instance.vertices,scores=self.instance.scores,source=1,sink=5,budget=100)
+        graph=graph_representation(i,[],feature_settings=self.config(False,True))
+        self.assertLess(graph['features'][3][-1],0)
+
+    def test_scale_invariance(self):
+        i=self.instance
+        larger=Instance(vertices={n:(2*x,2*y) for n,(x,y) in i.vertices.items()},
+                        scores=i.scores,source=i.source,sink=i.sink,budget=i.budget*2)
+        a=graph_representation(i,[],map_size=100,feature_settings=self.config(True,True))
+        b=graph_representation(larger,[],map_size=200,feature_settings=self.config(True,True))
+        self.assertEqual(a['features'],b['features'])
+
+    def test_dataset_uses_features(self):
+        rows=[{'instance_id':'unit','instance_object':self.instance,
+               'exact':{'route':[1,2,3,5],'score':20}}]
+        examples=create_training_dataset(rows,'exact',1,feature_settings=self.config(True,True))
+        self.assertEqual(len(examples[0]['features'][0]),14)
+        self.assertEqual(examples[0]['labels'],[1,1,1,0,1])
+
+    def test_zero_rewards_and_invalid_settings(self):
+        i=self.instance
+        zero=Instance(vertices=i.vertices,scores={n:0 for n in i.vertices},source=1,sink=5,budget=200)
+        graph=graph_representation(zero,[],feature_settings=self.config(True,False))
+        self.assertTrue(all(row[10:]==[0,0,0] for row in graph['features']))
+        for config in ({'budget_slack':{'enabled':1}},
+                       {'neighbour_reward':{'enabled':True,'scales':[0]}},
+                       {'neighbour_reward':{'enabled':True,'scales':[]}}):
+            with self.assertRaises(ValueError):feature_config(config)
 
 
-def _metrics(result, exact):
-    """Signed reward loss and wall-clock saving against saved Exact incumbent."""
-    metrics = {'gap_percent': None, 'runtime_improvement_percent': None,
-               'reference_proven_optimal': bool(exact and exact.get('optimal', False))}
-    if not result or not exact:
-        return metrics
-    score, reference = result.get('score'), exact.get('score')
-    runtime, reference_runtime = result.get('runtime'), exact.get('runtime')
-    finite = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
-    if finite(score) and finite(reference):
-        if reference:
-            metrics['gap_percent'] = 100 * (reference - score) / abs(reference)
-        elif score == 0:
-            metrics['gap_percent'] = 0.0
-    if finite(runtime) and runtime >= 0 and finite(reference_runtime) and reference_runtime > 0:
-        metrics['runtime_improvement_percent'] = 100 * (reference_runtime - runtime) / reference_runtime
-    return metrics
-
-
-def _run_one(instance, parameters, limit, policy):
-    try:
-        result = solve_instance_grasp(instance, time_limit_seconds=limit, **parameters)
-        validate_route(instance, result['route'], result['score'])
-        return result, {'status': 'completed', 'timed_out': False, 'runtime': result['runtime']}
-    except SolverTimeLimitExceeded as exc:
-        result = exc.incumbent if policy == 'keep_incumbent' else None
-        if result is not None:
-            result = dict(result, runtime=exc.runtime_seconds, status='time_limit', timed_out=True)
-            validate_route(instance, result['route'], result['score'])
-        return result, {'status': 'time_limit', 'timed_out': True, 'runtime': exc.runtime_seconds,
-                        'has_incumbent': exc.incumbent is not None}
-    except InfeasibleInstanceError as exc:
-        return None, {'status': 'infeasible', 'timed_out': False, 'message': str(exc)}
-
-
-def _summarize(rows, variants):
-    summary = {}
-    paired_ids = [row['instance_id'] for row in rows
-                  if all(row['variants'][v['id']]['result'] is not None for v in variants)]
-    for variant in variants:
-        entries = [row['variants'][variant['id']] for row in rows]
-        successful = [entry for entry in entries if entry['result'] is not None]
-        item = {**variant, 'attempted_count': len(entries), 'available_count': len(successful),
-                'completed_count': sum(e['outcome']['status'] == 'completed' for e in entries),
-                'timeout_count': sum(e['outcome']['timed_out'] for e in entries),
-                'infeasible_count': sum(e['outcome']['status'] == 'infeasible' for e in entries)}
-        for name, values in (
-            ('score', [e['result']['score'] for e in successful]),
-            ('runtime', [e['result']['runtime'] for e in successful]),
-            ('gap_percent', [e['gap_percent'] for e in successful if e['gap_percent'] is not None]),
-            ('runtime_improvement_percent', [e['runtime_improvement_percent'] for e in successful
-                                           if e['runtime_improvement_percent'] is not None]),
-        ):
-            item[f'mean_{name}'] = mean(values) if values else None
-            item[f'{name}_count'] = len(values)
-        summary[variant['id']] = item
-    return {'instance_count': len(rows), 'common_instance_ids': paired_ids,
-            'common_instance_count': len(paired_ids), 'variants': summary,
-            'aggregation': 'Available results per variant; counts may differ. Use common_instance_ids for paired analysis.'}
-
-
-def _plot(rows, variants, directory):
-    """No inference or solving. Each series contains individual instance dots."""
-    import matplotlib.pyplot as plt
-    directory = Path(directory)
-    directory.mkdir(parents=True, exist_ok=True)
-    fig, ax = plt.subplots()
-    plotted = False
-    for variant in variants:
-        entries = [row['variants'][variant['id']] for row in rows]
-        points = [e for e in entries if e['result'] is not None and e['gap_percent'] is not None
-                  and e['runtime_improvement_percent'] is not None]
-        if points:
-            ax.scatter([e['runtime_improvement_percent'] for e in points],
-                       [e['gap_percent'] for e in points],
-                       label=f"alpha={variant['alpha']:g}, iterations={variant['iterations']} (n={len(points)})")
-            plotted = True
-    ax.set(xlabel='Runtime improvement vs Exact (%)', ylabel='Solution gap vs Exact (%)',
-           title='GRASP variants: solution quality versus runtime improvement')
-    if plotted:
-        ax.legend()
-    else:
-        ax.text(.5, .5, 'No defined paired Exact observations', ha='center', va='center', transform=ax.transAxes)
-    fig.tight_layout()
-    path = directory / 'grasp_variants_gap_runtime_scatter.png'
-    fig.savefig(path)
-    plt.close(fig)
-    atomic_json(str(path) + '.comparison.json', {'variants': variants, 'instances': rows})
-    return str(path)
-
-
-def run_grasp_variants(settings, results_directory, plots_directory):
-    """Run every variant on the same selected testing inputs; never overwrite baseline results."""
-    from orienteering.core.artifacts import solution_file, validate_solutions
-    from orienteering.instances.data import instance_group_directory
-    config = settings['_public'].get('evaluation', {}).get('grasp_variants')
-    if config is None:
-        raise ValueError('Configure evaluation.grasp_variants or pass both --grasp-alphas and --grasp-iterations.')
-    variants = variants_from_config(config)
-    base = _grasp_settings(settings, 'testing')
-    limit = settings.get('solver_time_limit_seconds')
-    policy = settings.get('timeout_policy', 'exclude')
-    if policy not in {'exclude', 'keep_incumbent'}:
-        raise ValueError('Unsupported timeout policy: ' + str(policy))
-    records, scenarios = load_input(settings, 'solve', 'testing')
-    record_by_id = {r['instance_id']: r for r in records}
-    solve_indices = {r['instance_id']: index for index, r in enumerate(records)}
-    # Exact is optional, but any saved reference must pass existing compatibility checks.
-    saved = {}
-    for iid, instance in scenarios:
-        path = solution_file(results_directory, 'testing', record_by_id[iid], settings, instance=instance)
-        if path.is_file():
-            row = json.loads(path.read_text(encoding='utf-8'))
-            validate_solutions([row], [(iid, instance)], [record_by_id[iid]], settings, 'testing', solve_indices=solve_indices)
-            saved[iid] = row
-    parameters = {'variants': variants, 'seed': base['seed'], 'k': base['k'],
-                  'time_limit_seconds': limit, 'timeout_policy': policy,
-                  'exact_references': {iid: row.get('exact') for iid, row in saved.items()},
-                  'input_sha256': {r['instance_id']: file_fingerprint(r['path']) for r in records}}
-    # Full fingerprint prevents close alpha values from colliding even if labels round alike.
-    if len({v['id'] for v in variants}) != len(variants):
-        for index, variant in enumerate(variants):
-            variant['id'] = f"grasp_variant_{index}_alpha_{variant['alpha']!r}_iterations_{variant['iterations']}"
-    run_id = fingerprint(parameters)
-    output = Path(results_directory) / 'grasp_variants' / run_id
-    rows, groups = [], {}
-    for position, (iid, instance) in enumerate(scenarios, 1):
-        exact = saved.get(iid, {}).get('exact')
-        if exact and exact.get('timed_out') and policy == 'exclude':
-            exact = None
-        row = {'instance_id': iid, 'exact': exact, 'variants': {}}
-        for variant in variants:
-            print(f"[evaluate_grasp] [{position}/{len(scenarios)}] {iid} | {variant['id']}", flush=True)
-            solver_parameters = {key: base[key] for key in ('seed', 'k')}
-            solver_parameters.update(alpha=variant['alpha'], iterations=variant['iterations'])
-            result, outcome = _run_one(instance, solver_parameters, limit, policy)
-            row['variants'][variant['id']] = {'parameters': solver_parameters, 'result': result,
-                                            'outcome': outcome, **_metrics(result, exact)}
-        rows.append(row)
-        group = instance_group_directory(Path('testing'), instance, settings['scenario']['map_size'])
-        groups.setdefault(str(group), []).append(row)
-        # Incremental persistence keeps completed instances if interrupted.
-        atomic_json(output / 'comparison.json', {'parameters': parameters, 'instances': rows})
-    summary = _summarize(rows, variants)
-    atomic_json(output / 'comparison.json', {'parameters': parameters, 'instances': rows})
-    atomic_json(output / 'summary.json', summary)
-    plots = []
-    for group, group_rows in groups.items():
-        atomic_json(output / group / 'summary.json', _summarize(group_rows, variants))
-        plots.append(_plot(group_rows, variants, Path(plots_directory) / 'grasp_variants' / run_id / group))
-    return {'results_directory': str(output), 'plots': plots, 'summary': summary}
+if __name__=='__main__':unittest.main(argv=[sys.argv[0]],verbosity=2)
 ```
-END orienteering/analysis/grasp_variants.py
+END tests/test_optional_features.py
 
-FILE: tests/test_grasp_variants.py
-BEGIN tests/test_grasp_variants.py
+FILE: tests/test_solve_variants.py
+BEGIN tests/test_solve_variants.py
 ```python
-"""Small isolated fixtures, not experiment data."""
+"""Tiny deterministic fixtures, not experimental performance results."""
 import json
+from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
-from orienteering.analysis.grasp_variants import variants_from_config, _metrics, _run_one, run_grasp_variants
 from orienteering.core.config import load_settings, DEFAULT_SETTINGS_PATH
-from orienteering.core.runtime import SolverTimeLimitExceeded
+from orienteering.core.artifacts import validate_solutions, solve_parameters, dataset_signature
 from orienteering.instances.data import Instance
+from orienteering.pipeline.runner import _solve_scenarios
+from orienteering.pipeline.evaluation import _persist_evaluation
+from orienteering.solvers.methods import grasp_methods, expand_methods
 
 
-class VariantTests(unittest.TestCase):
-    def setUp(self):
-        self.instance = Instance(vertices={1:(0.,0.),2:(1.,1.),3:(2.,0.)},
-                                 scores={1:0.,2:1.,3:0.}, source=1,sink=3,budget=10.)
-        self.parameters = {'alpha':.2,'iterations':2,'seed':42,'k':1}
+class SolveVariantTests(unittest.TestCase):
+    def settings(self):
+        s=load_settings(DEFAULT_SETTINGS_PATH)
+        s['_public']['solve']['grasp_variants']=[{'name':'fast','alpha':.1,'iterations':2,'k':1},
+                                                {'name':'deep','alpha':.5,'iterations':3,'k':1}]
+        s['grasp']={'iterations':1,'alpha':.2,'k':1,'seed':42,'tau':50.0}
+        s['solver_selection']['solve']={'training':['grasp'],'testing':['grasp']}
+        s['solver_selection']['evaluation']=['grasp']
+        s['solver_time_limit_seconds']=None
+        return s
 
-    def test_grid(self):
-        variants = variants_from_config({'alphas':[.1,.2,.1], 'iterations':[2,3]})
-        self.assertEqual(len(variants),4)
-        self.assertEqual(len({v['id'] for v in variants}),4)
-        for config in ({'alphas':[-.1],'iterations':[2]}, {'alphas':[.1],'iterations':[0]},
-                       {'alphas':[True],'iterations':[2]}, {'alphas':[.1],'iterations':[1.5]}):
-            with self.assertRaises(ValueError): variants_from_config(config)
+    def test_expansion_validation_and_split(self):
+        s=self.settings()
+        self.assertEqual(expand_methods(['grasp'],s,'testing'),['grasp','grasp_fast','grasp_deep'])
+        self.assertEqual(expand_methods(['grasp_fast'],s,'testing'),['grasp_fast'])
+        s['_public']['solve']['grasp_variants']={'testing':[{'name':'fast','iterations':2}]}
+        self.assertEqual(list(grasp_methods(s,'training')),['grasp'])
+        with self.assertRaises(ValueError):expand_methods(['grasp_unknown'],s,'testing')
+        s['_public']['solve']['grasp_variants']=[{'name':'x','alpha':2}]
+        with self.assertRaises(ValueError):grasp_methods(s,'testing')
 
-    def test_metrics(self):
-        metrics = _metrics({'score':80,'runtime':2}, {'score':100,'runtime':10,'optimal':True})
-        self.assertEqual(metrics['gap_percent'],20)
-        self.assertEqual(metrics['runtime_improvement_percent'],80)
-        self.assertTrue(metrics['reference_proven_optimal'])
-        self.assertIsNone(_metrics({'score':1,'runtime':1},None)['gap_percent'])
-        self.assertIsNone(_metrics({'score':1,'runtime':1},{'score':0,'runtime':0})['gap_percent'])
-
-    def test_real_solver(self):
-        result,outcome = _run_one(self.instance,self.parameters,None,'exclude')
-        self.assertEqual(outcome['status'],'completed')
-        self.assertEqual(result['score'],1)
-        self.assertGreaterEqual(result['runtime'],0)
-
-    def test_timeout_policies(self):
-        incumbent = {'route':[1,3], 'score':0}
-        for policy in ('exclude','keep_incumbent'):
-            with patch('orienteering.analysis.grasp_variants.solve_instance_grasp',
-                       side_effect=SolverTimeLimitExceeded(1,incumbent)):
-                result,outcome=_run_one(self.instance,self.parameters,1,policy)
-                self.assertTrue(outcome['timed_out'])
-                self.assertEqual(result is None, policy=='exclude')
-
-    def test_stage_real_solver_and_files(self):
-        settings=load_settings(DEFAULT_SETTINGS_PATH)
-        settings['_public']['evaluation']['grasp_variants']={'alphas':[.1,.5],'iterations':[1,2]}
-        settings['solver_time_limit_seconds']=None
+    def test_solve_cache_evaluate_plot_and_label_selection(self):
+        from orienteering.plotting.commands import run_plot
+        from orienteering.model.graphs import _run_dataset_stage
+        s=self.settings()
+        instance=Instance(vertices={1:(0.,0.),2:(1.,1.),3:(2.,0.)},scores={1:0.,2:1.,3:0.},source=1,sink=3,budget=200.)
         with TemporaryDirectory() as temp:
             temp=Path(temp)
-            source=temp/'unit.txt'; source.write_text('10\n0 0 0\n1 1 1\n2 0 0\n')
+            source=temp/'unit.txt';source.write_text('200\n0 0 0\n1 1 1\n2 0 0\n')
             records=[{'instance_id':'unit','path':str(source)}]
-            with patch('orienteering.analysis.grasp_variants.load_input',return_value=(records,[('unit',self.instance)])):
-                report=run_grasp_variants(settings,temp/'results',temp/'plots')
-            comparison=json.loads((Path(report['results_directory'])/'comparison.json').read_text())
-            self.assertEqual(len(comparison['instances'][0]['variants']),4)
-            self.assertEqual(report['summary']['common_instance_count'],1)
-            self.assertTrue(Path(report['plots'][0]).is_file())
-            self.assertFalse((temp/'results'/'testing').exists())
-            for entry in comparison['instances'][0]['variants'].values():
-                self.assertEqual(entry['result']['score'],1)
-                self.assertIsNone(entry['gap_percent'])
+            scenarios=[('unit',instance)]
+            s['paths']['scenario_manifest']=str(temp/'manifest.json')
+            s['paths']['results']=str(temp/'results')
+            manifest={'training':records,'testing':records}
+            (temp/'manifest.json').write_text(json.dumps(manifest))
+            from orienteering.solvers.grasp import solve_instance_grasp
+            with patch('orienteering.pipeline.runner.solve_instance_grasp', wraps=solve_instance_grasp) as solver:
+                rows=_solve_scenarios(scenarios,records,'testing',s,temp/'results')
+            self.assertEqual([(c.args[1],c.args[2]) for c in solver.call_args_list],[(1,.2),(2,.1),(3,.5)])
+            for method in ('grasp','grasp_fast','grasp_deep'):
+                self.assertEqual(rows[0][method]['score'],1)
+                self.assertIn(method,rows[0]['solver_parameters'])
+            validate_solutions(rows,scenarios,records,s,'testing')
+            with patch('orienteering.pipeline.runner.solve_instance_grasp',side_effect=AssertionError('Must reuse cache')):
+                cached=_solve_scenarios(scenarios,records,'testing',s,temp/'results')
+            self.assertEqual(rows[0]['grasp_fast'],cached[0]['grasp_fast'])
+            with patch('orienteering.solvers.grasp.solve_instance_grasp',side_effect=AssertionError('No solve during evaluation')):
+                _persist_evaluation(scenarios,cached,s,temp/'absent.pt',temp/'results')
+            comparison=json.loads((temp/'results'/'comparison.json').read_text())
+            self.assertEqual(set(comparison['instances'][0]['methods']),{'grasp','grasp_fast','grasp_deep'})
+            with patch('orienteering.plotting.commands.load_input',return_value=(records,scenarios)):
+                plots=run_plot(s,'plot_general_analytics',temp/'absent.pt',temp/'results',temp/'plots')
+                routes=run_plot(s,'plot_instances',temp/'absent.pt',temp/'results',temp/'plots')
+            self.assertTrue(any('grasp_fast.png' in str(p) for p in routes))
+            self.assertTrue(any('grasp_deep.png' in str(p) for p in routes))
+            sidecar=next((temp/'plots').rglob('score_boxplot.png.comparison.json'))
+            self.assertIn('grasp_fast',json.loads(sidecar.read_text())['methods'])
+            # Actual training dataset generation and provenance with a selected variant.
+            _solve_scenarios(scenarios,records,'training',s,temp/'results')
+            s['_public']['train']['grasp_method']='grasp_deep'
+            with patch('orienteering.model.graphs.load_input',return_value=(records,scenarios)):
+                examples=_run_dataset_stage(s,manifest,temp/'results',temp/'dataset.json')
+            data=json.loads((temp/'dataset.json').read_text())
+            self.assertEqual(data[0]['labels'],[1,1,1])
+            self.assertEqual(data[0]['tau'],50.0)
+            s['_public']['solve']['grasp_variants'][0]['alpha']=.7
+            with self.assertRaises(ValueError):validate_solutions(cached,scenarios,records,s,'testing')
+
+    def test_scatter_includes_variants(self):
+        from orienteering.plotting.charts import plot_gap_runtime_scatter
+        with TemporaryDirectory() as temp:
+            path=Path(temp)/'scatter.png'
+            plot_gap_runtime_scatter({'instances':[{'instance_id':'unit','methods':{
+                'exact':{'objective_score':100,'runtime':10},
+                'grasp_fast':{'objective_score':80,'runtime':2},
+                'grasp_deep':{'objective_score':90,'runtime':4}}}]},path)
+            rows=json.loads(Path(str(path)+'.comparison.json').read_text())['observations']
+            self.assertEqual({r['method'] for r in rows},{'grasp_fast','grasp_deep'})
+            self.assertEqual(rows[0]['gap_percent'],10)
 
 
-if __name__=='__main__': unittest.main()
+if __name__=='__main__':unittest.main()
 ```
-END tests/test_grasp_variants.py
-
-FILE: tests/test_boxplots.py
-BEGIN tests/test_boxplots.py
-```python
-"""Isolated plotting fixtures, not experimental results."""
-import unittest
-from unittest.mock import patch
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-from orienteering.plotting import charts
-
-
-class BoxplotTests(unittest.TestCase):
-    def render(self, comparison, metric):
-        captured = {}
-        def save(fig, path):
-            captured['figure'] = fig
-            return path
-        def sidecar(path, data):
-            captured['data'] = data
-        with patch.object(charts, '_save', save), patch.object(charts, 'atomic_json', sidecar):
-            charts._solution_boxplot(comparison, 'unit.png', metric)
-        return captured
-
-    def test_score_hides_exact_but_preserves_computations(self):
-        comparison = {'instances': [{'methods': {
-            'exact': {'objective_score': 100, 'runtime': 10},
-            'grasp': {'objective_score': 80, 'runtime': 2},
-            'gat_exact': {'objective_score': 90, 'runtime': 3},
-        }}]}
-        score = self.render(comparison, 'score')
-        runtime = self.render(comparison, 'runtime')
-        self.assertEqual(score['data']['methods'], runtime['data']['methods'])
-        self.assertEqual(score['data']['methods']['grasp']['deviations'], [-20])
-        self.assertEqual(score['data']['methods']['gat_exact']['deviations'], [-10])
-        self.assertEqual(score['data']['methods']['exact']['deviations'], [0])
-        self.assertEqual(score['data']['hidden_methods'], ['exact'])
-        self.assertEqual(runtime['data']['hidden_methods'], [])
-        self.assertNotIn('exact', [t.get_text() for t in score['figure'].axes[0].get_xticklabels()])
-        self.assertIn('exact', [t.get_text() for t in runtime['figure'].axes[0].get_xticklabels()])
-        self.assertIsNot(score['figure'], runtime['figure'])
-        plt.close('all')
-
-    def test_zero_and_missing_reference_unchanged(self):
-        comparison = {'instances': [
-            {'methods': {'exact': {'objective_score': 0, 'runtime': 1},
-                         'grasp': {'objective_score': 0, 'runtime': .1}}},
-            {'methods': {'grasp': {'objective_score': 1, 'runtime': .1}}},
-        ]}
-        score = self.render(comparison, 'score')
-        self.assertEqual(score['data']['methods']['grasp']['deviations'], [0])
-        self.assertEqual(score['data']['methods']['grasp']['undefined'], 1)
-        plt.close('all')
-
-    def test_exact_only_score_is_empty_not_exact_box(self):
-        result = self.render({'instances': [{'methods': {
-            'exact': {'objective_score': 1, 'runtime': 1}}}]}, 'score')
-        self.assertEqual(result['data']['displayed_methods'], [])
-        self.assertEqual(result['data']['hidden_methods'], ['exact'])
-        plt.close('all')
-```
-END tests/test_boxplots.py
+END tests/test_solve_variants.py

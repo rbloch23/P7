@@ -3,7 +3,8 @@
 from __future__ import annotations
 import math
 from math import floor
-from orienteering.model.graphs import EDGE_FEATURE_NAMES, FEATURE_NAMES, graph_representation
+from orienteering.model.graphs import EDGE_FEATURE_NAMES, FEATURE_NAMES, graph_representation, node_feature_names
+from orienteering.model.node_features import feature_config
 from typing import TYPE_CHECKING
 from orienteering.instances.data import Instance
 
@@ -142,13 +143,18 @@ def load_gat_model(model_path: str, gat_settings: dict) -> GraphAttentionNetwork
     from orienteering.model.network import GraphAttentionNetwork
     checkpoint = torch.load(model_path, map_location='cpu', weights_only=True)
     model_metadata = checkpoint['metadata']
+    configured_features = feature_config(gat_settings.get('features'))
+    saved_features = feature_config(model_metadata.get('feature_settings'))
+    if configured_features != saved_features:
+        raise ValueError('Checkpoint feature settings differ. Restore matching settings or retrain.')
+    feature_names = node_feature_names(saved_features)
     from orienteering.core.artifacts import SCHEMA_VERSION
     if model_metadata.get('schema_version') != SCHEMA_VERSION:
         raise ValueError('Legacy checkpoint: retrain.')
-    if model_metadata.get('feature_names') != FEATURE_NAMES or model_metadata.get('edge_feature_names') != EDGE_FEATURE_NAMES:
+    if model_metadata.get('feature_names') != feature_names or model_metadata.get('edge_feature_names') != EDGE_FEATURE_NAMES:
         raise ValueError('Incompatible feature schema.')
     model = GraphAttentionNetwork(
-        input_channels=len(FEATURE_NAMES),
+        input_channels=len(feature_names),
         edge_channels=len(EDGE_FEATURE_NAMES),
         hidden_channels=gat_settings['hidden_channels'],
         heads=gat_settings.get('heads', 4),
@@ -173,6 +179,7 @@ def load_gat_model(model_path: str, gat_settings: dict) -> GraphAttentionNetwork
     if model_architecture != configured_architecture:
         raise ValueError('GAT-indstillingerne passer ikke til den gemte model.')
     model.load_state_dict(checkpoint['state_dict'])
+    model.feature_settings = saved_features
     model.map_size = model_metadata['map_size']
     model.artifact_provenance = model_metadata.get('artifact_provenance')
     model.training_settings_fingerprint = model_metadata.get('training_settings_fingerprint')
@@ -184,7 +191,8 @@ def predict_relevance(instance: Instance, model: GraphAttentionNetwork, map_size
     import torch
     if not math.isclose(map_size, model.map_size, rel_tol=0.0, abs_tol=1e-12):
         raise ValueError('Inference scale differs from training.')
-    graph = graph_representation(instance, [], map_size=map_size, max_node_count=model.max_node_count)
+    graph = graph_representation(instance, [], map_size=map_size, max_node_count=model.max_node_count,
+                                 feature_settings=getattr(model, 'feature_settings', None))
     features = torch.tensor(graph['features'], dtype=torch.float32)
     edge_index = torch.tensor(graph['edges'], dtype=torch.long).t().contiguous()
     edge_features = torch.tensor(graph['edge_features'], dtype=torch.float32)

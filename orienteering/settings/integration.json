@@ -48,7 +48,8 @@
       "subtour_constraints": "lazy_sec"
     },
     "time_limit_seconds": 50,
-    "timeout_policy": "exclude"
+    "timeout_policy": "exclude",
+    "grasp_variants": []
   },
   "train": {
     "labels": "k_best_grasp",
@@ -64,7 +65,20 @@
       "weight_decay": 0.0001,
       "dropout": 0.1,
       "negative_slope": 0.2,
-      "seed": 42
+      "seed": 42,
+      "features": {
+        "neighbour_reward": {
+          "enabled": false,
+          "scales": [
+            0.05,
+            0.15,
+            0.3
+          ]
+        },
+        "budget_slack": {
+          "enabled": false
+        }
+      }
     }
   },
   "evaluation": {

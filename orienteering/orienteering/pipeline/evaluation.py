@@ -145,7 +145,8 @@ def _persist_evaluation(scenarios, solved_instances, settings, model_path, resul
     stage_start = perf_counter()
     print('[evaluate] Validating testing inputs and saved solver results...', flush=True)
     directory = Path(results_directory)
-    methods = settings['solver_selection']['evaluation']
+    from orienteering.solvers.methods import expand_methods
+    methods = expand_methods(settings['solver_selection']['evaluation'], settings, 'testing')
     policy = settings.get('timeout_policy', 'exclude')
     require_complete([iid for (iid, _) in scenarios], solved_instances, 'Testing results')
     manifest = json.loads(configured_path(settings['paths']['scenario_manifest']).read_text(encoding='utf-8'))

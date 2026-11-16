@@ -17,6 +17,8 @@ def normalise(public):
     solve = p['solve']
     train = p['train']
     evaluation = p['evaluation']
+    if evaluation.get('grasp_variants') is not None:
+        raise ValueError('Move evaluation.grasp_variants to named solve.grasp_variants entries; the old sweep is retired.')
     plot = p.get('plotting', {'split': 'testing', 'input': {'mode': 'grid'}, 'bins': 20})
     output = p.get('output_directory', 'output')
     output = Path(output)
@@ -71,7 +73,7 @@ class GraspConfig:
 
 
 PLOT_STAGES = ('plot_instances', 'plot_instance_analytics', 'plot_general_analytics')
-STAGE_ORDER = ('scenarios', 'solve', 'grasp_analysis', 'grasp_test', 'grasp_count', 'train', 'evaluate', 'evaluate_grasp') + PLOT_STAGES + ('plot_elbow_no_peaks',)
+STAGE_ORDER = ('scenarios', 'solve', 'grasp_analysis', 'grasp_test', 'grasp_count', 'train', 'evaluate') + PLOT_STAGES + ('plot_elbow_no_peaks',)
 DEFAULT_ALL_STAGES = ('scenarios', 'solve', 'train', 'evaluate')
 
 AVAILABLE_SOLVERS = {'exact', 'grasp'}
@@ -82,7 +84,8 @@ def _configured_solvers(settings: dict, split_name: str) -> list[str]:
     """Return and validate the solvers selected for one scenario split."""
     solve_settings = settings['solver_selection'].get('solve', {})
     selected = solve_settings.get(split_name, ['exact', 'grasp'])
-    return selected
+    from orienteering.solvers.methods import expand_methods
+    return expand_methods(selected, settings, split_name)
 
 def _grasp_settings(settings, split_name):
     from dataclasses import asdict

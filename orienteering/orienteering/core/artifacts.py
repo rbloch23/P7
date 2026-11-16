@@ -1,5 +1,6 @@
 """Atomic persistence, fingerprints and cross-stage artifact compatibility."""
 from __future__ import annotations
+from orienteering.solvers.methods import grasp_methods, label_method
 import hashlib
 import json
 import os
@@ -83,6 +84,9 @@ def solve_parameters(settings, split, index, instance):
         'instance': instance_payload(instance),
         'solvers': solvers,
         'grasp': {**g, 'seed': g['seed'] + index} if 'grasp' in solvers else None,
+        **({'grasp_variants': {m: {**g, 'seed': g['seed'] + index}
+             for m, g in grasp_methods(settings, split).items()
+             if m != 'grasp' and m in solvers}} if any(m.startswith('grasp_') for m in solvers) else {}),
         'exact_solver': settings.get('exact_solver', {}) if 'exact' in solvers else None,
         'time_limit': settings.get('solver_time_limit_seconds'),
         'timeout_policy': settings.get('timeout_policy', 'exclude'),
@@ -159,7 +163,7 @@ def validate_solutions(rows, scenarios, records, settings, split, *, allow_runti
                 raise ValueError(f'Stale solver result: {iid}/{method}. Rerun solve.')
             if _runtime_retry_required(row, method, expected) and (not allow_runtime_retry):
                 raise ValueError(f'Timed-out solver result has a different runtime limit: {iid}/{method}. Rerun solve to retry this solver.')
-        for method in ('exact', 'grasp'):
+        for method in expected['solvers']:
             if method in row:
                 validate_route(instances[iid], row[method]['route'], row[method]['score'])
                 for candidate in row[method].get('best_solutions', []):
@@ -172,11 +176,12 @@ def validate_solutions(rows, scenarios, records, settings, split, *, allow_runti
 
 def dataset_signature(settings, manifest):
     from orienteering.instances.data import source_spec
+    from orienteering.model.node_features import feature_config, extra_feature_names
     selected = manifest.get('training_selection')
     if selected is None:
         raise ValueError('No training selection inventory. Run train first.')
     directory = configured_path(settings['paths']['results']) / 'training'
-    source = 'exact' if settings['solver_selection']['training_source'] == 'exact' else 'grasp'
+    source = 'exact' if settings['solver_selection']['training_source'] == 'exact' else label_method(settings)
     signatures = {}
     for record in selected:
         iid = record['instance_id']
@@ -192,10 +197,12 @@ def dataset_signature(settings, manifest):
     return provenance(
         signatures,
         {
+            **({'node_feature_settings': feature_config(settings['gat'].get('features'))}
+               if extra_feature_names(settings['gat'].get('features')) else {}),
             'source': source,
             'input': content_input_spec(source_spec(settings, 'train')),
             'map_size': settings['scenario']['map_size'],
-            'grasp': _grasp_settings(settings, 'training'),
+            'grasp': grasp_methods(settings, 'training')[label_method(settings)],
             'version': 3,
         },
     )

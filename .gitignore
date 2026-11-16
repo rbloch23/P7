@@ -7,7 +7,6 @@ main/op_gnn/output/models/gat_model.pt
 /main/op_gnn/scenarios
 /main/op_gnn/output/results/testing
 main/op_gnn/output/scenario_manifest.json
-orienteering/output/experiment/results/training/tmax_2/n_100/train_n100_tmax_2_0025.json
 /orienteering/instances
 /orienteering/output/experiment/plots
 /orienteering/output/experiment/results/training

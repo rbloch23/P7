@@ -12,8 +12,10 @@ PLOT_TYPES = (
     'plot_gat_exact',
     'plot_score_boxplot',
     'plot_runtime_boxplot',
+    'plot_gap_runtime_scatter',
     'plot_importance_distribution',
     'plot_node_importance',
+    'plot_node_importance_no_peaks',
     'plot_average_importance',
     'plot_route_retention',
 )
@@ -59,7 +61,7 @@ def _load_selected(settings, split, stage, results_directory, model_path, select
     validate_solutions(rows, scenarios, canonical, settings, split, solve_indices=solve_indices)
     method = {'plot_exact': 'exact', 'plot_grasp': 'grasp', 'plot_gat_exact': 'gat_exact'}.get(stage)
     needs_gat = stage in {'plot_gat_exact', 'plot_importance_distribution',
-                         'plot_node_importance', 'plot_average_importance', 'plot_route_retention'}
+                         'plot_node_importance', 'plot_node_importance_no_peaks', 'plot_average_importance', 'plot_route_retention'}
     for row in rows:
         iid = row['instance_id']
         if method and method not in row:
@@ -68,7 +70,7 @@ def _load_selected(settings, split, stage, results_directory, model_path, select
             raise ValueError(f'{iid}: no saved GAT importance scores. Run evaluate first.')
         if stage == 'plot_route_retention' and 'exact' not in row:
             raise ValueError(f'{iid}: route retention requires a saved Exact route.')
-        if needs_gat or (stage in {'plot_score_boxplot', 'plot_runtime_boxplot'} and 'gat_exact' in row):
+        if needs_gat or (stage in {'plot_score_boxplot', 'plot_runtime_boxplot', 'plot_gap_runtime_scatter'} and 'gat_exact' in row):
             expected = provenance({'solve_parameters': row['solve_parameters'],
                 'model_sha256': file_fingerprint(model_path)},
                 {'methods': settings['solver_selection']['evaluation'], 'pruning': settings['pruning'],
@@ -99,11 +101,11 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
             groups[scenario_group(instance, settings['scenario']['map_size'])].append((iid, instance, row))
         for group, group_entries in sorted(groups.items()):
             destination = Path(plots_directory) / split / group
-            if stage in {'plot_instance', 'plot_exact', 'plot_grasp', 'plot_gat_exact', 'plot_node_importance'}:
+            if stage in {'plot_instance', 'plot_exact', 'plot_grasp', 'plot_gat_exact', 'plot_node_importance', 'plot_node_importance_no_peaks'}:
                 for iid, instance, row in group_entries:
                     name = stage.removeprefix('plot_')
                     path = destination / iid / (name + '.png')
-                    if stage == 'plot_node_importance':
+                    if stage in {'plot_node_importance', 'plot_node_importance_no_peaks'}:
                         diagnostic = _diagnostic(iid, instance, row)
                         paths.append(charts.plot_node_importance_by_threshold(
                             diagnostic,
@@ -111,6 +113,8 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
                             path,
                             weighting,
                             diagnostic['pruning_threshold'],
+                            show_peaks=stage != 'plot_node_importance_no_peaks',
+                            show_pruning_threshold=stage != 'plot_node_importance_no_peaks',
                         ))
                     else:
                         method = stage.removeprefix('plot_')
@@ -119,7 +123,7 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
                             title=f'{iid}: {method}', faded_nodes=set(result.get('removed_nodes', []))))
             else:
                 path = destination / (stage.removeprefix('plot_') + '.png')
-                if stage in {'plot_score_boxplot', 'plot_runtime_boxplot'}:
+                if stage in {'plot_score_boxplot', 'plot_runtime_boxplot', 'plot_gap_runtime_scatter'}:
                     comparison = {'instances': [{'instance_id': iid,
                         'methods': {method: {
                             **(row[method]),
@@ -127,7 +131,11 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
                             'reference_proven_optimal': bool(row[method].get('optimal', False)),
                         } for method in ('exact', 'grasp', 'gat_exact') if method in row}}
                         for iid, _, row in group_entries]}
-                    renderer = charts.plot_solution_score_boxplot if stage == 'plot_score_boxplot' else charts.plot_solution_runtime_boxplot
+                    renderer = {
+                        'plot_score_boxplot': charts.plot_solution_score_boxplot,
+                        'plot_runtime_boxplot': charts.plot_solution_runtime_boxplot,
+                        'plot_gap_runtime_scatter': charts.plot_gap_runtime_scatter,
+                    }[stage]
                     paths.append(renderer(comparison, path))
                 elif stage == 'plot_route_retention':
                     retention = [{'instance_id': iid, 'source': instance.source, 'sink': instance.sink,
@@ -172,13 +180,15 @@ def run_plot(settings, stage, model_path, results_directory, plots_directory):
     groups = {
         'plot_instances': ('plot_instance', 'plot_exact', 'plot_grasp', 'plot_gat_exact'),
         'plot_instance_analytics': ('plot_node_importance',),
+        'plot_elbow_no_peaks': ('plot_node_importance_no_peaks',),
         'plot_general_analytics': ('plot_score_boxplot', 'plot_runtime_boxplot',
+                'plot_gap_runtime_scatter',
             'plot_importance_distribution', 'plot_average_importance', 'plot_route_retention'),
     }
     if stage == 'plot':
         return [path for group in PLOT_STAGES for path in run_plot(settings, group, model_path, results_directory, plots_directory)]
     if stage not in groups:
-        raise ValueError('Choose plot_instances, plot_instance_analytics, plot_general_analytics, or plot.')
+        raise ValueError('Choose plot_instances, plot_instance_analytics, plot_general_analytics, plot_elbow_no_peaks, or plot.')
     split = settings['plotting'].get('split', 'testing')
     splits = ('training', 'testing') if split == 'both' else (split,)
     paths = []
@@ -192,11 +202,16 @@ def run_plot(settings, stage, model_path, results_directory, plots_directory):
         for kind in groups[stage]:
             required = {'plot_exact': {'exact'}, 'plot_grasp': {'grasp'},
                 'plot_gat_exact': {'gat_exact'}, 'plot_node_importance': {'gat_exact'},
+                'plot_node_importance_no_peaks': {'gat_exact'},
                 'plot_importance_distribution': {'gat_exact'}, 'plot_average_importance': {'gat_exact'},
-                'plot_route_retention': {'exact', 'gat_exact'}}.get(kind, set())
+                'plot_route_retention': {'exact', 'gat_exact'},
+                  'plot_gap_runtime_scatter': {'exact'}}.get(kind, set())
             eligible = {iid for iid in ids if kind == 'plot_instance' or
                 (iid in by_id and (required <= by_id[iid].keys()) and
                  (required or any(m in by_id[iid] for m in ('exact', 'grasp', 'gat_exact'))))}
+            if kind == 'plot_gap_runtime_scatter':
+                eligible = {iid for iid in eligible if any(
+                    method in by_id[iid] for method in ('grasp', 'gat_exact'))}
             if not eligible:
                 print(f'[{stage}] {split}: skipping {kind}; no compatible saved observations.', flush=True)
                 continue

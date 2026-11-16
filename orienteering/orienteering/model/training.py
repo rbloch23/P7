@@ -57,8 +57,10 @@ def train_gat(examples: list[dict], gat_settings: dict, training_source: str, k:
     import torch
     from orienteering.model.network import GraphAttentionNetwork
     dataset_file = Path(dataset_path)
-    model_file = Path(model_path)
-    metadata_file = Path(metadata_path)
+    from orienteering.model.checkpoints import selection_from_examples, checkpoint_path
+    model_selection = selection_from_examples(examples)
+    model_file = checkpoint_path(Path(model_path).parent, model_selection)
+    metadata_file = model_file.with_suffix('.metadata.json')
     dataset_file.parent.mkdir(parents=True, exist_ok=True)
     model_file.parent.mkdir(parents=True, exist_ok=True)
     metadata_file.parent.mkdir(parents=True, exist_ok=True)
@@ -138,6 +140,9 @@ def train_gat(examples: list[dict], gat_settings: dict, training_source: str, k:
     model.load_state_dict(best_state_dict)
     metadata = {
         'schema_version': SCHEMA_VERSION,
+        'model_selection': model_selection,
+        'model_path': str(model_file.resolve()),
+        'metadata_path': str(metadata_file.resolve()),
         'map_size': coordinate_scale,
         'artifact_provenance': artifact_provenance,
         'training_settings_fingerprint': fingerprint(gat_settings),
@@ -180,6 +185,7 @@ def train_gat(examples: list[dict], gat_settings: dict, training_source: str, k:
     }
     atomic_torch_save({'state_dict': model.state_dict(), 'metadata': metadata}, model_file)
     atomic_json(metadata_file, metadata)
+    atomic_json(model_file.parent / 'active_model.json', {'selection': model_selection})
     return metadata
 
 def _positive_weight(gat_settings: dict) -> float:
@@ -205,6 +211,11 @@ def _run_training_stage(settings, dataset_path, model_path, metadata_path):
     manifest = json.loads(configured_path(settings['paths']['scenario_manifest']).read_text(encoding='utf-8'))
     examples = _run_dataset_stage(settings, manifest, configured_path(settings['paths']['results']), dataset_path)
     sidecar = validate_dataset_file(settings, dataset_path)
+    from orienteering.model.checkpoints import canonical_selection, selection_from_examples
+    requested = settings['_public']['train'].get('checkpoint')
+    if requested is not None and canonical_selection(requested) != selection_from_examples(examples):
+        raise ValueError('Requested model parameters do not match the eligible training data. '
+                         'Change training inputs or omit the model selector when training.')
     metadata = train_gat(
         examples,
         settings['gat'],

@@ -246,9 +246,16 @@ def _run_solve_stage(settings, manifest, results_directory):
     )
     return selected
 
-def run_experiment(settings_path=DEFAULT_SETTINGS_PATH, stages=None, plot_input=None, plot_split=None):
+def run_experiment(settings_path=DEFAULT_SETTINGS_PATH, stages=None, plot_input=None, plot_split=None, model_selection=None, grasp_variants=None):
     """Run selected stages; generation never selects existing inputs."""
     settings = load_settings(settings_path)
+    if grasp_variants is not None:
+        from orienteering.analysis.grasp_variants import variants_from_config
+        variants_from_config(grasp_variants)
+        settings['_public'].setdefault('evaluation', {})['grasp_variants'] = grasp_variants
+    if model_selection is not None:
+        from orienteering.model.checkpoints import canonical_selection
+        settings['_public']['train']['checkpoint'] = canonical_selection(model_selection)
     if plot_input is not None:
         settings['plotting']['input'] = plot_input
         settings['_public'].setdefault('plotting', {})['input'] = plot_input
@@ -270,6 +277,11 @@ def run_experiment(settings_path=DEFAULT_SETTINGS_PATH, stages=None, plot_input=
     if unknown:
         raise ValueError(f'Unknown stages: {sorted(unknown)}. Dataset assembly is part of train.')
     selected = list(dict.fromkeys([*DEFAULT_ALL_STAGES, *(s for s in requested if s != 'all')])) if 'all' in requested else requested
+    if 'evaluate' in selected and settings['_public'].get('evaluation', {}).get('grasp_variants') is not None:
+        selected = list(dict.fromkeys([*selected, 'evaluate_grasp']))
+    if 'evaluate_grasp' in selected:
+        from orienteering.analysis.grasp_variants import variants_from_config
+        variants_from_config(settings['_public'].get('evaluation', {}).get('grasp_variants') or {})
     paths = {k: configured_path(v) for k, v in settings['paths'].items()}
     metadata = None
     for stage in STAGE_ORDER:
@@ -291,7 +303,13 @@ def run_experiment(settings_path=DEFAULT_SETTINGS_PATH, stages=None, plot_input=
                 visited_points_only=stage == 'grasp_test',
                 count_only=stage == 'grasp_count',
             )
+        elif stage == 'evaluate_grasp':
+            from orienteering.analysis.grasp_variants import run_grasp_variants
+            run_grasp_variants(settings, paths['results'], paths['plots'])
         elif stage.startswith('plot_'):
+            from orienteering.model.checkpoints import resolve_checkpoint
+            paths['model'] = resolve_checkpoint(configured_path(settings['paths']['model']),
+                settings['_public']['train'].get('checkpoint'))
             from orienteering.plotting.commands import run_plot
             run_plot(settings, stage, paths['model'], paths['results'], paths['plots'])
         else:
@@ -303,6 +321,9 @@ def run_experiment(settings_path=DEFAULT_SETTINGS_PATH, stages=None, plot_input=
                 from orienteering.model.training import _run_training_stage
                 metadata = _run_training_stage(settings, paths['dataset'], paths['model'], paths['metadata'])
             elif stage == 'evaluate':
+                from orienteering.model.checkpoints import resolve_checkpoint
+                paths['model'] = resolve_checkpoint(configured_path(settings['paths']['model']),
+                    settings['_public']['train'].get('checkpoint'))
                 from orienteering.pipeline.evaluation import _persist_evaluation
                 inventory = {r['instance_id'] for r in manifest['testing']}
                 _persist_evaluation(

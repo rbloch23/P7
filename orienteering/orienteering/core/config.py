@@ -71,7 +71,7 @@ class GraspConfig:
 
 
 PLOT_STAGES = ('plot_instances', 'plot_instance_analytics', 'plot_general_analytics')
-STAGE_ORDER = ('scenarios', 'solve', 'grasp_analysis', 'grasp_test', 'grasp_count', 'train', 'evaluate') + PLOT_STAGES
+STAGE_ORDER = ('scenarios', 'solve', 'grasp_analysis', 'grasp_test', 'grasp_count', 'train', 'evaluate', 'evaluate_grasp') + PLOT_STAGES + ('plot_elbow_no_peaks',)
 DEFAULT_ALL_STAGES = ('scenarios', 'solve', 'train', 'evaluate')
 
 AVAILABLE_SOLVERS = {'exact', 'grasp'}
@@ -91,5 +91,3 @@ def _grasp_settings(settings, split_name):
     raw.update({k: v for k, v in supplied.items() if k not in {'training', 'testing'}})
     raw.update(supplied.get(split_name, {}))
     return asdict(GraspConfig.parse(raw))
-
-

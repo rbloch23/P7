@@ -8,14 +8,14 @@
   },
   "generation": {
     "node_counts": [
-      100
+      50
     ],
     "tmax_ratios": [
       2
     ],
-    "training_count": 50,
-    "testing_count": 10,
-    "seed": 42,
+    "training_count": 250,
+    "testing_count": 50,
+    "seed": 45,
     "training_directory": "instances/training",
     "testing_directory": "instances/testing"
   },
@@ -24,7 +24,7 @@
       "input": {
         "mode": "grid",
         "n": [
-          100
+          50
         ],
         "tmax": [
           2.0
@@ -38,7 +38,7 @@
       "input": {
         "mode": "grid",
         "n": [
-          100
+          50
         ],
         "tmax": [
           2.0
@@ -50,10 +50,8 @@
       ]
     },
     "grasp": {
-      "iterations": 50,
       "alpha": 0.2,
-      "seed": 42,
-      "k": 10,
+      "seed": 45,
       "tau": 50.0,
       "training": {
         "iterations": 200,
@@ -67,7 +65,7 @@
     "exact": {
       "subtour_constraints": "lazy_sec"
     },
-    "time_limit_seconds": 120,
+    "time_limit_seconds": null,
     "timeout_policy": "exclude"
   },
   "train": {
@@ -84,7 +82,7 @@
       "weight_decay": 0.0001,
       "dropout": 0.1,
       "negative_slope": 0.2,
-      "seed": 42,
+      "seed": 45,
       "pos_weight": 2.0
     }
   },
@@ -94,6 +92,10 @@
       "gat_exact",
       "exact"
     ],
+    "grasp_variants": {
+      "alphas": [0.2],
+      "iterations": [200, 400]
+    },
     "pruning": {
       "method": "elbow",
       "elbow_weighting": {
@@ -134,7 +136,7 @@
     "input": {
       "mode": "grid",
       "n": [
-        100
+        50
       ],
       "tmax": [
         2

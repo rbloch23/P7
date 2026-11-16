@@ -171,4 +171,3 @@ def plot_route_steps(filename: str | Path, routes: Iterable[list[int]], output: 
     fig.savefig(path, dpi=300, bbox_inches='tight')
     plt.close(fig)
     return path
-

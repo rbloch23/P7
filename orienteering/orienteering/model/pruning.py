@@ -1,5 +1,5 @@
 # first_significant_peak_update_v1
-"""Checkpoint inference, endpoint-aware pruning and shared weighted-chord diagnostics."""
+"""Checkpoint inference, endpoint-aware pruning and shared signed-chord diagnostics."""
 from __future__ import annotations
 import math
 from math import floor
@@ -8,45 +8,30 @@ from orienteering.model.node_features import feature_config
 from typing import TYPE_CHECKING
 from orienteering.instances.data import Instance
 
-def chord_weights(thresholds, weighting=None):
-    w = weighting or {}
-    function = w.get('function', 'power')
-    strength = w.get('strength', 1.0) if w.get('enabled', True) else 0.0
-    exponent = w.get('exponent', 1.0)
-    if len(thresholds) < 2 or thresholds[-1] == thresholds[0]:
-        return [1.0] * len(thresholds)
-    result = []
-    for t in thresholds:
-        f = 1.0 - (t - thresholds[0]) / (thresholds[-1] - thresholds[0])
-        emphasis = f if function == 'linear' else f ** exponent if function == 'power' else math.exp(exponent * (f - 1.0)) * -math.expm1(-exponent * f) / -math.expm1(-exponent)
-        result.append(1.0 + strength * emphasis)
-    return result
-
 # independent_side_prominence_v1
 # adjacent_peak_relative_v1
-def chord_analysis(thresholds, values, weighting=None):
+def chord_analysis(thresholds, values, peak_options=None):
     """Select the first peak using peak-relative drops to adjacent-peak valleys.
 
-    Left/right fractions use the candidate peak's own weighted height. Valleys
+    Left/right fractions use the candidate peak's own signed height. Valleys
     are bounded by immediate neighboring local peaks, regardless of height.
     Outermost sides use the curve boundary. Height filtering remains global.
     """
     import math
-    options = weighting or {}
+    options = peak_options or {}
     selection = options.get('peak_selection', 'first_significant')
     height_fraction = options.get('min_peak_height_fraction', 0.5)
     legacy_fraction = options.get('min_peak_prominence_fraction', 0.1)
     left_fraction = options.get('min_left_peak_prominence_fraction', legacy_fraction)
     right_fraction = options.get('min_right_peak_prominence_fraction', legacy_fraction)
-    weights = chord_weights(thresholds, options)
     n = len(thresholds)
     xs = thresholds[-1] - thresholds[0]
     ys = values[-1] - values[0]
     distances = [0.0] * n
     if n >= 3 and xs > 0 and ys > 0:
-        distances = [abs((v-values[0])/ys - (t-thresholds[0])/xs)/math.sqrt(2.0)*w for t,v,w in zip(thresholds,values,weights)]
+        distances = [((v-values[0])/ys - (t-thresholds[0])/xs)/math.sqrt(2.0) for t,v in zip(thresholds,values)]
     maximum = max(distances, default=0.0)
-    tolerance = max(1e-14, maximum * 1e-10)
+    tolerance = max(1e-14, max((abs(d) for d in distances), default=0.0) * 1e-10)
     peaks = []
     index = 1
     # First detect ALL local peaks, before height/prominence qualification.
@@ -117,13 +102,14 @@ def chord_analysis(thresholds, values, weighting=None):
         'min_right_peak_prominence_fraction': right_fraction,
         'prominence_basis': 'candidate_peak_height',
         'valley_search': 'immediate_neighboring_local_peaks; outer_sides_to_boundary',
-        'peak_rule_version': 'adjacent_peak_relative_v1',
+        'peak_rule_version': 'signed_adjacent_peak_relative_v1',
+        'distance_convention': 'signed_normalized_perpendicular; above_positive_below_negative',
         'peaks': peaks, 'valleys': valleys,
         'selection_reason': 'selected_peak' if selected is not None else 'no_significant_peak_no_pruning',
     }
 
 
-def pruning_curve(probabilities, source, sink, weighting=None, thresholds=None):
+def pruning_curve(probabilities, source, sink, peak_options=None, thresholds=None):
     scores = {int(n): v for (n, v) in probabilities.items()}
     candidates = {n: v for (n, v) in scores.items() if n not in {source, sink}}
     if thresholds is None:
@@ -132,7 +118,7 @@ def pruning_curve(probabilities, source, sink, weighting=None, thresholds=None):
     return {
         'thresholds': thresholds,
         'pruned_percentages': values,
-        **(chord_analysis(thresholds, values, weighting)),
+        **(chord_analysis(thresholds, values, peak_options)),
     }
 if TYPE_CHECKING:
     from orienteering.model.network import GraphAttentionNetwork
@@ -200,12 +186,12 @@ def predict_relevance(instance: Instance, model: GraphAttentionNetwork, map_size
         probabilities = torch.sigmoid(model(features, edge_index, edge_features))
     return {node: float(probabilities[index].item()) for (index, node) in enumerate(graph['node_ids'])}
 
-def select_elbow_threshold(instance: Instance, probabilities: dict[int, float], weighting: dict | None=None) -> float:
-    """Select a pruning threshold using weighted distance to the chord."""
-    return pruning_curve(probabilities, instance.source, instance.sink, weighting)['selected_threshold']
+def select_elbow_threshold(instance: Instance, probabilities: dict[int, float], peak_options: dict | None=None) -> float:
+    """Select a pruning threshold using signed distance to the chord."""
+    return pruning_curve(probabilities, instance.source, instance.sink, peak_options)['selected_threshold']
 
-def prune_vertices(instance: Instance, probabilities: dict[int, float], k_percentage: float | None=None, *, method: str='percentage', importance_threshold: float | None=None, elbow_weighting: dict | None=None) -> tuple[Instance, set[int]]:
-    """Prune by percentage, threshold, or weighted chord-distance elbow."""
+def prune_vertices(instance: Instance, probabilities: dict[int, float], k_percentage: float | None=None, *, method: str='percentage', importance_threshold: float | None=None, peak_options: dict | None=None) -> tuple[Instance, set[int]]:
+    """Prune by percentage, threshold, or signed chord-distance elbow."""
     candidates = [node for node in instance.vertices if node not in {instance.source, instance.sink}]
     if method == 'percentage':
         removable_nodes = sorted(candidates, key=lambda node: (probabilities[node], node))
@@ -214,7 +200,7 @@ def prune_vertices(instance: Instance, probabilities: dict[int, float], k_percen
     elif method == 'threshold':
         removed_nodes = {node for node in candidates if probabilities[node] < importance_threshold}
     else:
-        elbow_threshold = select_elbow_threshold(instance, probabilities, elbow_weighting)
+        elbow_threshold = select_elbow_threshold(instance, probabilities, peak_options)
         removed_nodes = {node for node in candidates if probabilities[node] < elbow_threshold}
     retained_nodes = set(instance.vertices) - removed_nodes
     reduced_instance = Instance(

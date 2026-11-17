@@ -17,6 +17,19 @@ def normalise(public):
     solve = p['solve']
     train = p['train']
     evaluation = p['evaluation']
+    # Migrate old settings without allowing distance weighting to remain active.
+    pruning_options = evaluation.get('pruning', {})
+    legacy = pruning_options.pop('elbow_weighting', None)
+    if legacy is not None:
+        import warnings
+        warnings.warn('elbow_weighting has been removed; signed chord distance is always unweighted.',
+                      UserWarning, stacklevel=2)
+        if isinstance(legacy, dict):
+            for key in ('peak_selection', 'min_peak_height_fraction', 'min_peak_prominence_fraction',
+                        'min_left_peak_prominence_fraction', 'min_right_peak_prominence_fraction'):
+                if key in legacy:
+                    pruning_options.setdefault(key, legacy[key])
+
     if evaluation.get('grasp_variants') is not None:
         raise ValueError('Move evaluation.grasp_variants to named solve.grasp_variants entries; the old sweep is retired.')
     plot = p.get('plotting', {'split': 'testing', 'input': {'mode': 'grid'}, 'bins': 20})

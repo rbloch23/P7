@@ -1,11 +1,11 @@
 {
   "selection": {
     "n": [
-      100
+      50
     ],
     "tmax": [
       "2"
     ],
-    "training_count": 160
+    "training_count": 250
   }
 }

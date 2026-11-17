@@ -25,22 +25,21 @@ from orienteering.core.artifacts import solution_file
 from orienteering.model.pruning import load_gat_model
 from orienteering.instances.data import InfeasibleInstanceError
 
-def evaluate_gat_exact(instance, model, pruning_k_percentage, map_size, subtour_constraints='lazy_sec', pruning_method='percentage', importance_threshold=None, elbow_weighting=None, time_limit_seconds=None, *, progress_prefix=None, peak_options=None):
-    elbow_weighting = {**(elbow_weighting or {}), **(peak_options or {})}
+def evaluate_gat_exact(instance, model, pruning_k_percentage, map_size, subtour_constraints='lazy_sec', pruning_method='percentage', importance_threshold=None, time_limit_seconds=None, *, progress_prefix=None, peak_options=None):
     start = perf_counter()
     if progress_prefix:
         print(f'{progress_prefix} | GAT_EXACT | predicting node importance...', flush=True)
     probabilities = predict_relevance(instance, model, map_size)
     if progress_prefix:
         print(f'{progress_prefix} | GAT_EXACT | pruning nodes...', flush=True)
-    threshold = select_elbow_threshold(instance, probabilities, elbow_weighting) if pruning_method == 'elbow' else importance_threshold
+    threshold = select_elbow_threshold(instance, probabilities, peak_options) if pruning_method == 'elbow' else importance_threshold
     (reduced, removed) = prune_vertices(
         instance,
         probabilities,
         pruning_k_percentage,
         method='threshold' if pruning_method == 'elbow' else pruning_method,
         importance_threshold=threshold,
-        elbow_weighting=elbow_weighting,
+        peak_options=peak_options,
     )
     details = {
         'removed_nodes': sorted(removed),
@@ -214,7 +213,6 @@ def _persist_evaluation(scenarios, solved_instances, settings, model_path, resul
                         settings['exact_solver'].get('subtour_constraints', 'lazy_sec'),
                         pruning_method=p.get('method', 'percentage'),
                         importance_threshold=p.get('importance_threshold'),
-                        elbow_weighting=p.get('elbow_weighting'),
                         time_limit_seconds=settings.get('solver_time_limit_seconds'),
                         progress_prefix=prefix,
                         peak_options={key: settings['pruning'][key] for key in ('peak_selection', 'min_peak_height_fraction', 'min_peak_prominence_fraction', 'min_left_peak_prominence_fraction', 'min_right_peak_prominence_fraction') if key in settings['pruning']},
@@ -305,7 +303,7 @@ def _persist_evaluation(scenarios, solved_instances, settings, model_path, resul
             },
             {
                 'methods': methods,
-                'pruning': settings['pruning'],
+                'pruning': {**settings['pruning'], '_chord_distance_version': 'signed_unweighted_v1'},
                 'timeout_policy': policy,
                 'time_limit': settings.get('solver_time_limit_seconds'),
             },
@@ -358,7 +356,7 @@ def _persist_evaluation(scenarios, solved_instances, settings, model_path, resul
             {
                 'schema_version': SCHEMA_VERSION,
                 'method': 'gat_exact',
-                'pruning': settings['pruning'],
+                'pruning': {**settings['pruning'], '_chord_distance_version': 'signed_unweighted_v1'},
                 'instances': pruning_records,
             },
         )

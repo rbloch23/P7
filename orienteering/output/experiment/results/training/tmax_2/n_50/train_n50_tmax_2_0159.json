@@ -570,7 +570,7 @@
       "iterations": 200,
       "alpha": 0.2,
       "k": 3,
-      "seed": 203,
+      "seed": 453,
       "tau": 50.0
     },
     "exact_solver": null,
@@ -582,7 +582,7 @@
       "status": "completed",
       "timed_out": false,
       "has_incumbent": true,
-      "runtime": 2.2255460840000296
+      "runtime": 2.2567868750002162
     }
   },
   "solver_parameters": {
@@ -1154,7 +1154,7 @@
         "iterations": 200,
         "alpha": 0.2,
         "k": 3,
-        "seed": 203,
+        "seed": 453,
         "tau": 50.0
       },
       "exact_solver": null,
@@ -1193,7 +1193,7 @@
     "objective": 197.89219885868,
     "length": 191.89712056808662,
     "remaining_budget": 8.10287943191338,
-    "runtime": 2.2255460840000296,
+    "runtime": 2.2567868750002162,
     "best_solutions": [
       {
         "score": 197.89219885868,

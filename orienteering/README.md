@@ -158,7 +158,7 @@ Run `python run.py --stage plot_elbow_no_peaks` to generate the existing two-pan
 per-instance pruning/elbow plots without local-peak markers, the selected-peak
 star/legend entry, diagnostic elbow line, or no-significant-peak annotation.
 The actual pruning-threshold line is also hidden. Node colours, node counts,
-the chord, and the weighted chord-distance curve remain visible. Peak calculation
+the chord, and the signed chord-distance curve remain visible. Peak calculation
 and pruning decisions are unchanged; diagnostic JSON retains peak information
 and records `show_peaks: false`.
 
@@ -299,3 +299,29 @@ Neighbour scales `[0.05,0.15,0.30]` are relative to map_size. Changing enabled
 features/scales requires retraining. Checkpoint feature/schema compatibility checks
 remain active. Use separate output directories to preserve baseline and enriched
 models with identical n/Tmax/count names.
+
+## Latest consolidated update: signed, unweighted chord distance
+
+All previous source updates are integrated; no patch installers are required.
+Chord distance is signed and normalized, with positive values above the chord,
+negative below, and zero on it. Distance weighting and its API options are removed.
+Per-instance and average plots label the distance axis `Signed chord distance`.
+Remove `evaluation.pruning.elbow_weighting` from custom settings. Old settings
+are accepted with a warning; weighting is discarded, and nested peak controls
+are migrated in memory. Top-level peak controls take precedence.
+
+Evaluation provenance is versioned as signed_unweighted_v1. After upgrading,
+run `python run.py --stage evaluate`, then `python run.py --stage plot`.
+No model retraining or baseline solving is needed solely for this update.
+Retain your own settings, instances, models and output folders when upgrading.
+The bundled settings are examples, not a copy of your local configuration.
+
+Solution-route titles include saved runtime beside score. Scatterplots display
+only GAT+Exact, retaining all method computations in JSON sidecars. Separate score
+and runtime boxplots remain; Exact is hidden only from the score visualization.
+The GRASP-variant plot-provenance fix is integrated. Optional node features,
+parameter-named checkpoints and named solve-stage GRASP methods are retained.
+
+Validation: 20 regression tests and focused signed-distance/plot-label checks
+passed. Tests use small isolated fixtures, not experimental results. A full GAT
+training/evaluation run was not performed.

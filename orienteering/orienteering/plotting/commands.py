@@ -37,6 +37,7 @@ def _diagnostic(iid, instance, row):
 
 def _load_selected(settings, split, stage, results_directory, model_path, selected_ids=None):
     from orienteering.pipeline.runner import _load_solved_instances
+    from orienteering.solvers.methods import expand_methods
     records, scenarios = load_input(settings, 'plot', split)
     if selected_ids is not None:
         records = [v for v in records if v['instance_id'] in selected_ids]
@@ -73,7 +74,8 @@ def _load_selected(settings, split, stage, results_directory, model_path, select
         if needs_gat or (stage in {'plot_score_boxplot', 'plot_runtime_boxplot', 'plot_gap_runtime_scatter'} and 'gat_exact' in row):
             expected = provenance({'solve_parameters': row['solve_parameters'],
                 'model_sha256': file_fingerprint(model_path)},
-                {'methods': settings['solver_selection']['evaluation'], 'pruning': settings['pruning'],
+                {'methods': expand_methods(settings['solver_selection']['evaluation'], settings, 'testing'),
+                 'pruning': {**settings['pruning'], '_chord_distance_version': 'signed_unweighted_v1'},
                  'timeout_policy': settings.get('timeout_policy', 'exclude'),
                  'time_limit': settings.get('solver_time_limit_seconds')})
             require_provenance(row.get('evaluation_provenance'), expected, 'Saved evaluation')
@@ -91,9 +93,9 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
     selected = {s: _load_selected(settings, s, stage, results_directory, model_path, selected_ids) for s in splits}
     thresholds = [i / 100 for i in range(101)]  # Diagnostic grid, not histogram bins.
     pruning = settings['pruning']
-    weighting = {**(pruning.get('elbow_weighting') or {}), **{key: pruning[key] for key in (
+    peak_options = {key: pruning[key] for key in (
         'peak_selection', 'min_peak_height_fraction', 'min_peak_prominence_fraction',
-        'min_left_peak_prominence_fraction', 'min_right_peak_prominence_fraction') if key in pruning}}
+        'min_left_peak_prominence_fraction', 'min_right_peak_prominence_fraction') if key in pruning}
     paths = []
     for split, entries in selected.items():
         groups = defaultdict(list)
@@ -111,7 +113,7 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
                             diagnostic,
                             thresholds,
                             path,
-                            weighting,
+                            peak_options,
                             diagnostic['pruning_threshold'],
                             show_peaks=stage != 'plot_node_importance_no_peaks',
                             show_pruning_threshold=stage != 'plot_node_importance_no_peaks',
@@ -120,7 +122,8 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
                         method = stage.removeprefix('plot_')
                         result = row.get(method, {})
                         paths.append(plot_instance(instance, path, route=result.get('route'),
-                            title=f'{iid}: {method}', faded_nodes=set(result.get('removed_nodes', []))))
+                            title=f'{iid}: {method}', faded_nodes=set(result.get('removed_nodes', [])),
+                            runtime_seconds=result.get('runtime', float('nan')) if method != 'instance' else None))
             else:
                 path = destination / (stage.removeprefix('plot_') + '.png')
                 if stage in {'plot_score_boxplot', 'plot_runtime_boxplot', 'plot_gap_runtime_scatter'}:
@@ -144,7 +147,7 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
                         retention,
                         thresholds,
                         path,
-                        weighting,
+                        peak_options,
                     ))
                 else:
                     diagnostics = [_diagnostic(iid, instance, row) for iid, instance, row in group_entries]
@@ -159,7 +162,7 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
                             diagnostics,
                             thresholds,
                             path,
-                            weighting,
+                            peak_options,
                         ))
                 atomic_json(str(path) + '.selection.json', {'stage': stage, 'split': split,
                     'input': settings['plotting'].get('input', {'mode': 'grid'}),

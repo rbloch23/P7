@@ -1,7 +1,0 @@
-{
-  "budget_definition": "tmax_times_map_size",
-  "map_size": 100.0,
-  "tmax": 2,
-  "n": 100,
-  "seed": 524
-}

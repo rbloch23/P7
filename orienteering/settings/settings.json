@@ -11,7 +11,7 @@
       50,100
     ],
     "tmax_ratios": [
-      2
+      2.0,2.5
     ],
     "training_count": 250,
     "testing_count": 50,
@@ -20,26 +20,24 @@
     "testing_directory": "instances/testing"
   },
   "solve": {
-    "grasp_variants": [
-  {
-    "name": "fast",
-    "alpha": 0.2,
-    "iterations": 200
-  },
-  {
-    "name": "thorough",
-    "alpha": 0.2,
-    "iterations": 400
-  }
-]
+  "grasp_variants": {
+  "training": [],
+  "testing": [
+    {
+      "name": "fast",
+      "alpha": 0.2,
+      "iterations": 50
+    }
+  ]
+},
     "training": {
       "input": {
         "mode": "grid",
         "n": [
-          50,100
+          
         ],
         "tmax": [
-          2.0
+          
         ]
       },
       "solvers": [
@@ -50,7 +48,7 @@
       "input": {
         "mode": "grid",
         "n": [
-          50,100
+          50
         ],
         "tmax": [
           2.0
@@ -77,11 +75,16 @@
     "exact": {
       "subtour_constraints": "lazy_sec"
     },
-    "time_limit_seconds": null,
+    "time_limit_seconds": 180,
     "timeout_policy": "exclude"
   },
   "train": {
-    "grasp_method": "grasp_thorough",
+    "input": {
+  "mode": "grid",
+  "n": [50],
+  "tmax": [2.0]
+},
+    "grasp_method": "grasp",
     "labels": "k_best_grasp",
     "keep_dataset": false,
     "model": {
@@ -96,7 +99,7 @@
       "dropout": 0.1,
       "negative_slope": 0.2,
       "seed": 45,
-      "pos_weight": 1.0,
+      "pos_weight": 2.0,
       "features": {
         "neighbour_reward": {
           "enabled": true,
@@ -120,11 +123,6 @@
     ],
     "pruning": {
       "method": "elbow",
-      "elbow_weighting": {
-        "function": "linear",
-        "strength": 0.0,
-        "exponent": 2.0
-      },
       "peak_selection": "first_significant",
       "min_peak_height_fraction": 0.75,
       "min_peak_prominence_fraction": 0.0,
@@ -158,8 +156,7 @@
     "input": {
       "mode": "grid",
       "n": [
-        50,
-        100
+        50
       ],
       "tmax": [
         2

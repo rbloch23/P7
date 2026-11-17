@@ -1,6 +1,7 @@
 """Instance, route and iteration-route visualization utilities."""
 from __future__ import annotations
 from pathlib import Path
+import math
 from typing import Iterable
 import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
@@ -8,6 +9,15 @@ from matplotlib.lines import Line2D
 from orienteering.instances.data import Instance, load_instance
 from orienteering.instances.data import route_length
 from orienteering.instances.data import route_score
+
+plt.rcParams.update({
+    "font.size": 12,          # Default text size
+    "axes.titlesize": 16,     # Plot titles
+    "axes.labelsize": 14,     # X- and Y-axis labels
+    "xtick.labelsize": 12,    # X-axis tick values/categories
+    "ytick.labelsize": 12,    # Y-axis tick values
+    "legend.fontsize": 12,    # Legend entries
+})
 
 def _draw_nodes(instance: Instance, ax: Axes, faded_nodes: set[int] | None=None) -> None:
     faded = faded_nodes or set()
@@ -28,7 +38,7 @@ def _draw_route(instance: Instance, ax: Axes, route: list[int]) -> None:
             arrowprops={'arrowstyle': '->', 'color': 'red', 'lw': 2},
         )
 
-def plot_instance(instance: Instance, save_path: str | Path, route: list[int] | None=None, title: str | None=None, faded_nodes: set[int] | None=None) -> Path:
+def plot_instance(instance: Instance, save_path: str | Path, route: list[int] | None=None, title: str | None=None, faded_nodes: set[int] | None=None, *, runtime_seconds: float | None=None) -> Path:
     path = Path(save_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fig, ax = plt.subplots(figsize=(8, 6))
@@ -37,7 +47,14 @@ def plot_instance(instance: Instance, save_path: str | Path, route: list[int] | 
         _draw_route(instance, ax, route)
         score = route_score(route, instance.scores, instance.sink, instance.source)
         length = route_length(route, instance.vertices)
-        ax.set_title(f"{title or 'Solution'}\nScore: {score:.2f}  Length: {length:.2f}  Budget: {instance.budget:.2f}")
+        runtime_label = ''
+        if runtime_seconds is not None:
+            if (isinstance(runtime_seconds, (int, float)) and not isinstance(runtime_seconds, bool)
+                    and math.isfinite(runtime_seconds) and runtime_seconds >= 0):
+                runtime_label = f'  Runtime: {runtime_seconds:.3f} s'
+            else:
+                runtime_label = '  Runtime: unavailable'
+        ax.set_title(f"{title or 'Solution'}\nScore: {score:.2f}{runtime_label}  Length: {length:.2f}  Budget: {instance.budget:.2f}")
     else:
         ax.set_title(f"{title or 'Instance'}\nBudget: {instance.budget:.2f}")
     ax.set_xlabel('x')

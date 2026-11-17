@@ -1,5 +1,6 @@
-ORIENTEERING SOURCE HANDOFF
-Source only. Named solve-stage GRASP methods; previous plotting, model selection and optional features integrated.
+ORIENTEERING COMPLETE SOURCE HANDOFF
+All updates consolidated, including signed unweighted chord distance.
+Source, settings, requirements and tests only; no instances, model weights, generated outputs or caches.
 
 FILE: README.md
 BEGIN README.md
@@ -164,7 +165,7 @@ Run `python run.py --stage plot_elbow_no_peaks` to generate the existing two-pan
 per-instance pruning/elbow plots without local-peak markers, the selected-peak
 star/legend entry, diagnostic elbow line, or no-significant-peak annotation.
 The actual pruning-threshold line is also hidden. Node colours, node counts,
-the chord, and the weighted chord-distance curve remain visible. Peak calculation
+the chord, and the signed chord-distance curve remain visible. Peak calculation
 and pruning decisions are unchanged; diagnostic JSON retains peak information
 and records `show_peaks: false`.
 
@@ -305,6 +306,32 @@ Neighbour scales `[0.05,0.15,0.30]` are relative to map_size. Changing enabled
 features/scales requires retraining. Checkpoint feature/schema compatibility checks
 remain active. Use separate output directories to preserve baseline and enriched
 models with identical n/Tmax/count names.
+
+## Latest consolidated update: signed, unweighted chord distance
+
+All previous source updates are integrated; no patch installers are required.
+Chord distance is signed and normalized, with positive values above the chord,
+negative below, and zero on it. Distance weighting and its API options are removed.
+Per-instance and average plots label the distance axis `Signed chord distance`.
+Remove `evaluation.pruning.elbow_weighting` from custom settings. Old settings
+are accepted with a warning; weighting is discarded, and nested peak controls
+are migrated in memory. Top-level peak controls take precedence.
+
+Evaluation provenance is versioned as signed_unweighted_v1. After upgrading,
+run `python run.py --stage evaluate`, then `python run.py --stage plot`.
+No model retraining or baseline solving is needed solely for this update.
+Retain your own settings, instances, models and output folders when upgrading.
+The bundled settings are examples, not a copy of your local configuration.
+
+Solution-route titles include saved runtime beside score. Scatterplots display
+only GAT+Exact, retaining all method computations in JSON sidecars. Separate score
+and runtime boxplots remain; Exact is hidden only from the score visualization.
+The GRASP-variant plot-provenance fix is integrated. Optional node features,
+parameter-named checkpoints and named solve-stage GRASP methods are retained.
+
+Validation: 20 regression tests and focused signed-distance/plot-label checks
+passed. Tests use small isolated fixtures, not experimental results. A full GAT
+training/evaluation run was not performed.
 ```
 END README.md
 
@@ -916,6 +943,19 @@ def normalise(public):
     solve = p['solve']
     train = p['train']
     evaluation = p['evaluation']
+    # Migrate old settings without allowing distance weighting to remain active.
+    pruning_options = evaluation.get('pruning', {})
+    legacy = pruning_options.pop('elbow_weighting', None)
+    if legacy is not None:
+        import warnings
+        warnings.warn('elbow_weighting has been removed; signed chord distance is always unweighted.',
+                      UserWarning, stacklevel=2)
+        if isinstance(legacy, dict):
+            for key in ('peak_selection', 'min_peak_height_fraction', 'min_peak_prominence_fraction',
+                        'min_left_peak_prominence_fraction', 'min_right_peak_prominence_fraction'):
+                if key in legacy:
+                    pruning_options.setdefault(key, legacy[key])
+
     if evaluation.get('grasp_variants') is not None:
         raise ValueError('Move evaluation.grasp_variants to named solve.grasp_variants entries; the old sweep is retired.')
     plot = p.get('plotting', {'split': 'testing', 'input': {'mode': 'grid'}, 'bins': 20})
@@ -1710,7 +1750,7 @@ FILE: orienteering/model/pruning.py
 BEGIN orienteering/model/pruning.py
 ```python
 # first_significant_peak_update_v1
-"""Checkpoint inference, endpoint-aware pruning and shared weighted-chord diagnostics."""
+"""Checkpoint inference, endpoint-aware pruning and shared signed-chord diagnostics."""
 from __future__ import annotations
 import math
 from math import floor
@@ -1719,45 +1759,30 @@ from orienteering.model.node_features import feature_config
 from typing import TYPE_CHECKING
 from orienteering.instances.data import Instance
 
-def chord_weights(thresholds, weighting=None):
-    w = weighting or {}
-    function = w.get('function', 'power')
-    strength = w.get('strength', 1.0) if w.get('enabled', True) else 0.0
-    exponent = w.get('exponent', 1.0)
-    if len(thresholds) < 2 or thresholds[-1] == thresholds[0]:
-        return [1.0] * len(thresholds)
-    result = []
-    for t in thresholds:
-        f = 1.0 - (t - thresholds[0]) / (thresholds[-1] - thresholds[0])
-        emphasis = f if function == 'linear' else f ** exponent if function == 'power' else math.exp(exponent * (f - 1.0)) * -math.expm1(-exponent * f) / -math.expm1(-exponent)
-        result.append(1.0 + strength * emphasis)
-    return result
-
 # independent_side_prominence_v1
 # adjacent_peak_relative_v1
-def chord_analysis(thresholds, values, weighting=None):
+def chord_analysis(thresholds, values, peak_options=None):
     """Select the first peak using peak-relative drops to adjacent-peak valleys.
 
-    Left/right fractions use the candidate peak's own weighted height. Valleys
+    Left/right fractions use the candidate peak's own signed height. Valleys
     are bounded by immediate neighboring local peaks, regardless of height.
     Outermost sides use the curve boundary. Height filtering remains global.
     """
     import math
-    options = weighting or {}
+    options = peak_options or {}
     selection = options.get('peak_selection', 'first_significant')
     height_fraction = options.get('min_peak_height_fraction', 0.5)
     legacy_fraction = options.get('min_peak_prominence_fraction', 0.1)
     left_fraction = options.get('min_left_peak_prominence_fraction', legacy_fraction)
     right_fraction = options.get('min_right_peak_prominence_fraction', legacy_fraction)
-    weights = chord_weights(thresholds, options)
     n = len(thresholds)
     xs = thresholds[-1] - thresholds[0]
     ys = values[-1] - values[0]
     distances = [0.0] * n
     if n >= 3 and xs > 0 and ys > 0:
-        distances = [abs((v-values[0])/ys - (t-thresholds[0])/xs)/math.sqrt(2.0)*w for t,v,w in zip(thresholds,values,weights)]
+        distances = [((v-values[0])/ys - (t-thresholds[0])/xs)/math.sqrt(2.0) for t,v in zip(thresholds,values)]
     maximum = max(distances, default=0.0)
-    tolerance = max(1e-14, maximum * 1e-10)
+    tolerance = max(1e-14, max((abs(d) for d in distances), default=0.0) * 1e-10)
     peaks = []
     index = 1
     # First detect ALL local peaks, before height/prominence qualification.
@@ -1828,13 +1853,14 @@ def chord_analysis(thresholds, values, weighting=None):
         'min_right_peak_prominence_fraction': right_fraction,
         'prominence_basis': 'candidate_peak_height',
         'valley_search': 'immediate_neighboring_local_peaks; outer_sides_to_boundary',
-        'peak_rule_version': 'adjacent_peak_relative_v1',
+        'peak_rule_version': 'signed_adjacent_peak_relative_v1',
+        'distance_convention': 'signed_normalized_perpendicular; above_positive_below_negative',
         'peaks': peaks, 'valleys': valleys,
         'selection_reason': 'selected_peak' if selected is not None else 'no_significant_peak_no_pruning',
     }
 
 
-def pruning_curve(probabilities, source, sink, weighting=None, thresholds=None):
+def pruning_curve(probabilities, source, sink, peak_options=None, thresholds=None):
     scores = {int(n): v for (n, v) in probabilities.items()}
     candidates = {n: v for (n, v) in scores.items() if n not in {source, sink}}
     if thresholds is None:
@@ -1843,7 +1869,7 @@ def pruning_curve(probabilities, source, sink, weighting=None, thresholds=None):
     return {
         'thresholds': thresholds,
         'pruned_percentages': values,
-        **(chord_analysis(thresholds, values, weighting)),
+        **(chord_analysis(thresholds, values, peak_options)),
     }
 if TYPE_CHECKING:
     from orienteering.model.network import GraphAttentionNetwork
@@ -1911,12 +1937,12 @@ def predict_relevance(instance: Instance, model: GraphAttentionNetwork, map_size
         probabilities = torch.sigmoid(model(features, edge_index, edge_features))
     return {node: float(probabilities[index].item()) for (index, node) in enumerate(graph['node_ids'])}
 
-def select_elbow_threshold(instance: Instance, probabilities: dict[int, float], weighting: dict | None=None) -> float:
-    """Select a pruning threshold using weighted distance to the chord."""
-    return pruning_curve(probabilities, instance.source, instance.sink, weighting)['selected_threshold']
+def select_elbow_threshold(instance: Instance, probabilities: dict[int, float], peak_options: dict | None=None) -> float:
+    """Select a pruning threshold using signed distance to the chord."""
+    return pruning_curve(probabilities, instance.source, instance.sink, peak_options)['selected_threshold']
 
-def prune_vertices(instance: Instance, probabilities: dict[int, float], k_percentage: float | None=None, *, method: str='percentage', importance_threshold: float | None=None, elbow_weighting: dict | None=None) -> tuple[Instance, set[int]]:
-    """Prune by percentage, threshold, or weighted chord-distance elbow."""
+def prune_vertices(instance: Instance, probabilities: dict[int, float], k_percentage: float | None=None, *, method: str='percentage', importance_threshold: float | None=None, peak_options: dict | None=None) -> tuple[Instance, set[int]]:
+    """Prune by percentage, threshold, or signed chord-distance elbow."""
     candidates = [node for node in instance.vertices if node not in {instance.source, instance.sink}]
     if method == 'percentage':
         removable_nodes = sorted(candidates, key=lambda node: (probabilities[node], node))
@@ -1925,7 +1951,7 @@ def prune_vertices(instance: Instance, probabilities: dict[int, float], k_percen
     elif method == 'threshold':
         removed_nodes = {node for node in candidates if probabilities[node] < importance_threshold}
     else:
-        elbow_threshold = select_elbow_threshold(instance, probabilities, elbow_weighting)
+        elbow_threshold = select_elbow_threshold(instance, probabilities, peak_options)
         removed_nodes = {node for node in candidates if probabilities[node] < elbow_threshold}
     retained_nodes = set(instance.vertices) - removed_nodes
     reduced_instance = Instance(
@@ -2217,22 +2243,21 @@ from orienteering.core.artifacts import solution_file
 from orienteering.model.pruning import load_gat_model
 from orienteering.instances.data import InfeasibleInstanceError
 
-def evaluate_gat_exact(instance, model, pruning_k_percentage, map_size, subtour_constraints='lazy_sec', pruning_method='percentage', importance_threshold=None, elbow_weighting=None, time_limit_seconds=None, *, progress_prefix=None, peak_options=None):
-    elbow_weighting = {**(elbow_weighting or {}), **(peak_options or {})}
+def evaluate_gat_exact(instance, model, pruning_k_percentage, map_size, subtour_constraints='lazy_sec', pruning_method='percentage', importance_threshold=None, time_limit_seconds=None, *, progress_prefix=None, peak_options=None):
     start = perf_counter()
     if progress_prefix:
         print(f'{progress_prefix} | GAT_EXACT | predicting node importance...', flush=True)
     probabilities = predict_relevance(instance, model, map_size)
     if progress_prefix:
         print(f'{progress_prefix} | GAT_EXACT | pruning nodes...', flush=True)
-    threshold = select_elbow_threshold(instance, probabilities, elbow_weighting) if pruning_method == 'elbow' else importance_threshold
+    threshold = select_elbow_threshold(instance, probabilities, peak_options) if pruning_method == 'elbow' else importance_threshold
     (reduced, removed) = prune_vertices(
         instance,
         probabilities,
         pruning_k_percentage,
         method='threshold' if pruning_method == 'elbow' else pruning_method,
         importance_threshold=threshold,
-        elbow_weighting=elbow_weighting,
+        peak_options=peak_options,
     )
     details = {
         'removed_nodes': sorted(removed),
@@ -2406,7 +2431,6 @@ def _persist_evaluation(scenarios, solved_instances, settings, model_path, resul
                         settings['exact_solver'].get('subtour_constraints', 'lazy_sec'),
                         pruning_method=p.get('method', 'percentage'),
                         importance_threshold=p.get('importance_threshold'),
-                        elbow_weighting=p.get('elbow_weighting'),
                         time_limit_seconds=settings.get('solver_time_limit_seconds'),
                         progress_prefix=prefix,
                         peak_options={key: settings['pruning'][key] for key in ('peak_selection', 'min_peak_height_fraction', 'min_peak_prominence_fraction', 'min_left_peak_prominence_fraction', 'min_right_peak_prominence_fraction') if key in settings['pruning']},
@@ -2497,7 +2521,7 @@ def _persist_evaluation(scenarios, solved_instances, settings, model_path, resul
             },
             {
                 'methods': methods,
-                'pruning': settings['pruning'],
+                'pruning': {**settings['pruning'], '_chord_distance_version': 'signed_unweighted_v1'},
                 'timeout_policy': policy,
                 'time_limit': settings.get('solver_time_limit_seconds'),
             },
@@ -2550,7 +2574,7 @@ def _persist_evaluation(scenarios, solved_instances, settings, model_path, resul
             {
                 'schema_version': SCHEMA_VERSION,
                 'method': 'gat_exact',
-                'pruning': settings['pruning'],
+                'pruning': {**settings['pruning'], '_chord_distance_version': 'signed_unweighted_v1'},
                 'instances': pruning_records,
             },
         )
@@ -2908,7 +2932,7 @@ BEGIN orienteering/plotting/charts.py
 from __future__ import annotations
 from pathlib import Path
 from statistics import mean
-from orienteering.model.pruning import pruning_curve, chord_analysis, chord_weights
+from orienteering.model.pruning import pruning_curve, chord_analysis
 from orienteering.core.artifacts import atomic_json
 
 
@@ -2983,9 +3007,6 @@ def plot_solution_score_boxplot(comparison, output_path):
 def plot_solution_runtime_boxplot(comparison, output_path):
     return _solution_boxplot(comparison, output_path, 'runtime')
 
-def _chord_distance_weights(thresholds, weighting):
-    return chord_weights(thresholds, weighting)
-
 def _save(figure, path, data=None):
     import matplotlib.pyplot as plt
     path = Path(path)
@@ -2997,8 +3018,8 @@ def _save(figure, path, data=None):
         atomic_json(str(path) + '.curve.json', data)
     return path
 
-def _curve(row, weighting=None, thresholds=None):
-    return pruning_curve(row['node_importance'], row['source'], row['sink'], weighting, thresholds)
+def _curve(row, peak_options=None, thresholds=None):
+    return pruning_curve(row['node_importance'], row['source'], row['sink'], peak_options, thresholds)
 
 def plot_importance_score_distribution(instances, output_path, bins=20):
     import math
@@ -3027,13 +3048,13 @@ def plot_importance_score_distribution(instances, output_path, bins=20):
 # cumulative_pruned_count_top_v1
 # pruning_count_chord_line_v1
 # colored_node_count_points_v1
-def plot_node_importance_by_threshold(instance, thresholds, output_path, chord_distance_weighting=None, pruning_threshold=None, *, show_peaks=True, show_pruning_threshold=True):
-    """Cumulative pruned-node counts above the unchanged weighted chord-distance panel."""
+def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_options=None, pruning_threshold=None, *, show_peaks=True, show_pruning_threshold=True):
+    """Cumulative pruned-node counts above the signed chord-distance panel."""
     import math
     from bisect import bisect_left
     from matplotlib.ticker import MaxNLocator
     import matplotlib.pyplot as plt
-    curve = _curve(instance, chord_distance_weighting)
+    curve = _curve(instance, peak_options)
     scores = {int(node): value for node, value in instance['node_importance'].items()}
     endpoints = {int(instance['source']), int(instance['sink'])}
     items = sorted(scores.items(), key=lambda item: (item[1], item[0]))
@@ -3140,7 +3161,8 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, chord_d
             label='Diagnostic elbow, not saved pruning decision',
         )
     axes.legend(loc='best')
-    distance_axes.set(xlabel='Importance threshold', ylabel='Weighted chord distance')
+    distance_axes.axhline(0.0, linestyle=':', linewidth=0.8)
+    distance_axes.set(xlabel='Importance threshold', ylabel='Signed chord distance')
     distance_axes.legend()
     if show_peaks:
         for _peak in curve.get('peaks', []):
@@ -3191,21 +3213,22 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, chord_d
         },
     )
 
-def plot_average_node_importance_by_threshold(instances, thresholds, output_path, chord_distance_weighting=None):
+def plot_average_node_importance_by_threshold(instances, thresholds, output_path, peak_options=None):
     import matplotlib.pyplot as plt
     if not instances:
         raise ValueError('At least one instance is required.')
-    curves = [_curve(row, chord_distance_weighting, thresholds) for row in instances]
+    curves = [_curve(row, peak_options, thresholds) for row in instances]
     values = [mean((curve['pruned_percentages'][index] for curve in curves)) for index in range(len(thresholds))]
-    diagnostic = chord_analysis(thresholds, values, chord_distance_weighting)
+    diagnostic = chord_analysis(thresholds, values, peak_options)
     figure, (axes, distance_axes) = plt.subplots(2, 1, sharex=True)
     axes.plot(thresholds, values)
     distance_axes.plot(thresholds, diagnostic['distances'])
     axes.set(ylabel='Mean nodes pruned (%)', title='Aggregate diagnostic, not a per-instance pruning decision')
-    distance_axes.set(xlabel='Importance threshold', ylabel='Weighted chord distance')
+    distance_axes.axhline(0.0, linestyle=':', linewidth=0.8)
+    distance_axes.set(xlabel='Importance threshold', ylabel='Signed chord distance')
     return _save(figure, output_path, {'thresholds': thresholds, 'pruned_percentages': values, **diagnostic})
 
-def plot_exact_route_retention_by_threshold(instances, thresholds, output_path, chord_distance_weighting=None):
+def plot_exact_route_retention_by_threshold(instances, thresholds, output_path, peak_options=None):
     import matplotlib.pyplot as plt
     if not instances:
         raise ValueError('At least one instance is required.')
@@ -3300,7 +3323,8 @@ def plot_gap_runtime_scatter(comparison, output_path):
                 'exact_status': exact.get('status'), 'method_status': result.get('status'),
             })
     figure, axes = plt.subplots()
-    for method in sorted({row['method'] for row in observations}):
+    # Display only GAT+Exact; preserve all computed observations in the sidecar.
+    for method in ('gat_exact',):
         label = 'GAT pruning + Exact' if method == 'gat_exact' else method
         points = [row for row in observations if row['method'] == method]
         if points:
@@ -3317,6 +3341,7 @@ def plot_gap_runtime_scatter(comparison, output_path):
                   ha='center', va='center', transform=axes.transAxes)
     path = _save(figure, output_path)
     atomic_json(str(path) + '.comparison.json', {
+        'displayed_methods': ['gat_exact'],
         'gap_metric': '100 * (exact_score - method_score) / abs(exact_score)',
         'runtime_metric': '100 * (exact_runtime - method_runtime) / exact_runtime',
         'positive_gap_means': 'lower_score_than_exact',
@@ -3373,6 +3398,7 @@ def _diagnostic(iid, instance, row):
 
 def _load_selected(settings, split, stage, results_directory, model_path, selected_ids=None):
     from orienteering.pipeline.runner import _load_solved_instances
+    from orienteering.solvers.methods import expand_methods
     records, scenarios = load_input(settings, 'plot', split)
     if selected_ids is not None:
         records = [v for v in records if v['instance_id'] in selected_ids]
@@ -3409,7 +3435,8 @@ def _load_selected(settings, split, stage, results_directory, model_path, select
         if needs_gat or (stage in {'plot_score_boxplot', 'plot_runtime_boxplot', 'plot_gap_runtime_scatter'} and 'gat_exact' in row):
             expected = provenance({'solve_parameters': row['solve_parameters'],
                 'model_sha256': file_fingerprint(model_path)},
-                {'methods': settings['solver_selection']['evaluation'], 'pruning': settings['pruning'],
+                {'methods': expand_methods(settings['solver_selection']['evaluation'], settings, 'testing'),
+                 'pruning': {**settings['pruning'], '_chord_distance_version': 'signed_unweighted_v1'},
                  'timeout_policy': settings.get('timeout_policy', 'exclude'),
                  'time_limit': settings.get('solver_time_limit_seconds')})
             require_provenance(row.get('evaluation_provenance'), expected, 'Saved evaluation')
@@ -3427,9 +3454,9 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
     selected = {s: _load_selected(settings, s, stage, results_directory, model_path, selected_ids) for s in splits}
     thresholds = [i / 100 for i in range(101)]  # Diagnostic grid, not histogram bins.
     pruning = settings['pruning']
-    weighting = {**(pruning.get('elbow_weighting') or {}), **{key: pruning[key] for key in (
+    peak_options = {key: pruning[key] for key in (
         'peak_selection', 'min_peak_height_fraction', 'min_peak_prominence_fraction',
-        'min_left_peak_prominence_fraction', 'min_right_peak_prominence_fraction') if key in pruning}}
+        'min_left_peak_prominence_fraction', 'min_right_peak_prominence_fraction') if key in pruning}
     paths = []
     for split, entries in selected.items():
         groups = defaultdict(list)
@@ -3447,7 +3474,7 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
                             diagnostic,
                             thresholds,
                             path,
-                            weighting,
+                            peak_options,
                             diagnostic['pruning_threshold'],
                             show_peaks=stage != 'plot_node_importance_no_peaks',
                             show_pruning_threshold=stage != 'plot_node_importance_no_peaks',
@@ -3456,7 +3483,8 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
                         method = stage.removeprefix('plot_')
                         result = row.get(method, {})
                         paths.append(plot_instance(instance, path, route=result.get('route'),
-                            title=f'{iid}: {method}', faded_nodes=set(result.get('removed_nodes', []))))
+                            title=f'{iid}: {method}', faded_nodes=set(result.get('removed_nodes', [])),
+                            runtime_seconds=result.get('runtime', float('nan')) if method != 'instance' else None))
             else:
                 path = destination / (stage.removeprefix('plot_') + '.png')
                 if stage in {'plot_score_boxplot', 'plot_runtime_boxplot', 'plot_gap_runtime_scatter'}:
@@ -3480,7 +3508,7 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
                         retention,
                         thresholds,
                         path,
-                        weighting,
+                        peak_options,
                     ))
                 else:
                     diagnostics = [_diagnostic(iid, instance, row) for iid, instance, row in group_entries]
@@ -3495,7 +3523,7 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
                             diagnostics,
                             thresholds,
                             path,
-                            weighting,
+                            peak_options,
                         ))
                 atomic_json(str(path) + '.selection.json', {'stage': stage, 'split': split,
                     'input': settings['plotting'].get('input', {'mode': 'grid'}),
@@ -3575,6 +3603,7 @@ BEGIN orienteering/plotting/routes.py
 """Instance, route and iteration-route visualization utilities."""
 from __future__ import annotations
 from pathlib import Path
+import math
 from typing import Iterable
 import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
@@ -3602,7 +3631,7 @@ def _draw_route(instance: Instance, ax: Axes, route: list[int]) -> None:
             arrowprops={'arrowstyle': '->', 'color': 'red', 'lw': 2},
         )
 
-def plot_instance(instance: Instance, save_path: str | Path, route: list[int] | None=None, title: str | None=None, faded_nodes: set[int] | None=None) -> Path:
+def plot_instance(instance: Instance, save_path: str | Path, route: list[int] | None=None, title: str | None=None, faded_nodes: set[int] | None=None, *, runtime_seconds: float | None=None) -> Path:
     path = Path(save_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fig, ax = plt.subplots(figsize=(8, 6))
@@ -3611,7 +3640,14 @@ def plot_instance(instance: Instance, save_path: str | Path, route: list[int] | 
         _draw_route(instance, ax, route)
         score = route_score(route, instance.scores, instance.sink, instance.source)
         length = route_length(route, instance.vertices)
-        ax.set_title(f"{title or 'Solution'}\nScore: {score:.2f}  Length: {length:.2f}  Budget: {instance.budget:.2f}")
+        runtime_label = ''
+        if runtime_seconds is not None:
+            if (isinstance(runtime_seconds, (int, float)) and not isinstance(runtime_seconds, bool)
+                    and math.isfinite(runtime_seconds) and runtime_seconds >= 0):
+                runtime_label = f'  Runtime: {runtime_seconds:.3f} s'
+            else:
+                runtime_label = '  Runtime: unavailable'
+        ax.set_title(f"{title or 'Solution'}\nScore: {score:.2f}{runtime_label}  Length: {length:.2f}  Budget: {instance.budget:.2f}")
     else:
         ax.set_title(f"{title or 'Instance'}\nBudget: {instance.budget:.2f}")
     ax.set_xlabel('x')
@@ -4386,12 +4422,7 @@ BEGIN settings/integration.json
       "gat_exact"
     ],
     "pruning": {
-      "method": "elbow",
-      "elbow_weighting": {
-        "function": "power",
-        "strength": 7.0,
-        "exponent": 2.0
-      }
+      "method": "elbow"
     }
   },
   "analysis": {
@@ -4547,11 +4578,6 @@ BEGIN settings/settings.json
     ],
     "pruning": {
       "method": "elbow",
-      "elbow_weighting": {
-        "function": "linear",
-        "strength": 0.0,
-        "exponent": 2.0
-      },
       "peak_selection": "first_significant",
       "min_peak_height_fraction": 0.75,
       "min_peak_prominence_fraction": 0.0,
@@ -4919,3 +4945,46 @@ class SolveVariantTests(unittest.TestCase):
 if __name__=='__main__':unittest.main()
 ```
 END tests/test_solve_variants.py
+
+FILE: tests/test_unweighted_chord.py
+BEGIN tests/test_unweighted_chord.py
+```python
+import json
+import math
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+import warnings
+from orienteering.model.pruning import chord_analysis, prune_vertices
+from orienteering.instances.data import Instance
+from orienteering.core.config import load_settings, DEFAULT_SETTINGS_PATH
+
+class UnweightedChordTests(unittest.TestCase):
+    def test_signed_distance_and_removed_weight_options(self):
+        x=[0,.25,.5,.75,1];y=[0,.5,.5,.5,1]
+        a=chord_analysis(x,y)
+        b=chord_analysis(x,y,{'enabled':True,'strength':100,'exponent':5,'function':'power'})
+        self.assertEqual(a['distances'],b['distances'])
+        self.assertAlmostEqual(a['distances'][1],.25/math.sqrt(2))
+        self.assertLess(a['distances'][3],0)
+
+    def test_pruning_call_and_no_positive_peak(self):
+        i=Instance(vertices={1:(0,0),2:(1,1),3:(2,0)},scores={1:0,2:1,3:0},source=1,sink=3,budget=10)
+        result,removed=prune_vertices(i,{1:1,2:.2,3:1},method='elbow',peak_options={'peak_selection':'global_max'})
+        self.assertIn(1,result.vertices);self.assertIn(3,result.vertices)
+        a=chord_analysis([0,.25,.5,.75,1],[0,.1,.2,.5,1])
+        self.assertIsNone(a['elbow_index'])
+
+    def test_legacy_settings_migrate_peak_controls(self):
+        config=json.loads(Path(DEFAULT_SETTINGS_PATH).read_text())
+        config['evaluation']['pruning'].pop('peak_selection',None)
+        config['evaluation']['pruning']['elbow_weighting']={'enabled':True,'strength':5,'peak_selection':'global_max'}
+        with TemporaryDirectory() as temp:
+            path=Path(temp)/'settings.json';path.write_text(json.dumps(config))
+            with warnings.catch_warnings(record=True) as caught:
+                warnings.simplefilter('always');settings=load_settings(path)
+            self.assertTrue(caught)
+            self.assertNotIn('elbow_weighting',settings['pruning'])
+            self.assertEqual(settings['pruning']['peak_selection'],'global_max')
+```
+END tests/test_unweighted_chord.py

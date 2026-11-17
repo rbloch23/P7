@@ -3,7 +3,7 @@
 from __future__ import annotations
 from pathlib import Path
 from statistics import mean
-from orienteering.model.pruning import pruning_curve, chord_analysis, chord_weights
+from orienteering.model.pruning import pruning_curve, chord_analysis
 from orienteering.core.artifacts import atomic_json
 
 
@@ -78,9 +78,6 @@ def plot_solution_score_boxplot(comparison, output_path):
 def plot_solution_runtime_boxplot(comparison, output_path):
     return _solution_boxplot(comparison, output_path, 'runtime')
 
-def _chord_distance_weights(thresholds, weighting):
-    return chord_weights(thresholds, weighting)
-
 def _save(figure, path, data=None):
     import matplotlib.pyplot as plt
     path = Path(path)
@@ -92,8 +89,8 @@ def _save(figure, path, data=None):
         atomic_json(str(path) + '.curve.json', data)
     return path
 
-def _curve(row, weighting=None, thresholds=None):
-    return pruning_curve(row['node_importance'], row['source'], row['sink'], weighting, thresholds)
+def _curve(row, peak_options=None, thresholds=None):
+    return pruning_curve(row['node_importance'], row['source'], row['sink'], peak_options, thresholds)
 
 def plot_importance_score_distribution(instances, output_path, bins=20):
     import math
@@ -122,13 +119,13 @@ def plot_importance_score_distribution(instances, output_path, bins=20):
 # cumulative_pruned_count_top_v1
 # pruning_count_chord_line_v1
 # colored_node_count_points_v1
-def plot_node_importance_by_threshold(instance, thresholds, output_path, chord_distance_weighting=None, pruning_threshold=None, *, show_peaks=True, show_pruning_threshold=True):
-    """Cumulative pruned-node counts above the unchanged weighted chord-distance panel."""
+def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_options=None, pruning_threshold=None, *, show_peaks=True, show_pruning_threshold=True):
+    """Cumulative pruned-node counts above the signed chord-distance panel."""
     import math
     from bisect import bisect_left
     from matplotlib.ticker import MaxNLocator
     import matplotlib.pyplot as plt
-    curve = _curve(instance, chord_distance_weighting)
+    curve = _curve(instance, peak_options)
     scores = {int(node): value for node, value in instance['node_importance'].items()}
     endpoints = {int(instance['source']), int(instance['sink'])}
     items = sorted(scores.items(), key=lambda item: (item[1], item[0]))
@@ -235,7 +232,8 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, chord_d
             label='Diagnostic elbow, not saved pruning decision',
         )
     axes.legend(loc='best')
-    distance_axes.set(xlabel='Importance threshold', ylabel='Weighted chord distance')
+    distance_axes.axhline(0.0, linestyle=':', linewidth=0.8)
+    distance_axes.set(xlabel='Importance threshold', ylabel='Signed chord distance')
     distance_axes.legend()
     if show_peaks:
         for _peak in curve.get('peaks', []):
@@ -286,21 +284,22 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, chord_d
         },
     )
 
-def plot_average_node_importance_by_threshold(instances, thresholds, output_path, chord_distance_weighting=None):
+def plot_average_node_importance_by_threshold(instances, thresholds, output_path, peak_options=None):
     import matplotlib.pyplot as plt
     if not instances:
         raise ValueError('At least one instance is required.')
-    curves = [_curve(row, chord_distance_weighting, thresholds) for row in instances]
+    curves = [_curve(row, peak_options, thresholds) for row in instances]
     values = [mean((curve['pruned_percentages'][index] for curve in curves)) for index in range(len(thresholds))]
-    diagnostic = chord_analysis(thresholds, values, chord_distance_weighting)
+    diagnostic = chord_analysis(thresholds, values, peak_options)
     figure, (axes, distance_axes) = plt.subplots(2, 1, sharex=True)
     axes.plot(thresholds, values)
     distance_axes.plot(thresholds, diagnostic['distances'])
     axes.set(ylabel='Mean nodes pruned (%)', title='Aggregate diagnostic, not a per-instance pruning decision')
-    distance_axes.set(xlabel='Importance threshold', ylabel='Weighted chord distance')
+    distance_axes.axhline(0.0, linestyle=':', linewidth=0.8)
+    distance_axes.set(xlabel='Importance threshold', ylabel='Signed chord distance')
     return _save(figure, output_path, {'thresholds': thresholds, 'pruned_percentages': values, **diagnostic})
 
-def plot_exact_route_retention_by_threshold(instances, thresholds, output_path, chord_distance_weighting=None):
+def plot_exact_route_retention_by_threshold(instances, thresholds, output_path, peak_options=None):
     import matplotlib.pyplot as plt
     if not instances:
         raise ValueError('At least one instance is required.')
@@ -395,7 +394,8 @@ def plot_gap_runtime_scatter(comparison, output_path):
                 'exact_status': exact.get('status'), 'method_status': result.get('status'),
             })
     figure, axes = plt.subplots()
-    for method in sorted({row['method'] for row in observations}):
+    # Display only GAT+Exact; preserve all computed observations in the sidecar.
+    for method in ('gat_exact',):
         label = 'GAT pruning + Exact' if method == 'gat_exact' else method
         points = [row for row in observations if row['method'] == method]
         if points:
@@ -412,6 +412,7 @@ def plot_gap_runtime_scatter(comparison, output_path):
                   ha='center', va='center', transform=axes.transAxes)
     path = _save(figure, output_path)
     atomic_json(str(path) + '.comparison.json', {
+        'displayed_methods': ['gat_exact'],
         'gap_metric': '100 * (exact_score - method_score) / abs(exact_score)',
         'runtime_metric': '100 * (exact_runtime - method_runtime) / exact_runtime',
         'positive_gap_means': 'lower_score_than_exact',

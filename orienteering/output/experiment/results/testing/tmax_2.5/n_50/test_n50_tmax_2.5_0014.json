@@ -2456,7 +2456,12 @@
           50
         ]
       }
-    ]
+    ],
+    "gap_percent": 0.0,
+    "gap_reference": "exact",
+    "gap_kind": "optimality_gap",
+    "reference_proven_optimal": true,
+    "zero_reference_policy": "zero_if_both_zero; otherwise_undefined"
   },
   "grasp_fast": {
     "status": "completed",
@@ -2536,7 +2541,12 @@
           50
         ]
       }
-    ]
+    ],
+    "gap_percent": 0.2783884425808524,
+    "gap_reference": "exact",
+    "gap_kind": "optimality_gap",
+    "reference_proven_optimal": true,
+    "zero_reference_policy": "zero_if_both_zero; otherwise_undefined"
   },
   "exact": {
     "status": "optimal",
@@ -2583,6 +2593,164 @@
     "runtime": 1.126495083000009,
     "objective": 295.53179274208395,
     "optimal": true,
-    "mip_gap": 0.0
+    "mip_gap": 0.0,
+    "gap_percent": 0.0,
+    "gap_reference": "exact",
+    "gap_kind": "optimality_gap",
+    "reference_proven_optimal": true,
+    "zero_reference_policy": "zero_if_both_zero; otherwise_undefined"
+  },
+  "gat_exact": {
+    "status": "optimal",
+    "timed_out": false,
+    "has_incumbent": true,
+    "optimization_runtime": 1.4144117832183838,
+    "instance": null,
+    "route": [
+      1,
+      27,
+      3,
+      2,
+      25,
+      40,
+      24,
+      42,
+      43,
+      44,
+      9,
+      22,
+      46,
+      45,
+      6,
+      30,
+      31,
+      49,
+      32,
+      11,
+      37,
+      16,
+      35,
+      10,
+      20,
+      8,
+      26,
+      34,
+      48,
+      17,
+      50
+    ],
+    "score": 295.53179274208395,
+    "length": 249.96480764565655,
+    "remaining_budget": 0.035192354343450916,
+    "runtime": 1.430603958000006,
+    "objective": 295.53179274208395,
+    "optimal": true,
+    "mip_gap": 0.0,
+    "removed_nodes": [
+      18,
+      21,
+      23
+    ],
+    "pruned_node_count": 3,
+    "node_importance": {
+      "1": 0.9918288588523865,
+      "2": 0.6583738327026367,
+      "3": 0.8918859958648682,
+      "4": 0.07907497882843018,
+      "5": 0.48221299052238464,
+      "6": 0.923798143863678,
+      "7": 0.24657511711120605,
+      "8": 0.9663910865783691,
+      "9": 0.9951011538505554,
+      "10": 0.9945409893989563,
+      "11": 0.9834312796592712,
+      "12": 0.5531206130981445,
+      "13": 0.1782485842704773,
+      "14": 0.056275736540555954,
+      "15": 0.10872423648834229,
+      "16": 0.8575193881988525,
+      "17": 0.5100672841072083,
+      "18": 0.018033772706985474,
+      "19": 0.3667064607143402,
+      "20": 0.9930849075317383,
+      "21": 0.008848651312291622,
+      "22": 0.9912033081054688,
+      "23": 0.03000185824930668,
+      "24": 0.9935612678527832,
+      "25": 0.904822826385498,
+      "26": 0.6501567363739014,
+      "27": 0.9166837930679321,
+      "28": 0.1404528021812439,
+      "29": 0.8726606965065002,
+      "30": 0.9831680655479431,
+      "31": 0.9927675724029541,
+      "32": 0.9914870262145996,
+      "33": 0.5298097729682922,
+      "34": 0.46603408455848694,
+      "35": 0.9723930358886719,
+      "36": 0.1642884463071823,
+      "37": 0.9670994281768799,
+      "38": 0.7861757874488831,
+      "39": 0.539646565914154,
+      "40": 0.9597424864768982,
+      "41": 0.2894251346588135,
+      "42": 0.9960873126983643,
+      "43": 0.9980698227882385,
+      "44": 0.9979280233383179,
+      "45": 0.8615172505378723,
+      "46": 0.9882329106330872,
+      "47": 0.3357171416282654,
+      "48": 0.44738903641700745,
+      "49": 0.9949315190315247,
+      "50": 0.9790938496589661
+    },
+    "retained_node_count": 47,
+    "source": 1,
+    "sink": 50,
+    "pruning_method": "elbow",
+    "selected_importance_threshold": 0.030001858249306682,
+    "gap_percent": 0.0,
+    "gap_reference": "exact",
+    "gap_kind": "optimality_gap",
+    "reference_proven_optimal": true,
+    "zero_reference_policy": "zero_if_both_zero; otherwise_undefined"
+  },
+  "evaluation_outcomes": {
+    "grasp": {
+      "status": "completed",
+      "timed_out": false,
+      "has_incumbent": true,
+      "runtime": 13.538927667000053
+    },
+    "grasp_fast": {
+      "status": "completed",
+      "timed_out": false,
+      "has_incumbent": true,
+      "runtime": 3.4571286249999957
+    },
+    "gat_exact": {
+      "status": "optimal",
+      "timed_out": false,
+      "has_incumbent": true,
+      "runtime": 1.430603958000006
+    },
+    "exact": {
+      "status": "optimal",
+      "timed_out": false,
+      "has_incumbent": true,
+      "runtime": 1.126495083000009
+    }
+  },
+  "evaluation_methods": [
+    "grasp",
+    "grasp_fast",
+    "gat_exact",
+    "exact"
+  ],
+  "evaluation_provenance": {
+    "schema_version": 3,
+    "implementation_version": "consolidated-map-size-v3",
+    "inputs": "4f820c315b08eff82cab43f91656a41454d3e2523d710809a5793eb9334fb0f6",
+    "settings": "8c9ff3ef799324b8d556e82898c9e6812d4e50152c27b1ebfec5c1b586b2a9d6"
   }
 }

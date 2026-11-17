@@ -4,20 +4,12 @@ from pathlib import Path
 import math
 from typing import Iterable
 import matplotlib.pyplot as plt
+from orienteering.plotting.style import node_label_size
 from matplotlib.axes import Axes
 from matplotlib.lines import Line2D
 from orienteering.instances.data import Instance, load_instance
 from orienteering.instances.data import route_length
 from orienteering.instances.data import route_score
-
-plt.rcParams.update({
-    "font.size": 12,          # Default text size
-    "axes.titlesize": 16,     # Plot titles
-    "axes.labelsize": 14,     # X- and Y-axis labels
-    "xtick.labelsize": 12,    # X-axis tick values/categories
-    "ytick.labelsize": 12,    # Y-axis tick values
-    "legend.fontsize": 12,    # Legend entries
-})
 
 def _draw_nodes(instance: Instance, ax: Axes, faded_nodes: set[int] | None=None) -> None:
     faded = faded_nodes or set()
@@ -27,7 +19,7 @@ def _draw_nodes(instance: Instance, ax: Axes, faded_nodes: set[int] | None=None)
         size = 260 if node in {instance.sink, instance.source} else 100 + 600 * instance.scores[node] / max_score
         opacity = 0.2 if node in faded else 1.0
         ax.scatter(x, y, c=color, s=size, edgecolors='black', alpha=opacity, zorder=3)
-        ax.text(x, y, str(node), ha='center', va='center', fontsize=8, alpha=opacity, zorder=4)
+        ax.text(x, y, str(node), ha='center', va='center', fontsize=node_label_size(), alpha=opacity, zorder=4)
 
 def _draw_route(instance: Instance, ax: Axes, route: list[int]) -> None:
     for a, b in zip(route, route[1:]):
@@ -183,7 +175,7 @@ def plot_route_steps(filename: str | Path, routes: Iterable[list[int]], output: 
     figure_title = f'{title}\nBudget: {instance.budget:.2f}'
     if figure_metadata:
         figure_title += f'  {figure_metadata}'
-    fig.suptitle(figure_title, fontsize=16)
+    fig.suptitle(figure_title)
     fig.tight_layout()
     fig.savefig(path, dpi=300, bbox_inches='tight')
     plt.close(fig)

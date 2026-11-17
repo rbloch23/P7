@@ -38,7 +38,8 @@ def _diagnostic(iid, instance, row):
 def _load_selected(settings, split, stage, results_directory, model_path, selected_ids=None):
     from orienteering.pipeline.runner import _load_solved_instances
     from orienteering.solvers.methods import expand_methods
-    records, scenarios = load_input(settings, 'plot', split)
+    input_stage = 'evaluate' if split == 'testing' and 'input' not in settings['_public'].get('plotting', {}) else 'plot'
+    records, scenarios = load_input(settings, input_stage, split)
     if selected_ids is not None:
         records = [v for v in records if v['instance_id'] in selected_ids]
         scenarios = [(iid, inst) for iid, inst in scenarios if iid in selected_ids]
@@ -53,13 +54,17 @@ def _load_selected(settings, split, stage, results_directory, model_path, select
     canonical = [{**r, 'path': by_id[r['instance_id']]['instance_file']} for r in records]
     from orienteering.core.config import configured_path
     manifest_path = configured_path(settings['paths']['scenario_manifest'])
-    if not manifest_path.is_file():
-        raise ValueError('Saved plots require the solve-stage manifest. Run solve first.')
-    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
-    solve_indices = {r['instance_id']: index for index, r in enumerate(manifest[split])}
-    if not ids <= set(solve_indices):
-        raise ValueError('Selected plot instances are not in the saved solve inventory. Run solve for them first.')
-    validate_solutions(rows, scenarios, canonical, settings, split, solve_indices=solve_indices)
+    if split == 'testing':
+        from orienteering.pipeline.selection import validate_saved
+        validate_saved(rows, scenarios, canonical)
+    else:
+        if not manifest_path.is_file():
+            raise ValueError('Training plots require the solve-stage manifest. Run solve first.')
+        manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+        solve_indices = {r['instance_id']: index for index, r in enumerate(manifest[split])}
+        if not ids <= set(solve_indices):
+            raise ValueError('Selected training plots are not in the saved solve inventory.')
+        validate_solutions(rows, scenarios, canonical, settings, split, solve_indices=solve_indices)
     method = stage.removeprefix('plot_') if stage.startswith('plot_grasp_') else {'plot_exact': 'exact', 'plot_grasp': 'grasp', 'plot_gat_exact': 'gat_exact'}.get(stage)
     needs_gat = stage in {'plot_gat_exact', 'plot_importance_distribution',
                          'plot_node_importance', 'plot_node_importance_no_peaks', 'plot_average_importance', 'plot_route_retention'}
@@ -74,7 +79,7 @@ def _load_selected(settings, split, stage, results_directory, model_path, select
         if needs_gat or (stage in {'plot_score_boxplot', 'plot_runtime_boxplot', 'plot_gap_runtime_scatter'} and 'gat_exact' in row):
             expected = provenance({'solve_parameters': row['solve_parameters'],
                 'model_sha256': file_fingerprint(model_path)},
-                {'methods': expand_methods(settings['solver_selection']['evaluation'], settings, 'testing'),
+                {'methods': (row['evaluation_methods'] if 'evaluation_methods' in row else expand_methods(settings['solver_selection']['evaluation'], settings, 'testing')),
                  'pruning': {**settings['pruning'], '_chord_distance_version': 'signed_unweighted_v1'},
                  'timeout_policy': settings.get('timeout_policy', 'exclude'),
                  'time_limit': settings.get('solver_time_limit_seconds')})
@@ -172,6 +177,9 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
     return paths
 
 
+from orienteering.plotting.style import plot_style
+
+@plot_style
 def run_plot(settings, stage, model_path, results_directory, plots_directory):
     """Run one of three plot groups, or all three through the plot alias.
 
@@ -198,13 +206,14 @@ def run_plot(settings, stage, model_path, results_directory, plots_directory):
     for split in splits:
         local = copy.deepcopy(settings)
         local['plotting']['split'] = split
-        records, scenarios = load_input(local, 'plot', split)
+        input_stage = 'evaluate' if split == 'testing' and 'input' not in local['_public'].get('plotting', {}) else 'plot'
+        records, scenarios = load_input(local, input_stage, split)
         ids = {iid for iid, _ in scenarios}
         rows = _load_solved_instances(results_directory, split, ids)
         by_id = {row['instance_id']: row for row in rows}
         from orienteering.solvers.methods import grasp_methods
         kinds = [item for kind in groups[stage] for item in
-                 ([kind, *('plot_' + m for m in grasp_methods(settings, split) if m != 'grasp')]
+                 ([kind, *('plot_' + m for m in sorted({m for row in rows for m in row if m.startswith('grasp_')}))]
                   if kind == 'plot_grasp' else [kind])]
         for kind in kinds:
             required = {'plot_exact': {'exact'}, 'plot_grasp': {'grasp'},

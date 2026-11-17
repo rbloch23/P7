@@ -53,7 +53,7 @@ def _solution_boxplot(comparison, output_path, metric):
         axes.set_ylabel('Score deviation vs Exact (%)')
         axes.set_title('Score deviation from Exact (negative = worse)')
         counts = ', '.join(f"{m}: n={len(method_values[m]['deviations'])}, omitted={method_values[m]['undefined']}" for m in methods)
-        figure.text(.5, .01, counts, ha='center', fontsize=8)
+        figure.text(.5, .01, counts, ha='center')
         figure.tight_layout(rect=(0, .04, 1, 1))
     else:
         axes.set_ylabel('Runtime (seconds)')
@@ -172,7 +172,7 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_op
     if instance.get('exact_route_is_optimal', False):
         pass
     else:
-        axes.text(0.02, 0.95, 'Proven-optimal route unavailable', transform=axes.transAxes, va='top', fontsize=9)
+        axes.text(0.02, 0.95, 'Proven-optimal route unavailable', transform=axes.transAxes, va='top')
     _endpoint_points = []
     for _role, _node, _marker, _offset in [
         ('Source', int(instance['source']), '^', (7, 12)),

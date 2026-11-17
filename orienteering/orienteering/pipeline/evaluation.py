@@ -140,16 +140,20 @@ def summarize_comparison(instances):
         summary[method] = item
     return {'instance_count': len(instances), 'methods': summary}
 
-def _persist_evaluation(scenarios, solved_instances, settings, model_path, results_directory):
+def _persist_evaluation(scenarios, solved_instances, settings, model_path, results_directory, *, records=None):
     stage_start = perf_counter()
     print('[evaluate] Validating testing inputs and saved solver results...', flush=True)
     directory = Path(results_directory)
-    from orienteering.solvers.methods import expand_methods
-    methods = expand_methods(settings['solver_selection']['evaluation'], settings, 'testing')
+    from orienteering.pipeline.selection import evaluation_methods, validate_saved
+    methods = evaluation_methods(settings, solved_instances)
     policy = settings.get('timeout_policy', 'exclude')
     require_complete([iid for (iid, _) in scenarios], solved_instances, 'Testing results')
-    manifest = json.loads(configured_path(settings['paths']['scenario_manifest']).read_text(encoding='utf-8'))
-    validate_solutions(solved_instances, scenarios, manifest['testing'], settings, 'testing')
+    manifest_path = configured_path(settings['paths']['scenario_manifest'])
+    manifest = json.loads(manifest_path.read_text(encoding='utf-8')) if manifest_path.exists() else {'training': [], 'testing': []}
+    if records is None:
+        records = [{'instance_id': row['instance_id'], 'path': row['instance_file']} for row in solved_instances]
+    validate_saved(solved_instances, scenarios, records)
+    atomic_json(directory / 'evaluation_inventory.json', {'records': records, 'methods': methods})
     total = len(solved_instances)
     print(
         f"[evaluate] Ready: {total} testing instances | methods={', '.join(methods)} | timeout policy={policy}",
@@ -296,6 +300,7 @@ def _persist_evaluation(scenarios, solved_instances, settings, model_path, resul
         if 'gat_exact' not in results:
             solved.pop('gat_exact', None)
         solved['evaluation_outcomes'] = outcomes
+        solved['evaluation_methods'] = methods
         solved['evaluation_provenance'] = provenance(
             {
                 'solve_parameters': solved['solve_parameters'],

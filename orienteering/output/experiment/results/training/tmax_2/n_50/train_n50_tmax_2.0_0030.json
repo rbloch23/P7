@@ -2,6 +2,7 @@
   "schema_version": 3,
   "instance_id": "train_n50_tmax_2.0_0030",
   "instance_file": "instances/training/tmax_2/n_50/train_n50_tmax_2.0_0030.txt",
+  "instance_content_signature": "47ef932bee8326582a2bbf30e49d556bf1070739ee7c2a1d5e37a8e50a17e26b",
   "solve_parameters": {
     "implementation_version": "map-size-inputs-v3",
     "instance": {
@@ -570,11 +571,11 @@
       "iterations": 200,
       "alpha": 0.2,
       "k": 3,
-      "seed": 324,
+      "seed": 71,
       "tau": 50.0
     },
     "exact_solver": null,
-    "time_limit": 1200,
+    "time_limit": 120,
     "timeout_policy": "exclude"
   },
   "solver_outcomes": {
@@ -582,7 +583,7 @@
       "status": "completed",
       "timed_out": false,
       "has_incumbent": true,
-      "runtime": 3.290686833000109
+      "runtime": 3.501715458000003
     }
   },
   "solver_parameters": {
@@ -1154,11 +1155,11 @@
         "iterations": 200,
         "alpha": 0.2,
         "k": 3,
-        "seed": 324,
+        "seed": 71,
         "tau": 50.0
       },
       "exact_solver": null,
-      "time_limit": 1200,
+      "time_limit": 120,
       "timeout_policy": "exclude"
     }
   },
@@ -1178,12 +1179,12 @@
       34,
       32,
       31,
-      27,
       2,
       22,
       33,
       43,
       3,
+      27,
       47,
       4,
       9,
@@ -1192,10 +1193,36 @@
     ],
     "score": 185.12997624746097,
     "objective": 185.12997624746097,
-    "length": 198.63775915259455,
-    "remaining_budget": 1.3622408474054453,
-    "runtime": 3.290686833000109,
+    "length": 196.53357988518712,
+    "remaining_budget": 3.466420114812877,
+    "runtime": 3.501715458000003,
     "best_solutions": [
+      {
+        "score": 185.12997624746097,
+        "route": [
+          1,
+          23,
+          25,
+          48,
+          15,
+          11,
+          16,
+          34,
+          32,
+          31,
+          2,
+          22,
+          33,
+          43,
+          3,
+          27,
+          47,
+          4,
+          9,
+          37,
+          50
+        ]
+      },
       {
         "score": 185.12997624746097,
         "route": [
@@ -1223,16 +1250,16 @@
         ]
       },
       {
-        "score": 182.45866250845398,
+        "score": 182.915451549872,
         "route": [
           1,
           8,
           2,
           22,
+          45,
           33,
-          17,
-          3,
           43,
+          3,
           27,
           31,
           32,
@@ -1244,31 +1271,7 @@
           15,
           16,
           37,
-          50
-        ]
-      },
-      {
-        "score": 182.45866250845398,
-        "route": [
-          1,
-          8,
-          2,
-          22,
-          33,
-          17,
-          3,
-          43,
-          27,
-          31,
-          32,
-          34,
-          23,
-          25,
-          48,
-          15,
-          11,
-          16,
-          37,
+          9,
           50
         ]
       }

@@ -139,6 +139,24 @@ def _runtime_retry_required(row, method, expected):
     attempted = _solver_attempt_parameters(row, method)
     return _solver_timed_out(row, method) and isinstance(attempted, dict) and (attempted.get('time_limit') != expected.get('time_limit'))
 
+def _parameter_differences(saved, expected, prefix=''):
+    """Explain compatibility mismatches without disabling validation."""
+    if isinstance(saved, dict) and isinstance(expected, dict):
+        differences = []
+        for key in sorted(set(saved) | set(expected)):
+            if not prefix and key == 'time_limit':
+                continue
+            path = f'{prefix}.{key}' if prefix else key
+            if key not in saved:
+                differences.append(f'{path}: missing in saved result; current={expected[key]!r}')
+            elif key not in expected:
+                differences.append(f'{path}: saved={saved[key]!r}; absent from current settings')
+            else:
+                differences.extend(_parameter_differences(saved[key], expected[key], path))
+        return differences
+    return [] if saved == expected else [f'{prefix or "parameters"}: saved={saved!r}; current={expected!r}']
+
+
 def validate_solutions(rows, scenarios, records, settings, split, *, allow_runtime_retry=False, solve_indices=None):
     """Reuse non-timeout results across runtime changes without rewriting history.
 
@@ -154,7 +172,14 @@ def validate_solutions(rows, scenarios, records, settings, split, *, allow_runti
             raise ValueError('Training inputs must have matching solve-stage results. Run solve first.')
         expected = solve_parameters(settings, split, (solve_indices or indices)[iid], instances[iid])
         if row.get('schema_version') != SCHEMA_VERSION or not _same_solve_parameters_except_runtime(row.get('solve_parameters'), expected) or not same_path(row.get('instance_file', ''), records[indices[iid]]['path']):
-            raise ValueError(f'Stale solver result: {iid}. Rerun solve.')
+            details = _parameter_differences(row.get('solve_parameters'), expected)
+            if row.get('schema_version') != SCHEMA_VERSION:
+                details.append(f"schema_version: saved={row.get('schema_version')!r}; current={SCHEMA_VERSION!r}")
+            if not same_path(row.get('instance_file', ''), records[indices[iid]]['path']):
+                details.append(f"instance_file: saved={row.get('instance_file')!r}; current={records[indices[iid]]['path']!r}")
+            raise ValueError(f'Stale solver result: {iid}. Compatibility differences:\n  ' +
+                             '\n  '.join(details or ['Unknown parameter-structure mismatch.']) +
+                             '\nRestore the original solve settings or rerun solve if the change is intentional.')
         for method in expected['solvers']:
             if method not in row and method not in row.get('solver_outcomes', {}):
                 continue

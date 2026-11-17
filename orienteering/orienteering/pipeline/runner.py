@@ -15,6 +15,7 @@ from orienteering.core.artifacts import (
     validate_solutions,
 )
 from orienteering.instances.data import load_input
+from orienteering.pipeline.selection import instance_signature
 from orienteering.core.config import _grasp_settings, _configured_solvers
 from orienteering.solvers.exact import solve_instance_exact
 from orienteering.solvers.grasp import solve_instance_grasp
@@ -56,6 +57,7 @@ def _solve_scenarios(scenarios, records, split_name, settings, results_directory
             'schema_version': SCHEMA_VERSION,
             'instance_id': iid,
             'instance_file': paths[iid],
+            'instance_content_signature': instance_signature(instance),
             'solve_parameters': parameters,
             'solver_outcomes': {},
         }
@@ -249,9 +251,11 @@ def _run_solve_stage(settings, manifest, results_directory):
     )
     return selected
 
-def run_experiment(settings_path=DEFAULT_SETTINGS_PATH, stages=None, plot_input=None, plot_split=None, model_selection=None):
+def run_experiment(settings_path=DEFAULT_SETTINGS_PATH, stages=None, plot_input=None, plot_split=None, model_selection=None, evaluation_input=None):
     """Run selected stages; generation never selects existing inputs."""
     settings = load_settings(settings_path)
+    if evaluation_input is not None:
+        settings['_public'].setdefault('evaluation', {})['input'] = evaluation_input
     if model_selection is not None:
         from orienteering.model.checkpoints import canonical_selection
         settings['_public']['train']['checkpoint'] = canonical_selection(model_selection)
@@ -297,6 +301,15 @@ def run_experiment(settings_path=DEFAULT_SETTINGS_PATH, stages=None, plot_input=
                 visited_points_only=stage == 'grasp_test',
                 count_only=stage == 'grasp_count',
             )
+        elif stage == 'evaluate':
+            from orienteering.model.checkpoints import resolve_checkpoint
+            from orienteering.pipeline.selection import load_evaluation_inputs
+            from orienteering.pipeline.evaluation import _persist_evaluation
+            records, scenarios, rows = load_evaluation_inputs(settings, paths['results'])
+            if 'gat_exact' in settings['solver_selection']['evaluation']:
+                paths['model'] = resolve_checkpoint(configured_path(settings['paths']['model']),
+                    settings['_public']['train'].get('checkpoint'))
+            _persist_evaluation(scenarios, rows, settings, paths['model'], paths['results'], records=records)
         elif stage.startswith('plot_'):
             from orienteering.model.checkpoints import resolve_checkpoint
             paths['model'] = resolve_checkpoint(configured_path(settings['paths']['model']),
@@ -311,19 +324,6 @@ def run_experiment(settings_path=DEFAULT_SETTINGS_PATH, stages=None, plot_input=
             if stage == 'train':
                 from orienteering.model.training import _run_training_stage
                 metadata = _run_training_stage(settings, paths['dataset'], paths['model'], paths['metadata'])
-            elif stage == 'evaluate':
-                from orienteering.model.checkpoints import resolve_checkpoint
-                paths['model'] = resolve_checkpoint(configured_path(settings['paths']['model']),
-                    settings['_public']['train'].get('checkpoint'))
-                from orienteering.pipeline.evaluation import _persist_evaluation
-                inventory = {r['instance_id'] for r in manifest['testing']}
-                _persist_evaluation(
-                    _load_scenarios(manifest['testing']),
-                    _load_solved_instances(paths['results'], 'testing', inventory),
-                    settings,
-                    paths['model'],
-                    paths['results'],
-                )
         print(f'[{stage}] Stage complete.', flush=True)
     return {
         'stages': selected,

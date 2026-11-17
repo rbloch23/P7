@@ -2,6 +2,7 @@
   "schema_version": 3,
   "instance_id": "train_n50_tmax_2.0_0031",
   "instance_file": "instances/training/tmax_2/n_50/train_n50_tmax_2.0_0031.txt",
+  "instance_content_signature": "16cc506a31a97901284d600e33e6c2c6c2f9cdbcaf6394a0c7de547f3594a5fc",
   "solve_parameters": {
     "implementation_version": "map-size-inputs-v3",
     "instance": {
@@ -570,11 +571,11 @@
       "iterations": 200,
       "alpha": 0.2,
       "k": 3,
-      "seed": 325,
+      "seed": 72,
       "tau": 50.0
     },
     "exact_solver": null,
-    "time_limit": 1200,
+    "time_limit": 120,
     "timeout_policy": "exclude"
   },
   "solver_outcomes": {
@@ -582,7 +583,7 @@
       "status": "completed",
       "timed_out": false,
       "has_incumbent": true,
-      "runtime": 2.490972167000109
+      "runtime": 2.596102375000001
     }
   },
   "solver_parameters": {
@@ -1154,11 +1155,11 @@
         "iterations": 200,
         "alpha": 0.2,
         "k": 3,
-        "seed": 325,
+        "seed": 72,
         "tau": 50.0
       },
       "exact_solver": null,
-      "time_limit": 1200,
+      "time_limit": 120,
       "timeout_policy": "exclude"
     }
   },
@@ -1194,7 +1195,7 @@
     "objective": 202.023029462874,
     "length": 195.8093584542568,
     "remaining_budget": 4.190641545743205,
-    "runtime": 2.490972167000109,
+    "runtime": 2.596102375000001,
     "best_solutions": [
       {
         "score": 202.023029462874,
@@ -1223,19 +1224,20 @@
         ]
       },
       {
-        "score": 201.19983737798302,
+        "score": 201.742282112305,
         "route": [
           1,
           46,
           36,
-          10,
-          21,
-          43,
-          49,
+          18,
+          42,
           41,
+          49,
+          3,
+          35,
           37,
           39,
-          42,
+          8,
           15,
           14,
           7,
@@ -1249,24 +1251,23 @@
         ]
       },
       {
-        "score": 198.93750530052802,
+        "score": 197.69327840519503,
         "route": [
           1,
-          23,
           46,
           36,
-          10,
-          21,
-          49,
-          41,
+          18,
           42,
+          41,
+          37,
           39,
-          8,
           15,
           14,
           7,
           45,
           34,
+          19,
+          5,
           20,
           25,
           27,

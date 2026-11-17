@@ -2,6 +2,7 @@
   "schema_version": 3,
   "instance_id": "train_n50_tmax_2.0_0027",
   "instance_file": "instances/training/tmax_2/n_50/train_n50_tmax_2.0_0027.txt",
+  "instance_content_signature": "979b6e1a0bf776c09f26ab2197793615e062426520e8cc5aec0b4b67be1a1686",
   "solve_parameters": {
     "implementation_version": "map-size-inputs-v3",
     "instance": {
@@ -570,11 +571,11 @@
       "iterations": 200,
       "alpha": 0.2,
       "k": 3,
-      "seed": 321,
+      "seed": 68,
       "tau": 50.0
     },
     "exact_solver": null,
-    "time_limit": 1200,
+    "time_limit": 120,
     "timeout_policy": "exclude"
   },
   "solver_outcomes": {
@@ -582,7 +583,7 @@
       "status": "completed",
       "timed_out": false,
       "has_incumbent": true,
-      "runtime": 3.5524530000002414
+      "runtime": 3.706607375000001
     }
   },
   "solver_parameters": {
@@ -1154,11 +1155,11 @@
         "iterations": 200,
         "alpha": 0.2,
         "k": 3,
-        "seed": 321,
+        "seed": 68,
         "tau": 50.0
       },
       "exact_solver": null,
-      "time_limit": 1200,
+      "time_limit": 120,
       "timeout_policy": "exclude"
     }
   },
@@ -1192,7 +1193,7 @@
     "objective": 182.724621268405,
     "length": 197.9969992467303,
     "remaining_budget": 2.0030007532697027,
-    "runtime": 3.5524530000002414,
+    "runtime": 3.706607375000001,
     "best_solutions": [
       {
         "score": 182.724621268405,
@@ -1242,16 +1243,14 @@
         ]
       },
       {
-        "score": 178.24486565408696,
+        "score": 177.41918679816496,
         "route": [
           1,
           45,
-          35,
           24,
-          10,
+          35,
           43,
           20,
-          8,
           2,
           33,
           28,
@@ -1260,9 +1259,10 @@
           3,
           40,
           32,
+          30,
+          46,
           29,
           6,
-          34,
           50
         ]
       }

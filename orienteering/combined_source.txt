@@ -1,6 +1,6 @@
 ORIENTEERING COMPLETE SOURCE HANDOFF
-All updates consolidated, including signed unweighted chord distance.
-Source, settings, requirements and tests only; no instances, model weights, generated outputs or caches.
+Independent evaluation input explicitly configured in settings JSON; settings-driven plot font sizes implemented. All prior updates retained.
+Source only: no instances, checkpoints, results, plots or caches.
 
 FILE: README.md
 BEGIN README.md
@@ -332,6 +332,123 @@ parameter-named checkpoints and named solve-stage GRASP methods are retained.
 Validation: 20 regression tests and focused signed-distance/plot-label checks
 passed. Tests use small isolated fixtures, not experimental results. A full GAT
 training/evaluation run was not performed.
+
+## Independent evaluation instance selection (latest)
+
+Evaluation now reads `evaluation.input`, NOT `solve.testing.input` or the last
+solve manifest's testing inventory. Baseline solver results must already exist
+under the configured output/results directory; evaluation does not run missing
+baseline Exact/GRASP methods. GAT+Exact is still computed during evaluation.
+Missing saved instance results, duplicate IDs, changed instance content (new-format
+results), invalid routes and inconsistent saved solver snapshots raise errors.
+
+Add an input key INSIDE your existing evaluation object, retaining methods/pruning:
+
+```json
+"input": {"mode": "grid", "n": [50], "tmax": [2.0]}
+```
+
+Grid mode searches generation.testing_directory recursively, or an optional
+`directory` in this input object. Empty n/tmax lists mean no filter. If input is
+omitted, evaluation uses an unfiltered grid in generation.testing_directory;
+it does not inherit solve selection. Set input explicitly to avoid unintentionally
+selecting unsolved files. Tmax is budget/map_size, not an absolute route budget.
+
+Other choices:
+
+```json
+"input": {"mode": "folder", "directory": "instances/my_subset"}
+```
+
+```json
+"input": {"mode": "files", "files": ["instances/testing/a.txt", "instances/testing/b.txt"]}
+```
+
+All paths use the existing project-root-relative convention. Filenames must have
+unique stems. Selected files must match the saved instance path for evaluation;
+copying a file to a different directory does not automatically relink results.
+
+CLI overrides (do not modify solve inputs):
+
+```bash
+python run.py --stage evaluate --eval-n 50 --eval-tmax 2.0
+python run.py --stage evaluate --eval-folder instances/my_subset
+python run.py --stage evaluate --eval-files instances/testing/a.txt instances/testing/b.txt
+```
+
+`--eval-n` or `--eval-tmax` can also be supplied alone. Folder/files cannot be
+combined with grid selectors. CLI selection replaces evaluation.input for that
+invocation only. Existing --n/--tmax remain plot filters, and --model-* remain
+checkpoint selectors. Evaluation selectors are separate from both.
+
+Evaluation reuses saved baseline solver parameters and outcomes, not today's
+solve settings or per-selection seed indices. `evaluation.methods: ["grasp"]`
+expands to baseline plus named GRASP methods present in the selected saved results.
+Explicit names such as grasp_fast select individual saved methods. No new baseline
+solves are started if current solve variants or settings differ. Coverage reporting
+continues to describe missing/timeout methods. Changing the runtime limit does not
+retry saved baseline timeouts during evaluation; use solve to retry them.
+
+New solve outputs include a content signature for the instance. Older outputs
+remain usable with a warning: their routes/scores and saved parameter snapshots
+are validated, but unchanged unvisited-node contents cannot be fully established
+without a historical content signature. Rerun solve if you require that stronger
+check. Evaluation does not fabricate a historical signature for legacy outputs.
+
+GAT architecture/features/training-settings/dataset-provenance checks are unchanged.
+GAT evaluation still needs its matching checkpoint and training artifacts/inventory.
+Only testing-instance selection and baseline-result reuse are decoupled from solve.
+Baseline-only evaluation can run without a solve manifest if its saved results exist.
+
+The last evaluation selection is recorded in results/evaluation_inventory.json.
+Global comparison/summary outputs are replaced by the latest selected evaluation;
+per-instance results outside the selection remain on disk. Use separate output
+folders if you need to preserve independent comparison reports.
+
+Plotting still honours explicit plotting.input and --n/--tmax/--plot-folder.
+If plotting.input is omitted, testing plots follow evaluation.input. For CLI-only
+evaluation selections, repeat the matching plotting selector on a later plot command
+(or save the selection in settings). Testing plots validate saved snapshots without
+requiring current solve parameters or solve-manifest membership. Training plots
+and training-label generation retain their existing strict solve checks.
+
+Validation: 24 tests passed, including grid/folder/file selection, changed solve
+settings, saved GRASP-variant discovery, no-manifest baseline evaluation, subset
+plotting, changed-content detection, missing results and duplicate IDs. Tests use
+tiny isolated instances, not experiment data. No full GAT training/evaluation run.
+
+## Settings-based plot typography (latest)
+
+The bundled settings/settings.json now explicitly selects evaluation n=[50],
+tmax=[2.0] under evaluation.input. Change those lists to your intended evaluation
+selection. This is independent of solve inputs. The integration settings also
+include this example selection; adapt it when using your own integration data.
+
+All standard plot stages read plotting.font_sizes (values in points):
+
+```json
+"font_sizes": {
+  "default": 12,
+  "title": 16,
+  "axis_label": 14,
+  "x_tick": 12,
+  "y_tick": 12,
+  "legend": 11,
+  "node_label": 10
+}
+```
+
+Place this inside plotting. Titles include route titles with score/runtime;
+axis_label controls X/Y labels, x_tick/y_tick control ticks/categories, legend
+controls legend entries/titles, and node_label controls node IDs on route plots.
+Other annotations use default. The settings apply within standard run_plot stages
+and are restored afterwards. Standalone direct calls to low-level chart functions
+use Matplotlib's current style unless wrapped with plot_style.
+
+To regenerate plots only: python run.py --stage plot. No retraining, solving or
+reevaluation is needed for font changes. Evaluation selection changes may require
+running evaluate first for newly selected instances. Preserve your own settings,
+instances, models and output folders when upgrading. No patch installers required.
 ```
 END README.md
 
@@ -1208,6 +1325,8 @@ def source_spec(settings, stage, split='training'):
         return public.get('plotting', {}).get('input', {'mode': 'grid'})
     if stage == 'analysis':
         return public.get('analysis', {}).get('input', public['solve'][split].get('input', {'mode': 'grid'}))
+    if stage == 'evaluate':
+        return public.get('evaluation', {}).get('input', {'mode': 'grid'})
     if stage == 'train':
         return public['train'].get('input', public['solve']['training'].get('input', {'mode': 'grid'}))
     return public['solve'][split].get('input', {'mode': 'grid'})
@@ -1216,11 +1335,23 @@ def load_input(settings, stage, split='training'):
     """Load the selected folder or n/Tmax grid, preserving sorted file order."""
     selection = source_spec(settings, stage, split)
     default_directory = settings['_public']['generation'][split + '_directory']
+    mode = selection.get('mode', 'grid')
+    if mode not in {'grid', 'folder', 'files'}:
+        raise ValueError('Input mode must be grid, folder or files.')
     directory = configured_path(selection.get('directory', default_directory))
+    if mode == 'files':
+        files = selection.get('files', [])
+        if not isinstance(files, list) or not files:
+            raise ValueError('files mode requires a nonempty files list.')
+        paths = sorted({configured_path(path) for path in files})
+        if any(not path.is_file() or path.suffix != '.txt' for path in paths):
+            raise ValueError('Every selected instance must be an existing .txt file.')
+    else:
+        paths = sorted(directory.rglob('*.txt'))
     map_size = settings['scenario']['map_size']
     records, instances = [], []
 
-    for path in sorted(directory.rglob('*.txt')):
+    for path in paths:
         instance = load_instance(path)
         if selection.get('mode', 'grid') == 'grid':
             node_counts = selection.get('n', [])
@@ -2358,16 +2489,20 @@ def summarize_comparison(instances):
         summary[method] = item
     return {'instance_count': len(instances), 'methods': summary}
 
-def _persist_evaluation(scenarios, solved_instances, settings, model_path, results_directory):
+def _persist_evaluation(scenarios, solved_instances, settings, model_path, results_directory, *, records=None):
     stage_start = perf_counter()
     print('[evaluate] Validating testing inputs and saved solver results...', flush=True)
     directory = Path(results_directory)
-    from orienteering.solvers.methods import expand_methods
-    methods = expand_methods(settings['solver_selection']['evaluation'], settings, 'testing')
+    from orienteering.pipeline.selection import evaluation_methods, validate_saved
+    methods = evaluation_methods(settings, solved_instances)
     policy = settings.get('timeout_policy', 'exclude')
     require_complete([iid for (iid, _) in scenarios], solved_instances, 'Testing results')
-    manifest = json.loads(configured_path(settings['paths']['scenario_manifest']).read_text(encoding='utf-8'))
-    validate_solutions(solved_instances, scenarios, manifest['testing'], settings, 'testing')
+    manifest_path = configured_path(settings['paths']['scenario_manifest'])
+    manifest = json.loads(manifest_path.read_text(encoding='utf-8')) if manifest_path.exists() else {'training': [], 'testing': []}
+    if records is None:
+        records = [{'instance_id': row['instance_id'], 'path': row['instance_file']} for row in solved_instances]
+    validate_saved(solved_instances, scenarios, records)
+    atomic_json(directory / 'evaluation_inventory.json', {'records': records, 'methods': methods})
     total = len(solved_instances)
     print(
         f"[evaluate] Ready: {total} testing instances | methods={', '.join(methods)} | timeout policy={policy}",
@@ -2514,6 +2649,7 @@ def _persist_evaluation(scenarios, solved_instances, settings, model_path, resul
         if 'gat_exact' not in results:
             solved.pop('gat_exact', None)
         solved['evaluation_outcomes'] = outcomes
+        solved['evaluation_methods'] = methods
         solved['evaluation_provenance'] = provenance(
             {
                 'solve_parameters': solved['solve_parameters'],
@@ -2606,6 +2742,7 @@ from orienteering.core.artifacts import (
     validate_solutions,
 )
 from orienteering.instances.data import load_input
+from orienteering.pipeline.selection import instance_signature
 from orienteering.core.config import _grasp_settings, _configured_solvers
 from orienteering.solvers.exact import solve_instance_exact
 from orienteering.solvers.grasp import solve_instance_grasp
@@ -2647,6 +2784,7 @@ def _solve_scenarios(scenarios, records, split_name, settings, results_directory
             'schema_version': SCHEMA_VERSION,
             'instance_id': iid,
             'instance_file': paths[iid],
+            'instance_content_signature': instance_signature(instance),
             'solve_parameters': parameters,
             'solver_outcomes': {},
         }
@@ -2840,9 +2978,11 @@ def _run_solve_stage(settings, manifest, results_directory):
     )
     return selected
 
-def run_experiment(settings_path=DEFAULT_SETTINGS_PATH, stages=None, plot_input=None, plot_split=None, model_selection=None):
+def run_experiment(settings_path=DEFAULT_SETTINGS_PATH, stages=None, plot_input=None, plot_split=None, model_selection=None, evaluation_input=None):
     """Run selected stages; generation never selects existing inputs."""
     settings = load_settings(settings_path)
+    if evaluation_input is not None:
+        settings['_public'].setdefault('evaluation', {})['input'] = evaluation_input
     if model_selection is not None:
         from orienteering.model.checkpoints import canonical_selection
         settings['_public']['train']['checkpoint'] = canonical_selection(model_selection)
@@ -2888,6 +3028,15 @@ def run_experiment(settings_path=DEFAULT_SETTINGS_PATH, stages=None, plot_input=
                 visited_points_only=stage == 'grasp_test',
                 count_only=stage == 'grasp_count',
             )
+        elif stage == 'evaluate':
+            from orienteering.model.checkpoints import resolve_checkpoint
+            from orienteering.pipeline.selection import load_evaluation_inputs
+            from orienteering.pipeline.evaluation import _persist_evaluation
+            records, scenarios, rows = load_evaluation_inputs(settings, paths['results'])
+            if 'gat_exact' in settings['solver_selection']['evaluation']:
+                paths['model'] = resolve_checkpoint(configured_path(settings['paths']['model']),
+                    settings['_public']['train'].get('checkpoint'))
+            _persist_evaluation(scenarios, rows, settings, paths['model'], paths['results'], records=records)
         elif stage.startswith('plot_'):
             from orienteering.model.checkpoints import resolve_checkpoint
             paths['model'] = resolve_checkpoint(configured_path(settings['paths']['model']),
@@ -2902,19 +3051,6 @@ def run_experiment(settings_path=DEFAULT_SETTINGS_PATH, stages=None, plot_input=
             if stage == 'train':
                 from orienteering.model.training import _run_training_stage
                 metadata = _run_training_stage(settings, paths['dataset'], paths['model'], paths['metadata'])
-            elif stage == 'evaluate':
-                from orienteering.model.checkpoints import resolve_checkpoint
-                paths['model'] = resolve_checkpoint(configured_path(settings['paths']['model']),
-                    settings['_public']['train'].get('checkpoint'))
-                from orienteering.pipeline.evaluation import _persist_evaluation
-                inventory = {r['instance_id'] for r in manifest['testing']}
-                _persist_evaluation(
-                    _load_scenarios(manifest['testing']),
-                    _load_solved_instances(paths['results'], 'testing', inventory),
-                    settings,
-                    paths['model'],
-                    paths['results'],
-                )
         print(f'[{stage}] Stage complete.', flush=True)
     return {
         'stages': selected,
@@ -2923,6 +3059,86 @@ def run_experiment(settings_path=DEFAULT_SETTINGS_PATH, stages=None, plot_input=
     }
 ```
 END orienteering/pipeline/runner.py
+
+FILE: orienteering/pipeline/selection.py
+BEGIN orienteering/pipeline/selection.py
+```python
+"""Evaluation input selection and saved-result validation independent of solve settings."""
+from copy import deepcopy
+import warnings
+from orienteering.core.artifacts import SCHEMA_VERSION, fingerprint, require_complete
+from orienteering.core.paths import same_path
+from orienteering.instances.data import load_input, validate_route
+
+
+def instance_signature(instance):
+    return fingerprint({'vertices': sorted(instance.vertices.items()), 'scores': sorted(instance.scores.items()),
+                        'source': instance.source, 'sink': instance.sink, 'budget': instance.budget})
+
+
+def evaluation_methods(settings, rows):
+    available = sorted({method for row in rows for method in
+                        set(row.get('solver_outcomes', {})) | set(row.get('solve_parameters', {}).get('solvers', []))
+                        if method.startswith('grasp_')})
+    result = []
+    for method in settings['solver_selection']['evaluation']:
+        result.extend(['grasp', *available] if method == 'grasp' else [method])
+    return list(dict.fromkeys(result))
+
+
+def validate_saved(rows, scenarios, records):
+    """Validate saved provenance against its own solve snapshot, not today's solve config."""
+    require_complete([iid for iid, _ in scenarios], rows, 'Evaluation saved results')
+    instances = dict(scenarios)
+    by_id = {record['instance_id']: record for record in records}
+    for row in rows:
+        iid = row['instance_id']
+        if iid not in instances or row.get('schema_version') != SCHEMA_VERSION:
+            raise ValueError('Invalid evaluation result schema or instance: ' + iid)
+        if not same_path(row.get('instance_file', ''), by_id[iid]['path']):
+            raise ValueError('Saved result belongs to a different instance file: ' + iid)
+        signature = row.get('instance_content_signature')
+        if signature is not None and signature != instance_signature(instances[iid]):
+            raise ValueError('Instance contents changed since solving: ' + iid)
+        if signature is None:
+            warnings.warn('Legacy result has no instance-content signature; validating routes and saved solve snapshots: ' + iid,
+                          UserWarning, stacklevel=2)
+        snapshot = row.get('solve_parameters')
+        if not isinstance(snapshot, dict):
+            raise ValueError('Missing saved solve parameters: ' + iid)
+        for method in snapshot.get('solvers', []):
+            if method not in row and method not in row.get('solver_outcomes', {}):
+                raise ValueError('Missing saved solver outcome: ' + iid + '/' + method)
+            attempted = row.get('solver_parameters', {}).get(method, snapshot)
+            a, b = deepcopy(attempted), deepcopy(snapshot)
+            a.pop('time_limit', None); b.pop('time_limit', None)
+            if a != b:
+                raise ValueError('Inconsistent saved solver parameters: ' + iid + '/' + method)
+            candidates = []
+            if method in row:
+                candidates.append(row[method]); candidates.extend(row[method].get('best_solutions', []))
+            incumbent = row.get('solver_outcomes', {}).get(method, {}).get('incumbent')
+            if incumbent:
+                candidates.append(incumbent); candidates.extend(incumbent.get('best_solutions', []))
+            for candidate in candidates:
+                validate_route(instances[iid], candidate['route'], candidate['score'])
+
+
+def load_evaluation_inputs(settings, results_directory):
+    from orienteering.pipeline.runner import _load_solved_instances
+    records, scenarios = load_input(settings, 'evaluate', 'testing')
+    ids = [r['instance_id'] for r in records]
+    if not ids:
+        raise ValueError('Evaluation input selection contains no instances.')
+    if len(set(ids)) != len(ids):
+        raise ValueError('Evaluation filenames must have unique stems; duplicate instance IDs found.')
+    rows = _load_solved_instances(results_directory, 'testing', set(ids))
+    if len({r['instance_id'] for r in rows}) != len(rows):
+        raise ValueError('Multiple saved results found for an evaluation instance.')
+    validate_saved(rows, scenarios, records)
+    return records, scenarios, rows
+```
+END orienteering/pipeline/selection.py
 
 FILE: orienteering/plotting/charts.py
 BEGIN orienteering/plotting/charts.py
@@ -2982,7 +3198,7 @@ def _solution_boxplot(comparison, output_path, metric):
         axes.set_ylabel('Score deviation vs Exact (%)')
         axes.set_title('Score deviation from Exact (negative = worse)')
         counts = ', '.join(f"{m}: n={len(method_values[m]['deviations'])}, omitted={method_values[m]['undefined']}" for m in methods)
-        figure.text(.5, .01, counts, ha='center', fontsize=8)
+        figure.text(.5, .01, counts, ha='center')
         figure.tight_layout(rect=(0, .04, 1, 1))
     else:
         axes.set_ylabel('Runtime (seconds)')
@@ -3101,7 +3317,7 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_op
     if instance.get('exact_route_is_optimal', False):
         pass
     else:
-        axes.text(0.02, 0.95, 'Proven-optimal route unavailable', transform=axes.transAxes, va='top', fontsize=9)
+        axes.text(0.02, 0.95, 'Proven-optimal route unavailable', transform=axes.transAxes, va='top')
     _endpoint_points = []
     for _role, _node, _marker, _offset in [
         ('Source', int(instance['source']), '^', (7, 12)),
@@ -3399,7 +3615,8 @@ def _diagnostic(iid, instance, row):
 def _load_selected(settings, split, stage, results_directory, model_path, selected_ids=None):
     from orienteering.pipeline.runner import _load_solved_instances
     from orienteering.solvers.methods import expand_methods
-    records, scenarios = load_input(settings, 'plot', split)
+    input_stage = 'evaluate' if split == 'testing' and 'input' not in settings['_public'].get('plotting', {}) else 'plot'
+    records, scenarios = load_input(settings, input_stage, split)
     if selected_ids is not None:
         records = [v for v in records if v['instance_id'] in selected_ids]
         scenarios = [(iid, inst) for iid, inst in scenarios if iid in selected_ids]
@@ -3414,13 +3631,17 @@ def _load_selected(settings, split, stage, results_directory, model_path, select
     canonical = [{**r, 'path': by_id[r['instance_id']]['instance_file']} for r in records]
     from orienteering.core.config import configured_path
     manifest_path = configured_path(settings['paths']['scenario_manifest'])
-    if not manifest_path.is_file():
-        raise ValueError('Saved plots require the solve-stage manifest. Run solve first.')
-    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
-    solve_indices = {r['instance_id']: index for index, r in enumerate(manifest[split])}
-    if not ids <= set(solve_indices):
-        raise ValueError('Selected plot instances are not in the saved solve inventory. Run solve for them first.')
-    validate_solutions(rows, scenarios, canonical, settings, split, solve_indices=solve_indices)
+    if split == 'testing':
+        from orienteering.pipeline.selection import validate_saved
+        validate_saved(rows, scenarios, canonical)
+    else:
+        if not manifest_path.is_file():
+            raise ValueError('Training plots require the solve-stage manifest. Run solve first.')
+        manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+        solve_indices = {r['instance_id']: index for index, r in enumerate(manifest[split])}
+        if not ids <= set(solve_indices):
+            raise ValueError('Selected training plots are not in the saved solve inventory.')
+        validate_solutions(rows, scenarios, canonical, settings, split, solve_indices=solve_indices)
     method = stage.removeprefix('plot_') if stage.startswith('plot_grasp_') else {'plot_exact': 'exact', 'plot_grasp': 'grasp', 'plot_gat_exact': 'gat_exact'}.get(stage)
     needs_gat = stage in {'plot_gat_exact', 'plot_importance_distribution',
                          'plot_node_importance', 'plot_node_importance_no_peaks', 'plot_average_importance', 'plot_route_retention'}
@@ -3435,7 +3656,7 @@ def _load_selected(settings, split, stage, results_directory, model_path, select
         if needs_gat or (stage in {'plot_score_boxplot', 'plot_runtime_boxplot', 'plot_gap_runtime_scatter'} and 'gat_exact' in row):
             expected = provenance({'solve_parameters': row['solve_parameters'],
                 'model_sha256': file_fingerprint(model_path)},
-                {'methods': expand_methods(settings['solver_selection']['evaluation'], settings, 'testing'),
+                {'methods': (row['evaluation_methods'] if 'evaluation_methods' in row else expand_methods(settings['solver_selection']['evaluation'], settings, 'testing')),
                  'pruning': {**settings['pruning'], '_chord_distance_version': 'signed_unweighted_v1'},
                  'timeout_policy': settings.get('timeout_policy', 'exclude'),
                  'time_limit': settings.get('solver_time_limit_seconds')})
@@ -3533,6 +3754,9 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
     return paths
 
 
+from orienteering.plotting.style import plot_style
+
+@plot_style
 def run_plot(settings, stage, model_path, results_directory, plots_directory):
     """Run one of three plot groups, or all three through the plot alias.
 
@@ -3559,13 +3783,14 @@ def run_plot(settings, stage, model_path, results_directory, plots_directory):
     for split in splits:
         local = copy.deepcopy(settings)
         local['plotting']['split'] = split
-        records, scenarios = load_input(local, 'plot', split)
+        input_stage = 'evaluate' if split == 'testing' and 'input' not in local['_public'].get('plotting', {}) else 'plot'
+        records, scenarios = load_input(local, input_stage, split)
         ids = {iid for iid, _ in scenarios}
         rows = _load_solved_instances(results_directory, split, ids)
         by_id = {row['instance_id']: row for row in rows}
         from orienteering.solvers.methods import grasp_methods
         kinds = [item for kind in groups[stage] for item in
-                 ([kind, *('plot_' + m for m in grasp_methods(settings, split) if m != 'grasp')]
+                 ([kind, *('plot_' + m for m in sorted({m for row in rows for m in row if m.startswith('grasp_')}))]
                   if kind == 'plot_grasp' else [kind])]
         for kind in kinds:
             required = {'plot_exact': {'exact'}, 'plot_grasp': {'grasp'},
@@ -3606,6 +3831,7 @@ from pathlib import Path
 import math
 from typing import Iterable
 import matplotlib.pyplot as plt
+from orienteering.plotting.style import node_label_size
 from matplotlib.axes import Axes
 from matplotlib.lines import Line2D
 from orienteering.instances.data import Instance, load_instance
@@ -3620,7 +3846,7 @@ def _draw_nodes(instance: Instance, ax: Axes, faded_nodes: set[int] | None=None)
         size = 260 if node in {instance.sink, instance.source} else 100 + 600 * instance.scores[node] / max_score
         opacity = 0.2 if node in faded else 1.0
         ax.scatter(x, y, c=color, s=size, edgecolors='black', alpha=opacity, zorder=3)
-        ax.text(x, y, str(node), ha='center', va='center', fontsize=8, alpha=opacity, zorder=4)
+        ax.text(x, y, str(node), ha='center', va='center', fontsize=node_label_size(), alpha=opacity, zorder=4)
 
 def _draw_route(instance: Instance, ax: Axes, route: list[int]) -> None:
     for a, b in zip(route, route[1:]):
@@ -3776,13 +4002,64 @@ def plot_route_steps(filename: str | Path, routes: Iterable[list[int]], output: 
     figure_title = f'{title}\nBudget: {instance.budget:.2f}'
     if figure_metadata:
         figure_title += f'  {figure_metadata}'
-    fig.suptitle(figure_title, fontsize=16)
+    fig.suptitle(figure_title)
     fig.tight_layout()
     fig.savefig(path, dpi=300, bbox_inches='tight')
     plt.close(fig)
     return path
 ```
 END orienteering/plotting/routes.py
+
+FILE: orienteering/plotting/style.py
+BEGIN orienteering/plotting/style.py
+```python
+"""Settings-driven plot typography, scoped to each plotting stage."""
+from contextvars import ContextVar
+from functools import wraps
+import math
+
+DEFAULT_FONT_SIZES = {
+    'default': 12, 'title': 16, 'axis_label': 14,
+    'x_tick': 12, 'y_tick': 12, 'legend': 11, 'node_label': 10,
+}
+_NODE_SIZE = ContextVar('plot_node_label_size', default=10)
+
+
+def font_sizes(settings):
+    configured = settings.get('plotting', {}).get('font_sizes', {})
+    if not isinstance(configured, dict) or set(configured) - set(DEFAULT_FONT_SIZES):
+        raise ValueError('plotting.font_sizes contains unknown keys or is not an object.')
+    sizes = {**DEFAULT_FONT_SIZES, **configured}
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0
+           for v in sizes.values()):
+        raise ValueError('All plotting.font_sizes values must be finite positive numbers (points).')
+    return sizes
+
+
+def node_label_size():
+    return _NODE_SIZE.get()
+
+
+def plot_style(function):
+    @wraps(function)
+    def wrapped(settings, *args, **kwargs):
+        import matplotlib as mpl
+        sizes = font_sizes(settings)
+        parameters = {
+            'font.size': sizes['default'], 'axes.titlesize': sizes['title'],
+            'figure.titlesize': sizes['title'], 'axes.labelsize': sizes['axis_label'],
+            'xtick.labelsize': sizes['x_tick'], 'ytick.labelsize': sizes['y_tick'],
+            'legend.fontsize': sizes['legend'], 'legend.title_fontsize': sizes['legend'],
+        }
+        token = _NODE_SIZE.set(sizes['node_label'])
+        try:
+            with mpl.rc_context(parameters):
+                return function(settings, *args, **kwargs)
+        finally:
+            _NODE_SIZE.reset(token)
+    return wrapped
+```
+END orienteering/plotting/style.py
 
 FILE: orienteering/solvers/exact.py
 BEGIN orienteering/solvers/exact.py
@@ -4281,7 +4558,28 @@ def main():
     parser.add_argument('--model-n', type=int, nargs='+', help='Node counts used to train the saved model.')
     parser.add_argument('--model-tmax', type=float, nargs='+', help='Tmax ratios used to train the saved model.')
     parser.add_argument('--model-training-count', type=int, help='Eligible training instances before validation split.')
+    eval_selectors = parser.add_mutually_exclusive_group()
+    eval_selectors.add_argument('--eval-folder', help='Recursively select evaluation instance folder.')
+    eval_selectors.add_argument('--eval-files', nargs='+', help='Select explicit evaluation .txt files.')
+    eval_selectors.add_argument('--eval-n', type=int, nargs='+', help='Evaluation node counts; combine with --eval-tmax.')
+    parser.add_argument('--eval-tmax', type=float, nargs='+', help='Evaluation Tmax ratios; combine with --eval-n.')
     args = parser.parse_args()
+    if args.eval_tmax is not None and (args.eval_folder is not None or args.eval_files is not None):
+        parser.error('--eval-tmax cannot be combined with --eval-folder or --eval-files.')
+    if args.eval_n is not None and any(n <= 0 for n in args.eval_n):
+        parser.error('--eval-n must contain positive node counts.')
+    if args.eval_tmax is not None:
+        import math
+        if any(not math.isfinite(t) or t <= 0 for t in args.eval_tmax):
+            parser.error('--eval-tmax must contain positive finite ratios.')
+    evaluation_input = None
+    if args.eval_folder is not None:
+        evaluation_input = {'mode': 'folder', 'directory': args.eval_folder}
+    elif args.eval_files is not None:
+        evaluation_input = {'mode': 'files', 'files': args.eval_files}
+    elif args.eval_n is not None or args.eval_tmax is not None:
+        evaluation_input = {'mode': 'grid', 'n': args.eval_n or [], 'tmax': args.eval_tmax or []}
+
     supplied = (args.model_n is not None, args.model_tmax is not None,
                 args.model_training_count is not None)
     if any(supplied) and not all(supplied):
@@ -4302,12 +4600,12 @@ def main():
     if args.profile:
         profiler = cProfile.Profile()
         try:
-            result = profiler.runcall(run_experiment, path, args.stage, plot_input, args.plot_split, model_selection)
+            result = profiler.runcall(run_experiment, path, args.stage, plot_input, args.plot_split, model_selection, evaluation_input)
         finally:
             profiler.dump_stats(str(args.profile))
             profiler.print_stats(sort='cumulative')
     else:
-        result = run_experiment(path, args.stage, plot_input, args.plot_split, model_selection)
+        result = run_experiment(path, args.stage, plot_input, args.plot_split, model_selection, evaluation_input)
     print(json.dumps(result, indent=2))
     return 0
 if __name__ == '__main__':
@@ -4423,6 +4721,15 @@ BEGIN settings/integration.json
     ],
     "pruning": {
       "method": "elbow"
+    },
+    "input": {
+      "mode": "grid",
+      "n": [
+        50
+      ],
+      "tmax": [
+        2.0
+      ]
     }
   },
   "analysis": {
@@ -4457,7 +4764,16 @@ BEGIN settings/integration.json
         3.0
       ]
     },
-    "bins": 20
+    "bins": 20,
+    "font_sizes": {
+      "default": 12,
+      "title": 16,
+      "axis_label": 14,
+      "x_tick": 12,
+      "y_tick": 12,
+      "legend": 11,
+      "node_label": 10
+    }
   },
   "output_directory": "output/integration"
 }
@@ -4583,6 +4899,15 @@ BEGIN settings/settings.json
       "min_peak_prominence_fraction": 0.0,
       "min_left_peak_prominence_fraction": 0.1,
       "min_right_peak_prominence_fraction": 0.0
+    },
+    "input": {
+      "mode": "grid",
+      "n": [
+        50
+      ],
+      "tmax": [
+        2.0
+      ]
     }
   },
   "analysis": {
@@ -4617,7 +4942,16 @@ BEGIN settings/settings.json
         2
       ]
     },
-    "bins": 20
+    "bins": 20,
+    "font_sizes": {
+      "default": 12,
+      "title": 16,
+      "axis_label": 14,
+      "x_tick": 12,
+      "y_tick": 12,
+      "legend": 11,
+      "node_label": 10
+    }
   },
   "output_directory": "output/experiment"
 }
@@ -4748,7 +5082,8 @@ class CheckpointTests(unittest.TestCase):
             (temp / 'manifest.json').write_text(json.dumps({'kind': 'test', 'training': [], 'testing': []}))
             named = checkpoint_path(temp, self.selection)
             named.touch()
-            with patch('orienteering.pipeline.runner.load_settings', return_value=settings), \
+            settings['solver_selection']['evaluation'] = ['gat_exact']
+            with patch('orienteering.pipeline.selection.load_evaluation_inputs', return_value=([], [], [])), patch('orienteering.pipeline.runner.load_settings', return_value=settings), \
                  patch('orienteering.pipeline.runner.validate_manifest'), \
                  patch('orienteering.pipeline.runner._load_scenarios', return_value=[]), \
                  patch('orienteering.pipeline.runner._load_solved_instances', return_value=[]), \
@@ -4761,6 +5096,96 @@ if __name__ == '__main__':
     unittest.main()
 ```
 END tests/test_checkpoint_selection.py
+
+FILE: tests/test_evaluation_selection.py
+BEGIN tests/test_evaluation_selection.py
+```python
+"""Independent selection tests using tiny deterministic solver fixtures."""
+from copy import deepcopy
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+from orienteering.core.config import load_settings, DEFAULT_SETTINGS_PATH
+from orienteering.instances.data import load_input
+from orienteering.pipeline.runner import _solve_scenarios, run_experiment
+from orienteering.pipeline.selection import load_evaluation_inputs, validate_saved
+
+
+class EvaluationSelectionTests(unittest.TestCase):
+    def setup_data(self, temp):
+        s=load_settings(DEFAULT_SETTINGS_PATH)
+        paths=[]
+        for name,budget in [('a',200),('b',250)]:
+            p=temp/(name+'.txt');p.write_text(f'{budget}\n0 0 0\n1 1 1\n2 0 0\n');paths.append(str(p))
+        s['_public']['evaluation']['input']={'mode':'files','files':paths}
+        s['_public']['solve']['grasp_variants']=[{'name':'fast','iterations':2,'alpha':.1,'k':1}]
+        s['solver_selection']['solve']['testing']=['grasp']
+        s['solver_selection']['evaluation']=['grasp']
+        s['grasp']={'iterations':1,'alpha':.2,'seed':42,'k':1,'tau':50.0}
+        s['solver_time_limit_seconds']=None
+        s['paths']['results']=str(temp/'results')
+        s['paths']['plots']=str(temp/'plots')
+        s['paths']['scenario_manifest']=str(temp/'absent_manifest.json')
+        records,scenarios=load_input(s,'evaluate','testing')
+        _solve_scenarios(scenarios,records,'testing',s,temp/'results')
+        return s,records,scenarios,paths
+
+    def test_evaluate_independent_of_solve_selection_and_parameters(self):
+        with TemporaryDirectory() as temp:
+            temp=Path(temp);s,records,scenarios,paths=self.setup_data(temp)
+            s['_public']['evaluation']['input']={'mode':'files','files':[paths[1]]}
+            s['_public']['solve']['testing']['input']={'mode':'folder','directory':str(temp/'does_not_exist')}
+            s['_public']['solve']['grasp_variants']=[]
+            s['solver_selection']['solve']['testing']=['exact']
+            s['grasp']['iterations']=999
+            with patch('orienteering.pipeline.runner.load_settings',return_value=s), \
+                 patch('orienteering.pipeline.runner.solve_instance_grasp',side_effect=AssertionError('No baseline solving')), \
+                 patch('orienteering.pipeline.runner.solve_instance_exact',side_effect=AssertionError('No baseline solving')):
+                run_experiment(stages=['evaluate'])
+            comparison=json.loads((temp/'results'/'comparison.json').read_text())
+            self.assertEqual([r['instance_id'] for r in comparison['instances']],['b'])
+            self.assertEqual(set(comparison['instances'][0]['methods']),{'grasp','grasp_fast'})
+            self.assertFalse((temp/'absent_manifest.json').exists())
+            # Plotting uses evaluation input if plotting.input is absent, with no solve-config dependency.
+            s['_public']['plotting'].pop('input',None)
+            from orienteering.plotting.commands import run_plot
+            plots=run_plot(s,'plot_general_analytics',temp/'no_model.pt',temp/'results',temp/'plots')
+            self.assertTrue(plots)
+            selection=next((temp/'plots').rglob('score_boxplot.png.selection.json'))
+            self.assertEqual(json.loads(selection.read_text())['instance_ids'],['b'])
+
+    def test_grid_folder_and_files(self):
+        with TemporaryDirectory() as temp:
+            temp=Path(temp);s,records,scenarios,paths=self.setup_data(temp)
+            for selection,expected in [({'mode':'grid','directory':str(temp),'n':[3],'tmax':[2.]},['a']),
+                                       ({'mode':'folder','directory':str(temp)},['a','b']),
+                                       ({'mode':'files','files':[paths[1]]},['b'])]:
+                s['_public']['evaluation']['input']=selection
+                actual,_,_=load_evaluation_inputs(s,temp/'results')
+                self.assertEqual([r['instance_id'] for r in actual],expected)
+
+    def test_changed_contents_and_missing_saved_result(self):
+        with TemporaryDirectory() as temp:
+            temp=Path(temp);s,records,scenarios,paths=self.setup_data(temp)
+            Path(paths[0]).write_text('200\n0 0 0\n1 1 9\n2 0 0\n')
+            with self.assertRaisesRegex(ValueError,'contents changed'):
+                load_evaluation_inputs(s,temp/'results')
+            new=temp/'new.txt';new.write_text('200\n0 0 0\n1 1 1\n2 0 0\n')
+            s['_public']['evaluation']['input']={'mode':'files','files':[str(new)]}
+            with self.assertRaises(ValueError):load_evaluation_inputs(s,temp/'results')
+
+    def test_empty_and_duplicate_ids(self):
+        with TemporaryDirectory() as temp:
+            temp=Path(temp);s,_,_,paths=self.setup_data(temp)
+            s['_public']['evaluation']['input']={'mode':'grid','directory':str(temp),'n':[50]}
+            with self.assertRaisesRegex(ValueError,'no instances'):load_evaluation_inputs(s,temp/'results')
+            other=temp/'other';other.mkdir();(other/'a.txt').write_text(Path(paths[0]).read_text())
+            s['_public']['evaluation']['input']={'mode':'files','files':[paths[0],str(other/'a.txt')]}
+            with self.assertRaisesRegex(ValueError,'duplicate'):load_evaluation_inputs(s,temp/'results')
+```
+END tests/test_evaluation_selection.py
 
 FILE: tests/test_optional_features.py
 BEGIN tests/test_optional_features.py
@@ -4842,6 +5267,55 @@ class FeaturesTest(unittest.TestCase):
 if __name__=='__main__':unittest.main(argv=[sys.argv[0]],verbosity=2)
 ```
 END tests/test_optional_features.py
+
+FILE: tests/test_plot_style.py
+BEGIN tests/test_plot_style.py
+```python
+import unittest
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from orienteering.plotting.style import plot_style, node_label_size, font_sizes
+from orienteering.plotting.routes import plot_instance
+from orienteering.instances.data import Instance
+from unittest.mock import patch
+from tempfile import TemporaryDirectory
+from pathlib import Path
+
+
+class PlotStyleTests(unittest.TestCase):
+    def test_defaults_and_scope(self):
+        before=matplotlib.rcParams.copy()
+        @plot_style
+        def render(settings):
+            fig,ax=plt.subplots()
+            ax.set_title('Title');ax.set_xlabel('X');ax.set_ylabel('Y')
+            ax.plot([0,1],[0,1],label='Legend');ax.legend()
+            self.assertEqual(ax.title.get_fontsize(),16)
+            self.assertEqual(ax.xaxis.label.get_fontsize(),14)
+            self.assertEqual(ax.get_xticklabels()[0].get_fontsize(),12)
+            self.assertEqual(ax.get_legend().get_texts()[0].get_fontsize(),11)
+            self.assertEqual(node_label_size(),10)
+            plt.close(fig)
+        render({'plotting':{}})
+        self.assertEqual(matplotlib.rcParams['axes.titlesize'],before['axes.titlesize'])
+
+    def test_overrides_and_node_labels(self):
+        @plot_style
+        def render(settings):
+            i=Instance(vertices={1:(0,0),2:(1,0)},scores={1:0,2:0},source=1,sink=2,budget=10)
+            def save(fig,*args,**kwargs):
+                self.assertEqual(fig.axes[0].title.get_fontsize(),20)
+                self.assertTrue(all(t.get_fontsize()==9 for t in fig.axes[0].texts if t.get_text()))
+            with TemporaryDirectory() as temp,patch('matplotlib.figure.Figure.savefig',save):
+                plot_instance(i,Path(temp)/'unit.png',[1,2],runtime_seconds=1)
+        render({'plotting':{'font_sizes':{'title':20,'node_label':9}}})
+
+    def test_invalid_sizes(self):
+        for values in ({'title':0},{'title':float('nan')},{'unknown':12},{'title':True}):
+            with self.assertRaises(ValueError):font_sizes({'plotting':{'font_sizes':values}})
+```
+END tests/test_plot_style.py
 
 FILE: tests/test_solve_variants.py
 BEGIN tests/test_solve_variants.py

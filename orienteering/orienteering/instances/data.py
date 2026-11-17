@@ -78,6 +78,8 @@ def source_spec(settings, stage, split='training'):
         return public.get('plotting', {}).get('input', {'mode': 'grid'})
     if stage == 'analysis':
         return public.get('analysis', {}).get('input', public['solve'][split].get('input', {'mode': 'grid'}))
+    if stage == 'evaluate':
+        return public.get('evaluation', {}).get('input', {'mode': 'grid'})
     if stage == 'train':
         return public['train'].get('input', public['solve']['training'].get('input', {'mode': 'grid'}))
     return public['solve'][split].get('input', {'mode': 'grid'})
@@ -86,11 +88,23 @@ def load_input(settings, stage, split='training'):
     """Load the selected folder or n/Tmax grid, preserving sorted file order."""
     selection = source_spec(settings, stage, split)
     default_directory = settings['_public']['generation'][split + '_directory']
+    mode = selection.get('mode', 'grid')
+    if mode not in {'grid', 'folder', 'files'}:
+        raise ValueError('Input mode must be grid, folder or files.')
     directory = configured_path(selection.get('directory', default_directory))
+    if mode == 'files':
+        files = selection.get('files', [])
+        if not isinstance(files, list) or not files:
+            raise ValueError('files mode requires a nonempty files list.')
+        paths = sorted({configured_path(path) for path in files})
+        if any(not path.is_file() or path.suffix != '.txt' for path in paths):
+            raise ValueError('Every selected instance must be an existing .txt file.')
+    else:
+        paths = sorted(directory.rglob('*.txt'))
     map_size = settings['scenario']['map_size']
     records, instances = [], []
 
-    for path in sorted(directory.rglob('*.txt')):
+    for path in paths:
         instance = load_instance(path)
         if selection.get('mode', 'grid') == 'grid':
             node_counts = selection.get('n', [])

@@ -325,3 +325,120 @@ parameter-named checkpoints and named solve-stage GRASP methods are retained.
 Validation: 20 regression tests and focused signed-distance/plot-label checks
 passed. Tests use small isolated fixtures, not experimental results. A full GAT
 training/evaluation run was not performed.
+
+## Independent evaluation instance selection (latest)
+
+Evaluation now reads `evaluation.input`, NOT `solve.testing.input` or the last
+solve manifest's testing inventory. Baseline solver results must already exist
+under the configured output/results directory; evaluation does not run missing
+baseline Exact/GRASP methods. GAT+Exact is still computed during evaluation.
+Missing saved instance results, duplicate IDs, changed instance content (new-format
+results), invalid routes and inconsistent saved solver snapshots raise errors.
+
+Add an input key INSIDE your existing evaluation object, retaining methods/pruning:
+
+```json
+"input": {"mode": "grid", "n": [50], "tmax": [2.0]}
+```
+
+Grid mode searches generation.testing_directory recursively, or an optional
+`directory` in this input object. Empty n/tmax lists mean no filter. If input is
+omitted, evaluation uses an unfiltered grid in generation.testing_directory;
+it does not inherit solve selection. Set input explicitly to avoid unintentionally
+selecting unsolved files. Tmax is budget/map_size, not an absolute route budget.
+
+Other choices:
+
+```json
+"input": {"mode": "folder", "directory": "instances/my_subset"}
+```
+
+```json
+"input": {"mode": "files", "files": ["instances/testing/a.txt", "instances/testing/b.txt"]}
+```
+
+All paths use the existing project-root-relative convention. Filenames must have
+unique stems. Selected files must match the saved instance path for evaluation;
+copying a file to a different directory does not automatically relink results.
+
+CLI overrides (do not modify solve inputs):
+
+```bash
+python run.py --stage evaluate --eval-n 50 --eval-tmax 2.0
+python run.py --stage evaluate --eval-folder instances/my_subset
+python run.py --stage evaluate --eval-files instances/testing/a.txt instances/testing/b.txt
+```
+
+`--eval-n` or `--eval-tmax` can also be supplied alone. Folder/files cannot be
+combined with grid selectors. CLI selection replaces evaluation.input for that
+invocation only. Existing --n/--tmax remain plot filters, and --model-* remain
+checkpoint selectors. Evaluation selectors are separate from both.
+
+Evaluation reuses saved baseline solver parameters and outcomes, not today's
+solve settings or per-selection seed indices. `evaluation.methods: ["grasp"]`
+expands to baseline plus named GRASP methods present in the selected saved results.
+Explicit names such as grasp_fast select individual saved methods. No new baseline
+solves are started if current solve variants or settings differ. Coverage reporting
+continues to describe missing/timeout methods. Changing the runtime limit does not
+retry saved baseline timeouts during evaluation; use solve to retry them.
+
+New solve outputs include a content signature for the instance. Older outputs
+remain usable with a warning: their routes/scores and saved parameter snapshots
+are validated, but unchanged unvisited-node contents cannot be fully established
+without a historical content signature. Rerun solve if you require that stronger
+check. Evaluation does not fabricate a historical signature for legacy outputs.
+
+GAT architecture/features/training-settings/dataset-provenance checks are unchanged.
+GAT evaluation still needs its matching checkpoint and training artifacts/inventory.
+Only testing-instance selection and baseline-result reuse are decoupled from solve.
+Baseline-only evaluation can run without a solve manifest if its saved results exist.
+
+The last evaluation selection is recorded in results/evaluation_inventory.json.
+Global comparison/summary outputs are replaced by the latest selected evaluation;
+per-instance results outside the selection remain on disk. Use separate output
+folders if you need to preserve independent comparison reports.
+
+Plotting still honours explicit plotting.input and --n/--tmax/--plot-folder.
+If plotting.input is omitted, testing plots follow evaluation.input. For CLI-only
+evaluation selections, repeat the matching plotting selector on a later plot command
+(or save the selection in settings). Testing plots validate saved snapshots without
+requiring current solve parameters or solve-manifest membership. Training plots
+and training-label generation retain their existing strict solve checks.
+
+Validation: 24 tests passed, including grid/folder/file selection, changed solve
+settings, saved GRASP-variant discovery, no-manifest baseline evaluation, subset
+plotting, changed-content detection, missing results and duplicate IDs. Tests use
+tiny isolated instances, not experiment data. No full GAT training/evaluation run.
+
+## Settings-based plot typography (latest)
+
+The bundled settings/settings.json now explicitly selects evaluation n=[50],
+tmax=[2.0] under evaluation.input. Change those lists to your intended evaluation
+selection. This is independent of solve inputs. The integration settings also
+include this example selection; adapt it when using your own integration data.
+
+All standard plot stages read plotting.font_sizes (values in points):
+
+```json
+"font_sizes": {
+  "default": 12,
+  "title": 16,
+  "axis_label": 14,
+  "x_tick": 12,
+  "y_tick": 12,
+  "legend": 11,
+  "node_label": 10
+}
+```
+
+Place this inside plotting. Titles include route titles with score/runtime;
+axis_label controls X/Y labels, x_tick/y_tick control ticks/categories, legend
+controls legend entries/titles, and node_label controls node IDs on route plots.
+Other annotations use default. The settings apply within standard run_plot stages
+and are restored afterwards. Standalone direct calls to low-level chart functions
+use Matplotlib's current style unless wrapped with plot_style.
+
+To regenerate plots only: python run.py --stage plot. No retraining, solving or
+reevaluation is needed for font changes. Evaluation selection changes may require
+running evaluate first for newly selected instances. Preserve your own settings,
+instances, models and output folders when upgrading. No patch installers required.

@@ -6,6 +6,7 @@ from pathlib import Path
 from statistics import mean, median
 from orienteering.model.pruning import pruning_curve, chord_analysis
 from orienteering.core.artifacts import atomic_json
+from orienteering.core.runtime import gat_exact_end_to_end_runtime
 
 
 def _latex_escape(value):
@@ -88,7 +89,16 @@ def save_comparison_tables_latex(comparison, output_path):
             and math.isfinite(exact_score)
         )
         for method in runtime_methods:
-            runtime = methods.get(method, {}).get('runtime')
+            result = methods.get(method, {})
+            timed_out = bool(
+                result.get('timed_out', False)
+                or result.get('status') in {'time_limit', 'time_limit_exceeded', 'timeout'}
+            )
+            runtime = None if timed_out else (
+                gat_exact_end_to_end_runtime(result)
+                if method == 'gat_exact'
+                else result.get('runtime')
+            )
             valid_runtime = (
                 isinstance(runtime, (int, float))
                 and not isinstance(runtime, bool)
@@ -178,8 +188,13 @@ def _solution_boxplot(comparison, output_path, metric):
             unproven += 1
         for method, result in methods.items():
             values = method_values.setdefault(method, {'deviations': [], 'runtimes': [], 'undefined': 0})
-            if valid(result.get('runtime')):
-                values['runtimes'].append(result['runtime'])
+            runtime = (
+                gat_exact_end_to_end_runtime(result)
+                if method == 'gat_exact'
+                else result.get('runtime')
+            )
+            if valid(runtime):
+                values['runtimes'].append(runtime)
             score = result.get('objective_score')
             deviation = None
             if valid(reference) and valid(score):
@@ -534,7 +549,12 @@ def plot_gap_runtime_scatter(comparison, output_path):
             if result is None:
                 continue
             reason = None
-            score, runtime = result.get('objective_score'), result.get('runtime')
+            score = result.get('objective_score')
+            runtime = (
+                gat_exact_end_to_end_runtime(result)
+                if method == 'gat_exact'
+                else result.get('runtime')
+            )
             if not exact:
                 reason = 'missing_exact_reference'
             elif not finite(reference_score) or not finite(score):

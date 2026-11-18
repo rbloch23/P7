@@ -2578,7 +2578,7 @@
     "status": "optimal",
     "timed_out": false,
     "has_incumbent": true,
-    "optimization_runtime": 0.9371111392974854,
+    "optimization_runtime": 0.9282770156860352,
     "instance": null,
     "route": [
       1,
@@ -2609,7 +2609,7 @@
     "score": 228.579062339798,
     "length": 249.29499471973654,
     "remaining_budget": 0.7050052802634639,
-    "runtime": 0.9495250419999994,
+    "runtime": 0.9401363749999998,
     "objective": 228.579062339798,
     "optimal": true,
     "mip_gap": 0.0,
@@ -2696,6 +2696,9 @@
     "source": 1,
     "sink": 50,
     "pruning_method": "elbow",
+    "inference_runtime": 0.005978915999999224,
+    "pruning_runtime": 0.0002193750000003547,
+    "runtime_includes_pruning": true,
     "selected_importance_threshold": 0.23856306076049807,
     "gap_percent": 2.7695742523439684,
     "gap_reference": "exact",
@@ -2720,7 +2723,7 @@
       "status": "optimal",
       "timed_out": false,
       "has_incumbent": true,
-      "runtime": 0.9495250419999994
+      "runtime": 0.9401363749999998
     },
     "exact": {
       "status": "optimal",

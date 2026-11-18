@@ -15,6 +15,27 @@ class SolverTimeLimitExceeded(TimeoutError):
         self.incumbent = incumbent
         super().__init__(f'Solver exceeded its time limit after {runtime_seconds:.3f} seconds.')
 
+def gat_exact_end_to_end_runtime(result: dict) -> float | None:
+    """Return GAT+Exact runtime with pruning/inference counted exactly once."""
+    runtime = result.get('runtime')
+    pruning_runtime = result.get('pruning_runtime')
+    valid_pruning_runtime = (
+        isinstance(pruning_runtime, (int, float))
+        and not isinstance(pruning_runtime, bool)
+        and math.isfinite(pruning_runtime)
+        and pruning_runtime >= 0
+    )
+    if isinstance(runtime, (int, float)) and not isinstance(runtime, bool):
+        if math.isfinite(runtime) and runtime >= 0:
+            if result.get('runtime_includes_pruning') is True:
+                return float(runtime)
+            if valid_pruning_runtime:
+                return float(runtime + pruning_runtime)
+            return float(runtime)
+    if valid_pruning_runtime:
+        return float(pruning_runtime)
+    return None
+
 def run_with_timeout(solver: Callable[[], Result], time_limit_seconds: float | None) -> Result:
     """Run any solver with one shared wall-clock timeout."""
     if time_limit_seconds is None:

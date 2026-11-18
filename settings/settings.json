@@ -145,7 +145,7 @@
   },
 
   "evaluation": {
-    "model_path": "output/experiment/models/gat_n_50_tmax_2.5_train_250.pt",
+    "model_path": "output/experiment/models/gat_n_100_tmax_2_train_250.pt",
     "methods": [
       "grasp",
       "gat_exact",
@@ -166,17 +166,17 @@
     },
     "input": {
       "mode": "folder",
-      "directory": "instances/testing/tmax_2.5/n_50"
+      "directory": "instances/testing/tmax_2/n_100"
     },
     "results_directory": null,
-    "output_directory": "output/experiment/evaluation/tmax_2.5-n_50"
+    "output_directory": "output/experiment/evaluation/tmax_2-n_100"
   },
 
   "plotting": {
     "split": "testing",
     "input": {
       "mode": "folder",
-      "directory": "instances/testing/tmax_2.5/n_50"
+      "directory": "instances/testing/tmax_2/n_100"
     },
     "bins": 20,
     "font_sizes": {
@@ -188,6 +188,6 @@
       "legend": 11,
       "node_label": 10
     },
-    "results_directory": "output/experiment/evaluation/tmax_2.5-n_50"
+    "results_directory": "output/experiment/evaluation/tmax_2-n_100"
   }
 }

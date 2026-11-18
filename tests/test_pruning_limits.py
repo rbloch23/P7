@@ -83,6 +83,10 @@ class PruningLimitTests(unittest.TestCase):
         self.assertEqual(result['pruned_node_count'],3)
         self.assertEqual(result['actual_pruned_percentage'],30)
         self.assertEqual(result['pruning_upper_bound']['maximum_removed_nodes'],3)
+        self.assertTrue(result['runtime_includes_pruning'])
+        self.assertGreaterEqual(result['inference_runtime'],0)
+        self.assertGreaterEqual(result['pruning_runtime'],0)
+        self.assertGreaterEqual(result['runtime'],result['pruning_runtime'])
 
     def test_plots_distinguish_cap_from_threshold_proposal(self):
         row={'instance_id':'unit','node_importance':self.probabilities,'source':1,'sink':10,

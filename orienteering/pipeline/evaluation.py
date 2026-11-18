@@ -5,7 +5,7 @@ from statistics import mean, median
 from time import perf_counter
 from orienteering.solvers.exact import solve_instance_exact
 from orienteering.model.pruning import predict_relevance, prune_vertices, select_elbow_threshold
-from orienteering.core.runtime import SolverTimeLimitExceeded
+from orienteering.core.runtime import SolverTimeLimitExceeded, gat_exact_end_to_end_runtime
 from orienteering.instances.data import validate_route
 from pathlib import Path
 from orienteering.core.artifacts import SCHEMA_VERSION, atomic_json, file_fingerprint, provenance, require_complete
@@ -17,9 +17,12 @@ def evaluate_gat_exact(instance, model, pruning_k_percentage, map_size, subtour_
     start = perf_counter()
     if progress_prefix:
         print(f'{progress_prefix} | GAT_EXACT | predicting node importance...', flush=True)
+    inference_start = perf_counter()
     probabilities = predict_relevance(instance, model, map_size)
+    inference_runtime = perf_counter() - inference_start
     if progress_prefix:
         print(f'{progress_prefix} | GAT_EXACT | pruning nodes...', flush=True)
+    pruning_start = perf_counter()
     threshold = select_elbow_threshold(instance, probabilities, peak_options) if pruning_method == 'elbow' else importance_threshold
     (reduced, removed) = prune_vertices(
         instance,
@@ -30,6 +33,7 @@ def evaluate_gat_exact(instance, model, pruning_k_percentage, map_size, subtour_
         peak_options=peak_options,
         upper_bound=upper_bound, map_size=map_size,
     )
+    pruning_runtime = perf_counter() - pruning_start
     from orienteering.model.pruning_limit import pruning_limit
     limit = pruning_limit(len(instance.vertices), instance.budget, map_size, upper_bound,
                           len({instance.source, instance.sink}))
@@ -44,6 +48,9 @@ def evaluate_gat_exact(instance, model, pruning_k_percentage, map_size, subtour_
         'source': instance.source,
         'sink': instance.sink,
         'pruning_method': pruning_method,
+        'inference_runtime': inference_runtime,
+        'pruning_runtime': pruning_runtime,
+        'runtime_includes_pruning': True,
     }
     if threshold is not None:
         details['selected_importance_threshold'] = threshold
@@ -104,7 +111,11 @@ def summarize_comparison(instances):
     for method in sorted({m for row in instances for m in row['methods']}):
         rows = [r['methods'][method] for r in instances if method in r['methods']]
         gaps = [r['gap_percent'] for r in rows if r.get('gap_percent') is not None]
-        runtimes = [r['runtime'] for r in rows]
+        runtimes = [
+            runtime
+            for r in rows
+            if (runtime := (gat_exact_end_to_end_runtime(r) if method == 'gat_exact' else r['runtime'])) is not None
+        ]
         item = {
             'instance_count': len(rows),
             'mean_objective_score': mean((r['objective_score'] for r in rows)),
@@ -124,7 +135,21 @@ def summarize_comparison(instances):
         if paired:
             labels = {p[0] for p in paired}
             label = next(iter(labels)) if len(labels) == 1 else 'reference'
-            speedups = [r['runtime'] / c['runtime'] for (_, r, c) in paired if c['runtime'] > 0]
+            speedups = []
+            for (_, reference_result, compared_result) in paired:
+                reference_runtime = reference_result['runtime']
+                compared_runtime = (
+                    gat_exact_end_to_end_runtime(compared_result)
+                    if method == 'gat_exact'
+                    else compared_result['runtime']
+                )
+                if (
+                    isinstance(reference_runtime, (int, float))
+                    and isinstance(compared_runtime, (int, float))
+                    and reference_runtime > 0
+                    and compared_runtime > 0
+                ):
+                    speedups.append(reference_runtime / compared_runtime)
             if speedups:
                 item[f'mean_speedup_vs_{label}'] = mean(speedups)
             item['speedup_denominator'] = len(speedups)
@@ -273,7 +298,18 @@ def _persist_evaluation(scenarios, solved_instances, settings, model_path, resul
                 r.update({'gap_percent': None, 'gap_kind': 'no_reference', 'reference_proven_optimal': False})
         row = {
             'instance_id': iid,
-            'methods': {m: {'runtime': r['runtime'], 'objective_score': r['score'], 'remaining_budget': r['remaining_budget'], 'gap_percent': r.get('gap_percent'), 'gap_kind': r.get('gap_kind'), 'reference_proven_optimal': r.get('reference_proven_optimal', False), 'status': r.get('status', 'completed')} for m, r in results.items()},
+            'methods': {m: {
+                'runtime': gat_exact_end_to_end_runtime(r) if m == 'gat_exact' else r['runtime'],
+                'objective_score': r['score'],
+                'remaining_budget': r['remaining_budget'],
+                'gap_percent': r.get('gap_percent'),
+                'gap_kind': r.get('gap_kind'),
+                'reference_proven_optimal': r.get('reference_proven_optimal', False),
+                'status': r.get('status', 'completed'),
+                'runtime_includes_pruning': r.get('runtime_includes_pruning', m != 'gat_exact'),
+                **({'inference_runtime': r['inference_runtime']} if r.get('inference_runtime') is not None else {}),
+                **({'pruning_runtime': r['pruning_runtime']} if r.get('pruning_runtime') is not None else {}),
+            } for m, r in results.items()},
         }
         available.append(row)
         if set(results) == set(methods):

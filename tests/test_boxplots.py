@@ -83,6 +83,26 @@ class BoxplotTests(unittest.TestCase):
         self.assertIn(r'Upper quartile & 0.000 & 5.000 & 0.000 \\', text)
         self.assertEqual(text.count(r'\begin{longtable}'), 2)
 
+    def test_gat_exact_runtime_adds_pruning_when_not_already_included(self):
+        comparison = {'instances': [{'instance_id': 'case', 'methods': {
+            'exact': {'objective_score': 100, 'runtime': 10},
+            'gat_exact': {'objective_score': 90, 'runtime': 3, 'pruning_runtime': 2},
+        }}]}
+        result = self.render(comparison, 'runtime')
+        self.assertEqual(result['data']['methods']['gat_exact']['runtimes'], [5.0])
+
+    def test_latex_tables_render_timed_out_solvers_as_missing(self):
+        comparison = {'instances': [{'instance_id': 'timeout case', 'methods': {
+            'exact': {'objective_score': 100, 'runtime': 120, 'timed_out': True},
+            'gat_exact': {'objective_score': 90, 'runtime': 180, 'status': 'time_limit'},
+            'grasp': {'objective_score': 80, 'runtime': 2},
+        }}]}
+        with TemporaryDirectory() as temp:
+            path = charts.save_comparison_tables_latex(comparison, Path(temp) / 'tables.tex')
+            text = path.read_text(encoding='utf-8')
+        self.assertIn(r'timeout case & -- & -- & 2.000 & -- \\', text)
+        self.assertNotIn(r'timeout case & 120.000', text)
+
     def test_zero_and_missing_reference_unchanged(self):
         comparison = {'instances': [
             {'methods': {'exact': {'objective_score': 0, 'runtime': 1},

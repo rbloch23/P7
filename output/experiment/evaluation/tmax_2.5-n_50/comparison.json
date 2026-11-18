@@ -65,10 +65,10 @@
         "median_gap_percent": 0.0,
         "gap_denominator": 47,
         "undefined_gap_count": 0,
-        "mean_runtime_seconds": 3.310746276617019,
-        "median_runtime_seconds": 1.4029712080000536,
+        "mean_runtime_seconds": 3.357928169276595,
+        "median_runtime_seconds": 1.3811766249999664,
         "mean_remaining_budget": 1.2366279057251761,
-        "mean_speedup_vs_exact": 1.7306359845612922,
+        "mean_speedup_vs_exact": 1.6986111817970129,
         "speedup_denominator": 47,
         "paired_instance_count": 47,
         "exact_match_count": 39,
@@ -119,7 +119,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.2805165420004414,
@@ -128,16 +129,20 @@
           "gap_percent": 2.694713318652722,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.8595124159999998,
+          "runtime": 0.9202674580000001,
           "objective_score": 282.354792005709,
           "remaining_budget": 0.5138964852585275,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.02388458300000007,
+          "pruning_runtime": 0.00023683299999999186
         },
         "exact": {
           "runtime": 1.2886786250001023,
@@ -146,7 +151,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -160,7 +166,8 @@
           "gap_percent": 1.6841437260537218,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.4787238749995595,
@@ -169,16 +176,20 @@
           "gap_percent": 1.6841437260537218,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.2469426659999998,
+          "runtime": 0.2772842080000002,
           "objective_score": 256.41087755785094,
           "remaining_budget": 0.449209904724313,
           "gap_percent": 2.364970633452794,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005619708000000223,
+          "pruning_runtime": 0.0002257500000002466
         },
         "exact": {
           "runtime": 0.778440000000046,
@@ -187,7 +198,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -201,7 +213,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.431392209000478,
@@ -210,16 +223,20 @@
           "gap_percent": 1.2181566236892747,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.6711616249999999,
+          "runtime": 1.6819039170000005,
           "objective_score": 272.678464157848,
           "remaining_budget": 0.8867496559639108,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005745416999999975,
+          "pruning_runtime": 0.00021875000000015632
         },
         "exact": {
           "runtime": 2.00063104200035,
@@ -228,7 +245,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -242,7 +260,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.158628041999691,
@@ -251,16 +270,20 @@
           "gap_percent": 2.091006674131973,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.45323616599999994,
+          "runtime": 0.45373758300000055,
           "objective_score": 269.230503553031,
           "remaining_budget": 1.7224978017140131,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.00595983299999947,
+          "pruning_runtime": 0.000258375000000477
         },
         "exact": {
           "runtime": 1.182256499999312,
@@ -269,7 +292,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -283,7 +307,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.5543501669999387,
@@ -292,16 +317,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.6379685420000003,
+          "runtime": 1.6714572079999996,
           "objective_score": 257.26617529515005,
           "remaining_budget": 0.8672682855797973,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005864125000000442,
+          "pruning_runtime": 0.00021870800000023394
         },
         "exact": {
           "runtime": 1.1003656659995613,
@@ -310,7 +339,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -324,7 +354,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.34036633300002,
@@ -333,16 +364,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.9495250419999994,
+          "runtime": 0.9401363749999998,
           "objective_score": 228.579062339798,
           "remaining_budget": 0.7050052802634639,
           "gap_percent": 2.7695742523439684,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005978915999999224,
+          "pruning_runtime": 0.0002193750000003547
         },
         "exact": {
           "runtime": 1.2245861250003145,
@@ -351,7 +386,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -365,7 +401,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.1754572500003633,
@@ -374,16 +411,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 3.430491417,
+          "runtime": 3.4728120000000002,
           "objective_score": 237.83433961162902,
           "remaining_budget": 0.8866993475189417,
           "gap_percent": 0.9871281868013533,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.0056949589999995,
+          "pruning_runtime": 0.00021387500000003
         },
         "exact": {
           "runtime": 2.9013441249999232,
@@ -392,7 +433,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -406,7 +448,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.2206668749995515,
@@ -415,16 +458,20 @@
           "gap_percent": 1.9241916237344838,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.2659814590000167,
+          "runtime": 0.27753920899999684,
           "objective_score": 242.59593525920806,
           "remaining_budget": 1.0278971125833891,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.006792082999993454,
+          "pruning_runtime": 0.00025170900002535745
         },
         "exact": {
           "runtime": 0.9409103749994756,
@@ -433,7 +480,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -447,7 +495,8 @@
           "gap_percent": 0.3959853278601734,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.6922971249996408,
@@ -456,16 +505,20 @@
           "gap_percent": 2.2752066588384903,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.8919980420000115,
+          "runtime": 0.9155919170000004,
           "objective_score": 278.272715658812,
           "remaining_budget": 0.42152429280881165,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005650583000004872,
+          "pruning_runtime": 0.00022016699998061995
         },
         "exact": {
           "runtime": 1.0213992499993765,
@@ -474,7 +527,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -488,7 +542,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.130506499999683,
@@ -497,16 +552,20 @@
           "gap_percent": 1.3111330420145209,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.7261006660000078,
+          "runtime": 1.8099882500000035,
           "objective_score": 237.67273967605897,
           "remaining_budget": 1.782497887521771,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.0059349580000116475,
+          "pruning_runtime": 0.00022587499998394378
         },
         "exact": {
           "runtime": 1.5838526670004285,
@@ -515,7 +574,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -529,7 +589,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.3894743330001802,
@@ -538,16 +599,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 71.82909025000001,
+          "runtime": 72.580226917,
           "objective_score": 254.90673533592098,
           "remaining_budget": 1.1343032323562738,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005852083000007724,
+          "pruning_runtime": 0.0002180420000001959
         },
         "exact": {
           "runtime": 176.99198237499968,
@@ -556,7 +621,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -570,7 +636,8 @@
           "gap_percent": 0.40003806658857444,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.0251233330000105,
@@ -579,16 +646,20 @@
           "gap_percent": 3.5542898579857605,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.6814245829999663,
+          "runtime": 0.7009768749999807,
           "objective_score": 241.482721352756,
           "remaining_budget": 1.324688671793183,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005579000000011547,
+          "pruning_runtime": 0.00022137499996688348
         },
         "exact": {
           "runtime": 0.7723738750000848,
@@ -597,7 +668,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -611,7 +683,8 @@
           "gap_percent": 2.369700607473974,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.0416965419999542,
@@ -620,16 +693,20 @@
           "gap_percent": 5.1171308286331705,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 2.537381749999952,
+          "runtime": 2.603227334000053,
           "objective_score": 237.61479185254296,
           "remaining_budget": 5.069556548537548,
           "gap_percent": 3.2345074136291943,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.044493915999964884,
+          "pruning_runtime": 0.00025308300001825046
         },
         "exact": {
           "runtime": 2.3513841670001057,
@@ -638,7 +715,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -652,7 +730,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.8262875830005214,
@@ -661,16 +740,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 2.105771749999974,
+          "runtime": 2.3727630829999953,
           "objective_score": 272.269828865775,
           "remaining_budget": 0.9483944168199514,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005845125000007556,
+          "pruning_runtime": 0.0002180000000180371
         },
         "exact": {
           "runtime": 2.870771958999285,
@@ -679,7 +762,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -693,7 +777,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.7379217919997245,
@@ -702,16 +787,20 @@
           "gap_percent": 1.1044154363623826,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.4986009579999973,
+          "runtime": 1.6072445419999895,
           "objective_score": 270.735649467684,
           "remaining_budget": 1.5201050094050288,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.006374832999995306,
+          "pruning_runtime": 0.00023066600004995053
         },
         "exact": {
           "runtime": 2.7515169170001172,
@@ -720,7 +809,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -734,7 +824,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.4403635829994528,
@@ -743,16 +834,20 @@
           "gap_percent": 3.509544964078964,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 3.090656082999999,
+          "runtime": 3.356537959000036,
           "objective_score": 259.032002188404,
           "remaining_budget": 1.0460693217318067,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.0057398339999963355,
+          "pruning_runtime": 0.0002116670000305021
         },
         "exact": {
           "runtime": 1.2027385410001443,
@@ -761,7 +856,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -775,7 +871,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.533366333000231,
@@ -784,16 +881,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.913882166999997,
+          "runtime": 2.1596520420000047,
           "objective_score": 335.1748867680221,
           "remaining_budget": 1.0094939085965962,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005792541000005258,
+          "pruning_runtime": 0.000273666999987654
         },
         "exact": {
           "runtime": 3.455854249999902,
@@ -802,7 +903,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -816,7 +918,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.7478282089996355,
@@ -825,16 +928,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 10.101667292000002,
+          "runtime": 10.054406040999993,
           "objective_score": 267.5093316675661,
           "remaining_budget": 0.6047192169134803,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005630832999997892,
+          "pruning_runtime": 0.00022654200000715718
         },
         "exact": {
           "runtime": 7.2172631670000555,
@@ -843,7 +950,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -857,7 +965,8 @@
           "gap_percent": 0.3981830953877777,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.4804395829996793,
@@ -866,16 +975,20 @@
           "gap_percent": 0.3981830953877777,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.1626601660000233,
+          "runtime": 1.1897672499999885,
           "objective_score": 281.56421796614796,
           "remaining_budget": 1.1034954489643667,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005481708999980128,
+          "pruning_runtime": 0.00021295900000950496
         },
         "exact": {
           "runtime": 1.1944687089999206,
@@ -884,7 +997,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -898,7 +1012,8 @@
           "gap_percent": 0.26990640692610757,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.3989481250000608,
@@ -907,16 +1022,20 @@
           "gap_percent": 0.26990640692610757,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.36027166700000635,
+          "runtime": 0.36347229200003994,
           "objective_score": 291.504406137476,
           "remaining_budget": 1.5126426189457334,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005900249999967855,
+          "pruning_runtime": 0.00021162500001992157
         },
         "exact": {
           "runtime": 0.5603607090006335,
@@ -925,7 +1044,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -939,7 +1059,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.1467077090001112,
@@ -948,16 +1069,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.489239208000015,
+          "runtime": 1.581228082999985,
           "objective_score": 220.06618612811397,
           "remaining_budget": 0.09280138971507768,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005835750000017015,
+          "pruning_runtime": 0.00020137500001737862
         },
         "exact": {
           "runtime": 2.0429104999993797,
@@ -966,7 +1091,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -980,7 +1106,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.852898125000138,
@@ -989,16 +1116,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 2.4136351250000416,
+          "runtime": 2.5096008750000465,
           "objective_score": 258.06328252731697,
           "remaining_budget": 6.009170464771614,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.006018041000004359,
+          "pruning_runtime": 0.00025579100002914856
         },
         "exact": {
           "runtime": 2.846794791999855,
@@ -1007,7 +1138,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1021,7 +1153,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.0115564580000864,
@@ -1030,16 +1163,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.7029744580000283,
+          "runtime": 0.7363673330000324,
           "objective_score": 248.62656560458902,
           "remaining_budget": 0.07122839046897411,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005536750000032953,
+          "pruning_runtime": 0.00022741599997289086
         },
         "exact": {
           "runtime": 1.352686124999309,
@@ -1048,7 +1185,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1062,7 +1200,8 @@
           "gap_percent": 0.6981019308808153,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.5541412500006118,
@@ -1071,16 +1210,20 @@
           "gap_percent": 2.840482115140999,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.8530375419999814,
+          "runtime": 1.8991994579999982,
           "objective_score": 249.635712369132,
           "remaining_budget": 0.10215977686033284,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.006033500000000913,
+          "pruning_runtime": 0.0002392079999822272
         },
         "exact": {
           "runtime": 2.3078428340004393,
@@ -1089,7 +1232,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1103,7 +1247,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.4408255839998674,
@@ -1112,16 +1257,20 @@
           "gap_percent": 10.930928406087952,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.4725186250000206,
+          "runtime": 1.4654110829999922,
           "objective_score": 255.19103138665798,
           "remaining_budget": 0.299102879797033,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.0058427499999993415,
+          "pruning_runtime": 0.0002227090000133103
         },
         "exact": {
           "runtime": 1.8684730000004492,
@@ -1130,7 +1279,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1144,7 +1294,8 @@
           "gap_percent": 0.6582121676888555,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.2735149170002842,
@@ -1153,16 +1304,20 @@
           "gap_percent": 1.2442137542937708,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 3.1373877909999806,
+          "runtime": 3.1683117919999972,
           "objective_score": 248.85707537668802,
           "remaining_budget": 0.1256994367940365,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005889249999995627,
+          "pruning_runtime": 0.00023575000000164437
         },
         "exact": {
           "runtime": 2.5535119579999446,
@@ -1171,7 +1326,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1185,7 +1341,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.3288069170002927,
@@ -1194,16 +1351,20 @@
           "gap_percent": 3.290444404081315,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 2.771351541999991,
+          "runtime": 2.7990377079999575,
           "objective_score": 242.991840286733,
           "remaining_budget": 6.844922824743662,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005761791999987054,
+          "pruning_runtime": 0.00022337500001867738
         },
         "exact": {
           "runtime": 3.9955964999999196,
@@ -1212,7 +1373,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1226,7 +1388,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.0129590419992383,
@@ -1235,16 +1398,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.3199129999999855,
+          "runtime": 1.273724125000001,
           "objective_score": 232.47931180092002,
           "remaining_budget": 0.9922155607838476,
           "gap_percent": 0.034528296904335364,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.006090083000003688,
+          "pruning_runtime": 0.00022129199999199045
         },
         "exact": {
           "runtime": 1.6261500829996294,
@@ -1253,7 +1420,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1267,7 +1435,8 @@
           "gap_percent": 0.31720988762077146,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.0624308340002244,
@@ -1276,16 +1445,20 @@
           "gap_percent": 0.31720988762077146,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 2.057426499999906,
+          "runtime": 2.001650040999948,
           "objective_score": 257.96316022416704,
           "remaining_budget": 0.1446268367452035,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005650707999961924,
+          "pruning_runtime": 0.00023908299999675364
         },
         "exact": {
           "runtime": 3.45970458300053,
@@ -1294,7 +1467,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1308,7 +1482,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.6037164170002143,
@@ -1317,16 +1492,20 @@
           "gap_percent": 0.28718419266892303,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.22563512500005345,
+          "runtime": 0.22643520799999806,
           "objective_score": 281.54688679717793,
           "remaining_budget": 0.12997860792060578,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.006012042000065776,
+          "pruning_runtime": 0.00021187499999086867
         },
         "exact": {
           "runtime": 0.4486613330000182,
@@ -1335,7 +1514,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1349,7 +1529,8 @@
           "gap_percent": 7.094329951083414,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.3776920000000246,
@@ -1358,16 +1539,20 @@
           "gap_percent": 7.868233676154581,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.5036047090000011,
+          "runtime": 0.5277696669999159,
           "objective_score": 246.07310613053303,
           "remaining_budget": 0.6408042757650776,
           "gap_percent": 1.5397717514031697,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005997125000021697,
+          "pruning_runtime": 0.0002152080000996648
         },
         "exact": {
           "runtime": 1.9320192499999393,
@@ -1376,7 +1561,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1390,7 +1576,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 2.0806072499999573,
@@ -1399,16 +1586,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.2159524590000501,
+          "runtime": 0.21122729100000015,
           "objective_score": 273.568125362273,
           "remaining_budget": 1.3580872641458654,
           "gap_percent": 2.1525588016763324,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.00594300000000203,
+          "pruning_runtime": 0.00027224999996633414
         },
         "exact": {
           "runtime": 1.8717586250004388,
@@ -1417,7 +1608,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1431,7 +1623,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 0.9701755420001064,
@@ -1440,16 +1633,20 @@
           "gap_percent": 0.4296041317532386,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.3867510420000144,
+          "runtime": 0.38131191700006184,
           "objective_score": 262.593886299964,
           "remaining_budget": 0.4850139724736948,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005792624999912732,
+          "pruning_runtime": 0.00021254199998566037
         },
         "exact": {
           "runtime": 0.5875689170006808,
@@ -1458,7 +1655,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1472,7 +1670,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.1043905830001677,
@@ -1481,16 +1680,20 @@
           "gap_percent": 2.833906717680299,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.5458289159998913,
+          "runtime": 0.5525332079999998,
           "objective_score": 262.27253486596703,
           "remaining_budget": 3.6511702011618183,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.03516416599995864,
+          "pruning_runtime": 0.00021908299993356195
         },
         "exact": {
           "runtime": 0.8285409590007475,
@@ -1499,7 +1702,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1513,7 +1717,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.6553804159993888,
@@ -1522,16 +1727,20 @@
           "gap_percent": 1.5859973006042887,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.44697454200002085,
+          "runtime": 0.49635283400004937,
           "objective_score": 269.47252157401704,
           "remaining_budget": 1.851438167120392,
           "gap_percent": 0.2670549414589315,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005953417000000627,
+          "pruning_runtime": 0.00023587500004396134
         },
         "exact": {
           "runtime": 0.5701977500002613,
@@ -1540,7 +1749,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1554,7 +1764,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.4442187089998697,
@@ -1563,16 +1774,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 2.602586333999966,
+          "runtime": 2.591925790999994,
           "objective_score": 251.729584192214,
           "remaining_budget": 0.29559070430491374,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.0059349580000116475,
+          "pruning_runtime": 0.00022870800000873714
         },
         "exact": {
           "runtime": 3.1833872919996793,
@@ -1581,7 +1796,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1595,7 +1811,8 @@
           "gap_percent": 1.2783852759526253,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.2762126670004363,
@@ -1604,16 +1821,20 @@
           "gap_percent": 1.2783852759526253,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 9.656094583000026,
+          "runtime": 9.653457290999995,
           "objective_score": 242.464588291211,
           "remaining_budget": 0.012825144676583022,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.006144041999959882,
+          "pruning_runtime": 0.00023462499996185215
         },
         "exact": {
           "runtime": 15.340774750000492,
@@ -1622,7 +1843,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1636,7 +1858,8 @@
           "gap_percent": 0.6853268398601084,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.5470068750000792,
@@ -1645,16 +1868,20 @@
           "gap_percent": 0.6853268398601084,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.5142753750000111,
+          "runtime": 0.4988516249999293,
           "objective_score": 303.30431180242,
           "remaining_budget": 0.4304981736184743,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005888208999976996,
+          "pruning_runtime": 0.00022716600005878718
         },
         "exact": {
           "runtime": 1.668311834000633,
@@ -1663,7 +1890,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1677,7 +1905,8 @@
           "gap_percent": 0.46890001340836623,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.1907842079999682,
@@ -1686,16 +1915,20 @@
           "gap_percent": 6.848318813141811,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 6.828073708999909,
+          "runtime": 6.9122357499999225,
           "objective_score": 235.48624110814995,
           "remaining_budget": 1.154658744745518,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005945542000063142,
+          "pruning_runtime": 0.0002831670000205122
         },
         "exact": {
           "runtime": 5.454750707999665,
@@ -1704,7 +1937,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1718,7 +1952,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.4906981670001187,
@@ -1727,16 +1962,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 2.0366029999999,
+          "runtime": 1.9884352919999628,
           "objective_score": 293.6178313108921,
           "remaining_budget": 0.26128930558235197,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005900125000039225,
+          "pruning_runtime": 0.0002435000000104992
         },
         "exact": {
           "runtime": 1.9038117500003864,
@@ -1745,7 +1984,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1759,7 +1999,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.2331718750001528,
@@ -1768,16 +2009,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.27814041700003145,
+          "runtime": 0.28150154100001146,
           "objective_score": 282.6744979025091,
           "remaining_budget": 1.6292505948986218,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.006021999999916261,
+          "pruning_runtime": 0.00027074999991327786
         },
         "exact": {
           "runtime": 0.19536770899958356,
@@ -1786,7 +2031,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1800,7 +2046,8 @@
           "gap_percent": 0.5007885928057669,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.7432577079998737,
@@ -1809,16 +2056,20 @@
           "gap_percent": 0.5007885928057669,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.4029712080000536,
+          "runtime": 1.3811766249999664,
           "objective_score": 304.5744979228531,
           "remaining_budget": 0.8540212008259687,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005428499999993619,
+          "pruning_runtime": 0.00021612500006540358
         },
         "exact": {
           "runtime": 1.6805969999995796,
@@ -1827,7 +2078,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1841,7 +2093,8 @@
           "gap_percent": 0.6161795461229751,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.4979411250005796,
@@ -1850,16 +2103,20 @@
           "gap_percent": 1.083348131256876,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 3.2963119170000255,
+          "runtime": 3.2842179579999993,
           "objective_score": 270.96462854266,
           "remaining_budget": 0.43075156051071417,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.00581750000003467,
+          "pruning_runtime": 0.00024220800003149634
         },
         "exact": {
           "runtime": 4.502178374999858,
@@ -1868,7 +2125,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1882,7 +2140,8 @@
           "gap_percent": 0.344196376687299,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.107384083999932,
@@ -1891,16 +2150,20 @@
           "gap_percent": 0.344196376687299,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.0135685840000406,
+          "runtime": 0.9775008330000219,
           "objective_score": 258.71996448994105,
           "remaining_budget": 1.1626448161490828,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.006144708000078936,
+          "pruning_runtime": 0.00023820800004159537
         },
         "exact": {
           "runtime": 2.512307542000599,
@@ -1909,7 +2172,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1923,7 +2187,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.1238007089996245,
@@ -1932,16 +2197,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.7499275000000125,
+          "runtime": 0.7358565420000787,
           "objective_score": 260.92070259442903,
           "remaining_budget": 0.9945206611443211,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.006010332999949242,
+          "pruning_runtime": 0.00021062500002244633
         },
         "exact": {
           "runtime": 0.94119954100006,
@@ -1950,7 +2219,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -1964,7 +2234,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.4571695000004183,
@@ -1973,16 +2244,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.14423133299999336,
+          "runtime": 0.14714266700002554,
           "objective_score": 273.65197204440307,
           "remaining_budget": 0.47566261286465306,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.0062457499999482025,
+          "pruning_runtime": 0.0002259169999661026
         },
         "exact": {
           "runtime": 0.4361953749994427,
@@ -1991,7 +2266,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2005,7 +2281,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.4055981250003242,
@@ -2014,16 +2291,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.12573574999998982,
+          "runtime": 0.1311689579999893,
           "objective_score": 246.62969887817098,
           "remaining_budget": 3.084663552493936,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005640249999942171,
+          "pruning_runtime": 0.00020691600002464838
         },
         "exact": {
           "runtime": 0.31204799999977695,
@@ -2032,7 +2313,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     }
@@ -2094,10 +2376,10 @@
         "median_gap_percent": 0.0,
         "gap_denominator": 48,
         "undefined_gap_count": 0,
-        "mean_runtime_seconds": 3.9197523498541647,
-        "median_runtime_seconds": 1.437744916500037,
+        "mean_runtime_seconds": 3.9651132004791654,
+        "median_runtime_seconds": 1.4232938539999793,
         "mean_remaining_budget": 1.215804485112029,
-        "mean_speedup_vs_reference": 1.700549507520388,
+        "mean_speedup_vs_reference": 1.6691992751737175,
         "speedup_denominator": 48,
         "paired_instance_count": 48,
         "reference_match_count": 39,
@@ -2148,7 +2430,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.2805165420004414,
@@ -2157,16 +2440,20 @@
           "gap_percent": 2.694713318652722,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.8595124159999998,
+          "runtime": 0.9202674580000001,
           "objective_score": 282.354792005709,
           "remaining_budget": 0.5138964852585275,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.02388458300000007,
+          "pruning_runtime": 0.00023683299999999186
         },
         "exact": {
           "runtime": 1.2886786250001023,
@@ -2175,7 +2462,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2189,7 +2477,8 @@
           "gap_percent": 1.6841437260537218,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.4787238749995595,
@@ -2198,16 +2487,20 @@
           "gap_percent": 1.6841437260537218,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.2469426659999998,
+          "runtime": 0.2772842080000002,
           "objective_score": 256.41087755785094,
           "remaining_budget": 0.449209904724313,
           "gap_percent": 2.364970633452794,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005619708000000223,
+          "pruning_runtime": 0.0002257500000002466
         },
         "exact": {
           "runtime": 0.778440000000046,
@@ -2216,7 +2509,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2230,7 +2524,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.431392209000478,
@@ -2239,16 +2534,20 @@
           "gap_percent": 1.2181566236892747,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.6711616249999999,
+          "runtime": 1.6819039170000005,
           "objective_score": 272.678464157848,
           "remaining_budget": 0.8867496559639108,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005745416999999975,
+          "pruning_runtime": 0.00021875000000015632
         },
         "exact": {
           "runtime": 2.00063104200035,
@@ -2257,7 +2556,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2271,7 +2571,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.158628041999691,
@@ -2280,16 +2581,20 @@
           "gap_percent": 2.091006674131973,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.45323616599999994,
+          "runtime": 0.45373758300000055,
           "objective_score": 269.230503553031,
           "remaining_budget": 1.7224978017140131,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.00595983299999947,
+          "pruning_runtime": 0.000258375000000477
         },
         "exact": {
           "runtime": 1.182256499999312,
@@ -2298,7 +2603,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2312,7 +2618,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.5543501669999387,
@@ -2321,16 +2628,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.6379685420000003,
+          "runtime": 1.6714572079999996,
           "objective_score": 257.26617529515005,
           "remaining_budget": 0.8672682855797973,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005864125000000442,
+          "pruning_runtime": 0.00021870800000023394
         },
         "exact": {
           "runtime": 1.1003656659995613,
@@ -2339,7 +2650,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2353,7 +2665,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.34036633300002,
@@ -2362,16 +2675,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.9495250419999994,
+          "runtime": 0.9401363749999998,
           "objective_score": 228.579062339798,
           "remaining_budget": 0.7050052802634639,
           "gap_percent": 2.7695742523439684,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005978915999999224,
+          "pruning_runtime": 0.0002193750000003547
         },
         "exact": {
           "runtime": 1.2245861250003145,
@@ -2380,7 +2697,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2394,7 +2712,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.1754572500003633,
@@ -2403,16 +2722,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 3.430491417,
+          "runtime": 3.4728120000000002,
           "objective_score": 237.83433961162902,
           "remaining_budget": 0.8866993475189417,
           "gap_percent": 0.9871281868013533,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.0056949589999995,
+          "pruning_runtime": 0.00021387500000003
         },
         "exact": {
           "runtime": 2.9013441249999232,
@@ -2421,7 +2744,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2435,7 +2759,8 @@
           "gap_percent": 0.0,
           "gap_kind": "relative_score_difference",
           "reference_proven_optimal": false,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.0651573750001262,
@@ -2444,7 +2769,8 @@
           "gap_percent": 0.0,
           "gap_kind": "relative_score_difference",
           "reference_proven_optimal": false,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2458,7 +2784,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.2206668749995515,
@@ -2467,16 +2794,20 @@
           "gap_percent": 1.9241916237344838,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.2659814590000167,
+          "runtime": 0.27753920899999684,
           "objective_score": 242.59593525920806,
           "remaining_budget": 1.0278971125833891,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.006792082999993454,
+          "pruning_runtime": 0.00025170900002535745
         },
         "exact": {
           "runtime": 0.9409103749994756,
@@ -2485,7 +2816,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2499,7 +2831,8 @@
           "gap_percent": 0.3959853278601734,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.6922971249996408,
@@ -2508,16 +2841,20 @@
           "gap_percent": 2.2752066588384903,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.8919980420000115,
+          "runtime": 0.9155919170000004,
           "objective_score": 278.272715658812,
           "remaining_budget": 0.42152429280881165,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005650583000004872,
+          "pruning_runtime": 0.00022016699998061995
         },
         "exact": {
           "runtime": 1.0213992499993765,
@@ -2526,7 +2863,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2540,7 +2878,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.130506499999683,
@@ -2549,16 +2888,20 @@
           "gap_percent": 1.3111330420145209,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.7261006660000078,
+          "runtime": 1.8099882500000035,
           "objective_score": 237.67273967605897,
           "remaining_budget": 1.782497887521771,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.0059349580000116475,
+          "pruning_runtime": 0.00022587499998394378
         },
         "exact": {
           "runtime": 1.5838526670004285,
@@ -2567,7 +2910,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2581,7 +2925,8 @@
           "gap_percent": 0.0,
           "gap_kind": "relative_score_difference",
           "reference_proven_optimal": false,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.091145499999584,
@@ -2590,16 +2935,20 @@
           "gap_percent": 3.3905715424536473,
           "gap_kind": "relative_score_difference",
           "reference_proven_optimal": false,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 32.54303779200001,
+          "runtime": 32.50280966699998,
           "objective_score": 218.427305673446,
           "remaining_budget": 0.23710371629411497,
           "gap_percent": 3.087496475915657,
           "gap_kind": "relative_score_difference",
           "reference_proven_optimal": false,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.0059786250000115615,
+          "pruning_runtime": 0.00021591699999135017
         }
       }
     },
@@ -2613,7 +2962,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.3894743330001802,
@@ -2622,16 +2972,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 71.82909025000001,
+          "runtime": 72.580226917,
           "objective_score": 254.90673533592098,
           "remaining_budget": 1.1343032323562738,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005852083000007724,
+          "pruning_runtime": 0.0002180420000001959
         },
         "exact": {
           "runtime": 176.99198237499968,
@@ -2640,7 +2994,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2654,7 +3009,8 @@
           "gap_percent": 0.40003806658857444,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.0251233330000105,
@@ -2663,16 +3019,20 @@
           "gap_percent": 3.5542898579857605,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.6814245829999663,
+          "runtime": 0.7009768749999807,
           "objective_score": 241.482721352756,
           "remaining_budget": 1.324688671793183,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005579000000011547,
+          "pruning_runtime": 0.00022137499996688348
         },
         "exact": {
           "runtime": 0.7723738750000848,
@@ -2681,7 +3041,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2695,7 +3056,8 @@
           "gap_percent": 2.369700607473974,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.0416965419999542,
@@ -2704,16 +3066,20 @@
           "gap_percent": 5.1171308286331705,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 2.537381749999952,
+          "runtime": 2.603227334000053,
           "objective_score": 237.61479185254296,
           "remaining_budget": 5.069556548537548,
           "gap_percent": 3.2345074136291943,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.044493915999964884,
+          "pruning_runtime": 0.00025308300001825046
         },
         "exact": {
           "runtime": 2.3513841670001057,
@@ -2722,7 +3088,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2736,7 +3103,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.8262875830005214,
@@ -2745,16 +3113,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 2.105771749999974,
+          "runtime": 2.3727630829999953,
           "objective_score": 272.269828865775,
           "remaining_budget": 0.9483944168199514,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005845125000007556,
+          "pruning_runtime": 0.0002180000000180371
         },
         "exact": {
           "runtime": 2.870771958999285,
@@ -2763,7 +3135,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2777,7 +3150,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.7379217919997245,
@@ -2786,16 +3160,20 @@
           "gap_percent": 1.1044154363623826,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.4986009579999973,
+          "runtime": 1.6072445419999895,
           "objective_score": 270.735649467684,
           "remaining_budget": 1.5201050094050288,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.006374832999995306,
+          "pruning_runtime": 0.00023066600004995053
         },
         "exact": {
           "runtime": 2.7515169170001172,
@@ -2804,7 +3182,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2818,7 +3197,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.4403635829994528,
@@ -2827,16 +3207,20 @@
           "gap_percent": 3.509544964078964,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 3.090656082999999,
+          "runtime": 3.356537959000036,
           "objective_score": 259.032002188404,
           "remaining_budget": 1.0460693217318067,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.0057398339999963355,
+          "pruning_runtime": 0.0002116670000305021
         },
         "exact": {
           "runtime": 1.2027385410001443,
@@ -2845,7 +3229,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2859,7 +3244,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.533366333000231,
@@ -2868,16 +3254,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.913882166999997,
+          "runtime": 2.1596520420000047,
           "objective_score": 335.1748867680221,
           "remaining_budget": 1.0094939085965962,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005792541000005258,
+          "pruning_runtime": 0.000273666999987654
         },
         "exact": {
           "runtime": 3.455854249999902,
@@ -2886,7 +3276,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2900,7 +3291,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.7478282089996355,
@@ -2909,16 +3301,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 10.101667292000002,
+          "runtime": 10.054406040999993,
           "objective_score": 267.5093316675661,
           "remaining_budget": 0.6047192169134803,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005630832999997892,
+          "pruning_runtime": 0.00022654200000715718
         },
         "exact": {
           "runtime": 7.2172631670000555,
@@ -2927,7 +3323,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2941,7 +3338,8 @@
           "gap_percent": 0.3981830953877777,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.4804395829996793,
@@ -2950,16 +3348,20 @@
           "gap_percent": 0.3981830953877777,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.1626601660000233,
+          "runtime": 1.1897672499999885,
           "objective_score": 281.56421796614796,
           "remaining_budget": 1.1034954489643667,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005481708999980128,
+          "pruning_runtime": 0.00021295900000950496
         },
         "exact": {
           "runtime": 1.1944687089999206,
@@ -2968,7 +3370,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -2982,7 +3385,8 @@
           "gap_percent": 0.26990640692610757,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.3989481250000608,
@@ -2991,16 +3395,20 @@
           "gap_percent": 0.26990640692610757,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.36027166700000635,
+          "runtime": 0.36347229200003994,
           "objective_score": 291.504406137476,
           "remaining_budget": 1.5126426189457334,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005900249999967855,
+          "pruning_runtime": 0.00021162500001992157
         },
         "exact": {
           "runtime": 0.5603607090006335,
@@ -3009,7 +3417,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3023,7 +3432,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.1467077090001112,
@@ -3032,16 +3442,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.489239208000015,
+          "runtime": 1.581228082999985,
           "objective_score": 220.06618612811397,
           "remaining_budget": 0.09280138971507768,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005835750000017015,
+          "pruning_runtime": 0.00020137500001737862
         },
         "exact": {
           "runtime": 2.0429104999993797,
@@ -3050,7 +3464,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3064,7 +3479,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.852898125000138,
@@ -3073,16 +3489,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 2.4136351250000416,
+          "runtime": 2.5096008750000465,
           "objective_score": 258.06328252731697,
           "remaining_budget": 6.009170464771614,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.006018041000004359,
+          "pruning_runtime": 0.00025579100002914856
         },
         "exact": {
           "runtime": 2.846794791999855,
@@ -3091,7 +3511,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3105,7 +3526,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.0115564580000864,
@@ -3114,16 +3536,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.7029744580000283,
+          "runtime": 0.7363673330000324,
           "objective_score": 248.62656560458902,
           "remaining_budget": 0.07122839046897411,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005536750000032953,
+          "pruning_runtime": 0.00022741599997289086
         },
         "exact": {
           "runtime": 1.352686124999309,
@@ -3132,7 +3558,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3146,7 +3573,8 @@
           "gap_percent": 0.6981019308808153,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.5541412500006118,
@@ -3155,16 +3583,20 @@
           "gap_percent": 2.840482115140999,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.8530375419999814,
+          "runtime": 1.8991994579999982,
           "objective_score": 249.635712369132,
           "remaining_budget": 0.10215977686033284,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.006033500000000913,
+          "pruning_runtime": 0.0002392079999822272
         },
         "exact": {
           "runtime": 2.3078428340004393,
@@ -3173,7 +3605,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3187,7 +3620,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.4408255839998674,
@@ -3196,16 +3630,20 @@
           "gap_percent": 10.930928406087952,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.4725186250000206,
+          "runtime": 1.4654110829999922,
           "objective_score": 255.19103138665798,
           "remaining_budget": 0.299102879797033,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.0058427499999993415,
+          "pruning_runtime": 0.0002227090000133103
         },
         "exact": {
           "runtime": 1.8684730000004492,
@@ -3214,7 +3652,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3228,7 +3667,8 @@
           "gap_percent": 0.6582121676888555,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.2735149170002842,
@@ -3237,16 +3677,20 @@
           "gap_percent": 1.2442137542937708,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 3.1373877909999806,
+          "runtime": 3.1683117919999972,
           "objective_score": 248.85707537668802,
           "remaining_budget": 0.1256994367940365,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005889249999995627,
+          "pruning_runtime": 0.00023575000000164437
         },
         "exact": {
           "runtime": 2.5535119579999446,
@@ -3255,7 +3699,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3269,7 +3714,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.3288069170002927,
@@ -3278,16 +3724,20 @@
           "gap_percent": 3.290444404081315,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 2.771351541999991,
+          "runtime": 2.7990377079999575,
           "objective_score": 242.991840286733,
           "remaining_budget": 6.844922824743662,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005761791999987054,
+          "pruning_runtime": 0.00022337500001867738
         },
         "exact": {
           "runtime": 3.9955964999999196,
@@ -3296,7 +3746,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3310,7 +3761,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.0129590419992383,
@@ -3319,16 +3771,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.3199129999999855,
+          "runtime": 1.273724125000001,
           "objective_score": 232.47931180092002,
           "remaining_budget": 0.9922155607838476,
           "gap_percent": 0.034528296904335364,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.006090083000003688,
+          "pruning_runtime": 0.00022129199999199045
         },
         "exact": {
           "runtime": 1.6261500829996294,
@@ -3337,7 +3793,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3351,7 +3808,8 @@
           "gap_percent": 0.0,
           "gap_kind": "relative_score_difference",
           "reference_proven_optimal": false,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.8509383749997141,
@@ -3360,7 +3818,8 @@
           "gap_percent": 1.0941905776722893,
           "gap_kind": "relative_score_difference",
           "reference_proven_optimal": false,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3374,7 +3833,8 @@
           "gap_percent": 0.31720988762077146,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.0624308340002244,
@@ -3383,16 +3843,20 @@
           "gap_percent": 0.31720988762077146,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 2.057426499999906,
+          "runtime": 2.001650040999948,
           "objective_score": 257.96316022416704,
           "remaining_budget": 0.1446268367452035,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005650707999961924,
+          "pruning_runtime": 0.00023908299999675364
         },
         "exact": {
           "runtime": 3.45970458300053,
@@ -3401,7 +3865,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3415,7 +3880,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.6037164170002143,
@@ -3424,16 +3890,20 @@
           "gap_percent": 0.28718419266892303,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.22563512500005345,
+          "runtime": 0.22643520799999806,
           "objective_score": 281.54688679717793,
           "remaining_budget": 0.12997860792060578,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.006012042000065776,
+          "pruning_runtime": 0.00021187499999086867
         },
         "exact": {
           "runtime": 0.4486613330000182,
@@ -3442,7 +3912,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3456,7 +3927,8 @@
           "gap_percent": 7.094329951083414,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.3776920000000246,
@@ -3465,16 +3937,20 @@
           "gap_percent": 7.868233676154581,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.5036047090000011,
+          "runtime": 0.5277696669999159,
           "objective_score": 246.07310613053303,
           "remaining_budget": 0.6408042757650776,
           "gap_percent": 1.5397717514031697,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005997125000021697,
+          "pruning_runtime": 0.0002152080000996648
         },
         "exact": {
           "runtime": 1.9320192499999393,
@@ -3483,7 +3959,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3497,7 +3974,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 2.0806072499999573,
@@ -3506,16 +3984,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.2159524590000501,
+          "runtime": 0.21122729100000015,
           "objective_score": 273.568125362273,
           "remaining_budget": 1.3580872641458654,
           "gap_percent": 2.1525588016763324,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.00594300000000203,
+          "pruning_runtime": 0.00027224999996633414
         },
         "exact": {
           "runtime": 1.8717586250004388,
@@ -3524,7 +4006,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3538,7 +4021,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 0.9701755420001064,
@@ -3547,16 +4031,20 @@
           "gap_percent": 0.4296041317532386,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.3867510420000144,
+          "runtime": 0.38131191700006184,
           "objective_score": 262.593886299964,
           "remaining_budget": 0.4850139724736948,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005792624999912732,
+          "pruning_runtime": 0.00021254199998566037
         },
         "exact": {
           "runtime": 0.5875689170006808,
@@ -3565,7 +4053,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3579,7 +4068,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.1043905830001677,
@@ -3588,16 +4078,20 @@
           "gap_percent": 2.833906717680299,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.5458289159998913,
+          "runtime": 0.5525332079999998,
           "objective_score": 262.27253486596703,
           "remaining_budget": 3.6511702011618183,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.03516416599995864,
+          "pruning_runtime": 0.00021908299993356195
         },
         "exact": {
           "runtime": 0.8285409590007475,
@@ -3606,7 +4100,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3620,7 +4115,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.6553804159993888,
@@ -3629,16 +4125,20 @@
           "gap_percent": 1.5859973006042887,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.44697454200002085,
+          "runtime": 0.49635283400004937,
           "objective_score": 269.47252157401704,
           "remaining_budget": 1.851438167120392,
           "gap_percent": 0.2670549414589315,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005953417000000627,
+          "pruning_runtime": 0.00023587500004396134
         },
         "exact": {
           "runtime": 0.5701977500002613,
@@ -3647,7 +4147,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3661,7 +4162,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.4442187089998697,
@@ -3670,16 +4172,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 2.602586333999966,
+          "runtime": 2.591925790999994,
           "objective_score": 251.729584192214,
           "remaining_budget": 0.29559070430491374,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.0059349580000116475,
+          "pruning_runtime": 0.00022870800000873714
         },
         "exact": {
           "runtime": 3.1833872919996793,
@@ -3688,7 +4194,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3702,7 +4209,8 @@
           "gap_percent": 1.2783852759526253,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.2762126670004363,
@@ -3711,16 +4219,20 @@
           "gap_percent": 1.2783852759526253,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 9.656094583000026,
+          "runtime": 9.653457290999995,
           "objective_score": 242.464588291211,
           "remaining_budget": 0.012825144676583022,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.006144041999959882,
+          "pruning_runtime": 0.00023462499996185215
         },
         "exact": {
           "runtime": 15.340774750000492,
@@ -3729,7 +4241,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3743,7 +4256,8 @@
           "gap_percent": 0.6853268398601084,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.5470068750000792,
@@ -3752,16 +4266,20 @@
           "gap_percent": 0.6853268398601084,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.5142753750000111,
+          "runtime": 0.4988516249999293,
           "objective_score": 303.30431180242,
           "remaining_budget": 0.4304981736184743,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005888208999976996,
+          "pruning_runtime": 0.00022716600005878718
         },
         "exact": {
           "runtime": 1.668311834000633,
@@ -3770,7 +4288,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3784,7 +4303,8 @@
           "gap_percent": 0.46890001340836623,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.1907842079999682,
@@ -3793,16 +4313,20 @@
           "gap_percent": 6.848318813141811,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 6.828073708999909,
+          "runtime": 6.9122357499999225,
           "objective_score": 235.48624110814995,
           "remaining_budget": 1.154658744745518,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005945542000063142,
+          "pruning_runtime": 0.0002831670000205122
         },
         "exact": {
           "runtime": 5.454750707999665,
@@ -3811,7 +4335,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3825,7 +4350,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.4906981670001187,
@@ -3834,16 +4360,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 2.0366029999999,
+          "runtime": 1.9884352919999628,
           "objective_score": 293.6178313108921,
           "remaining_budget": 0.26128930558235197,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005900125000039225,
+          "pruning_runtime": 0.0002435000000104992
         },
         "exact": {
           "runtime": 1.9038117500003864,
@@ -3852,7 +4382,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3866,7 +4397,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.2331718750001528,
@@ -3875,16 +4407,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.27814041700003145,
+          "runtime": 0.28150154100001146,
           "objective_score": 282.6744979025091,
           "remaining_budget": 1.6292505948986218,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.006021999999916261,
+          "pruning_runtime": 0.00027074999991327786
         },
         "exact": {
           "runtime": 0.19536770899958356,
@@ -3893,7 +4429,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3907,7 +4444,8 @@
           "gap_percent": 0.5007885928057669,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.7432577079998737,
@@ -3916,16 +4454,20 @@
           "gap_percent": 0.5007885928057669,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.4029712080000536,
+          "runtime": 1.3811766249999664,
           "objective_score": 304.5744979228531,
           "remaining_budget": 0.8540212008259687,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005428499999993619,
+          "pruning_runtime": 0.00021612500006540358
         },
         "exact": {
           "runtime": 1.6805969999995796,
@@ -3934,7 +4476,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3948,7 +4491,8 @@
           "gap_percent": 0.6161795461229751,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.4979411250005796,
@@ -3957,16 +4501,20 @@
           "gap_percent": 1.083348131256876,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 3.2963119170000255,
+          "runtime": 3.2842179579999993,
           "objective_score": 270.96462854266,
           "remaining_budget": 0.43075156051071417,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.00581750000003467,
+          "pruning_runtime": 0.00024220800003149634
         },
         "exact": {
           "runtime": 4.502178374999858,
@@ -3975,7 +4523,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -3989,7 +4538,8 @@
           "gap_percent": 0.344196376687299,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.107384083999932,
@@ -3998,16 +4548,20 @@
           "gap_percent": 0.344196376687299,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 1.0135685840000406,
+          "runtime": 0.9775008330000219,
           "objective_score": 258.71996448994105,
           "remaining_budget": 1.1626448161490828,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.006144708000078936,
+          "pruning_runtime": 0.00023820800004159537
         },
         "exact": {
           "runtime": 2.512307542000599,
@@ -4016,7 +4570,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -4030,7 +4585,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.1238007089996245,
@@ -4039,16 +4595,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.7499275000000125,
+          "runtime": 0.7358565420000787,
           "objective_score": 260.92070259442903,
           "remaining_budget": 0.9945206611443211,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.006010332999949242,
+          "pruning_runtime": 0.00021062500002244633
         },
         "exact": {
           "runtime": 0.94119954100006,
@@ -4057,7 +4617,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -4071,7 +4632,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.4571695000004183,
@@ -4080,16 +4642,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.14423133299999336,
+          "runtime": 0.14714266700002554,
           "objective_score": 273.65197204440307,
           "remaining_budget": 0.47566261286465306,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.0062457499999482025,
+          "pruning_runtime": 0.0002259169999661026
         },
         "exact": {
           "runtime": 0.4361953749994427,
@@ -4098,7 +4664,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     },
@@ -4112,7 +4679,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "grasp_fast": {
           "runtime": 1.4055981250003242,
@@ -4121,16 +4689,20 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "completed"
+          "status": "completed",
+          "runtime_includes_pruning": true
         },
         "gat_exact": {
-          "runtime": 0.12573574999998982,
+          "runtime": 0.1311689579999893,
           "objective_score": 246.62969887817098,
           "remaining_budget": 3.084663552493936,
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true,
+          "inference_runtime": 0.005640249999942171,
+          "pruning_runtime": 0.00020691600002464838
         },
         "exact": {
           "runtime": 0.31204799999977695,
@@ -4139,7 +4711,8 @@
           "gap_percent": 0.0,
           "gap_kind": "optimality_gap",
           "reference_proven_optimal": true,
-          "status": "optimal"
+          "status": "optimal",
+          "runtime_includes_pruning": true
         }
       }
     }
@@ -4164,7 +4737,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 0.8595124159999998
+          "runtime": 0.9202674580000001
         },
         "exact": {
           "status": "optimal",
@@ -4193,7 +4766,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 0.2469426659999998
+          "runtime": 0.2772842080000002
         },
         "exact": {
           "status": "optimal",
@@ -4222,7 +4795,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 1.6711616249999999
+          "runtime": 1.6819039170000005
         },
         "exact": {
           "status": "optimal",
@@ -4251,7 +4824,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 0.45323616599999994
+          "runtime": 0.45373758300000055
         },
         "exact": {
           "status": "optimal",
@@ -4280,7 +4853,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 1.6379685420000003
+          "runtime": 1.6714572079999996
         },
         "exact": {
           "status": "optimal",
@@ -4309,7 +4882,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 0.9495250419999994
+          "runtime": 0.9401363749999998
         },
         "exact": {
           "status": "optimal",
@@ -4338,7 +4911,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 3.430491417
+          "runtime": 3.4728120000000002
         },
         "exact": {
           "status": "optimal",
@@ -4367,12 +4940,12 @@
           "status": "time_limit",
           "timed_out": true,
           "has_incumbent": true,
-          "runtime": 180.115992458,
+          "runtime": 180.163480292,
           "incumbent": {
             "status": "time_limit",
             "timed_out": true,
             "has_incumbent": true,
-            "optimization_runtime": 180.02768111228943,
+            "optimization_runtime": 180.06285500526428,
             "instance": null,
             "route": [
               1,
@@ -4392,10 +4965,10 @@
             "score": 118.46937902802402,
             "length": 245.92891975771943,
             "remaining_budget": 4.071080242280573,
-            "runtime": 180.115992,
+            "runtime": 180.16347991700002,
             "objective": 118.46937902802401,
             "optimal": false,
-            "mip_gap": 0.8860355172813115,
+            "mip_gap": 0.886003027743439,
             "pruning_upper_bound": {
               "enabled": true,
               "mode": "nodes_per_tmax",
@@ -4475,6 +5048,9 @@
             "source": 1,
             "sink": 50,
             "pruning_method": "elbow",
+            "inference_runtime": 0.006098292000000782,
+            "pruning_runtime": 0.00024074999999967872,
+            "runtime_includes_pruning": true,
             "selected_importance_threshold": 0.08660147339105607
           }
         },
@@ -4534,7 +5110,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 0.2659814590000167
+          "runtime": 0.27753920899999684
         },
         "exact": {
           "status": "optimal",
@@ -4563,7 +5139,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 0.8919980420000115
+          "runtime": 0.9155919170000004
         },
         "exact": {
           "status": "optimal",
@@ -4592,7 +5168,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 1.7261006660000078
+          "runtime": 1.8099882500000035
         },
         "exact": {
           "status": "optimal",
@@ -4621,7 +5197,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 32.54303779200001
+          "runtime": 32.50280966699998
         },
         "exact": {
           "status": "time_limit",
@@ -4691,7 +5267,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 71.82909025000001
+          "runtime": 72.580226917
         },
         "exact": {
           "status": "optimal",
@@ -4720,7 +5296,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 0.6814245829999663
+          "runtime": 0.7009768749999807
         },
         "exact": {
           "status": "optimal",
@@ -4749,7 +5325,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 2.537381749999952
+          "runtime": 2.603227334000053
         },
         "exact": {
           "status": "optimal",
@@ -4778,7 +5354,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 2.105771749999974
+          "runtime": 2.3727630829999953
         },
         "exact": {
           "status": "optimal",
@@ -4807,7 +5383,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 1.4986009579999973
+          "runtime": 1.6072445419999895
         },
         "exact": {
           "status": "optimal",
@@ -4836,7 +5412,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 3.090656082999999
+          "runtime": 3.356537959000036
         },
         "exact": {
           "status": "optimal",
@@ -4865,7 +5441,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 1.913882166999997
+          "runtime": 2.1596520420000047
         },
         "exact": {
           "status": "optimal",
@@ -4894,7 +5470,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 10.101667292000002
+          "runtime": 10.054406040999993
         },
         "exact": {
           "status": "optimal",
@@ -4923,7 +5499,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 1.1626601660000233
+          "runtime": 1.1897672499999885
         },
         "exact": {
           "status": "optimal",
@@ -4952,7 +5528,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 0.36027166700000635
+          "runtime": 0.36347229200003994
         },
         "exact": {
           "status": "optimal",
@@ -4981,7 +5557,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 1.489239208000015
+          "runtime": 1.581228082999985
         },
         "exact": {
           "status": "optimal",
@@ -5010,7 +5586,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 2.4136351250000416
+          "runtime": 2.5096008750000465
         },
         "exact": {
           "status": "optimal",
@@ -5039,7 +5615,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 0.7029744580000283
+          "runtime": 0.7363673330000324
         },
         "exact": {
           "status": "optimal",
@@ -5068,7 +5644,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 1.8530375419999814
+          "runtime": 1.8991994579999982
         },
         "exact": {
           "status": "optimal",
@@ -5097,7 +5673,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 1.4725186250000206
+          "runtime": 1.4654110829999922
         },
         "exact": {
           "status": "optimal",
@@ -5126,7 +5702,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 3.1373877909999806
+          "runtime": 3.1683117919999972
         },
         "exact": {
           "status": "optimal",
@@ -5155,7 +5731,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 2.771351541999991
+          "runtime": 2.7990377079999575
         },
         "exact": {
           "status": "optimal",
@@ -5184,7 +5760,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 1.3199129999999855
+          "runtime": 1.273724125000001
         },
         "exact": {
           "status": "optimal",
@@ -5213,12 +5789,12 @@
           "status": "time_limit",
           "timed_out": true,
           "has_incumbent": true,
-          "runtime": 180.30156949999997,
+          "runtime": 180.27410654199997,
           "incumbent": {
             "status": "time_limit",
             "timed_out": true,
             "has_incumbent": true,
-            "optimization_runtime": 179.9891381263733,
+            "optimization_runtime": 179.98909997940063,
             "instance": null,
             "route": [
               1,
@@ -5250,10 +5826,10 @@
             "score": 261.69830620841697,
             "length": 249.98877244152038,
             "remaining_budget": 0.011227558479617983,
-            "runtime": 180.30156837500004,
+            "runtime": 180.274105959,
             "objective": 261.69830620841697,
             "optimal": false,
-            "mip_gap": 0.1418975962520741,
+            "mip_gap": 0.1423563142760983,
             "pruning_upper_bound": {
               "enabled": true,
               "mode": "nodes_per_tmax",
@@ -5325,6 +5901,9 @@
             "source": 1,
             "sink": 50,
             "pruning_method": "elbow",
+            "inference_runtime": 0.006186208000031002,
+            "pruning_runtime": 0.00020274999997127452,
+            "runtime_includes_pruning": true,
             "selected_importance_threshold": 0.009486837312579157
           }
         },
@@ -5396,7 +5975,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 2.057426499999906
+          "runtime": 2.001650040999948
         },
         "exact": {
           "status": "optimal",
@@ -5425,7 +6004,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 0.22563512500005345
+          "runtime": 0.22643520799999806
         },
         "exact": {
           "status": "optimal",
@@ -5454,7 +6033,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 0.5036047090000011
+          "runtime": 0.5277696669999159
         },
         "exact": {
           "status": "optimal",
@@ -5483,7 +6062,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 0.2159524590000501
+          "runtime": 0.21122729100000015
         },
         "exact": {
           "status": "optimal",
@@ -5512,7 +6091,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 0.3867510420000144
+          "runtime": 0.38131191700006184
         },
         "exact": {
           "status": "optimal",
@@ -5541,7 +6120,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 0.5458289159998913
+          "runtime": 0.5525332079999998
         },
         "exact": {
           "status": "optimal",
@@ -5570,7 +6149,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 0.44697454200002085
+          "runtime": 0.49635283400004937
         },
         "exact": {
           "status": "optimal",
@@ -5599,7 +6178,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 2.602586333999966
+          "runtime": 2.591925790999994
         },
         "exact": {
           "status": "optimal",
@@ -5628,7 +6207,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 9.656094583000026
+          "runtime": 9.653457290999995
         },
         "exact": {
           "status": "optimal",
@@ -5657,7 +6236,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 0.5142753750000111
+          "runtime": 0.4988516249999293
         },
         "exact": {
           "status": "optimal",
@@ -5686,7 +6265,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 6.828073708999909
+          "runtime": 6.9122357499999225
         },
         "exact": {
           "status": "optimal",
@@ -5715,7 +6294,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 2.0366029999999
+          "runtime": 1.9884352919999628
         },
         "exact": {
           "status": "optimal",
@@ -5744,7 +6323,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 0.27814041700003145
+          "runtime": 0.28150154100001146
         },
         "exact": {
           "status": "optimal",
@@ -5773,7 +6352,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 1.4029712080000536
+          "runtime": 1.3811766249999664
         },
         "exact": {
           "status": "optimal",
@@ -5802,7 +6381,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 3.2963119170000255
+          "runtime": 3.2842179579999993
         },
         "exact": {
           "status": "optimal",
@@ -5831,7 +6410,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 1.0135685840000406
+          "runtime": 0.9775008330000219
         },
         "exact": {
           "status": "optimal",
@@ -5860,7 +6439,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 0.7499275000000125
+          "runtime": 0.7358565420000787
         },
         "exact": {
           "status": "optimal",
@@ -5889,7 +6468,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 0.14423133299999336
+          "runtime": 0.14714266700002554
         },
         "exact": {
           "status": "optimal",
@@ -5918,7 +6497,7 @@
           "status": "optimal",
           "timed_out": false,
           "has_incumbent": true,
-          "runtime": 0.12573574999998982
+          "runtime": 0.1311689579999893
         },
         "exact": {
           "status": "optimal",

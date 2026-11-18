@@ -2597,12 +2597,12 @@
       "status": "time_limit",
       "timed_out": true,
       "has_incumbent": true,
-      "runtime": 180.30156949999997,
+      "runtime": 180.27410654199997,
       "incumbent": {
         "status": "time_limit",
         "timed_out": true,
         "has_incumbent": true,
-        "optimization_runtime": 179.9891381263733,
+        "optimization_runtime": 179.98909997940063,
         "instance": null,
         "route": [
           1,
@@ -2634,10 +2634,10 @@
         "score": 261.69830620841697,
         "length": 249.98877244152038,
         "remaining_budget": 0.011227558479617983,
-        "runtime": 180.30156837500004,
+        "runtime": 180.274105959,
         "objective": 261.69830620841697,
         "optimal": false,
-        "mip_gap": 0.1418975962520741,
+        "mip_gap": 0.1423563142760983,
         "pruning_upper_bound": {
           "enabled": true,
           "mode": "nodes_per_tmax",
@@ -2709,6 +2709,9 @@
         "source": 1,
         "sink": 50,
         "pruning_method": "elbow",
+        "inference_runtime": 0.006186208000031002,
+        "pruning_runtime": 0.00020274999997127452,
+        "runtime_includes_pruning": true,
         "selected_importance_threshold": 0.009486837312579157
       }
     },

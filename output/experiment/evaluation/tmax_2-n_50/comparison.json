@@ -1,0 +1,5842 @@
+{
+  "schema_version": 3,
+  "timeout_policy": "exclude",
+  "attempted_instance_count": 50,
+  "coverage": {
+    "grasp": {
+      "attempted_count": 50,
+      "completed_count": 50,
+      "timeout_count": 0,
+      "feasible_count": 50,
+      "failed_count": 0,
+      "infeasible_count": 0,
+      "completion_rate": 1.0,
+      "timeout_rate": 0.0
+    },
+    "grasp_fast": {
+      "attempted_count": 50,
+      "completed_count": 50,
+      "timeout_count": 0,
+      "feasible_count": 50,
+      "failed_count": 0,
+      "infeasible_count": 0,
+      "completion_rate": 1.0,
+      "timeout_rate": 0.0
+    },
+    "gat_exact": {
+      "attempted_count": 50,
+      "completed_count": 49,
+      "timeout_count": 1,
+      "feasible_count": 50,
+      "failed_count": 0,
+      "infeasible_count": 0,
+      "completion_rate": 0.98,
+      "timeout_rate": 0.02
+    },
+    "exact": {
+      "attempted_count": 50,
+      "completed_count": 49,
+      "timeout_count": 1,
+      "feasible_count": 50,
+      "failed_count": 0,
+      "infeasible_count": 0,
+      "completion_rate": 0.98,
+      "timeout_rate": 0.02
+    }
+  },
+  "summary": {
+    "instance_count": 49,
+    "methods": {
+      "exact": {
+        "instance_count": 49,
+        "mean_objective_score": 211.55018071478318,
+        "mean_gap_percent": 0.0,
+        "median_gap_percent": 0.0,
+        "gap_denominator": 49,
+        "undefined_gap_count": 0,
+        "mean_runtime_seconds": 3.62761636740816,
+        "median_runtime_seconds": 1.6440557920000174,
+        "mean_remaining_budget": 1.293113464889852
+      },
+      "gat_exact": {
+        "instance_count": 49,
+        "mean_objective_score": 209.10682309405092,
+        "mean_gap_percent": 1.2220774684784004,
+        "median_gap_percent": 0.0,
+        "gap_denominator": 49,
+        "undefined_gap_count": 0,
+        "mean_runtime_seconds": 1.5342435008979587,
+        "median_runtime_seconds": 0.689973957999996,
+        "mean_remaining_budget": 1.3882756460372863,
+        "mean_speedup_vs_exact": 3.200650437530449,
+        "speedup_denominator": 49,
+        "paired_instance_count": 49,
+        "exact_match_count": 36,
+        "exact_match_rate": 0.7346938775510204
+      },
+      "grasp": {
+        "instance_count": 49,
+        "mean_objective_score": 209.5254871043888,
+        "mean_gap_percent": 0.9262127709723423,
+        "median_gap_percent": 0.0,
+        "gap_denominator": 49,
+        "undefined_gap_count": 0,
+        "mean_runtime_seconds": 6.927597673530599,
+        "median_runtime_seconds": 6.404942542000072,
+        "mean_remaining_budget": 1.788521490889153,
+        "mean_speedup_vs_exact": 0.6040016092493484,
+        "speedup_denominator": 49,
+        "paired_instance_count": 49,
+        "exact_match_count": 33,
+        "exact_match_rate": 0.673469387755102
+      },
+      "grasp_fast": {
+        "instance_count": 49,
+        "mean_objective_score": 206.69817287666658,
+        "mean_gap_percent": 2.2335985859206375,
+        "median_gap_percent": 0.8165008406577847,
+        "gap_denominator": 49,
+        "undefined_gap_count": 0,
+        "mean_runtime_seconds": 0.8693167092245028,
+        "median_runtime_seconds": 0.8185909999999694,
+        "mean_remaining_budget": 1.8100923243786167,
+        "mean_speedup_vs_exact": 4.695151793664316,
+        "speedup_denominator": 49,
+        "paired_instance_count": 49,
+        "exact_match_count": 18,
+        "exact_match_rate": 0.3673469387755102
+      }
+    }
+  },
+  "instances": [
+    {
+      "instance_id": "test_n50_tmax_2_0001",
+      "methods": {
+        "grasp": {
+          "runtime": 9.553023333999931,
+          "objective_score": 235.31568504324804,
+          "remaining_budget": 5.690127454015993,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.23556166700007,
+          "objective_score": 235.31568504324804,
+          "remaining_budget": 5.690127454015993,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.360273584,
+          "objective_score": 235.31568504324804,
+          "remaining_budget": 5.066944406073304,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.7927962089999028,
+          "objective_score": 235.31568504324804,
+          "remaining_budget": 5.690127454015993,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0002",
+      "methods": {
+        "grasp": {
+          "runtime": 9.36098379200007,
+          "objective_score": 226.070168682031,
+          "remaining_budget": 0.6432548071380779,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.182111166000027,
+          "objective_score": 226.070168682031,
+          "remaining_budget": 0.6432548071380779,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.7491733330000001,
+          "objective_score": 226.070168682031,
+          "remaining_budget": 0.6432548071380779,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.45278033299996423,
+          "objective_score": 226.070168682031,
+          "remaining_budget": 0.6432548071380779,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0003",
+      "methods": {
+        "grasp": {
+          "runtime": 6.279524541000001,
+          "objective_score": 206.40709076602602,
+          "remaining_budget": 2.2885370419615185,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.8358113340000273,
+          "objective_score": 206.40709076602602,
+          "remaining_budget": 2.2885370419615185,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 3.721834792,
+          "objective_score": 206.40709076602602,
+          "remaining_budget": 2.2885370419615185,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 2.890489417000026,
+          "objective_score": 206.40709076602602,
+          "remaining_budget": 0.5032735566395559,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0004",
+      "methods": {
+        "grasp": {
+          "runtime": 8.161042124999994,
+          "objective_score": 226.08261258676905,
+          "remaining_budget": 2.0840788926955156,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.9413128749999942,
+          "objective_score": 225.06631689444603,
+          "remaining_budget": 5.261236171155389,
+          "gap_percent": 0.44952403933007673,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.41079795799999985,
+          "objective_score": 226.08261258676905,
+          "remaining_budget": 2.0840788926955156,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.7240282080000497,
+          "objective_score": 226.08261258676905,
+          "remaining_budget": 2.0840788926955156,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0005",
+      "methods": {
+        "grasp": {
+          "runtime": 6.399624500000073,
+          "objective_score": 234.484833590121,
+          "remaining_budget": 0.30807533736333426,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.7963117499999726,
+          "objective_score": 234.484833590121,
+          "remaining_budget": 0.30807533736333426,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 1.2508060839999997,
+          "objective_score": 234.484833590121,
+          "remaining_budget": 0.30807533736333426,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.9008880420000196,
+          "objective_score": 234.484833590121,
+          "remaining_budget": 0.30807533736333426,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0006",
+      "methods": {
+        "grasp": {
+          "runtime": 4.346618625000019,
+          "objective_score": 161.91835889603303,
+          "remaining_budget": 3.100790146109347,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.6316207500000246,
+          "objective_score": 158.110068327578,
+          "remaining_budget": 0.15135481912795967,
+          "gap_percent": 2.351981945975815,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.32554899999999964,
+          "objective_score": 161.91835889603303,
+          "remaining_budget": 3.100790146109347,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.9353274580000743,
+          "objective_score": 161.91835889603303,
+          "remaining_budget": 3.100790146109347,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0007",
+      "methods": {
+        "grasp": {
+          "runtime": 5.25331104199995,
+          "objective_score": 205.953426709404,
+          "remaining_budget": 0.07094531733662279,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.702406458999917,
+          "objective_score": 205.24303147197102,
+          "remaining_budget": 0.2773314750618283,
+          "gap_percent": 0.344930040147052,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 1.8928509160000004,
+          "objective_score": 205.953426709404,
+          "remaining_budget": 0.07094531733662279,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 4.0554177500000606,
+          "objective_score": 205.953426709404,
+          "remaining_budget": 0.07094531733662279,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0008",
+      "methods": {
+        "grasp": {
+          "runtime": 4.691731499999946,
+          "objective_score": 177.857091569312,
+          "remaining_budget": 0.30582208555105694,
+          "gap_percent": 0.9555736026847976,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.5655192499999657,
+          "objective_score": 177.857091569312,
+          "remaining_budget": 0.30582208555105694,
+          "gap_percent": 0.9555736026847976,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.43269554200000115,
+          "objective_score": 179.57304417700496,
+          "remaining_budget": 1.009478132312978,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.7545843340000147,
+          "objective_score": 179.57304417700496,
+          "remaining_budget": 1.009478132312978,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0009",
+      "methods": {
+        "grasp": {
+          "runtime": 6.558720708999999,
+          "objective_score": 213.514952048537,
+          "remaining_budget": 0.3875192461854624,
+          "gap_percent": 0.19140374043565012,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.854786499999932,
+          "objective_score": 210.80351494336205,
+          "remaining_budget": 1.3273509229466072,
+          "gap_percent": 1.4588781197104526,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.29347804200000027,
+          "objective_score": 213.92441137361104,
+          "remaining_budget": 0.23906739044178948,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.9211948340000617,
+          "objective_score": 213.92441137361104,
+          "remaining_budget": 1.4632485125783035,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0010",
+      "methods": {
+        "grasp": {
+          "runtime": 9.980046874999971,
+          "objective_score": 219.312060455431,
+          "remaining_budget": 0.37819741420906894,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.212338291999913,
+          "objective_score": 215.909128904753,
+          "remaining_budget": 0.23756825450382735,
+          "gap_percent": 1.5516390405577147,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.2216826249999997,
+          "objective_score": 219.312060455431,
+          "remaining_budget": 0.37819741420906894,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.4010919999999487,
+          "objective_score": 219.312060455431,
+          "remaining_budget": 0.37819741420906894,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0011",
+      "methods": {
+        "grasp": {
+          "runtime": 4.164602208000019,
+          "objective_score": 176.209497479249,
+          "remaining_budget": 2.0980789133056135,
+          "gap_percent": 0.7690324805010285,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.5362728329999982,
+          "objective_score": 176.209497479249,
+          "remaining_budget": 2.0980789133056135,
+          "gap_percent": 0.7690324805010285,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.13397712499999948,
+          "objective_score": 163.128481916971,
+          "remaining_budget": 1.646039804062383,
+          "gap_percent": 8.135501649027715,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 3.012904208000009,
+          "objective_score": 177.57510773501596,
+          "remaining_budget": 1.58138380240527,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0012",
+      "methods": {
+        "grasp": {
+          "runtime": 8.424310708999997,
+          "objective_score": 240.94750738045,
+          "remaining_budget": 0.10052786744674336,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.0864462910000157,
+          "objective_score": 232.43385820065097,
+          "remaining_budget": 0.728349683818891,
+          "gap_percent": 3.5334041311978304,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.9411468749999994,
+          "objective_score": 240.94750738045,
+          "remaining_budget": 0.10052786744674336,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 4.888572417000091,
+          "objective_score": 240.94750738045,
+          "remaining_budget": 0.10052786744674336,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0013",
+      "methods": {
+        "grasp": {
+          "runtime": 4.996249375000048,
+          "objective_score": 240.39861277118294,
+          "remaining_budget": 0.6274083047887871,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.5737020000001394,
+          "objective_score": 200.345937517484,
+          "remaining_budget": 0.0788080880103621,
+          "gap_percent": 16.660942753368555,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.19501666700000087,
+          "objective_score": 237.33300740766398,
+          "remaining_budget": 4.871757948246113,
+          "gap_percent": 1.275217576416246,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.3984568749999653,
+          "objective_score": 240.39861277118294,
+          "remaining_budget": 0.6274083047887871,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0014",
+      "methods": {
+        "grasp": {
+          "runtime": 5.032918708999887,
+          "objective_score": 187.61662678752603,
+          "remaining_budget": 1.3523490969489558,
+          "gap_percent": 5.5441321601750175,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.6466696249999586,
+          "objective_score": 186.66234691678,
+          "remaining_budget": 0.6307300765829496,
+          "gap_percent": 6.0245657704406606,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 1.4641094579999994,
+          "objective_score": 198.62887407448298,
+          "remaining_budget": 2.065722254436082,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.6440557920000174,
+          "objective_score": 198.62887407448298,
+          "remaining_budget": 2.065722254436082,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0015",
+      "methods": {
+        "grasp": {
+          "runtime": 4.596941000000015,
+          "objective_score": 205.60391441908197,
+          "remaining_budget": 0.23016405307069476,
+          "gap_percent": 11.04829116629585,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.5762349579999864,
+          "objective_score": 205.60391441908197,
+          "remaining_budget": 0.23016405307069476,
+          "gap_percent": 11.04829116629585,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.4105659589999995,
+          "objective_score": 231.141050705906,
+          "remaining_budget": 0.6243835086275453,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.3226988750000146,
+          "objective_score": 231.141050705906,
+          "remaining_budget": 0.017013668770317736,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0016",
+      "methods": {
+        "grasp": {
+          "runtime": 7.080217332999837,
+          "objective_score": 236.41282034481404,
+          "remaining_budget": 1.3662315237472171,
+          "gap_percent": 1.320044950185518,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.8575423340000725,
+          "objective_score": 232.114649544879,
+          "remaining_budget": 2.1203823882210884,
+          "gap_percent": 3.114124056028386,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.24814512499999886,
+          "objective_score": 239.57532228857505,
+          "remaining_budget": 0.9458489546414626,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.3240354170000046,
+          "objective_score": 239.57532228857505,
+          "remaining_budget": 0.9458489546414626,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0017",
+      "methods": {
+        "grasp": {
+          "runtime": 5.961583833000077,
+          "objective_score": 191.38384424865004,
+          "remaining_budget": 0.06792821222470025,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.7547563330001594,
+          "objective_score": 191.38384424865004,
+          "remaining_budget": 0.06792821222470025,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 2.0696013749999995,
+          "objective_score": 183.81521965012595,
+          "remaining_budget": 2.394551629837963,
+          "gap_percent": 3.9546831281593238,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 3.9315652499999487,
+          "objective_score": 191.38384424865004,
+          "remaining_budget": 0.06792821222470025,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0018",
+      "methods": {
+        "grasp": {
+          "runtime": 5.714032167000141,
+          "objective_score": 183.049390599425,
+          "remaining_budget": 2.3658074928850397,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.7730096669999966,
+          "objective_score": 181.65734641623402,
+          "remaining_budget": 2.251331927648039,
+          "gap_percent": 0.7604746339949642,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.7941249999999975,
+          "objective_score": 172.950900401197,
+          "remaining_budget": 0.729677176593782,
+          "gap_percent": 5.516811700469943,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.9843748749999577,
+          "objective_score": 183.049390599425,
+          "remaining_budget": 2.3658074928850397,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0019",
+      "methods": {
+        "grasp": {
+          "runtime": 5.617348958999855,
+          "objective_score": 201.42507421192101,
+          "remaining_budget": 2.796169881175956,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.7361332919999768,
+          "objective_score": 190.846315122616,
+          "remaining_budget": 3.2633528925624944,
+          "gap_percent": 5.251957399392594,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 1.1524630840000007,
+          "objective_score": 190.846315122616,
+          "remaining_budget": 3.2633528925624944,
+          "gap_percent": 5.251957399392594,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 27.24429920900002,
+          "objective_score": 201.42507421192101,
+          "remaining_budget": 2.796169881175956,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0020",
+      "methods": {
+        "grasp": {
+          "runtime": 6.138592792000054,
+          "objective_score": 252.46204578822298,
+          "remaining_budget": 1.164666602482356,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.8086461249999957,
+          "objective_score": 252.46204578822298,
+          "remaining_budget": 1.164666602482356,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.17586412500000037,
+          "objective_score": 252.46204578822298,
+          "remaining_budget": 1.164666602482356,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.4581361670000206,
+          "objective_score": 252.46204578822298,
+          "remaining_budget": 1.164666602482356,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0021",
+      "methods": {
+        "grasp": {
+          "runtime": 6.98320470800013,
+          "objective_score": 191.323956757095,
+          "remaining_budget": 8.774524654827275,
+          "gap_percent": 2.686421137006257,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.8153770839999197,
+          "objective_score": 191.323956757095,
+          "remaining_budget": 8.774524654827275,
+          "gap_percent": 2.686421137006257,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 3.0744215829999995,
+          "objective_score": 196.605611459894,
+          "remaining_budget": 0.8172248846101127,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 5.129217083999947,
+          "objective_score": 196.605611459894,
+          "remaining_budget": 0.8172248846101127,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0022",
+      "methods": {
+        "grasp": {
+          "runtime": 7.24211845800005,
+          "objective_score": 220.49526870952104,
+          "remaining_budget": 3.3205005038415436,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.9592600830001174,
+          "objective_score": 217.33248542451304,
+          "remaining_budget": 1.0197482101772266,
+          "gap_percent": 1.4343996147938363,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.4126553340000001,
+          "objective_score": 215.26230787019205,
+          "remaining_budget": 3.4353145998083505,
+          "gap_percent": 2.373275794059265,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.0771402080001735,
+          "objective_score": 220.49526870952104,
+          "remaining_budget": 2.4066186187188237,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0023",
+      "methods": {
+        "grasp": {
+          "runtime": 9.232332458999963,
+          "objective_score": 238.686846256815,
+          "remaining_budget": 3.1037453738362615,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.1867095420000169,
+          "objective_score": 238.686846256815,
+          "remaining_budget": 3.1037453738362615,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.2636120419999983,
+          "objective_score": 238.686846256815,
+          "remaining_budget": 3.1037453738362615,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.9082679169998755,
+          "objective_score": 238.686846256815,
+          "remaining_budget": 3.1037453738362615,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0024",
+      "methods": {
+        "grasp": {
+          "runtime": 5.107210459000044,
+          "objective_score": 205.36763896288198,
+          "remaining_budget": 6.295372638431189,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.6729955829998744,
+          "objective_score": 205.36763896288198,
+          "remaining_budget": 6.295372638431189,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 5.379734209000002,
+          "objective_score": 205.36763896288198,
+          "remaining_budget": 1.8249037886054964,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 5.099630500000103,
+          "objective_score": 205.36763896288198,
+          "remaining_budget": 6.295372638431189,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0025",
+      "methods": {
+        "grasp": {
+          "runtime": 8.047800625000036,
+          "objective_score": 210.80584755205197,
+          "remaining_budget": 0.8831884198949354,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.9755616669999654,
+          "objective_score": 208.23456917748896,
+          "remaining_budget": 2.7500820833217006,
+          "gap_percent": 1.219737689642651,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.5010313750000002,
+          "objective_score": 210.80584755205197,
+          "remaining_budget": 0.05488160504035022,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.27633962499999143,
+          "objective_score": 210.80584755205197,
+          "remaining_budget": 0.05488160504035022,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0026",
+      "methods": {
+        "grasp": {
+          "runtime": 6.183481666000034,
+          "objective_score": 240.372792291433,
+          "remaining_budget": 2.6360762729983094,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.7206724590000704,
+          "objective_score": 240.372792291433,
+          "remaining_budget": 2.6360762729983094,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 4.296329458999999,
+          "objective_score": 240.372792291433,
+          "remaining_budget": 2.6360762729983094,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 12.595428667000078,
+          "objective_score": 240.372792291433,
+          "remaining_budget": 2.6360762729983094,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0027",
+      "methods": {
+        "grasp": {
+          "runtime": 5.736518834000208,
+          "objective_score": 218.21263660154503,
+          "remaining_budget": 0.44622434683947176,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.6940498750000188,
+          "objective_score": 218.21263660154503,
+          "remaining_budget": 0.44622434683947176,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 2.0801088750000005,
+          "objective_score": 218.21263660154503,
+          "remaining_budget": 0.44622434683947176,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 2.9232259579998754,
+          "objective_score": 218.21263660154503,
+          "remaining_budget": 0.44622434683947176,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0028",
+      "methods": {
+        "grasp": {
+          "runtime": 7.805847958999948,
+          "objective_score": 209.76330835238304,
+          "remaining_budget": 1.2219893325610087,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.9912427499998557,
+          "objective_score": 209.76330835238304,
+          "remaining_budget": 1.2219893325610087,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.19414991699999717,
+          "objective_score": 182.66810111921603,
+          "remaining_budget": 1.077957639695427,
+          "gap_percent": 12.91703846873427,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.4915359999999964,
+          "objective_score": 209.76330835238304,
+          "remaining_budget": 1.2219893325610087,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0029",
+      "methods": {
+        "grasp": {
+          "runtime": 7.298694665999847,
+          "objective_score": 218.62874927360696,
+          "remaining_budget": 0.08900810934139258,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.9080365419999907,
+          "objective_score": 218.62874927360696,
+          "remaining_budget": 0.08900810934139258,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.6248446250000015,
+          "objective_score": 218.62874927360696,
+          "remaining_budget": 0.08900810934139258,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.6588292910000746,
+          "objective_score": 218.62874927360696,
+          "remaining_budget": 0.08900810934139258,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0031",
+      "methods": {
+        "grasp": {
+          "runtime": 6.976601791999883,
+          "objective_score": 187.48276287521,
+          "remaining_budget": 0.5125105732539623,
+          "gap_percent": 1.775959492489137,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.9144670840000799,
+          "objective_score": 187.48276287521,
+          "remaining_budget": 0.5125105732539623,
+          "gap_percent": 1.775959492489137,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 1.067081083000005,
+          "objective_score": 190.872582624896,
+          "remaining_budget": 0.39343617352125193,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.9392367499999636,
+          "objective_score": 190.872582624896,
+          "remaining_budget": 0.39343617352125193,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0032",
+      "methods": {
+        "grasp": {
+          "runtime": 7.9908130000001165,
+          "objective_score": 205.272478429886,
+          "remaining_budget": 4.414664311810498,
+          "gap_percent": 3.8621808542830203,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.0563585419999981,
+          "objective_score": 205.272478429886,
+          "remaining_budget": 4.414664311810498,
+          "gap_percent": 3.8621808542830203,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.4305538750000011,
+          "objective_score": 195.732229777485,
+          "remaining_budget": 0.0324550436298523,
+          "gap_percent": 8.330284452803046,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.4000146670000504,
+          "objective_score": 213.51896709738404,
+          "remaining_budget": 0.2804012037396433,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0033",
+      "methods": {
+        "grasp": {
+          "runtime": 6.404942542000072,
+          "objective_score": 212.16192313954198,
+          "remaining_budget": 2.497475683053125,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.7765020839999579,
+          "objective_score": 204.57749082601103,
+          "remaining_budget": 2.6167539058555462,
+          "gap_percent": 3.574831996852971,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.26213425000000257,
+          "objective_score": 212.16192313954198,
+          "remaining_budget": 2.497475683053125,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.4777268749999166,
+          "objective_score": 212.16192313954198,
+          "remaining_budget": 2.497475683053125,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0034",
+      "methods": {
+        "grasp": {
+          "runtime": 8.737071042000025,
+          "objective_score": 215.490347049462,
+          "remaining_budget": 1.3318284262567488,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.0638782910000373,
+          "objective_score": 214.821250092131,
+          "remaining_budget": 0.9629582979657982,
+          "gap_percent": 0.31049973536745634,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 2.419590707999987,
+          "objective_score": 215.490347049462,
+          "remaining_budget": 1.2807138460089504,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.8217539580000448,
+          "objective_score": 215.490347049462,
+          "remaining_budget": 1.3318284262567488,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0035",
+      "methods": {
+        "grasp": {
+          "runtime": 6.169044541999938,
+          "objective_score": 176.838900366111,
+          "remaining_budget": 0.23486258783879066,
+          "gap_percent": 0.5422401360620916,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.7528481670001383,
+          "objective_score": 175.651255773405,
+          "remaining_budget": 0.3610484237917717,
+          "gap_percent": 1.210195379283528,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.861539833000009,
+          "objective_score": 177.803019702066,
+          "remaining_budget": 0.3749459879293795,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.5133984999999939,
+          "objective_score": 177.803019702066,
+          "remaining_budget": 0.3749459879293795,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0036",
+      "methods": {
+        "grasp": {
+          "runtime": 8.127855875000023,
+          "objective_score": 212.23288797740298,
+          "remaining_budget": 0.10982023927542173,
+          "gap_percent": 2.4915018788874677,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.0311400410000715,
+          "objective_score": 206.67208641183498,
+          "remaining_budget": 0.17253388874661368,
+          "gap_percent": 5.0463623162848945,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 1.5656280000000038,
+          "objective_score": 212.23288797740298,
+          "remaining_budget": 0.10982023927542173,
+          "gap_percent": 2.4915018788874677,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 2.051345916000173,
+          "objective_score": 217.65578597446404,
+          "remaining_budget": 0.602175559632002,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0037",
+      "methods": {
+        "grasp": {
+          "runtime": 13.001657000000023,
+          "objective_score": 248.1512852367839,
+          "remaining_budget": 0.022973857525244057,
+          "gap_percent": 3.332245374787696,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.6072580830000334,
+          "objective_score": 242.4997933797949,
+          "remaining_budget": 0.4256989590664375,
+          "gap_percent": 5.5337936261961325,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.2666468749999922,
+          "objective_score": 256.70533695427594,
+          "remaining_budget": 1.4952832709771542,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.3943975419999788,
+          "objective_score": 256.70533695427594,
+          "remaining_budget": 1.4952832709771542,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0038",
+      "methods": {
+        "grasp": {
+          "runtime": 5.970732791999808,
+          "objective_score": 189.19498843962302,
+          "remaining_budget": 0.30039289244760425,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.7566335419999177,
+          "objective_score": 189.19498843962302,
+          "remaining_budget": 0.30039289244760425,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 20.988855916000006,
+          "objective_score": 189.19498843962302,
+          "remaining_budget": 0.30039289244760425,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 33.09353379200002,
+          "objective_score": 189.19498843962302,
+          "remaining_budget": 0.30039289244760425,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0039",
+      "methods": {
+        "grasp": {
+          "runtime": 8.19991508299995,
+          "objective_score": 251.162408684219,
+          "remaining_budget": 0.27741558950870626,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.9921503330001542,
+          "objective_score": 249.111665505896,
+          "remaining_budget": 0.46653592125554155,
+          "gap_percent": 0.8165008406577847,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 1.7347515839999943,
+          "objective_score": 251.162408684219,
+          "remaining_budget": 0.27741558950870626,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 3.1958819169999515,
+          "objective_score": 251.162408684219,
+          "remaining_budget": 0.27741558950870626,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0040",
+      "methods": {
+        "grasp": {
+          "runtime": 5.208543915999826,
+          "objective_score": 224.36765261674702,
+          "remaining_budget": 0.5439825715525046,
+          "gap_percent": 1.2339021236282373,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.7400777920001929,
+          "objective_score": 222.32322909673803,
+          "remaining_budget": 0.5272091702118189,
+          "gap_percent": 2.1338524111274477,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 2.740758999999997,
+          "objective_score": 222.32322909673803,
+          "remaining_budget": 0.5877072387269209,
+          "gap_percent": 2.1338524111274477,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 24.717566833999854,
+          "objective_score": 227.17071691704797,
+          "remaining_budget": 0.5801017634994992,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0041",
+      "methods": {
+        "grasp": {
+          "runtime": 5.306287166999937,
+          "objective_score": 222.37342966125007,
+          "remaining_budget": 7.384667088012407,
+          "gap_percent": 5.5565902368790105,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.6704982080000264,
+          "objective_score": 219.62603677333706,
+          "remaining_budget": 4.0677134789666525,
+          "gap_percent": 6.72342546844745,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.1980530000000016,
+          "objective_score": 235.456799176351,
+          "remaining_budget": 0.10696232929615235,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.3705390420000185,
+          "objective_score": 235.456799176351,
+          "remaining_budget": 0.10696232929615235,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0042",
+      "methods": {
+        "grasp": {
+          "runtime": 5.2090120830000615,
+          "objective_score": 170.688317006735,
+          "remaining_budget": 1.749523743765252,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.6337247079998178,
+          "objective_score": 170.688317006735,
+          "remaining_budget": 1.749523743765252,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 1.5132309999999904,
+          "objective_score": 170.688317006735,
+          "remaining_budget": 1.1000535016707147,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 2.3106837079999423,
+          "objective_score": 170.688317006735,
+          "remaining_budget": 1.749523743765252,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0043",
+      "methods": {
+        "grasp": {
+          "runtime": 6.167180915999779,
+          "objective_score": 201.67447550983,
+          "remaining_budget": 2.879296263640242,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.7342134170000918,
+          "objective_score": 195.82537135654107,
+          "remaining_budget": 1.1135454670057356,
+          "gap_percent": 2.9002699218641697,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 1.4346599579999975,
+          "objective_score": 201.67447550983,
+          "remaining_budget": 2.879296263640242,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 2.0078452499999457,
+          "objective_score": 201.67447550983,
+          "remaining_budget": 2.1169880301291073,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0044",
+      "methods": {
+        "grasp": {
+          "runtime": 5.084610832999942,
+          "objective_score": 195.01197644580003,
+          "remaining_budget": 0.794411155000688,
+          "gap_percent": 3.9103052077722036,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.6548875420000968,
+          "objective_score": 185.092605954453,
+          "remaining_budget": 0.020916267463633176,
+          "gap_percent": 8.79795006126394,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.44486033299999406,
+          "objective_score": 202.94785706986505,
+          "remaining_budget": 1.0072402139965106,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.0122501250000369,
+          "objective_score": 202.94785706986505,
+          "remaining_budget": 1.0072402139965106,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0045",
+      "methods": {
+        "grasp": {
+          "runtime": 6.395693833999985,
+          "objective_score": 193.069560926658,
+          "remaining_budget": 0.6648080547437019,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.8185909999999694,
+          "objective_score": 193.069560926658,
+          "remaining_budget": 0.6648080547437019,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.2034111660000093,
+          "objective_score": 189.118390624432,
+          "remaining_budget": 3.3785905323046848,
+          "gap_percent": 2.0465009001221763,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.9787310409999463,
+          "objective_score": 193.069560926658,
+          "remaining_budget": 0.6648080547437019,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0046",
+      "methods": {
+        "grasp": {
+          "runtime": 8.776433708000013,
+          "objective_score": 213.07079817012905,
+          "remaining_budget": 1.068249655251634,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.0079596670000228,
+          "objective_score": 213.07079817012905,
+          "remaining_budget": 1.068249655251634,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.3075800000000015,
+          "objective_score": 213.07079817012905,
+          "remaining_budget": 1.068249655251634,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.0862923749998572,
+          "objective_score": 213.07079817012905,
+          "remaining_budget": 1.068249655251634,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0047",
+      "methods": {
+        "grasp": {
+          "runtime": 9.349080000000185,
+          "objective_score": 173.364668713535,
+          "remaining_budget": 0.7738353856020979,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.1703120409999883,
+          "objective_score": 161.263763262463,
+          "remaining_budget": 5.908713022046982,
+          "gap_percent": 6.980029749352996,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.689973957999996,
+          "objective_score": 165.127438341989,
+          "remaining_budget": 1.3997458739769684,
+          "gap_percent": 4.751389330173761,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.8097794999998769,
+          "objective_score": 173.364668713535,
+          "remaining_budget": 0.7738353856020979,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0048",
+      "methods": {
+        "grasp": {
+          "runtime": 8.039201957999921,
+          "objective_score": 197.56621649231099,
+          "remaining_budget": 3.618007970494574,
+          "gap_percent": 0.16460123557179124,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.9732228750001468,
+          "objective_score": 197.56621649231099,
+          "remaining_budget": 3.618007970494574,
+          "gap_percent": 0.16460123557179124,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.354791041999988,
+          "objective_score": 196.49922262088097,
+          "remaining_budget": 0.021431896541088236,
+          "gap_percent": 0.703781266068363,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.4628955000000587,
+          "objective_score": 197.891949085603,
+          "remaining_budget": 0.4533517435037311,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0049",
+      "methods": {
+        "grasp": {
+          "runtime": 8.349541790999865,
+          "objective_score": 223.37616545173196,
+          "remaining_budget": 0.5223506231358215,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.0144177909999144,
+          "objective_score": 223.37616545173196,
+          "remaining_budget": 0.5223506231358215,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 1.2976233750000006,
+          "objective_score": 223.37616545173196,
+          "remaining_budget": 0.5223506231358215,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.356614916000126,
+          "objective_score": 223.37616545173196,
+          "remaining_budget": 0.5223506231358215,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0050",
+      "methods": {
+        "grasp": {
+          "runtime": 8.039432166999859,
+          "objective_score": 178.11496578731501,
+          "remaining_budget": 3.739167038186025,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.9962784580000061,
+          "objective_score": 178.11496578731501,
+          "remaining_budget": 3.739167038186025,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 2.3251625000000047,
+          "objective_score": 178.11496578731501,
+          "remaining_budget": 2.7107056555811937,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 6.555400874999805,
+          "objective_score": 178.11496578731501,
+          "remaining_budget": 2.7107056555811937,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    }
+  ],
+  "skipped_instances": [
+    {
+      "instance_id": "test_n50_tmax_2_0030",
+      "reason": "incomplete_paired_comparison",
+      "unavailable_methods": [
+        "exact",
+        "gat_exact"
+      ],
+      "timed_out_solvers": [
+        "exact",
+        "gat_exact"
+      ]
+    }
+  ],
+  "all_available_summary": {
+    "instance_count": 50,
+    "methods": {
+      "exact": {
+        "instance_count": 49,
+        "mean_objective_score": 211.55018071478318,
+        "mean_gap_percent": 0.0,
+        "median_gap_percent": 0.0,
+        "gap_denominator": 49,
+        "undefined_gap_count": 0,
+        "mean_runtime_seconds": 3.62761636740816,
+        "median_runtime_seconds": 1.6440557920000174,
+        "mean_remaining_budget": 1.293113464889852
+      },
+      "gat_exact": {
+        "instance_count": 49,
+        "mean_objective_score": 209.10682309405092,
+        "mean_gap_percent": 1.2220774684784004,
+        "median_gap_percent": 0.0,
+        "gap_denominator": 49,
+        "undefined_gap_count": 0,
+        "mean_runtime_seconds": 1.5342435008979587,
+        "median_runtime_seconds": 0.689973957999996,
+        "mean_remaining_budget": 1.3882756460372863,
+        "mean_speedup_vs_exact": 3.200650437530449,
+        "speedup_denominator": 49,
+        "paired_instance_count": 49,
+        "exact_match_count": 36,
+        "exact_match_rate": 0.7346938775510204
+      },
+      "grasp": {
+        "instance_count": 50,
+        "mean_objective_score": 208.4274671895065,
+        "mean_gap_percent": 0.9076885155528955,
+        "median_gap_percent": 0.0,
+        "gap_denominator": 50,
+        "undefined_gap_count": 0,
+        "mean_runtime_seconds": 6.872239065899987,
+        "median_runtime_seconds": 6.402283521000072,
+        "mean_remaining_budget": 1.7884350291363915,
+        "mean_speedup_vs_exact": 0.6040016092493484,
+        "speedup_denominator": 49,
+        "paired_instance_count": 49,
+        "exact_match_count": 33,
+        "exact_match_rate": 0.673469387755102
+      },
+      "grasp_fast": {
+        "instance_count": 50,
+        "mean_objective_score": 205.65669924633875,
+        "mean_gap_percent": 2.188926614202225,
+        "median_gap_percent": 0.7927666605794066,
+        "gap_denominator": 50,
+        "undefined_gap_count": 0,
+        "mean_runtime_seconds": 0.862080135040012,
+        "median_runtime_seconds": 0.8169840419999446,
+        "mean_remaining_budget": 1.809574445956066,
+        "mean_speedup_vs_reference": 4.765180409061612,
+        "speedup_denominator": 50,
+        "paired_instance_count": 50,
+        "reference_match_count": 19,
+        "reference_match_rate": 0.38
+      }
+    }
+  },
+  "all_available_instances": [
+    {
+      "instance_id": "test_n50_tmax_2_0001",
+      "methods": {
+        "grasp": {
+          "runtime": 9.553023333999931,
+          "objective_score": 235.31568504324804,
+          "remaining_budget": 5.690127454015993,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.23556166700007,
+          "objective_score": 235.31568504324804,
+          "remaining_budget": 5.690127454015993,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.360273584,
+          "objective_score": 235.31568504324804,
+          "remaining_budget": 5.066944406073304,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.7927962089999028,
+          "objective_score": 235.31568504324804,
+          "remaining_budget": 5.690127454015993,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0002",
+      "methods": {
+        "grasp": {
+          "runtime": 9.36098379200007,
+          "objective_score": 226.070168682031,
+          "remaining_budget": 0.6432548071380779,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.182111166000027,
+          "objective_score": 226.070168682031,
+          "remaining_budget": 0.6432548071380779,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.7491733330000001,
+          "objective_score": 226.070168682031,
+          "remaining_budget": 0.6432548071380779,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.45278033299996423,
+          "objective_score": 226.070168682031,
+          "remaining_budget": 0.6432548071380779,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0003",
+      "methods": {
+        "grasp": {
+          "runtime": 6.279524541000001,
+          "objective_score": 206.40709076602602,
+          "remaining_budget": 2.2885370419615185,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.8358113340000273,
+          "objective_score": 206.40709076602602,
+          "remaining_budget": 2.2885370419615185,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 3.721834792,
+          "objective_score": 206.40709076602602,
+          "remaining_budget": 2.2885370419615185,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 2.890489417000026,
+          "objective_score": 206.40709076602602,
+          "remaining_budget": 0.5032735566395559,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0004",
+      "methods": {
+        "grasp": {
+          "runtime": 8.161042124999994,
+          "objective_score": 226.08261258676905,
+          "remaining_budget": 2.0840788926955156,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.9413128749999942,
+          "objective_score": 225.06631689444603,
+          "remaining_budget": 5.261236171155389,
+          "gap_percent": 0.44952403933007673,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.41079795799999985,
+          "objective_score": 226.08261258676905,
+          "remaining_budget": 2.0840788926955156,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.7240282080000497,
+          "objective_score": 226.08261258676905,
+          "remaining_budget": 2.0840788926955156,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0005",
+      "methods": {
+        "grasp": {
+          "runtime": 6.399624500000073,
+          "objective_score": 234.484833590121,
+          "remaining_budget": 0.30807533736333426,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.7963117499999726,
+          "objective_score": 234.484833590121,
+          "remaining_budget": 0.30807533736333426,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 1.2508060839999997,
+          "objective_score": 234.484833590121,
+          "remaining_budget": 0.30807533736333426,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.9008880420000196,
+          "objective_score": 234.484833590121,
+          "remaining_budget": 0.30807533736333426,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0006",
+      "methods": {
+        "grasp": {
+          "runtime": 4.346618625000019,
+          "objective_score": 161.91835889603303,
+          "remaining_budget": 3.100790146109347,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.6316207500000246,
+          "objective_score": 158.110068327578,
+          "remaining_budget": 0.15135481912795967,
+          "gap_percent": 2.351981945975815,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.32554899999999964,
+          "objective_score": 161.91835889603303,
+          "remaining_budget": 3.100790146109347,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.9353274580000743,
+          "objective_score": 161.91835889603303,
+          "remaining_budget": 3.100790146109347,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0007",
+      "methods": {
+        "grasp": {
+          "runtime": 5.25331104199995,
+          "objective_score": 205.953426709404,
+          "remaining_budget": 0.07094531733662279,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.702406458999917,
+          "objective_score": 205.24303147197102,
+          "remaining_budget": 0.2773314750618283,
+          "gap_percent": 0.344930040147052,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 1.8928509160000004,
+          "objective_score": 205.953426709404,
+          "remaining_budget": 0.07094531733662279,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 4.0554177500000606,
+          "objective_score": 205.953426709404,
+          "remaining_budget": 0.07094531733662279,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0008",
+      "methods": {
+        "grasp": {
+          "runtime": 4.691731499999946,
+          "objective_score": 177.857091569312,
+          "remaining_budget": 0.30582208555105694,
+          "gap_percent": 0.9555736026847976,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.5655192499999657,
+          "objective_score": 177.857091569312,
+          "remaining_budget": 0.30582208555105694,
+          "gap_percent": 0.9555736026847976,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.43269554200000115,
+          "objective_score": 179.57304417700496,
+          "remaining_budget": 1.009478132312978,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.7545843340000147,
+          "objective_score": 179.57304417700496,
+          "remaining_budget": 1.009478132312978,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0009",
+      "methods": {
+        "grasp": {
+          "runtime": 6.558720708999999,
+          "objective_score": 213.514952048537,
+          "remaining_budget": 0.3875192461854624,
+          "gap_percent": 0.19140374043565012,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.854786499999932,
+          "objective_score": 210.80351494336205,
+          "remaining_budget": 1.3273509229466072,
+          "gap_percent": 1.4588781197104526,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.29347804200000027,
+          "objective_score": 213.92441137361104,
+          "remaining_budget": 0.23906739044178948,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.9211948340000617,
+          "objective_score": 213.92441137361104,
+          "remaining_budget": 1.4632485125783035,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0010",
+      "methods": {
+        "grasp": {
+          "runtime": 9.980046874999971,
+          "objective_score": 219.312060455431,
+          "remaining_budget": 0.37819741420906894,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.212338291999913,
+          "objective_score": 215.909128904753,
+          "remaining_budget": 0.23756825450382735,
+          "gap_percent": 1.5516390405577147,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.2216826249999997,
+          "objective_score": 219.312060455431,
+          "remaining_budget": 0.37819741420906894,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.4010919999999487,
+          "objective_score": 219.312060455431,
+          "remaining_budget": 0.37819741420906894,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0011",
+      "methods": {
+        "grasp": {
+          "runtime": 4.164602208000019,
+          "objective_score": 176.209497479249,
+          "remaining_budget": 2.0980789133056135,
+          "gap_percent": 0.7690324805010285,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.5362728329999982,
+          "objective_score": 176.209497479249,
+          "remaining_budget": 2.0980789133056135,
+          "gap_percent": 0.7690324805010285,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.13397712499999948,
+          "objective_score": 163.128481916971,
+          "remaining_budget": 1.646039804062383,
+          "gap_percent": 8.135501649027715,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 3.012904208000009,
+          "objective_score": 177.57510773501596,
+          "remaining_budget": 1.58138380240527,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0012",
+      "methods": {
+        "grasp": {
+          "runtime": 8.424310708999997,
+          "objective_score": 240.94750738045,
+          "remaining_budget": 0.10052786744674336,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.0864462910000157,
+          "objective_score": 232.43385820065097,
+          "remaining_budget": 0.728349683818891,
+          "gap_percent": 3.5334041311978304,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.9411468749999994,
+          "objective_score": 240.94750738045,
+          "remaining_budget": 0.10052786744674336,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 4.888572417000091,
+          "objective_score": 240.94750738045,
+          "remaining_budget": 0.10052786744674336,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0013",
+      "methods": {
+        "grasp": {
+          "runtime": 4.996249375000048,
+          "objective_score": 240.39861277118294,
+          "remaining_budget": 0.6274083047887871,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.5737020000001394,
+          "objective_score": 200.345937517484,
+          "remaining_budget": 0.0788080880103621,
+          "gap_percent": 16.660942753368555,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.19501666700000087,
+          "objective_score": 237.33300740766398,
+          "remaining_budget": 4.871757948246113,
+          "gap_percent": 1.275217576416246,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.3984568749999653,
+          "objective_score": 240.39861277118294,
+          "remaining_budget": 0.6274083047887871,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0014",
+      "methods": {
+        "grasp": {
+          "runtime": 5.032918708999887,
+          "objective_score": 187.61662678752603,
+          "remaining_budget": 1.3523490969489558,
+          "gap_percent": 5.5441321601750175,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.6466696249999586,
+          "objective_score": 186.66234691678,
+          "remaining_budget": 0.6307300765829496,
+          "gap_percent": 6.0245657704406606,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 1.4641094579999994,
+          "objective_score": 198.62887407448298,
+          "remaining_budget": 2.065722254436082,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.6440557920000174,
+          "objective_score": 198.62887407448298,
+          "remaining_budget": 2.065722254436082,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0015",
+      "methods": {
+        "grasp": {
+          "runtime": 4.596941000000015,
+          "objective_score": 205.60391441908197,
+          "remaining_budget": 0.23016405307069476,
+          "gap_percent": 11.04829116629585,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.5762349579999864,
+          "objective_score": 205.60391441908197,
+          "remaining_budget": 0.23016405307069476,
+          "gap_percent": 11.04829116629585,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.4105659589999995,
+          "objective_score": 231.141050705906,
+          "remaining_budget": 0.6243835086275453,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.3226988750000146,
+          "objective_score": 231.141050705906,
+          "remaining_budget": 0.017013668770317736,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0016",
+      "methods": {
+        "grasp": {
+          "runtime": 7.080217332999837,
+          "objective_score": 236.41282034481404,
+          "remaining_budget": 1.3662315237472171,
+          "gap_percent": 1.320044950185518,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.8575423340000725,
+          "objective_score": 232.114649544879,
+          "remaining_budget": 2.1203823882210884,
+          "gap_percent": 3.114124056028386,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.24814512499999886,
+          "objective_score": 239.57532228857505,
+          "remaining_budget": 0.9458489546414626,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.3240354170000046,
+          "objective_score": 239.57532228857505,
+          "remaining_budget": 0.9458489546414626,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0017",
+      "methods": {
+        "grasp": {
+          "runtime": 5.961583833000077,
+          "objective_score": 191.38384424865004,
+          "remaining_budget": 0.06792821222470025,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.7547563330001594,
+          "objective_score": 191.38384424865004,
+          "remaining_budget": 0.06792821222470025,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 2.0696013749999995,
+          "objective_score": 183.81521965012595,
+          "remaining_budget": 2.394551629837963,
+          "gap_percent": 3.9546831281593238,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 3.9315652499999487,
+          "objective_score": 191.38384424865004,
+          "remaining_budget": 0.06792821222470025,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0018",
+      "methods": {
+        "grasp": {
+          "runtime": 5.714032167000141,
+          "objective_score": 183.049390599425,
+          "remaining_budget": 2.3658074928850397,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.7730096669999966,
+          "objective_score": 181.65734641623402,
+          "remaining_budget": 2.251331927648039,
+          "gap_percent": 0.7604746339949642,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.7941249999999975,
+          "objective_score": 172.950900401197,
+          "remaining_budget": 0.729677176593782,
+          "gap_percent": 5.516811700469943,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.9843748749999577,
+          "objective_score": 183.049390599425,
+          "remaining_budget": 2.3658074928850397,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0019",
+      "methods": {
+        "grasp": {
+          "runtime": 5.617348958999855,
+          "objective_score": 201.42507421192101,
+          "remaining_budget": 2.796169881175956,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.7361332919999768,
+          "objective_score": 190.846315122616,
+          "remaining_budget": 3.2633528925624944,
+          "gap_percent": 5.251957399392594,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 1.1524630840000007,
+          "objective_score": 190.846315122616,
+          "remaining_budget": 3.2633528925624944,
+          "gap_percent": 5.251957399392594,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 27.24429920900002,
+          "objective_score": 201.42507421192101,
+          "remaining_budget": 2.796169881175956,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0020",
+      "methods": {
+        "grasp": {
+          "runtime": 6.138592792000054,
+          "objective_score": 252.46204578822298,
+          "remaining_budget": 1.164666602482356,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.8086461249999957,
+          "objective_score": 252.46204578822298,
+          "remaining_budget": 1.164666602482356,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.17586412500000037,
+          "objective_score": 252.46204578822298,
+          "remaining_budget": 1.164666602482356,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.4581361670000206,
+          "objective_score": 252.46204578822298,
+          "remaining_budget": 1.164666602482356,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0021",
+      "methods": {
+        "grasp": {
+          "runtime": 6.98320470800013,
+          "objective_score": 191.323956757095,
+          "remaining_budget": 8.774524654827275,
+          "gap_percent": 2.686421137006257,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.8153770839999197,
+          "objective_score": 191.323956757095,
+          "remaining_budget": 8.774524654827275,
+          "gap_percent": 2.686421137006257,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 3.0744215829999995,
+          "objective_score": 196.605611459894,
+          "remaining_budget": 0.8172248846101127,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 5.129217083999947,
+          "objective_score": 196.605611459894,
+          "remaining_budget": 0.8172248846101127,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0022",
+      "methods": {
+        "grasp": {
+          "runtime": 7.24211845800005,
+          "objective_score": 220.49526870952104,
+          "remaining_budget": 3.3205005038415436,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.9592600830001174,
+          "objective_score": 217.33248542451304,
+          "remaining_budget": 1.0197482101772266,
+          "gap_percent": 1.4343996147938363,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.4126553340000001,
+          "objective_score": 215.26230787019205,
+          "remaining_budget": 3.4353145998083505,
+          "gap_percent": 2.373275794059265,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.0771402080001735,
+          "objective_score": 220.49526870952104,
+          "remaining_budget": 2.4066186187188237,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0023",
+      "methods": {
+        "grasp": {
+          "runtime": 9.232332458999963,
+          "objective_score": 238.686846256815,
+          "remaining_budget": 3.1037453738362615,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.1867095420000169,
+          "objective_score": 238.686846256815,
+          "remaining_budget": 3.1037453738362615,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.2636120419999983,
+          "objective_score": 238.686846256815,
+          "remaining_budget": 3.1037453738362615,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.9082679169998755,
+          "objective_score": 238.686846256815,
+          "remaining_budget": 3.1037453738362615,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0024",
+      "methods": {
+        "grasp": {
+          "runtime": 5.107210459000044,
+          "objective_score": 205.36763896288198,
+          "remaining_budget": 6.295372638431189,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.6729955829998744,
+          "objective_score": 205.36763896288198,
+          "remaining_budget": 6.295372638431189,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 5.379734209000002,
+          "objective_score": 205.36763896288198,
+          "remaining_budget": 1.8249037886054964,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 5.099630500000103,
+          "objective_score": 205.36763896288198,
+          "remaining_budget": 6.295372638431189,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0025",
+      "methods": {
+        "grasp": {
+          "runtime": 8.047800625000036,
+          "objective_score": 210.80584755205197,
+          "remaining_budget": 0.8831884198949354,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.9755616669999654,
+          "objective_score": 208.23456917748896,
+          "remaining_budget": 2.7500820833217006,
+          "gap_percent": 1.219737689642651,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.5010313750000002,
+          "objective_score": 210.80584755205197,
+          "remaining_budget": 0.05488160504035022,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.27633962499999143,
+          "objective_score": 210.80584755205197,
+          "remaining_budget": 0.05488160504035022,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0026",
+      "methods": {
+        "grasp": {
+          "runtime": 6.183481666000034,
+          "objective_score": 240.372792291433,
+          "remaining_budget": 2.6360762729983094,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.7206724590000704,
+          "objective_score": 240.372792291433,
+          "remaining_budget": 2.6360762729983094,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 4.296329458999999,
+          "objective_score": 240.372792291433,
+          "remaining_budget": 2.6360762729983094,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 12.595428667000078,
+          "objective_score": 240.372792291433,
+          "remaining_budget": 2.6360762729983094,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0027",
+      "methods": {
+        "grasp": {
+          "runtime": 5.736518834000208,
+          "objective_score": 218.21263660154503,
+          "remaining_budget": 0.44622434683947176,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.6940498750000188,
+          "objective_score": 218.21263660154503,
+          "remaining_budget": 0.44622434683947176,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 2.0801088750000005,
+          "objective_score": 218.21263660154503,
+          "remaining_budget": 0.44622434683947176,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 2.9232259579998754,
+          "objective_score": 218.21263660154503,
+          "remaining_budget": 0.44622434683947176,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0028",
+      "methods": {
+        "grasp": {
+          "runtime": 7.805847958999948,
+          "objective_score": 209.76330835238304,
+          "remaining_budget": 1.2219893325610087,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.9912427499998557,
+          "objective_score": 209.76330835238304,
+          "remaining_budget": 1.2219893325610087,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.19414991699999717,
+          "objective_score": 182.66810111921603,
+          "remaining_budget": 1.077957639695427,
+          "gap_percent": 12.91703846873427,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.4915359999999964,
+          "objective_score": 209.76330835238304,
+          "remaining_budget": 1.2219893325610087,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0029",
+      "methods": {
+        "grasp": {
+          "runtime": 7.298694665999847,
+          "objective_score": 218.62874927360696,
+          "remaining_budget": 0.08900810934139258,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.9080365419999907,
+          "objective_score": 218.62874927360696,
+          "remaining_budget": 0.08900810934139258,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.6248446250000015,
+          "objective_score": 218.62874927360696,
+          "remaining_budget": 0.08900810934139258,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.6588292910000746,
+          "objective_score": 218.62874927360696,
+          "remaining_budget": 0.08900810934139258,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0030",
+      "methods": {
+        "grasp": {
+          "runtime": 4.159667291999995,
+          "objective_score": 154.624491360275,
+          "remaining_budget": 1.7841984032510823,
+          "gap_percent": 0.0,
+          "gap_kind": "relative_score_difference",
+          "reference_proven_optimal": false,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.5074879999999666,
+          "objective_score": 154.624491360275,
+          "remaining_budget": 1.7841984032510823,
+          "gap_percent": 0.0,
+          "gap_kind": "relative_score_difference",
+          "reference_proven_optimal": false,
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0031",
+      "methods": {
+        "grasp": {
+          "runtime": 6.976601791999883,
+          "objective_score": 187.48276287521,
+          "remaining_budget": 0.5125105732539623,
+          "gap_percent": 1.775959492489137,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.9144670840000799,
+          "objective_score": 187.48276287521,
+          "remaining_budget": 0.5125105732539623,
+          "gap_percent": 1.775959492489137,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 1.067081083000005,
+          "objective_score": 190.872582624896,
+          "remaining_budget": 0.39343617352125193,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.9392367499999636,
+          "objective_score": 190.872582624896,
+          "remaining_budget": 0.39343617352125193,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0032",
+      "methods": {
+        "grasp": {
+          "runtime": 7.9908130000001165,
+          "objective_score": 205.272478429886,
+          "remaining_budget": 4.414664311810498,
+          "gap_percent": 3.8621808542830203,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.0563585419999981,
+          "objective_score": 205.272478429886,
+          "remaining_budget": 4.414664311810498,
+          "gap_percent": 3.8621808542830203,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.4305538750000011,
+          "objective_score": 195.732229777485,
+          "remaining_budget": 0.0324550436298523,
+          "gap_percent": 8.330284452803046,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.4000146670000504,
+          "objective_score": 213.51896709738404,
+          "remaining_budget": 0.2804012037396433,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0033",
+      "methods": {
+        "grasp": {
+          "runtime": 6.404942542000072,
+          "objective_score": 212.16192313954198,
+          "remaining_budget": 2.497475683053125,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.7765020839999579,
+          "objective_score": 204.57749082601103,
+          "remaining_budget": 2.6167539058555462,
+          "gap_percent": 3.574831996852971,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.26213425000000257,
+          "objective_score": 212.16192313954198,
+          "remaining_budget": 2.497475683053125,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.4777268749999166,
+          "objective_score": 212.16192313954198,
+          "remaining_budget": 2.497475683053125,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0034",
+      "methods": {
+        "grasp": {
+          "runtime": 8.737071042000025,
+          "objective_score": 215.490347049462,
+          "remaining_budget": 1.3318284262567488,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.0638782910000373,
+          "objective_score": 214.821250092131,
+          "remaining_budget": 0.9629582979657982,
+          "gap_percent": 0.31049973536745634,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 2.419590707999987,
+          "objective_score": 215.490347049462,
+          "remaining_budget": 1.2807138460089504,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.8217539580000448,
+          "objective_score": 215.490347049462,
+          "remaining_budget": 1.3318284262567488,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0035",
+      "methods": {
+        "grasp": {
+          "runtime": 6.169044541999938,
+          "objective_score": 176.838900366111,
+          "remaining_budget": 0.23486258783879066,
+          "gap_percent": 0.5422401360620916,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.7528481670001383,
+          "objective_score": 175.651255773405,
+          "remaining_budget": 0.3610484237917717,
+          "gap_percent": 1.210195379283528,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.861539833000009,
+          "objective_score": 177.803019702066,
+          "remaining_budget": 0.3749459879293795,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.5133984999999939,
+          "objective_score": 177.803019702066,
+          "remaining_budget": 0.3749459879293795,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0036",
+      "methods": {
+        "grasp": {
+          "runtime": 8.127855875000023,
+          "objective_score": 212.23288797740298,
+          "remaining_budget": 0.10982023927542173,
+          "gap_percent": 2.4915018788874677,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.0311400410000715,
+          "objective_score": 206.67208641183498,
+          "remaining_budget": 0.17253388874661368,
+          "gap_percent": 5.0463623162848945,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 1.5656280000000038,
+          "objective_score": 212.23288797740298,
+          "remaining_budget": 0.10982023927542173,
+          "gap_percent": 2.4915018788874677,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 2.051345916000173,
+          "objective_score": 217.65578597446404,
+          "remaining_budget": 0.602175559632002,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0037",
+      "methods": {
+        "grasp": {
+          "runtime": 13.001657000000023,
+          "objective_score": 248.1512852367839,
+          "remaining_budget": 0.022973857525244057,
+          "gap_percent": 3.332245374787696,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.6072580830000334,
+          "objective_score": 242.4997933797949,
+          "remaining_budget": 0.4256989590664375,
+          "gap_percent": 5.5337936261961325,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.2666468749999922,
+          "objective_score": 256.70533695427594,
+          "remaining_budget": 1.4952832709771542,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.3943975419999788,
+          "objective_score": 256.70533695427594,
+          "remaining_budget": 1.4952832709771542,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0038",
+      "methods": {
+        "grasp": {
+          "runtime": 5.970732791999808,
+          "objective_score": 189.19498843962302,
+          "remaining_budget": 0.30039289244760425,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.7566335419999177,
+          "objective_score": 189.19498843962302,
+          "remaining_budget": 0.30039289244760425,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 20.988855916000006,
+          "objective_score": 189.19498843962302,
+          "remaining_budget": 0.30039289244760425,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 33.09353379200002,
+          "objective_score": 189.19498843962302,
+          "remaining_budget": 0.30039289244760425,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0039",
+      "methods": {
+        "grasp": {
+          "runtime": 8.19991508299995,
+          "objective_score": 251.162408684219,
+          "remaining_budget": 0.27741558950870626,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.9921503330001542,
+          "objective_score": 249.111665505896,
+          "remaining_budget": 0.46653592125554155,
+          "gap_percent": 0.8165008406577847,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 1.7347515839999943,
+          "objective_score": 251.162408684219,
+          "remaining_budget": 0.27741558950870626,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 3.1958819169999515,
+          "objective_score": 251.162408684219,
+          "remaining_budget": 0.27741558950870626,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0040",
+      "methods": {
+        "grasp": {
+          "runtime": 5.208543915999826,
+          "objective_score": 224.36765261674702,
+          "remaining_budget": 0.5439825715525046,
+          "gap_percent": 1.2339021236282373,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.7400777920001929,
+          "objective_score": 222.32322909673803,
+          "remaining_budget": 0.5272091702118189,
+          "gap_percent": 2.1338524111274477,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 2.740758999999997,
+          "objective_score": 222.32322909673803,
+          "remaining_budget": 0.5877072387269209,
+          "gap_percent": 2.1338524111274477,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 24.717566833999854,
+          "objective_score": 227.17071691704797,
+          "remaining_budget": 0.5801017634994992,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0041",
+      "methods": {
+        "grasp": {
+          "runtime": 5.306287166999937,
+          "objective_score": 222.37342966125007,
+          "remaining_budget": 7.384667088012407,
+          "gap_percent": 5.5565902368790105,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.6704982080000264,
+          "objective_score": 219.62603677333706,
+          "remaining_budget": 4.0677134789666525,
+          "gap_percent": 6.72342546844745,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.1980530000000016,
+          "objective_score": 235.456799176351,
+          "remaining_budget": 0.10696232929615235,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.3705390420000185,
+          "objective_score": 235.456799176351,
+          "remaining_budget": 0.10696232929615235,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0042",
+      "methods": {
+        "grasp": {
+          "runtime": 5.2090120830000615,
+          "objective_score": 170.688317006735,
+          "remaining_budget": 1.749523743765252,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.6337247079998178,
+          "objective_score": 170.688317006735,
+          "remaining_budget": 1.749523743765252,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 1.5132309999999904,
+          "objective_score": 170.688317006735,
+          "remaining_budget": 1.1000535016707147,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 2.3106837079999423,
+          "objective_score": 170.688317006735,
+          "remaining_budget": 1.749523743765252,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0043",
+      "methods": {
+        "grasp": {
+          "runtime": 6.167180915999779,
+          "objective_score": 201.67447550983,
+          "remaining_budget": 2.879296263640242,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.7342134170000918,
+          "objective_score": 195.82537135654107,
+          "remaining_budget": 1.1135454670057356,
+          "gap_percent": 2.9002699218641697,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 1.4346599579999975,
+          "objective_score": 201.67447550983,
+          "remaining_budget": 2.879296263640242,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 2.0078452499999457,
+          "objective_score": 201.67447550983,
+          "remaining_budget": 2.1169880301291073,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0044",
+      "methods": {
+        "grasp": {
+          "runtime": 5.084610832999942,
+          "objective_score": 195.01197644580003,
+          "remaining_budget": 0.794411155000688,
+          "gap_percent": 3.9103052077722036,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.6548875420000968,
+          "objective_score": 185.092605954453,
+          "remaining_budget": 0.020916267463633176,
+          "gap_percent": 8.79795006126394,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.44486033299999406,
+          "objective_score": 202.94785706986505,
+          "remaining_budget": 1.0072402139965106,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.0122501250000369,
+          "objective_score": 202.94785706986505,
+          "remaining_budget": 1.0072402139965106,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0045",
+      "methods": {
+        "grasp": {
+          "runtime": 6.395693833999985,
+          "objective_score": 193.069560926658,
+          "remaining_budget": 0.6648080547437019,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.8185909999999694,
+          "objective_score": 193.069560926658,
+          "remaining_budget": 0.6648080547437019,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.2034111660000093,
+          "objective_score": 189.118390624432,
+          "remaining_budget": 3.3785905323046848,
+          "gap_percent": 2.0465009001221763,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 0.9787310409999463,
+          "objective_score": 193.069560926658,
+          "remaining_budget": 0.6648080547437019,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0046",
+      "methods": {
+        "grasp": {
+          "runtime": 8.776433708000013,
+          "objective_score": 213.07079817012905,
+          "remaining_budget": 1.068249655251634,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.0079596670000228,
+          "objective_score": 213.07079817012905,
+          "remaining_budget": 1.068249655251634,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.3075800000000015,
+          "objective_score": 213.07079817012905,
+          "remaining_budget": 1.068249655251634,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.0862923749998572,
+          "objective_score": 213.07079817012905,
+          "remaining_budget": 1.068249655251634,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0047",
+      "methods": {
+        "grasp": {
+          "runtime": 9.349080000000185,
+          "objective_score": 173.364668713535,
+          "remaining_budget": 0.7738353856020979,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.1703120409999883,
+          "objective_score": 161.263763262463,
+          "remaining_budget": 5.908713022046982,
+          "gap_percent": 6.980029749352996,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.689973957999996,
+          "objective_score": 165.127438341989,
+          "remaining_budget": 1.3997458739769684,
+          "gap_percent": 4.751389330173761,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.8097794999998769,
+          "objective_score": 173.364668713535,
+          "remaining_budget": 0.7738353856020979,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0048",
+      "methods": {
+        "grasp": {
+          "runtime": 8.039201957999921,
+          "objective_score": 197.56621649231099,
+          "remaining_budget": 3.618007970494574,
+          "gap_percent": 0.16460123557179124,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.9732228750001468,
+          "objective_score": 197.56621649231099,
+          "remaining_budget": 3.618007970494574,
+          "gap_percent": 0.16460123557179124,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 0.354791041999988,
+          "objective_score": 196.49922262088097,
+          "remaining_budget": 0.021431896541088236,
+          "gap_percent": 0.703781266068363,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.4628955000000587,
+          "objective_score": 197.891949085603,
+          "remaining_budget": 0.4533517435037311,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0049",
+      "methods": {
+        "grasp": {
+          "runtime": 8.349541790999865,
+          "objective_score": 223.37616545173196,
+          "remaining_budget": 0.5223506231358215,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 1.0144177909999144,
+          "objective_score": 223.37616545173196,
+          "remaining_budget": 0.5223506231358215,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 1.2976233750000006,
+          "objective_score": 223.37616545173196,
+          "remaining_budget": 0.5223506231358215,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 1.356614916000126,
+          "objective_score": 223.37616545173196,
+          "remaining_budget": 0.5223506231358215,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0050",
+      "methods": {
+        "grasp": {
+          "runtime": 8.039432166999859,
+          "objective_score": 178.11496578731501,
+          "remaining_budget": 3.739167038186025,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "grasp_fast": {
+          "runtime": 0.9962784580000061,
+          "objective_score": 178.11496578731501,
+          "remaining_budget": 3.739167038186025,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "completed"
+        },
+        "gat_exact": {
+          "runtime": 2.3251625000000047,
+          "objective_score": 178.11496578731501,
+          "remaining_budget": 2.7107056555811937,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        },
+        "exact": {
+          "runtime": 6.555400874999805,
+          "objective_score": 178.11496578731501,
+          "remaining_budget": 2.7107056555811937,
+          "gap_percent": 0.0,
+          "gap_kind": "optimality_gap",
+          "reference_proven_optimal": true,
+          "status": "optimal"
+        }
+      }
+    }
+  ],
+  "attempted_outcomes": [
+    {
+      "instance_id": "test_n50_tmax_2_0001",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 9.553023333999931
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.23556166700007
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.360273584
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.7927962089999028
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0002",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 9.36098379200007
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.182111166000027
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.7491733330000001
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.45278033299996423
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0003",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 6.279524541000001
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.8358113340000273
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 3.721834792
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 2.890489417000026
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0004",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 8.161042124999994
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.9413128749999942
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.41079795799999985
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.7240282080000497
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0005",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 6.399624500000073
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.7963117499999726
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.2508060839999997
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.9008880420000196
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0006",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 4.346618625000019
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.6316207500000246
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.32554899999999964
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.9353274580000743
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0007",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 5.25331104199995
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.702406458999917
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.8928509160000004
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 4.0554177500000606
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0008",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 4.691731499999946
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.5655192499999657
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.43269554200000115
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.7545843340000147
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0009",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 6.558720708999999
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.854786499999932
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.29347804200000027
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.9211948340000617
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0010",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 9.980046874999971
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.212338291999913
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.2216826249999997
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.4010919999999487
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0011",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 4.164602208000019
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.5362728329999982
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.13397712499999948
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 3.012904208000009
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0012",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 8.424310708999997
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.0864462910000157
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.9411468749999994
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 4.888572417000091
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0013",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 4.996249375000048
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.5737020000001394
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.19501666700000087
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.3984568749999653
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0014",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 5.032918708999887
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.6466696249999586
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.4641094579999994
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.6440557920000174
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0015",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 4.596941000000015
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.5762349579999864
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.4105659589999995
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.3226988750000146
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0016",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 7.080217332999837
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.8575423340000725
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.24814512499999886
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.3240354170000046
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0017",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 5.961583833000077
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.7547563330001594
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 2.0696013749999995
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 3.9315652499999487
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0018",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 5.714032167000141
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.7730096669999966
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.7941249999999975
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.9843748749999577
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0019",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 5.617348958999855
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.7361332919999768
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.1524630840000007
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 27.24429920900002
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0020",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 6.138592792000054
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.8086461249999957
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.17586412500000037
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.4581361670000206
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0021",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 6.98320470800013
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.8153770839999197
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 3.0744215829999995
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 5.129217083999947
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0022",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 7.24211845800005
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.9592600830001174
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.4126553340000001
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.0771402080001735
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0023",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 9.232332458999963
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.1867095420000169
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.2636120419999983
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.9082679169998755
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0024",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 5.107210459000044
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.6729955829998744
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 5.379734209000002
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 5.099630500000103
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0025",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 8.047800625000036
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.9755616669999654
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.5010313750000002
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.27633962499999143
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0026",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 6.183481666000034
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.7206724590000704
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 4.296329458999999
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 12.595428667000078
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0027",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 5.736518834000208
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.6940498750000188
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 2.0801088750000005
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 2.9232259579998754
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0028",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 7.805847958999948
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.9912427499998557
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.19414991699999717
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.4915359999999964
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0029",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 7.298694665999847
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.9080365419999907
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.6248446250000015
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.6588292910000746
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0030",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 4.159667291999995
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.5074879999999666
+        },
+        "gat_exact": {
+          "status": "time_limit",
+          "timed_out": true,
+          "has_incumbent": true,
+          "runtime": 40.006916249999996,
+          "incumbent": {
+            "status": "time_limit",
+            "timed_out": true,
+            "has_incumbent": true,
+            "optimization_runtime": 39.99528479576111,
+            "instance": null,
+            "route": [
+              1,
+              2,
+              8,
+              3,
+              17,
+              23,
+              47,
+              35,
+              33,
+              22,
+              12,
+              15,
+              37,
+              28,
+              18,
+              30,
+              50
+            ],
+            "score": 154.624491360275,
+            "length": 199.2527953446832,
+            "remaining_budget": 0.747204655316807,
+            "runtime": 40.006916,
+            "objective": 154.62449136027504,
+            "optimal": false,
+            "mip_gap": 0.1857062921110165,
+            "pruning_upper_bound": {
+              "enabled": true,
+              "mode": "nodes_per_tmax",
+              "value": 1.0,
+              "maximum_removed_nodes": 25,
+              "maximum_removed_percentage": 50.0,
+              "node_count": 50,
+              "tmax_ratio": 2.0
+            },
+            "actual_pruned_percentage": 36.0,
+            "pruning_threshold_is_proposal": true,
+            "removed_nodes": [
+              4,
+              5,
+              7,
+              10,
+              11,
+              13,
+              14,
+              20,
+              24,
+              25,
+              26,
+              27,
+              29,
+              34,
+              41,
+              42,
+              45,
+              49
+            ],
+            "pruned_node_count": 18,
+            "node_importance": {
+              "1": 0.9927489161491394,
+              "2": 0.7127963900566101,
+              "3": 0.8573446273803711,
+              "4": 0.006188689265400171,
+              "5": 0.03417343646287918,
+              "6": 0.6587669849395752,
+              "7": 0.0019958035554736853,
+              "8": 0.8098472356796265,
+              "9": 0.2671526074409485,
+              "10": 0.006687501911073923,
+              "11": 0.028006603941321373,
+              "12": 0.7946405410766602,
+              "13": 0.016610071063041687,
+              "14": 0.001680860877968371,
+              "15": 0.9307786226272583,
+              "16": 0.24307557940483093,
+              "17": 0.6748571991920471,
+              "18": 0.6398277282714844,
+              "19": 0.6885446310043335,
+              "20": 0.03840060159564018,
+              "21": 0.3123219907283783,
+              "22": 0.860358476638794,
+              "23": 0.7571535706520081,
+              "24": 0.008739929646253586,
+              "25": 0.0014294655993580818,
+              "26": 0.023425500839948654,
+              "27": 0.023478684946894646,
+              "28": 0.5278366208076477,
+              "29": 0.013251484371721745,
+              "30": 0.7277745604515076,
+              "31": 0.8513477444648743,
+              "32": 0.6617007851600647,
+              "33": 0.8614382147789001,
+              "34": 0.0023621832951903343,
+              "35": 0.8912174105644226,
+              "36": 0.8027929067611694,
+              "37": 0.8184424638748169,
+              "38": 0.3353477716445923,
+              "39": 0.56605464220047,
+              "40": 0.7532703876495361,
+              "41": 0.0008868525037541986,
+              "42": 0.025955157354474068,
+              "43": 0.10182253271341324,
+              "44": 0.16143733263015747,
+              "45": 5.564853927353397e-05,
+              "46": 0.239174023270607,
+              "47": 0.7465659976005554,
+              "48": 0.7550923824310303,
+              "49": 0.004582763183861971,
+              "50": 0.9964757561683655
+            },
+            "retained_node_count": 32,
+            "source": 1,
+            "sink": 50,
+            "pruning_method": "elbow",
+            "selected_importance_threshold": 0.03840060159564019
+          }
+        },
+        "exact": {
+          "status": "time_limit",
+          "timed_out": true,
+          "has_incumbent": true,
+          "runtime": 120.00998116599999,
+          "incumbent": {
+            "status": "time_limit",
+            "timed_out": true,
+            "has_incumbent": true,
+            "optimization_runtime": 120.0008909702301,
+            "instance": null,
+            "route": [
+              1,
+              2,
+              3,
+              8,
+              17,
+              23,
+              47,
+              35,
+              33,
+              22,
+              12,
+              15,
+              37,
+              28,
+              18,
+              30,
+              50
+            ],
+            "score": 154.624491360275,
+            "length": 198.21580159674892,
+            "remaining_budget": 1.7841984032510823,
+            "runtime": 120.00998116599999,
+            "objective": 154.62449136027504,
+            "optimal": false,
+            "mip_gap": 0.2447681201981578
+          }
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0031",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 6.976601791999883
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.9144670840000799
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.067081083000005
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.9392367499999636
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0032",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 7.9908130000001165
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.0563585419999981
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.4305538750000011
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.4000146670000504
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0033",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 6.404942542000072
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.7765020839999579
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.26213425000000257
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.4777268749999166
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0034",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 8.737071042000025
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.0638782910000373
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 2.419590707999987
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.8217539580000448
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0035",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 6.169044541999938
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.7528481670001383
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.861539833000009
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.5133984999999939
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0036",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 8.127855875000023
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.0311400410000715
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.5656280000000038
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 2.051345916000173
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0037",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 13.001657000000023
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.6072580830000334
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.2666468749999922
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.3943975419999788
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0038",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 5.970732791999808
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.7566335419999177
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 20.988855916000006
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 33.09353379200002
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0039",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 8.19991508299995
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.9921503330001542
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.7347515839999943
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 3.1958819169999515
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0040",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 5.208543915999826
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.7400777920001929
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 2.740758999999997
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 24.717566833999854
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0041",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 5.306287166999937
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.6704982080000264
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.1980530000000016
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.3705390420000185
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0042",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 5.2090120830000615
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.6337247079998178
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.5132309999999904
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 2.3106837079999423
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0043",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 6.167180915999779
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.7342134170000918
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.4346599579999975
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 2.0078452499999457
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0044",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 5.084610832999942
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.6548875420000968
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.44486033299999406
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.0122501250000369
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0045",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 6.395693833999985
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.8185909999999694
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.2034111660000093
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.9787310409999463
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0046",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 8.776433708000013
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.0079596670000228
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.3075800000000015
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.0862923749998572
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0047",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 9.349080000000185
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.1703120409999883
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.689973957999996
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.8097794999998769
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0048",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 8.039201957999921
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.9732228750001468
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.354791041999988
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.4628955000000587
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0049",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 8.349541790999865
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.0144177909999144
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.2976233750000006
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 1.356614916000126
+        }
+      }
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0050",
+      "outcomes": {
+        "grasp": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 8.039432166999859
+        },
+        "grasp_fast": {
+          "status": "completed",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 0.9962784580000061
+        },
+        "gat_exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 2.3251625000000047
+        },
+        "exact": {
+          "status": "optimal",
+          "timed_out": false,
+          "has_incumbent": true,
+          "runtime": 6.555400874999805
+        }
+      }
+    }
+  ],
+  "metric_policy": "summary uses complete pairs; all_available_summary uses policy-eligible results per method; undefined gaps excluded with denominators"
+}

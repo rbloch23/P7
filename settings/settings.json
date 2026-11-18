@@ -63,7 +63,7 @@
     "exact": {
       "subtour_constraints": "lazy_sec"
     },
-    "time_limit_seconds": 600,
+    "time_limit_seconds": 40,
     "timeout_policy": "exclude",
     "grasp_variants": {
       "training": [],
@@ -135,8 +135,8 @@
       }
     },
     "input": {
-      "mode": "folder",
-      "directory": "instances/training/"
+      "mode": "folders",
+      "directories": ["instances/training/"]
     },
     "results_directory": null,
     "label_k": 3,
@@ -154,7 +154,7 @@
     "pruning": {
       "method": "elbow",
       "peak_selection": "first_significant",
-      "min_peak_height_fraction": 0.75,
+      "min_peak_height_fraction": 0.6,
       "min_peak_prominence_fraction": 0.0,
       "min_left_peak_prominence_fraction": 0.1,
       "min_right_peak_prominence_fraction": 0.0,
@@ -166,17 +166,17 @@
     },
     "input": {
       "mode": "folder",
-      "directory": "instances/testing/tmax_2"
+      "directory": "instances/testing/tmax_2/n_50"
     },
     "results_directory": null,
-    "output_directory": null
+    "output_directory": "output/experiment/evaluation/tmax_2-n_50"
   },
 
   "plotting": {
     "split": "testing",
     "input": {
       "mode": "folder",
-      "directory": "instances/testing/tmax_2"
+      "directory": "instances/testing/tmax_2/n_50"
     },
     "bins": 20,
     "font_sizes": {
@@ -188,6 +188,6 @@
       "legend": 11,
       "node_label": 10
     },
-    "results_directory": null
+    "results_directory": "output/experiment/evaluation/tmax_2-n_50"
   }
 }

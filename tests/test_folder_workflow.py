@@ -104,7 +104,8 @@ class FolderWorkflowTests(unittest.TestCase):
         self.s['pruning']={'method':'threshold','importance_threshold':.99}
         self.s['grasp']['seed']=999
         plots=run_plot(self.s,'plot_general_analytics',self.root/'deleted_model.pt',self.root/'unused',self.root/'plots')
-        self.assertTrue(plots)
+        tables = next(path for path in plots if path.name == 'comparison_tables.tex')
+        self.assertIn(r'\begin{longtable}', tables.read_text(encoding='utf-8'))
 
     def test_missing_required_label_method_is_not_silently_replaced(self):
         self.solve();self.s['_public']['train']['grasp_method']='grasp_unknown'

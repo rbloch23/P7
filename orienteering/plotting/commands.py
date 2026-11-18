@@ -125,6 +125,11 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
                         'plot_gap_runtime_scatter': charts.plot_gap_runtime_scatter,
                     }[stage]
                     paths.append(renderer(comparison, path))
+                    if stage == 'plot_runtime_boxplot':
+                        paths.append(charts.save_comparison_tables_latex(
+                            comparison,
+                            destination / 'comparison_tables.tex',
+                        ))
                 elif stage == 'plot_route_retention':
                     retention = [{'instance_id': iid, 'source': instance.source, 'sink': instance.sink,
                         'exact': row['exact'], 'gat_exact': row['gat_exact']} for iid, instance, row in group_entries]

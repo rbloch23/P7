@@ -172,6 +172,10 @@ plotted, but diagnostic reconstruction then uses current peak settings.
 
 Font sizes are configurable under plotting.font_sizes. Route titles retain runtime
 beside score; scatterplots show GAT+Exact only. Score/runtime boxplots are separate.
+Running `plot_general_analytics` also saves `comparison_tables.tex` beside each
+runtime boxplot, with longtable output for runtimes and score deviations. The LaTeX
+fragment requires `\usepackage{longtable}`; its table cells and summary rows include
+available observations only, and missing values are shown as `--`.
 Use a different top-level output_directory to preserve a different plot/model run;
 explicit results directories can continue pointing to shared saved solutions.
 

@@ -1,10 +1,167 @@
 # adjacent_peak_relative_v1
 """Consolidated plotting module with orange proven-optimal route highlighting."""
 from __future__ import annotations
+import math
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 from orienteering.model.pruning import pruning_curve, chord_analysis
 from orienteering.core.artifacts import atomic_json
+
+
+def _latex_escape(value):
+    replacements = {
+        '\\': r'\textbackslash{}',
+        '&': r'\&',
+        '%': r'\%',
+        '$': r'\$',
+        '#': r'\#',
+        '_': r'\_',
+        '{': r'\{',
+        '}': r'\}',
+        '~': r'\textasciitilde{}',
+        '^': r'\textasciicircum{}',
+    }
+    return ''.join(replacements.get(character, character) for character in str(value))
+
+
+def _linear_quantile(values, probability):
+    ordered = sorted(values)
+    position = (len(ordered) - 1) * probability
+    lower = math.floor(position)
+    upper = math.ceil(position)
+    return ordered[lower] + (ordered[upper] - ordered[lower]) * (position - lower)
+
+
+def _latex_number(value):
+    if value is None or not isinstance(value, (int, float)) or isinstance(value, bool):
+        return '--'
+    if not math.isfinite(value):
+        return '--'
+    return f'{value:.3f}'
+
+
+def _latex_table(title, headers, rows, summary_columns):
+    header = 'Instance & ' + ' & '.join(headers) + r' \\'
+    lines = [
+        r'\begin{longtable}{l' + 'r' * len(headers) + '}',
+        r'\caption{' + title + r'}\\',
+        r'\hline',
+        header,
+        r'\hline',
+        r'\endfirsthead',
+        r'\hline',
+        header,
+        r'\hline',
+        r'\endhead',
+        r'\hline',
+        r'\endfoot',
+        r'\hline',
+        r'\endlastfoot',
+    ]
+    for instance_id, values in rows:
+        lines.append(_latex_escape(instance_id) + ' & ' + ' & '.join(_latex_number(value) for value in values) + r' \\')
+    lines.append(r'\hline')
+    for label, values in summary_columns:
+        lines.append(_latex_escape(label) + ' & ' + ' & '.join(_latex_number(value) for value in values) + r' \\')
+    lines.append(r'\end{longtable}')
+    return lines
+
+
+def save_comparison_tables_latex(comparison, output_path):
+    """Save runtime and score-deviation longtables for saved comparison results."""
+    runtime_methods = ('exact', 'gat_exact', 'grasp', 'grasp_fast')
+    score_methods = ('gat_exact', 'grasp', 'grasp_fast')
+    instances = comparison.get('instances', [])
+    runtime_rows = []
+    deviation_rows = []
+    runtime_values = {method: [] for method in runtime_methods}
+    deviation_values = {method: [] for method in score_methods}
+
+    for instance in instances:
+        methods = instance.get('methods', {})
+        runtime_row = []
+        deviation_row = []
+        exact_score = methods.get('exact', {}).get('objective_score')
+        exact_score_valid = (
+            isinstance(exact_score, (int, float))
+            and not isinstance(exact_score, bool)
+            and math.isfinite(exact_score)
+        )
+        for method in runtime_methods:
+            runtime = methods.get(method, {}).get('runtime')
+            valid_runtime = (
+                isinstance(runtime, (int, float))
+                and not isinstance(runtime, bool)
+                and math.isfinite(runtime)
+                and runtime >= 0
+            )
+            runtime_row.append(runtime if valid_runtime else None)
+            if valid_runtime:
+                runtime_values[method].append(runtime)
+
+        for method in score_methods:
+            score = methods.get(method, {}).get('objective_score')
+            valid_score = (
+                isinstance(score, (int, float))
+                and not isinstance(score, bool)
+                and math.isfinite(score)
+            )
+            deviation = None
+            if exact_score_valid and valid_score:
+                if exact_score != 0:
+                    deviation = 100.0 * (score - exact_score) / abs(exact_score)
+                elif score == 0:
+                    deviation = 0.0
+            deviation_row.append(deviation)
+            if deviation is not None:
+                deviation_values[method].append(deviation)
+
+        instance_id = instance.get('instance_id', '')
+        runtime_rows.append((instance_id, runtime_row))
+        deviation_rows.append((instance_id, deviation_row))
+
+    statistic_functions = (
+        ('Minimum', min),
+        ('Lower quartile', lambda values: _linear_quantile(values, 0.25)),
+        ('Median', median),
+        ('Upper quartile', lambda values: _linear_quantile(values, 0.75)),
+        ('Maximum', max),
+        ('Mean', mean),
+    )
+
+    def summary_rows(values_by_method):
+        summaries = []
+        for label, calculate in statistic_functions:
+            values = [
+                calculate(values_by_method[method]) if values_by_method[method] else None
+                for method in values_by_method
+            ]
+            summaries.append((label, values))
+        return summaries
+
+    lines = [
+        r'% Requires \usepackage{longtable}',
+        r'% Score deviation = 100 * (method score - Exact score) / abs(Exact score).',
+        r'% A zero Exact score yields 0 only when the method score is also zero.',
+    ]
+    lines.extend(_latex_table(
+        'Runtime per test instance (seconds)',
+        [_latex_escape(method) for method in runtime_methods],
+        runtime_rows,
+        summary_rows(runtime_values),
+    ))
+    lines.append(r'\medskip')
+    lines.extend(_latex_table(
+        'Score deviation from Exact per test instance (percent)',
+        [_latex_escape(method) for method in score_methods],
+        deviation_rows,
+        summary_rows(deviation_values),
+    ))
+    lines.append('')
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text('\n'.join(lines), encoding='utf-8')
+    return output_path
 
 
 def _solution_boxplot(comparison, output_path, metric):

@@ -1,0 +1,170 @@
+"""Atomic persistence, fingerprints and cross-stage artifact compatibility."""
+from __future__ import annotations
+from orienteering.solvers.methods import grasp_methods, label_method
+import hashlib
+import json
+import os
+import tempfile
+from pathlib import Path
+from orienteering.core.paths import resolve_path, same_path, portable_value, content_input_spec
+from orienteering.core.config import configured_path
+from orienteering.core.config import _grasp_settings, _configured_solvers
+SCHEMA_VERSION = 3
+IMPLEMENTATION_VERSION = 'consolidated-map-size-v3'
+
+def fingerprint(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
+
+def file_fingerprint(path):
+    return hashlib.sha256(resolve_path(path).read_bytes()).hexdigest()
+
+def atomic_json(path, value):
+    path = resolve_path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    name = None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent, delete=False) as f:
+            name = f.name
+            json.dump(portable_value(value), f, indent=2, allow_nan=False)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(name, path)
+    finally:
+        if name and os.path.exists(name):
+            os.unlink(name)
+
+def atomic_torch_save(value, path):
+    import torch
+    path = resolve_path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, name = tempfile.mkstemp(dir=path.parent, suffix='.pt')
+    os.close(fd)
+    try:
+        torch.save(value, name)
+        os.replace(name, path)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
+
+def provenance(inputs, settings):
+    return {
+        'schema_version': SCHEMA_VERSION,
+        'implementation_version': IMPLEMENTATION_VERSION,
+        'inputs': fingerprint(inputs),
+        'settings': fingerprint(settings),
+    }
+
+def require_provenance(saved, expected, label):
+    if saved != expected:
+        raise ValueError(f'{label} is stale or incompatible. Rerun its producing stage.')
+
+def require_complete(expected, rows, label):
+    ids = [r['instance_id'] for r in rows]
+    if len(ids) != len(set(ids)):
+        raise ValueError(label + ': duplicate IDs.')
+    missing = set(expected) - set(ids)
+    extra = set(ids) - set(expected)
+    if missing or extra:
+        raise ValueError(f'{label}: missing={sorted(missing)}, unexpected={sorted(extra)}.')
+
+def instance_payload(i):
+    return {
+        'vertices': [[n, list(x)] for n, x in i.vertices.items()],
+        'scores': [[n, s] for n, s in i.scores.items()],
+        'source': i.source,
+        'sink': i.sink,
+        'budget': i.budget,
+    }
+
+def solve_parameters(settings, split, index, instance):
+    solvers = _configured_solvers(settings, split)
+    g = _grasp_settings(settings, split)
+    return {
+        'implementation_version': 'map-size-inputs-v3',
+        'instance': instance_payload(instance),
+        'solvers': solvers,
+        'grasp': {**g, 'seed': g['seed'] + index} if 'grasp' in solvers else None,
+        **({'grasp_variants': {m: {**g, 'seed': g['seed'] + index}
+             for m, g in grasp_methods(settings, split).items()
+             if m != 'grasp' and m in solvers}} if any(m.startswith('grasp_') for m in solvers) else {}),
+        'exact_solver': settings.get('exact_solver', {}) if 'exact' in solvers else None,
+        'time_limit': settings.get('solver_time_limit_seconds'),
+        'timeout_policy': settings.get('timeout_policy', 'exclude'),
+    }
+
+def manifest_signature(manifest, settings):
+    inputs = {s: [{
+        'instance_id': r['instance_id'],
+        'sha256': file_fingerprint(r['path']),
+        'metadata_sha256': file_fingerprint(str(r['path']) + '.meta.json') if resolve_path(str(r['path']) + '.meta.json').exists() else None,
+    } for r in manifest[s]] for s in ('training', 'testing')}
+    return provenance(
+        inputs,
+        {
+            'map_size': settings['scenario']['map_size'],
+            'budget_definition': 'tmax_times_map_size',
+            'version': 3,
+        },
+    )
+
+def validate_manifest(manifest, settings):
+    if manifest.get('kind') == 'empty':
+        return
+    if manifest.get('input_schema') != 3 and manifest.get('kind') != 'generated':
+        raise ValueError('Legacy input manifest. Run solve with the new settings.')
+    require_provenance(manifest.get('provenance'), manifest_signature(manifest, settings), 'Input manifest')
+    for split in ('training', 'testing'):
+        ids = [r['instance_id'] for r in manifest[split]]
+        if len(ids) != len(set(ids)):
+            raise ValueError(f'Duplicate IDs in {split}.')
+    train = {str(resolve_path(r['path']).resolve()) for r in manifest['training']}
+    test = {str(resolve_path(r['path']).resolve()) for r in manifest['testing']}
+    if train & test:
+        raise ValueError('Training and testing input paths overlap.')
+
+def _same_solve_parameters_except_runtime(saved, expected):
+    """Only a time-limit change is exempt from cache invalidation."""
+    return isinstance(saved, dict) and isinstance(expected, dict) and ('time_limit' in saved) and ('time_limit' in expected) and ({key: value for key, value in saved.items() if key != 'time_limit'} == {key: value for key, value in expected.items() if key != 'time_limit'})
+
+def _solver_timed_out(row, method):
+    outcome = row.get('solver_outcomes', {}).get(method, {})
+    result = row.get(method, {})
+    return bool(outcome.get('timed_out') or result.get('timed_out') or outcome.get('status') in {'time_limit', 'time_limit_exceeded', 'timeout'} or (result.get('status') in {'time_limit', 'time_limit_exceeded', 'timeout'}))
+
+def _solver_attempt_parameters(row, method):
+    """Old files have one shared parameter record; new attempts override per solver."""
+    return row.get('solver_parameters', {}).get(method, row.get('solve_parameters'))
+
+def _runtime_retry_required(row, method, expected):
+    attempted = _solver_attempt_parameters(row, method)
+    return _solver_timed_out(row, method) and isinstance(attempted, dict) and (attempted.get('time_limit') != expected.get('time_limit'))
+
+def validate_solutions(rows, scenarios, records, settings, split, *, allow_runtime_retry=False, solve_indices=None):
+    from orienteering.pipeline.files import validate_row
+    instances=dict(scenarios)
+    for row in rows:validate_row(row,instances[row['instance_id']])
+
+def dataset_signature(settings, manifest=None):
+    """Describe the actual working dataset, not current solve settings."""
+    path=configured_path(settings['paths']['dataset'])
+    return {'dataset_sha256':file_fingerprint(path)}
+
+
+def validate_dataset_file(settings,path):
+    sidecar=json.loads(Path(str(path)+'.meta.json').read_text())
+    if sidecar['sha256']!=file_fingerprint(path):raise ValueError('Dataset content changed.')
+    return sidecar
+
+def solution_file(results_directory, split, record, settings, *, instance=None, for_write=False):
+    """All new writes are grouped; old flat results remain readable as a fallback."""
+    from orienteering.instances.data import load_instance, instance_group_directory
+    iid = record['instance_id']
+    source = record.get('path', record.get('instance_file'))
+    if instance is None:
+        instance = load_instance(source)
+    directory = Path(results_directory) / split
+    grouped = instance_group_directory(directory, instance, settings['scenario']['map_size'], source) / (iid + '.json')
+    if for_write or grouped.exists():
+        return grouped
+    legacy = directory / (iid + '.json')
+    return legacy if legacy.exists() else grouped

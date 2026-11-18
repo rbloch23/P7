@@ -1,0 +1,442 @@
+# adjacent_peak_relative_v1
+"""Consolidated plotting module with orange proven-optimal route highlighting."""
+from __future__ import annotations
+from pathlib import Path
+from statistics import mean
+from orienteering.model.pruning import pruning_curve, chord_analysis
+from orienteering.core.artifacts import atomic_json
+
+
+def _solution_boxplot(comparison, output_path, metric):
+    """Render one metric and persist the exact plotted observations."""
+    import math
+    import matplotlib.pyplot as plt
+    method_values = {}
+    unproven = 0
+    valid = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    for instance in comparison.get('instances', []):
+        methods = instance.get('methods', {})
+        reference = methods.get('exact', {}).get('objective_score')
+        if valid(reference) and not methods['exact'].get('reference_proven_optimal', False):
+            unproven += 1
+        for method, result in methods.items():
+            values = method_values.setdefault(method, {'deviations': [], 'runtimes': [], 'undefined': 0})
+            if valid(result.get('runtime')):
+                values['runtimes'].append(result['runtime'])
+            score = result.get('objective_score')
+            deviation = None
+            if valid(reference) and valid(score):
+                if reference != 0:
+                    deviation = 100.0 * (score - reference) / abs(reference)
+                elif score == 0:
+                    deviation = 0.0
+            if deviation is None:
+                values['undefined'] += 1
+            else:
+                values['deviations'].append(deviation)
+    if not method_values:
+        raise ValueError('No saved method observations to plot.')
+    figure, axes = plt.subplots()
+    # Hide Exact only in the score visualization; retain all reference computations.
+    methods = sorted(m for m in method_values if metric != 'score' or m != 'exact')
+    key = 'deviations' if metric == 'score' else 'runtimes'
+    available = [(i, method_values[m][key]) for i, m in enumerate(methods, 1) if method_values[m][key]]
+    if available:
+        axes.boxplot([v for _, v in available], positions=[i for i, _ in available])
+    else:
+        axes.text(.5, .5, 'No defined observations', ha='center', va='center', transform=axes.transAxes)
+    axes.set_xticks(range(1, len(methods) + 1))
+    axes.set_xticklabels(methods)
+    axes.set_xlabel('Solve method')
+    if metric == 'score':
+        axes.axhline(0, linestyle='--', alpha=.5)
+        axes.set_ylabel('Score deviation vs Exact (%)')
+        axes.set_title('Score deviation from Exact (negative = worse)')
+        counts = ', '.join(f"{m}: n={len(method_values[m]['deviations'])}, omitted={method_values[m]['undefined']}" for m in methods)
+        figure.text(.5, .01, counts, ha='center')
+        figure.tight_layout(rect=(0, .04, 1, 1))
+    else:
+        axes.set_ylabel('Runtime (seconds)')
+        axes.set_title('Runtime distribution by solve method')
+        figure.tight_layout()
+    path = _save(figure, output_path)
+    atomic_json(str(path) + '.comparison.json', {'metric': metric,
+        'displayed_methods': methods,
+        'hidden_methods': sorted(set(method_values) - set(methods)),
+        'score_metric': '100 * (method_score - exact_score) / abs(exact_score)',
+        'negative_means': 'lower_score_than_exact',
+        'zero_reference_policy': 'zero_if_both_zero; otherwise_undefined',
+        'reference': 'saved Exact result; not assumed proven optimal',
+        'instances_with_reference_not_confirmed_optimal': unproven, 'methods': method_values})
+    return path
+
+
+def plot_solution_score_boxplot(comparison, output_path):
+    return _solution_boxplot(comparison, output_path, 'score')
+
+
+def plot_solution_runtime_boxplot(comparison, output_path):
+    return _solution_boxplot(comparison, output_path, 'runtime')
+
+def _save(figure, path, data=None):
+    import matplotlib.pyplot as plt
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    figure.tight_layout()
+    figure.savefig(path, dpi=160)
+    plt.close(figure)
+    if data is not None:
+        atomic_json(str(path) + '.curve.json', data)
+    return path
+
+def _curve(row, peak_options=None, thresholds=None):
+    return pruning_curve(row['node_importance'], row['source'], row['sink'], peak_options, thresholds)
+
+def plot_importance_score_distribution(instances, output_path, bins=20):
+    import math
+    import matplotlib.pyplot as plt
+    scores = [value for row in instances for value in row['node_importance'].values()]
+    figure, axes = plt.subplots()
+    counts, edges, _ = axes.hist(scores, bins=bins, range=(0, 1), weights=[100.0 / len(scores)] * len(scores))
+    axes.set(
+        xlim=(0, 1),
+        xlabel='Predicted node importance',
+        ylabel='Nodes (%)',
+        title='Node importance distribution',
+    )
+    return _save(
+        figure,
+        output_path,
+        {
+            'bins': bins,
+            'bin_edges': edges.tolist(),
+            'node_percentages': counts.tolist(),
+            'node_count': len(scores),
+            'range': [0, 1],
+        },
+    )
+
+# cumulative_pruned_count_top_v1
+# pruning_count_chord_line_v1
+# colored_node_count_points_v1
+def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_options=None, pruning_threshold=None, *, show_peaks=True, show_pruning_threshold=True):
+    """Cumulative pruned-node counts above the signed chord-distance panel."""
+    import math
+    from bisect import bisect_left
+    from matplotlib.ticker import MaxNLocator
+    import matplotlib.pyplot as plt
+    curve = _curve(instance, peak_options)
+    scores = {int(node): value for node, value in instance['node_importance'].items()}
+    endpoints = {int(instance['source']), int(instance['sink'])}
+    items = sorted(scores.items(), key=lambda item: (item[1], item[0]))
+    optimal_nodes = {int(node) for node in instance.get('exact_route', [])} if instance.get('exact_route_is_optimal', False) else set()
+    removable = {node: value for node, value in scores.items() if node not in endpoints}
+    actual = pruning_threshold if pruning_threshold is not None else instance.get('pruning_threshold')
+    count_thresholds = sorted({
+        0.0,
+        1.0,
+        *curve['thresholds'],
+        *removable.values(),
+        *(math.nextafter(value, 1.0) for value in removable.values()),
+        *([actual] if actual is not None else []),
+    })
+    ordered_scores = sorted(removable.values())
+    ordered_optimal_scores = sorted((value for node, value in removable.items() if node in optimal_nodes))
+    pruned_counts = [bisect_left(ordered_scores, threshold) for threshold in count_thresholds]
+    optimal_pruned_counts = [bisect_left(ordered_optimal_scores, threshold) for threshold in count_thresholds]
+    figure, (axes, distance_axes) = plt.subplots(2, 1, sharex=True, figsize=(8, 8))
+    _node_points = [{
+        'node_id': node,
+        'threshold': score,
+        'nodes_pruned': bisect_left(ordered_scores, score),
+        'in_optimal_solution': node in optimal_nodes,
+    } for node, score in sorted(removable.items(), key=lambda item: (item[1], item[0]))]
+    _blue_points = [point for point in _node_points if not point['in_optimal_solution']]
+    _orange_points = [point for point in _node_points if point['in_optimal_solution']]
+    if _blue_points:
+        axes.scatter(
+            [p['threshold'] for p in _blue_points],
+            [p['nodes_pruned'] for p in _blue_points],
+            color='tab:blue',
+            label='Other nodes' if instance.get('exact_route_is_optimal', False) else 'Nodes (proven-optimal route unavailable)',
+            zorder=4,
+        )
+    if _orange_points:
+        axes.scatter(
+            [p['threshold'] for p in _orange_points],
+            [p['nodes_pruned'] for p in _orange_points],
+            color='tab:orange',
+            label='Nodes in proven-optimal solution',
+            zorder=5,
+        )
+    if instance.get('exact_route_is_optimal', False):
+        pass
+    else:
+        axes.text(0.02, 0.95, 'Proven-optimal route unavailable', transform=axes.transAxes, va='top')
+    _endpoint_points = []
+    for _role, _node, _marker, _offset in [
+        ('Source', int(instance['source']), '^', (7, 12)),
+        ('Sink', int(instance['sink']), 's', (7, -18)),
+    ]:
+        _score = scores[_node]
+        _count = bisect_left(ordered_scores, _score)
+        _color = 'tab:orange' if _node in optimal_nodes else 'tab:blue'
+        axes.scatter(
+            [_score],
+            [_count],
+            color=_color,
+            marker=_marker,
+            s=95,
+            edgecolors='black',
+            linewidths=0.8,
+            zorder=7,
+            label=f'{_role}',
+        )
+        _endpoint_points.append({
+            'role': _role.lower(),
+            'node_id': _node,
+            'threshold': _score,
+            'nodes_pruned': _count,
+            'always_retained': True,
+            'in_optimal_solution': _node in optimal_nodes,
+        })
+    axes.set(ylabel='Number of nodes pruned', title=f"Nodes pruned by threshold: {instance['instance_id']}")
+    axes.yaxis.set_major_locator(MaxNLocator(integer=True))
+    limit = instance.get('pruning_upper_bound')
+    if show_pruning_threshold and limit and limit['enabled']:
+        axes.axhline(limit['maximum_removed_nodes'], linestyle='--', label='Maximum removable nodes')
+    if show_pruning_threshold and instance.get('actual_pruned_percentage') is not None:
+        axes.axhline(len(instance.get('actual_removed_nodes',[])), linestyle=':', label='Actually removed nodes')
+
+    axes.set_ylim(-3, max(1, len(removable)) + 3)
+    axes.grid(True, axis='y', alpha=0.2)
+    _chord_thresholds = [curve['thresholds'][0], curve['thresholds'][-1]]
+    _chord_counts = [bisect_left(ordered_scores, threshold) for threshold in _chord_thresholds]
+    axes.plot(
+        _chord_thresholds,
+        _chord_counts,
+        color='black',
+        linestyle='--',
+        linewidth=1.5,
+        label='Chord',
+        zorder=3,
+    )
+    axes.legend(loc='best')
+    distance_axes.plot(
+        curve['thresholds'],
+        curve['distances'],
+        label='Weighted chord distance; endpoints excluded',
+    )
+    actual = pruning_threshold if pruning_threshold is not None else instance.get('pruning_threshold')
+    if show_pruning_threshold and actual is not None:
+        for target in (axes, distance_axes):
+            target.axvline(actual, linestyle='--', label=f'Proposed threshold: {actual:.5g}')
+    elif show_peaks and curve['elbow_index'] is not None:
+        distance_axes.axvline(
+            curve['selected_threshold'],
+            linestyle=':',
+            label='Diagnostic elbow, not saved pruning decision',
+        )
+    axes.legend(loc='best')
+    distance_axes.axhline(0.0, linestyle=':', linewidth=0.8)
+    distance_axes.set(xlabel='Importance threshold', ylabel='Signed chord distance')
+    distance_axes.legend()
+    if show_peaks:
+        for _peak in curve.get('peaks', []):
+            distance_axes.scatter([_peak['threshold']], [_peak['height']], color='0.5', marker='o', s=22, zorder=4)
+        _selected_index = curve.get('elbow_index')
+        if _selected_index is not None:
+            distance_axes.scatter(
+                [curve['thresholds'][_selected_index]],
+                [curve['distances'][_selected_index]],
+                color='tab:green',
+                marker='*',
+                s=110,
+                zorder=7,
+                label='Selected peak: ' + curve.get('peak_selection', 'elbow'),
+            )
+        else:
+            distance_axes.text(
+                0.02,
+                0.95,
+                'No significant peak: no pruning',
+                transform=distance_axes.transAxes,
+                va='top',
+            )
+    distance_axes.legend(loc='best')
+    return _save(
+        figure,
+        output_path,
+        {
+            **(curve),
+            'actual_pruning_threshold': actual,
+            'pruning_upper_bound':instance.get('pruning_upper_bound'),
+            'actual_removed_nodes':instance.get('actual_removed_nodes'),
+            'show_peaks': show_peaks,
+            'show_pruning_threshold': show_pruning_threshold,
+            'optimal_route_available': bool(instance.get('exact_route_is_optimal', False)),
+            'highlighted_optimal_nodes': sorted((node for node, _ in items if node in optimal_nodes)),
+            'count_thresholds': count_thresholds,
+            'pruned_node_counts': pruned_counts,
+            'optimal_pruned_node_counts': optimal_pruned_counts if instance.get('exact_route_is_optimal', False) else None,
+            'removable_node_count': len(removable),
+            'count_rule': 'score < threshold; source/sink excluded',
+            'actual_pruned_node_count': len(instance['actual_removed_nodes']) if instance.get('actual_removed_nodes') is not None else None,
+            'actual_optimal_pruned_node_count': len(set(instance.get('actual_removed_nodes',[])) & optimal_nodes) if instance.get('exact_route_is_optimal',False) else None,
+            'chord_endpoints': {
+                                   'thresholds': _chord_thresholds,
+                                   'pruned_node_counts': _chord_counts,
+                               },
+            'node_points': _node_points,
+            'endpoint_points': _endpoint_points,
+        },
+    )
+
+def plot_average_node_importance_by_threshold(instances, thresholds, output_path, peak_options=None):
+    import matplotlib.pyplot as plt
+    if not instances:
+        raise ValueError('At least one instance is required.')
+    curves = [_curve(row, peak_options, thresholds) for row in instances]
+    values = [mean((curve['pruned_percentages'][index] for curve in curves)) for index in range(len(thresholds))]
+    diagnostic = chord_analysis(thresholds, values, peak_options)
+    figure, (axes, distance_axes) = plt.subplots(2, 1, sharex=True)
+    axes.plot(thresholds, values, label='Threshold proposal curve')
+    limits = [row['pruning_upper_bound'] for row in instances if (row.get('pruning_upper_bound') or {}).get('enabled')]
+    actual = [row['actual_pruned_percentage'] for row in instances if row.get('actual_pruned_percentage') is not None]
+    if len(limits) == len(instances):
+        axes.axhline(mean(limit['maximum_removed_percentage'] for limit in limits),
+                     linestyle='--', label='Mean pruning upper bound')
+    if actual:
+        axes.axhline(mean(actual), linestyle=':', label='Mean actual pruning')
+    axes.legend()
+    distance_axes.plot(thresholds, diagnostic['distances'])
+    axes.set(ylabel='Mean nodes pruned (%)', title='Aggregate diagnostic, not a per-instance pruning decision')
+    distance_axes.axhline(0.0, linestyle=':', linewidth=0.8)
+    distance_axes.set(xlabel='Importance threshold', ylabel='Signed chord distance')
+    return _save(figure, output_path, {'thresholds': thresholds, 'pruned_percentages': values, **diagnostic})
+
+def plot_exact_route_retention_by_threshold(instances, thresholds, output_path, peak_options=None):
+    import matplotlib.pyplot as plt
+    if not instances:
+        raise ValueError('At least one instance is required.')
+    exact, other, total = ([], [], [])
+    for threshold in thresholds:
+        exact_values, other_values, total_values = ([], [], [])
+        for row in instances:
+            scores = {int(node): value for node, value in row['gat_exact']['node_importance'].items()}
+            route = {int(node) for node in row['exact']['route']}
+            removed = {node for node, value in scores.items() if node not in {row['source'], row['sink']} and value < threshold}
+            exact_values.append(100.0 * len(removed & route) / len(scores))
+            other_values.append(100.0 * len(removed - route) / len(scores))
+            total_values.append(100.0 * len(removed) / len(scores))
+        exact.append(mean(exact_values))
+        other.append(mean(other_values))
+        total.append(mean(total_values))
+    figure, axes = plt.subplots()
+    axes.plot(thresholds, exact, label='Reference-route nodes pruned')
+    axes.plot(thresholds, other, label='Other nodes pruned')
+    axes.plot(thresholds, total, label='Total nodes pruned')
+    axes.set(
+        xlabel='Importance threshold',
+        ylabel='Nodes pruned (% of all nodes)',
+        title='Reference-route retention diagnostic',
+    )
+    axes.legend()
+    return _save(
+        figure,
+        output_path,
+        {
+            'thresholds': thresholds,
+            'reference_route_pruned': exact,
+            'other_pruned': other,
+            'total_pruned': total,
+        },
+    )
+
+def plot_gap_runtime_scatter(comparison, output_path):
+    """Plot one paired observation per instance/method against saved Exact.
+
+    Positive gap means lower reward; positive runtime improvement means faster.
+    No inference, solving, averaging, clipping, or jitter is performed.
+    """
+    import math
+    import matplotlib.pyplot as plt
+
+    def finite(value):
+        return (isinstance(value, (int, float)) and not isinstance(value, bool)
+                and math.isfinite(value))
+
+    observations, omitted = [], []
+    for instance in comparison.get('instances', []):
+        methods = instance.get('methods', {})
+        exact = methods.get('exact', {})
+        reference_score = exact.get('objective_score')
+        reference_runtime = exact.get('runtime')
+        for method in sorted(m for m in methods if m == 'grasp' or m.startswith('grasp_') or m == 'gat_exact'):
+            result = methods.get(method)
+            if result is None:
+                continue
+            reason = None
+            score, runtime = result.get('objective_score'), result.get('runtime')
+            if not exact:
+                reason = 'missing_exact_reference'
+            elif not finite(reference_score) or not finite(score):
+                reason = 'invalid_score'
+            elif not finite(reference_runtime) or reference_runtime <= 0:
+                reason = 'invalid_or_nonpositive_exact_runtime'
+            elif not finite(runtime) or runtime < 0:
+                reason = 'invalid_or_negative_method_runtime'
+            elif reference_score == 0 and score != 0:
+                reason = 'undefined_gap_zero_reference'
+            if reason:
+                omitted.append({'instance_id': instance['instance_id'],
+                                'method': method, 'reason': reason})
+                continue
+            gap = (100.0 * (reference_score - score) / abs(reference_score)
+                   if reference_score else 0.0)
+            improvement = 100.0 * (reference_runtime - runtime) / reference_runtime
+            if not finite(gap) or not finite(improvement):
+                omitted.append({'instance_id': instance['instance_id'],
+                                'method': method, 'reason': 'nonfinite_metric'})
+                continue
+            observations.append({
+                'instance_id': instance['instance_id'], 'method': method,
+                'gap_percent': gap, 'runtime_improvement_percent': improvement,
+                'exact_score': reference_score, 'method_score': score,
+                'exact_runtime_seconds': reference_runtime,
+                'method_runtime_seconds': runtime,
+                'reference_proven_optimal': bool(exact.get('reference_proven_optimal',
+                                                          exact.get('optimal', False))),
+                'exact_status': exact.get('status'), 'method_status': result.get('status'),
+            })
+    figure, axes = plt.subplots()
+    # Display only GAT+Exact; preserve all computed observations in the sidecar.
+    for method in ('gat_exact',):
+        label = 'GAT pruning + Exact' if method == 'gat_exact' else method
+        points = [row for row in observations if row['method'] == method]
+        if points:
+            axes.scatter([row['runtime_improvement_percent'] for row in points],
+                         [row['gap_percent'] for row in points],
+                         label=f'{label} (n={len(points)})')
+    axes.set_xlabel('Runtime improvement vs Exact (%)')
+    axes.set_ylabel('Solution gap vs Exact (%)')
+    axes.set_title('Solution quality versus runtime improvement')
+    if observations:
+        axes.legend()
+    else:
+        axes.text(.5, .5, 'No defined paired observations',
+                  ha='center', va='center', transform=axes.transAxes)
+    path = _save(figure, output_path)
+    atomic_json(str(path) + '.comparison.json', {
+        'displayed_methods': ['gat_exact'],
+        'gap_metric': '100 * (exact_score - method_score) / abs(exact_score)',
+        'runtime_metric': '100 * (exact_runtime - method_runtime) / exact_runtime',
+        'positive_gap_means': 'lower_score_than_exact',
+        'positive_runtime_improvement_means': 'faster_than_exact',
+        'zero_reference_policy': 'zero_if_both_zero; otherwise_undefined',
+        'reference': 'saved Exact result; not assumed proven optimal',
+        'runtime_basis': 'saved end-to-end runtime; GAT includes inference, pruning and Exact',
+        'pairing': 'per instance and method; does not require other methods',
+        'observations': observations, 'omitted': omitted,
+    })
+    return path

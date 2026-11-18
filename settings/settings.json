@@ -1,0 +1,193 @@
+{
+  "schema_version": 3,
+
+  "experiment": {
+    "stages": [
+      "all"
+    ]
+  },
+
+  "output_directory": "output/experiment",
+
+  "map_size": 100.0,
+
+  "generation": {
+    "node_counts": [
+      50,100
+    ],
+    "tmax_ratios": [
+      2,
+      2.5
+    ],
+    "training_count": 250,
+    "testing_count": 50,
+    "seed": 1,
+    "training_directory": "instances/training",
+    "testing_directory": "instances/testing"
+  },
+
+  "solve": {
+    "training": {
+      "input": {
+        "mode": "folders",
+        "directories": ["instances/training"]
+      },
+      "solvers": [
+        "grasp"
+      ],
+      "results_directory": null
+    },
+    "testing": {
+      "input": {
+        "mode": "folders",
+        "directories": ["instances/testing"]
+      },
+      "solvers": [
+        "grasp",
+        "exact"
+      ],
+      "results_directory": null
+    },
+    "grasp": {
+      "alpha": 0.2,
+      "seed": 1,
+      "training": {
+        "iterations": 200,
+        "k": 3
+      },
+      "testing": {
+        "iterations": 400,
+        "k": 1
+      }
+    },
+    "exact": {
+      "subtour_constraints": "lazy_sec"
+    },
+    "time_limit_seconds": 600,
+    "timeout_policy": "exclude",
+    "grasp_variants": {
+      "training": [],
+      "testing": [
+        {
+          "name": "fast",
+          "iterations": 50
+        }
+      ]
+    },
+    "existing_results": "skip"
+  },
+
+  "analysis": {
+    "iterations": [
+      50,
+      100,
+      200,
+      400
+    ],
+    "k_values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "split": "training",
+    "seed": 1,
+    "input": {
+      "mode": "folder",
+      "directory": "instances/testing"
+    }
+  },
+
+  "train": {
+    "labels": "k_best_grasp",
+    "keep_dataset": false,
+    "model": {
+      "hidden_channels": 16,
+      "heads": 4,
+      "epochs": 200,
+      "patience": 40,
+      "min_delta": 0.0001,
+      "validation_fraction": 0.2,
+      "learning_rate": 0.01,
+      "weight_decay": 0.0001,
+      "dropout": 0.1,
+      "negative_slope": 0.2,
+      "seed": 1,
+      "pos_weight": 2.0,
+      "features": {
+        "neighbour_reward": {
+          "enabled": true,
+          "scales": [
+            0.05,
+            0.15,
+            0.3
+          ]
+        },
+        "budget_slack": {
+          "enabled": true
+        }
+      }
+    },
+    "input": {
+      "mode": "folder",
+      "directory": "instances/training/"
+    },
+    "results_directory": null,
+    "label_k": 3,
+    "label_tau": 50.0,
+    "timeout_policy": "exclude"
+  },
+
+  "evaluation": {
+    "model_path": "output/experiment/models/gat_n_50_tmax_2_train_250.pt",
+    "methods": [
+      "grasp",
+      "gat_exact",
+      "exact"
+    ],
+    "pruning": {
+      "method": "elbow",
+      "peak_selection": "first_significant",
+      "min_peak_height_fraction": 0.75,
+      "min_peak_prominence_fraction": 0.0,
+      "min_left_peak_prominence_fraction": 0.1,
+      "min_right_peak_prominence_fraction": 0.0,
+      "upper_bound": {
+        "enabled": true,
+        "mode": "nodes_per_tmax",
+        "value": 1.0
+      }
+    },
+    "input": {
+      "mode": "folder",
+      "directory": "instances/testing/tmax_2"
+    },
+    "results_directory": null,
+    "output_directory": null
+  },
+
+  "plotting": {
+    "split": "testing",
+    "input": {
+      "mode": "folder",
+      "directory": "instances/testing/tmax_2"
+    },
+    "bins": 20,
+    "font_sizes": {
+      "default": 12,
+      "title": 16,
+      "axis_label": 14,
+      "x_tick": 12,
+      "y_tick": 12,
+      "legend": 11,
+      "node_label": 10
+    },
+    "results_directory": null
+  }
+}

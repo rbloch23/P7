@@ -82,6 +82,10 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
         'peak_selection', 'min_peak_height_fraction', 'min_peak_prominence_fraction',
         'min_left_peak_prominence_fraction', 'min_right_peak_prominence_fraction') if key in pruning}
     paths = []
+    def group_title(group_entries):
+        instance = group_entries[0][1]
+        ratio = instance.budget / settings['scenario']['map_size']
+        return f'n={len(instance.vertices)}, tmax={format(ratio, ".12g")}'
     for split, entries in selected.items():
         groups = defaultdict(list)
         for iid, instance, row in entries:
@@ -107,12 +111,13 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
                         method = stage.removeprefix('plot_')
                         result = row.get(method, {})
                         paths.append(plot_instance(instance, path, route=result.get('route'),
-                            title=f'{iid}: {method}', faded_nodes=set(result.get('removed_nodes', [])),
+                            title=iid, faded_nodes=set(result.get('removed_nodes', [])),
                             runtime_seconds=result.get('runtime', float('nan')) if method != 'instance' else None))
             else:
                 path = destination / (stage.removeprefix('plot_') + '.png')
                 if stage in {'plot_score_boxplot', 'plot_runtime_boxplot', 'plot_gap_runtime_scatter'}:
-                    comparison = {'instances': [{'instance_id': iid,
+                    comparison = {'title': group_title(group_entries),
+                        'instances': [{'instance_id': iid,
                         'methods': {method: {
                             **(row[method]),
                             'objective_score': row[method]['score'],
@@ -138,6 +143,7 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
                         thresholds,
                         path,
                         peak_options,
+                        title=group_title(group_entries),
                     ))
                 else:
                     diagnostics = [_diagnostic(iid, instance, row) for iid, instance, row in group_entries]

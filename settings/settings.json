@@ -176,7 +176,7 @@
     "split": "testing",
     "input": {
       "mode": "folder",
-      "directory": "instances/testing/tmax_2.5/n_100"
+      "directory": "instances/testing/tmax_2/n_50"
     },
     "bins": 20,
     "font_sizes": {
@@ -188,6 +188,6 @@
       "legend": 11,
       "node_label": 10
     },
-    "results_directory": "output/experiment/evaluation/tmax_2.5-n_100"
+    "results_directory": "output/experiment/evaluation/tmax_2-n_50"
   }
 }

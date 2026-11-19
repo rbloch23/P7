@@ -40,6 +40,10 @@ def _latex_number(value):
         return '--'
     return f'{value:.3f}'
 
+def _group_title(comparison):
+    title = comparison.get('title')
+    return title if title else None
+
 
 def _latex_table(title, headers, rows, summary_columns):
     header = 'Instance & ' + ' & '.join(headers) + r' \\'
@@ -119,7 +123,7 @@ def save_comparison_tables_latex(comparison, output_path):
             deviation = None
             if exact_score_valid and valid_score:
                 if exact_score != 0:
-                    deviation = 100.0 * (score - exact_score) / abs(exact_score)
+                    deviation = 100.0 * (exact_score - score) / abs(exact_score)
                 elif score == 0:
                     deviation = 0.0
             deviation_row.append(deviation)
@@ -151,7 +155,7 @@ def save_comparison_tables_latex(comparison, output_path):
 
     lines = [
         r'% Requires \usepackage{longtable}',
-        r'% Score deviation = 100 * (method score - Exact score) / abs(Exact score).',
+        r'% Gap = 100 * (Exact score - method score) / abs(Exact score).',
         r'% A zero Exact score yields 0 only when the method score is also zero.',
     ]
     lines.extend(_latex_table(
@@ -162,7 +166,7 @@ def save_comparison_tables_latex(comparison, output_path):
     ))
     lines.append(r'\medskip')
     lines.extend(_latex_table(
-        'Score deviation from Exact per test instance (percent)',
+        'Gap from Exact per test instance (percent)',
         [_latex_escape(method) for method in score_methods],
         deviation_rows,
         summary_rows(deviation_values),
@@ -181,10 +185,26 @@ def _solution_boxplot(comparison, output_path, metric):
     method_values = {}
     unproven = 0
     valid = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
-    for instance in comparison.get('instances', []):
+    all_instances = comparison.get('instances', [])
+    required_methods = sorted({
+        method
+        for instance in all_instances
+        for method in instance.get('methods', {})
+    })
+    complete_instances = []
+    for instance in all_instances:
+        methods = instance.get('methods', {})
+        timed_out = any(
+            result.get('timed_out', False)
+            or result.get('status') in {'time_limit', 'time_limit_exceeded', 'timeout'}
+            for result in methods.values()
+        )
+        if set(required_methods).issubset(methods) and not timed_out:
+            complete_instances.append(instance)
+    for instance in complete_instances:
         methods = instance.get('methods', {})
         reference = methods.get('exact', {}).get('objective_score')
-        if valid(reference) and not methods['exact'].get('reference_proven_optimal', False):
+        if valid(reference) and not methods.get('exact', {}).get('reference_proven_optimal', False):
             unproven += 1
         for method, result in methods.items():
             values = method_values.setdefault(method, {'deviations': [], 'runtimes': [], 'undefined': 0})
@@ -199,7 +219,7 @@ def _solution_boxplot(comparison, output_path, metric):
             deviation = None
             if valid(reference) and valid(score):
                 if reference != 0:
-                    deviation = 100.0 * (score - reference) / abs(reference)
+                    deviation = 100.0 * (reference - score) / abs(reference)
                 elif score == 0:
                     deviation = 0.0
             if deviation is None:
@@ -219,24 +239,22 @@ def _solution_boxplot(comparison, output_path, metric):
         axes.text(.5, .5, 'No defined observations', ha='center', va='center', transform=axes.transAxes)
     axes.set_xticks(range(1, len(methods) + 1))
     axes.set_xticklabels(methods)
-    axes.set_xlabel('Solve method')
+    axes.set_xlabel('Solver')
     if metric == 'score':
         axes.axhline(0, linestyle='--', alpha=.5)
-        axes.set_ylabel('Score deviation vs Exact (%)')
-        axes.set_title('Score deviation from Exact (negative = worse)')
-        counts = ', '.join(f"{m}: n={len(method_values[m]['deviations'])}, omitted={method_values[m]['undefined']}" for m in methods)
-        figure.text(.5, .01, counts, ha='center')
-        figure.tight_layout(rect=(0, .04, 1, 1))
+        axes.set_ylabel('Gap (%)')
+        axes.set_title(_group_title(comparison) or 'Gap by solver')
+        figure.tight_layout()
     else:
         axes.set_ylabel('Runtime (seconds)')
-        axes.set_title('Runtime distribution by solve method')
+        axes.set_title(_group_title(comparison) or 'Runtime distribution by solver')
         figure.tight_layout()
     path = _save(figure, output_path)
     atomic_json(str(path) + '.comparison.json', {'metric': metric,
         'displayed_methods': methods,
         'hidden_methods': sorted(set(method_values) - set(methods)),
-        'score_metric': '100 * (method_score - exact_score) / abs(exact_score)',
-        'negative_means': 'lower_score_than_exact',
+        'score_metric': '100 * (exact_score - method_score) / abs(exact_score)',
+        'positive_means': 'lower_score_than_exact',
         'zero_reference_policy': 'zero_if_both_zero; otherwise_undefined',
         'reference': 'saved Exact result; not assumed proven optimal',
         'instances_with_reference_not_confirmed_optimal': unproven, 'methods': method_values})
@@ -330,7 +348,7 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_op
             [p['threshold'] for p in _blue_points],
             [p['nodes_pruned'] for p in _blue_points],
             color='tab:blue',
-            label='Other nodes' if instance.get('exact_route_is_optimal', False) else 'Nodes (proven-optimal route unavailable)',
+            label='Other nodes',
             zorder=4,
         )
     if _orange_points:
@@ -338,7 +356,7 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_op
             [p['threshold'] for p in _orange_points],
             [p['nodes_pruned'] for p in _orange_points],
             color='tab:orange',
-            label='Nodes in proven-optimal solution',
+            label='Optimal nodes',
             zorder=5,
         )
     if instance.get('exact_route_is_optimal', False):
@@ -372,7 +390,7 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_op
             'always_retained': True,
             'in_optimal_solution': _node in optimal_nodes,
         })
-    axes.set(ylabel='Number of nodes pruned', title=f"Nodes pruned by threshold: {instance['instance_id']}")
+    axes.set(ylabel='Nodes pruned', title=str(instance['instance_id']))
     axes.yaxis.set_major_locator(MaxNLocator(integer=True))
     limit = instance.get('pruning_upper_bound')
     if show_pruning_threshold and limit and limit['enabled']:
@@ -397,7 +415,7 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_op
     distance_axes.plot(
         curve['thresholds'],
         curve['distances'],
-        label='Weighted chord distance; endpoints excluded',
+        label='_nolegend_',
     )
     actual = pruning_threshold if pruning_threshold is not None else instance.get('pruning_threshold')
     if show_pruning_threshold and actual is not None:
@@ -411,7 +429,7 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_op
         )
     axes.legend(loc='best')
     distance_axes.axhline(0.0, linestyle=':', linewidth=0.8)
-    distance_axes.set(xlabel='Importance threshold', ylabel='Signed chord distance')
+    distance_axes.set(xlabel='Importance threshold', ylabel='Chord distance')
     distance_axes.legend()
     if show_peaks:
         for _peak in curve.get('peaks', []):
@@ -425,7 +443,7 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_op
                 marker='*',
                 s=110,
                 zorder=7,
-                label='Selected peak: ' + curve.get('peak_selection', 'elbow'),
+                label='Selected peak',
             )
         else:
             distance_axes.text(
@@ -487,7 +505,7 @@ def plot_average_node_importance_by_threshold(instances, thresholds, output_path
     distance_axes.set(xlabel='Importance threshold', ylabel='Signed chord distance')
     return _save(figure, output_path, {'thresholds': thresholds, 'pruned_percentages': values, **diagnostic})
 
-def plot_exact_route_retention_by_threshold(instances, thresholds, output_path, peak_options=None):
+def plot_exact_route_retention_by_threshold(instances, thresholds, output_path, peak_options=None, title=None):
     import matplotlib.pyplot as plt
     if not instances:
         raise ValueError('At least one instance is required.')
@@ -505,13 +523,13 @@ def plot_exact_route_retention_by_threshold(instances, thresholds, output_path, 
         other.append(mean(other_values))
         total.append(mean(total_values))
     figure, axes = plt.subplots()
-    axes.plot(thresholds, exact, label='Reference-route nodes pruned')
-    axes.plot(thresholds, other, label='Other nodes pruned')
-    axes.plot(thresholds, total, label='Total nodes pruned')
+    axes.plot(thresholds, exact, label='Optimal nodes')
+    axes.plot(thresholds, other, label='Other nodes')
+    axes.plot(thresholds, total, label='Total nodes')
     axes.set(
         xlabel='Importance threshold',
-        ylabel='Nodes pruned (% of all nodes)',
-        title='Reference-route retention diagnostic',
+        ylabel='Nodes pruned (%)',
+        title=title or 'Route retention',
     )
     axes.legend()
     return _save(
@@ -589,18 +607,15 @@ def plot_gap_runtime_scatter(comparison, output_path):
     figure, axes = plt.subplots()
     # Display only GAT+Exact; preserve all computed observations in the sidecar.
     for method in ('gat_exact',):
-        label = 'GAT pruning + Exact' if method == 'gat_exact' else method
         points = [row for row in observations if row['method'] == method]
         if points:
             axes.scatter([row['runtime_improvement_percent'] for row in points],
                          [row['gap_percent'] for row in points],
-                         label=f'{label} (n={len(points)})')
-    axes.set_xlabel('Runtime improvement vs Exact (%)')
-    axes.set_ylabel('Solution gap vs Exact (%)')
-    axes.set_title('Solution quality versus runtime improvement')
-    if observations:
-        axes.legend()
-    else:
+                         )
+    axes.set_xlabel('Runtime improvement (%)')
+    axes.set_ylabel('Gap (%)')
+    axes.set_title(_group_title(comparison) or 'Runtime improvement vs gap')
+    if not observations:
         axes.text(.5, .5, 'No defined paired observations',
                   ha='center', va='center', transform=axes.transAxes)
     path = _save(figure, output_path)

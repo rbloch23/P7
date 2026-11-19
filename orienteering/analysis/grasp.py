@@ -74,11 +74,11 @@ def plot_grasp_iteration_analysis(analysis: dict, output_path: str | Path) -> Pa
     figure, axes = plt.subplots(figsize=(8, 5))
     for iteration_count in analysis['iteration_counts']:
         values_by_k = {row['k']: row['mean_1_minus_gap_percent'] for row in analysis['series'] if row['iterations'] == iteration_count}
-        values = [math.nan if values_by_k.get(k) is None else values_by_k[k] for k in analysis['k_values']]
-        axes.plot(analysis['k_values'], values, marker='o', label=f'{iteration_count} GRASP iterations')
-    axes.set_xlabel('k (rank of unique GRASP solution)')
-    axes.set_ylabel('1 - gap (%)')
-    axes.set_title('GRASP unique-solution quality by iteration count')
+        values = [math.nan if values_by_k.get(k) is None else 100.0 - values_by_k[k] for k in analysis['k_values']]
+        axes.plot(analysis['k_values'], values, marker='o', label=str(iteration_count))
+    axes.set_xlabel('k')
+    axes.set_ylabel('Gap (%)')
+    axes.set_title('Unique-solution quality by iteration count')
     axes.set_xticks(analysis['k_values'])
     axes.grid(True, alpha=0.3)
     axes.legend()
@@ -116,8 +116,8 @@ def plot_grasp_solution_count_analysis(analysis: dict, output_path: str | Path) 
     figure, axes = plt.subplots(figsize=(8, 5))
     for iteration_count in analysis['iteration_counts']:
         values = [row['instance_percentage'] for row in analysis['series'] if row['iterations'] == iteration_count]
-        axes.plot(analysis['k_values'], values, marker='o', label=f'{iteration_count} GRASP iterations')
-    axes.set_xlabel('k (minimum number of unique solutions)')
+        axes.plot(analysis['k_values'], values, marker='o', label=str(iteration_count))
+    axes.set_xlabel('k')
     axes.set_ylabel('Instances with at least k solutions (%)')
     axes.set_title('GRASP unique-solution coverage by iteration count')
     axes.set_xticks(analysis['k_values'])
@@ -174,11 +174,11 @@ def plot_grasp_visited_points_analysis(instances: list[dict], output_path: str |
             analysis['k_values'],
             values,
             marker='o',
-            label='All available iterations' if iteration_count is None else f'{iteration_count} GRASP iterations',
+            label=str(iteration_count) if iteration_count is not None else 'All',
         )
-    axes.set_xlabel('k (number of best unique GRASP solutions)')
+    axes.set_xlabel('k')
     axes.set_ylabel('Mean visited-point index (%)')
-    axes.set_title('Distinct visited points across k best GRASP solutions')
+    axes.set_title('Distinct visited points')
     axes.set_xticks(analysis['k_values'])
     finite_values = [row['mean_visited_point_index'] for row in analysis['series'] if row['mean_visited_point_index'] is not None]
     minimum = min(finite_values, default=0.0)

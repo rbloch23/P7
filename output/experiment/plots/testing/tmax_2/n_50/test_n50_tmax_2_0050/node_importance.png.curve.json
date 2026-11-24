@@ -320,10 +320,19 @@
   ],
   "selection_reason": "selected_peak",
   "actual_pruning_threshold": 0.04224324971437455,
-  "pruning_upper_bound": null,
+  "pruning_upper_bound": {
+    "enabled": true,
+    "mode": "nodes_per_tmax",
+    "value": 1.0,
+    "maximum_removed_nodes": 25,
+    "maximum_removed_percentage": 50.0,
+    "node_count": 50,
+    "tmax_ratio": 2.0
+  },
   "actual_removed_nodes": null,
   "show_peaks": true,
   "show_pruning_threshold": true,
+  "maximum_nodes_per_tmax_pruning_threshold": null,
   "optimal_route_available": true,
   "highlighted_optimal_nodes": [
     1,

@@ -16,6 +16,7 @@ PLOT_TYPES = (
     'plot_importance_distribution',
     'plot_node_importance',
     'plot_node_importance_no_peaks',
+    'plot_node_importance_nodes_per_tmax',
     'plot_average_importance',
     'plot_route_retention',
 )
@@ -23,13 +24,21 @@ from orienteering.core.artifacts import atomic_json
 from orienteering.instances.data import load_input
 
 
+def _instance_plot_title(instance_id, instance):
+    suffix = instance_id.rsplit('_', 1)[-1]
+    index = suffix if suffix.isdigit() else instance_id
+    return f'N={len(instance.vertices)}, tmax={format(instance.budget, ".12g")}, ID={index}'
+
+
 def _diagnostic(iid, instance, row):
     exact = row.get('exact', {})
     proven = bool(exact.get('optimal', False))
     gat = row['gat_exact']
-    return {'instance_id': iid, 'source': instance.source, 'sink': instance.sink,
+    return {'instance_id': iid, 'title': _instance_plot_title(iid, instance),
+            'source': instance.source, 'sink': instance.sink,
             'node_importance': gat['node_importance'],
             'pruning_threshold': gat.get('selected_importance_threshold'),
+            'pruning_upper_bound': gat.get('pruning_upper_bound'),
             'exact_route': exact.get('route', []) if proven else [],
             'exact_route_is_optimal': proven}
 
@@ -84,19 +93,19 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
     paths = []
     def group_title(group_entries):
         instance = group_entries[0][1]
-        ratio = instance.budget / settings['scenario']['map_size']
-        return f'n={len(instance.vertices)}, tmax={format(ratio, ".12g")}'
+        return f'N={len(instance.vertices)}, tmax={format(instance.budget, ".12g")}'
     for split, entries in selected.items():
         groups = defaultdict(list)
         for iid, instance, row in entries:
             groups[scenario_group(instance, settings['scenario']['map_size'])].append((iid, instance, row))
         for group, group_entries in sorted(groups.items()):
             destination = Path(plots_directory) / split / group
-            if stage in {'plot_instance', 'plot_exact', 'plot_grasp', 'plot_gat_exact', 'plot_node_importance', 'plot_node_importance_no_peaks'} or stage.startswith('plot_grasp_'):
+            if stage in {'plot_instance', 'plot_exact', 'plot_grasp', 'plot_gat_exact', 'plot_node_importance', 'plot_node_importance_no_peaks', 'plot_node_importance_nodes_per_tmax'} or stage.startswith('plot_grasp_'):
                 for iid, instance, row in group_entries:
-                    name = stage.removeprefix('plot_')
+                    method_name = stage.removeprefix('plot_')
+                    name = 'pexact' if method_name == 'gat_exact' else method_name
                     path = destination / iid / (name + '.png')
-                    if stage in {'plot_node_importance', 'plot_node_importance_no_peaks'}:
+                    if stage in {'plot_node_importance', 'plot_node_importance_no_peaks', 'plot_node_importance_nodes_per_tmax'}:
                         diagnostic = _diagnostic(iid, instance, row)
                         paths.append(charts.plot_node_importance_by_threshold(
                             diagnostic,
@@ -106,13 +115,16 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
                             diagnostic['pruning_threshold'],
                             show_peaks=stage != 'plot_node_importance_no_peaks',
                             show_pruning_threshold=stage != 'plot_node_importance_no_peaks',
+                            show_max_pruning_limit=stage != 'plot_node_importance',
+                            show_nodes_per_tmax=stage == 'plot_node_importance_nodes_per_tmax',
                         ))
                     else:
                         method = stage.removeprefix('plot_')
                         result = row.get(method, {})
                         paths.append(plot_instance(instance, path, route=result.get('route'),
-                            title=iid, faded_nodes=set(result.get('removed_nodes', [])),
-                            runtime_seconds=result.get('runtime', float('nan')) if method != 'instance' else None))
+                            title=_instance_plot_title(iid, instance), faded_nodes=set(result.get('removed_nodes', [])),
+                            runtime_seconds=result.get('runtime', float('nan')) if method != 'instance' else None,
+                            show_node_labels=False))
             else:
                 path = destination / (stage.removeprefix('plot_') + '.png')
                 if stage in {'plot_score_boxplot', 'plot_runtime_boxplot', 'plot_gap_runtime_scatter'}:
@@ -182,6 +194,7 @@ def run_plot(settings, stage, model_path, results_directory, plots_directory):
         'plot_instances': ('plot_instance', 'plot_exact', 'plot_grasp', 'plot_gat_exact'),
         'plot_instance_analytics': ('plot_node_importance',),
         'plot_elbow_no_peaks': ('plot_node_importance_no_peaks',),
+        'plot_nodes_per_tmax': ('plot_node_importance_nodes_per_tmax',),
         'plot_general_analytics': ('plot_score_boxplot', 'plot_runtime_boxplot',
                 'plot_gap_runtime_scatter',
             'plot_importance_distribution', 'plot_average_importance', 'plot_route_retention'),
@@ -189,7 +202,7 @@ def run_plot(settings, stage, model_path, results_directory, plots_directory):
     if stage == 'plot':
         return [path for group in PLOT_STAGES for path in run_plot(settings, group, model_path, results_directory, plots_directory)]
     if stage not in groups:
-        raise ValueError('Choose plot_instances, plot_instance_analytics, plot_general_analytics, plot_elbow_no_peaks, or plot.')
+        raise ValueError('Choose plot_instances, plot_instance_analytics, plot_general_analytics, plot_elbow_no_peaks, plot_nodes_per_tmax, or plot.')
     split = settings['plotting'].get('split', 'testing')
     splits = ('training', 'testing') if split == 'both' else (split,)
     paths = []
@@ -213,6 +226,7 @@ def run_plot(settings, stage, model_path, results_directory, plots_directory):
             required = {'plot_exact': {'exact'}, 'plot_grasp': {'grasp'},
                 'plot_gat_exact': {'gat_exact'}, 'plot_node_importance': {'gat_exact'},
                 'plot_node_importance_no_peaks': {'gat_exact'},
+                'plot_node_importance_nodes_per_tmax': {'gat_exact'},
                 'plot_importance_distribution': {'gat_exact'}, 'plot_average_importance': {'gat_exact'},
                 'plot_route_retention': {'exact', 'gat_exact'},
                   'plot_gap_runtime_scatter': {'exact'}}.get(kind, set())

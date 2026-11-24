@@ -9,6 +9,16 @@ from orienteering.core.artifacts import atomic_json
 from orienteering.core.runtime import gat_exact_end_to_end_runtime
 
 
+def _plot_method_label(method):
+    if method == 'gat_exact':
+        return 'pexact'
+    if method == 'grasp':
+        return 'GRASP'
+    if method.startswith('grasp_'):
+        return 'GRASP' + method[len('grasp'):]
+    return method
+
+
 def _latex_escape(value):
     replacements = {
         '\\': r'\textbackslash{}',
@@ -92,6 +102,7 @@ def save_comparison_tables_latex(comparison, output_path):
             and not isinstance(exact_score, bool)
             and math.isfinite(exact_score)
         )
+
         for method in runtime_methods:
             result = methods.get(method, {})
             timed_out = bool(
@@ -160,14 +171,14 @@ def save_comparison_tables_latex(comparison, output_path):
     ]
     lines.extend(_latex_table(
         'Runtime per test instance (seconds)',
-        [_latex_escape(method) for method in runtime_methods],
+        [_latex_escape(_plot_method_label(method)) for method in runtime_methods],
         runtime_rows,
         summary_rows(runtime_values),
     ))
     lines.append(r'\medskip')
     lines.extend(_latex_table(
         'Gap from Exact per test instance (percent)',
-        [_latex_escape(method) for method in score_methods],
+        [_latex_escape(_plot_method_label(method)) for method in score_methods],
         deviation_rows,
         summary_rows(deviation_values),
     ))
@@ -238,7 +249,7 @@ def _solution_boxplot(comparison, output_path, metric):
     else:
         axes.text(.5, .5, 'No defined observations', ha='center', va='center', transform=axes.transAxes)
     axes.set_xticks(range(1, len(methods) + 1))
-    axes.set_xticklabels(methods)
+    axes.set_xticklabels([_plot_method_label(method) for method in methods])
     axes.set_xlabel('Solver')
     if metric == 'score':
         axes.axhline(0, linestyle='--', alpha=.5)
@@ -247,6 +258,7 @@ def _solution_boxplot(comparison, output_path, metric):
         figure.tight_layout()
     else:
         axes.set_ylabel('Runtime (seconds)')
+        axes.set_yscale('log')
         axes.set_title(_group_title(comparison) or 'Runtime distribution by solver')
         figure.tight_layout()
     path = _save(figure, output_path)
@@ -309,7 +321,7 @@ def plot_importance_score_distribution(instances, output_path, bins=20):
 # cumulative_pruned_count_top_v1
 # pruning_count_chord_line_v1
 # colored_node_count_points_v1
-def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_options=None, pruning_threshold=None, *, show_peaks=True, show_pruning_threshold=True):
+def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_options=None, pruning_threshold=None, *, show_peaks=True, show_pruning_threshold=True, show_max_pruning_limit=True, show_nodes_per_tmax=False):
     """Cumulative pruned-node counts above the signed chord-distance panel."""
     import math
     from bisect import bisect_left
@@ -390,13 +402,47 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_op
             'always_retained': True,
             'in_optimal_solution': _node in optimal_nodes,
         })
-    axes.set(ylabel='Nodes pruned', title=str(instance['instance_id']))
+    axes.set(ylabel='Nodes pruned', title=instance.get('title', str(instance['instance_id'])))
     axes.yaxis.set_major_locator(MaxNLocator(integer=True))
     limit = instance.get('pruning_upper_bound')
-    if show_pruning_threshold and limit and limit['enabled']:
-        axes.axhline(limit['maximum_removed_nodes'], linestyle='--', label='Maximum removable nodes')
+    if show_pruning_threshold and show_max_pruning_limit and limit and limit['enabled']:
+        axes.axhline(
+            limit['maximum_removed_nodes'],
+            color='tab:purple',
+            linestyle='--',
+            label='Maximum nodes pruned',
+        )
     if show_pruning_threshold and instance.get('actual_pruned_percentage') is not None:
         axes.axhline(len(instance.get('actual_removed_nodes',[])), linestyle=':', label='Actually removed nodes')
+    maximum_pruning_threshold = None
+    limit = instance.get('pruning_upper_bound') or {}
+    if show_nodes_per_tmax and not (limit.get('enabled') and limit.get('mode') == 'nodes_per_tmax'):
+        raise ValueError('Nodes-per-Tmax plot requires an enabled nodes_per_tmax pruning upper bound.')
+    if show_nodes_per_tmax:
+        maximum_removed = int(limit['maximum_removed_nodes'])
+        ordered_removable_scores = sorted(removable.values())
+        if ordered_removable_scores:
+            maximum_pruning_threshold = (
+                math.nextafter(ordered_removable_scores[maximum_removed - 1], math.inf)
+                if maximum_removed > 0
+                else ordered_removable_scores[0]
+            )
+            for target in (axes, distance_axes):
+                target.axvline(
+                    maximum_pruning_threshold,
+                    color='tab:purple',
+                    linestyle='-.',
+                    label='Maximum pruning threshold' if target is axes else '_nolegend_',
+                )
+        else:
+            maximum_pruning_threshold = 0.0
+            for target in (axes, distance_axes):
+                target.axvline(
+                    maximum_pruning_threshold,
+                    color='tab:purple',
+                    linestyle='-.',
+                    label='Maximum pruning threshold' if target is axes else '_nolegend_',
+                )
 
     axes.set_ylim(-3, max(1, len(removable)) + 3)
     axes.grid(True, axis='y', alpha=0.2)
@@ -411,7 +457,6 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_op
         label='Chord',
         zorder=3,
     )
-    axes.legend(loc='best')
     distance_axes.plot(
         curve['thresholds'],
         curve['distances'],
@@ -427,10 +472,10 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_op
             linestyle=':',
             label='Diagnostic elbow, not saved pruning decision',
         )
-    axes.legend(loc='best')
+    if axes.get_legend_handles_labels()[0]:
+        axes.legend(loc='best')
     distance_axes.axhline(0.0, linestyle=':', linewidth=0.8)
     distance_axes.set(xlabel='Importance threshold', ylabel='Chord distance')
-    distance_axes.legend()
     if show_peaks:
         for _peak in curve.get('peaks', []):
             distance_axes.scatter([_peak['threshold']], [_peak['height']], color='0.5', marker='o', s=22, zorder=4)
@@ -453,7 +498,8 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_op
                 transform=distance_axes.transAxes,
                 va='top',
             )
-    distance_axes.legend(loc='best')
+    if distance_axes.get_legend_handles_labels()[0]:
+        distance_axes.legend(loc='best')
     return _save(
         figure,
         output_path,
@@ -464,6 +510,7 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_op
             'actual_removed_nodes':instance.get('actual_removed_nodes'),
             'show_peaks': show_peaks,
             'show_pruning_threshold': show_pruning_threshold,
+            'maximum_nodes_per_tmax_pruning_threshold': maximum_pruning_threshold,
             'optimal_route_available': bool(instance.get('exact_route_is_optimal', False)),
             'highlighted_optimal_nodes': sorted((node for node, _ in items if node in optimal_nodes)),
             'count_thresholds': count_thresholds,
@@ -481,6 +528,18 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_op
             'endpoint_points': _endpoint_points,
         },
     )
+
+def plot_node_importance_nodes_per_tmax(instance, thresholds, output_path, peak_options=None, pruning_threshold=None):
+    """Plot threshold diagnostics with the nodes-per-Tmax pruning cap."""
+    return plot_node_importance_by_threshold(
+        instance,
+        thresholds,
+        output_path,
+        peak_options,
+        pruning_threshold,
+        show_nodes_per_tmax=True,
+    )
+
 
 def plot_average_node_importance_by_threshold(instances, thresholds, output_path, peak_options=None):
     import matplotlib.pyplot as plt
@@ -605,13 +664,14 @@ def plot_gap_runtime_scatter(comparison, output_path):
                 'exact_status': exact.get('status'), 'method_status': result.get('status'),
             })
     figure, axes = plt.subplots()
-    # Display only GAT+Exact; preserve all computed observations in the sidecar.
+    # Display only pexact; preserve all computed observations in the sidecar.
     for method in ('gat_exact',):
         points = [row for row in observations if row['method'] == method]
         if points:
             axes.scatter([row['runtime_improvement_percent'] for row in points],
                          [row['gap_percent'] for row in points],
                          )
+    axes.axvline(0, color='black', linestyle=':', linewidth=0.8)
     axes.set_xlabel('Runtime improvement (%)')
     axes.set_ylabel('Gap (%)')
     axes.set_title(_group_title(comparison) or 'Runtime improvement vs gap')
@@ -620,14 +680,14 @@ def plot_gap_runtime_scatter(comparison, output_path):
                   ha='center', va='center', transform=axes.transAxes)
     path = _save(figure, output_path)
     atomic_json(str(path) + '.comparison.json', {
-        'displayed_methods': ['gat_exact'],
+        'displayed_methods': ['pexact'],
         'gap_metric': '100 * (exact_score - method_score) / abs(exact_score)',
         'runtime_metric': '100 * (exact_runtime - method_runtime) / exact_runtime',
         'positive_gap_means': 'lower_score_than_exact',
         'positive_runtime_improvement_means': 'faster_than_exact',
         'zero_reference_policy': 'zero_if_both_zero; otherwise_undefined',
         'reference': 'saved Exact result; not assumed proven optimal',
-        'runtime_basis': 'saved end-to-end runtime; GAT includes inference, pruning and Exact',
+        'runtime_basis': 'saved end-to-end runtime; pexact includes inference, pruning and Exact',
         'pairing': 'per instance and method; does not require other methods',
         'observations': observations, 'omitted': omitted,
     })

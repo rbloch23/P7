@@ -37,6 +37,10 @@ class BoxplotTests(unittest.TestCase):
         self.assertEqual(runtime['data']['hidden_methods'], [])
         self.assertNotIn('exact', [t.get_text() for t in score['figure'].axes[0].get_xticklabels()])
         self.assertIn('exact', [t.get_text() for t in runtime['figure'].axes[0].get_xticklabels()])
+        self.assertIn('pexact', [t.get_text() for t in runtime['figure'].axes[0].get_xticklabels()])
+        self.assertNotIn('gat_exact', [t.get_text() for t in runtime['figure'].axes[0].get_xticklabels()])
+        self.assertIn('GRASP', [t.get_text() for t in runtime['figure'].axes[0].get_xticklabels()])
+        self.assertEqual(runtime['figure'].axes[0].get_yscale(), 'log')
         self.assertIsNot(score['figure'], runtime['figure'])
         plt.close('all')
 
@@ -72,6 +76,7 @@ class BoxplotTests(unittest.TestCase):
             text = path.read_text(encoding='utf-8')
 
         self.assertIn(r'\usepackage{longtable}', text)
+        self.assertIn(r'Instance & exact & pexact & GRASP & GRASP\_fast \\', text)
         self.assertIn(r'case\_1 \& special & 10.000 & 3.000 & 2.000 & 1.000 \\', text)
         self.assertIn(r'Minimum & 10.000 & 3.000 & 2.000 & 1.000 \\', text)
         self.assertIn(r'Lower quartile & 17.500 & 3.750 & 2.000 & 1.750 \\', text)

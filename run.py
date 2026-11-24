@@ -20,8 +20,8 @@ def main():
     parser.add_argument('--n', type=int, nargs='+', help='Generated node counts; scenarios stage only.')
     parser.add_argument('--tmax', type=float, nargs='+', help='Generated Tmax ratios; scenarios stage only.')
     plot_selection = parser.add_mutually_exclusive_group()
-    plot_selection.add_argument('--plot-folder', help='Instance folder for plot stages.')
-    plot_selection.add_argument('--plot-folders', nargs='+', help='Multiple instance folders for plot stages.')
+    plot_selection.add_argument('--plot-folder', help='Instance folder for plot or GRASP-analysis stages.')
+    plot_selection.add_argument('--plot-folders', nargs='+', help='Multiple instance folders for plot or GRASP-analysis stages.')
     parser.add_argument('--plot-split', choices=('training', 'testing', 'both'))
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument('--eval-folder', help='Evaluation instance folder.')
@@ -38,8 +38,12 @@ def main():
             parser.error('--n values must be integers of at least 2.')
         if args.tmax is not None and any(not math.isfinite(t) or t <= 0 for t in args.tmax):
             parser.error('--tmax values must be positive finite numbers.')
-    if (args.plot_folder or args.plot_folders) and not all(stage == 'plot' or stage.startswith('plot_') for stage in stages):
-        parser.error('--plot-folder requires plotting stages only.')
+    folder_selection_stages = {'grasp_analysis', 'grasp_test', 'grasp_count'}
+    if (args.plot_folder or args.plot_folders) and not all(
+        stage == 'plot' or stage.startswith('plot_') or stage in folder_selection_stages
+        for stage in stages
+    ):
+        parser.error('--plot-folder requires plotting or GRASP-analysis stages only.')
     if (args.eval_folder or args.eval_folders or args.eval_files) and stages != ['evaluate']:
         parser.error('--eval-folder/--eval-files require --stage evaluate only.')
 

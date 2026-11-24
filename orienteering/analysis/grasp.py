@@ -191,7 +191,7 @@ def plot_grasp_visited_points_analysis(instances: list[dict], output_path: str |
     plt.close(figure)
     return destination
 
-def _run_grasp_analysis_stage(settings: dict, manifest: dict, results_directory: Path, plots_directory: Path, visited_points_only: bool=False, count_only: bool=False) -> Path:
+def _run_grasp_analysis_stage(settings: dict, manifest: dict, results_directory: Path, plots_directory: Path, visited_points_only: bool=False, count_only: bool=False) -> list[Path]:
     """Run one cumulative GRASP trajectory per instance and plot requested ranks."""
     analysis_settings = settings['grasp_analysis']
     stage_name = 'grasp_count' if count_only else 'grasp_test' if visited_points_only else 'grasp_analysis'
@@ -201,10 +201,7 @@ def _run_grasp_analysis_stage(settings: dict, manifest: dict, results_directory:
     max_iterations = iteration_counts[-1]
     grasp_settings = _grasp_settings(settings, split_name)
     from orienteering.instances.data import load_input
-    from orienteering.core.paths import scenario_group
-    from collections import defaultdict
     records, all_scenarios = load_input(settings, 'analysis', split_name)
-    scenario_settings = settings['scenario']
     scenarios = all_scenarios
     if not scenarios:
         raise ValueError(f'grasp_analysis selection produced no scenarios from the {split_name!r} split.')
@@ -283,25 +280,18 @@ def _run_grasp_analysis_stage(settings: dict, manifest: dict, results_directory:
             'exact': exact_result,
             'node_count': len(instance.vertices),
         })
-    grouped = defaultdict(list)
-    by_id = dict(scenarios)
-    for row in instances:
-        grouped[scenario_group(by_id[row['instance_id']], scenario_settings['map_size'])].append(row)
-    plot_paths = []
-    for group, group_instances in sorted(grouped.items()):
-        kind = 'grasp_solution_count' if count_only else 'grasp_visited_points' if visited_points_only else 'grasp_iteration_analysis'
-        plot_path = plots_directory / split_name / group / (kind + '.png')
-        analysis_path = results_directory / kind / split_name / group / 'analysis.json'
-        if count_only:
-            analysis = build_grasp_solution_count_analysis(group_instances, iteration_counts, k_values)
-            plot_grasp_solution_count_analysis(analysis, plot_path)
-        elif visited_points_only:
-            analysis = build_grasp_visited_points_analysis(group_instances, iteration_counts)
-            plot_grasp_visited_points_analysis(group_instances, plot_path, iteration_counts)
-        else:
-            analysis = build_grasp_iteration_analysis(group_instances, iteration_counts, k_values)
-            plot_grasp_iteration_analysis(analysis, plot_path)
-        atomic_json(analysis_path, analysis)
-        print(f'[{stage_name}] Saved plot to {plot_path} and data to {analysis_path}.', flush=True)
-        plot_paths.append(plot_path)
-    return plot_paths
+    kind = 'grasp_solution_count' if count_only else 'grasp_visited_points' if visited_points_only else 'grasp_iteration_analysis'
+    plot_path = plots_directory / split_name / (kind + '.png')
+    analysis_path = results_directory / kind / split_name / 'analysis.json'
+    if count_only:
+        analysis = build_grasp_solution_count_analysis(instances, iteration_counts, k_values)
+        plot_grasp_solution_count_analysis(analysis, plot_path)
+    elif visited_points_only:
+        analysis = build_grasp_visited_points_analysis(instances, iteration_counts)
+        plot_grasp_visited_points_analysis(instances, plot_path, iteration_counts)
+    else:
+        analysis = build_grasp_iteration_analysis(instances, iteration_counts, k_values)
+        plot_grasp_iteration_analysis(analysis, plot_path)
+    atomic_json(analysis_path, analysis)
+    print(f'[{stage_name}] Saved plot to {plot_path} and data to {analysis_path}.', flush=True)
+    return [plot_path]

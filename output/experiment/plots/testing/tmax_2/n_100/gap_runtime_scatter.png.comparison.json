@@ -1,6 +1,6 @@
 {
   "displayed_methods": [
-    "gat_exact"
+    "pexact"
   ],
   "gap_metric": "100 * (exact_score - method_score) / abs(exact_score)",
   "runtime_metric": "100 * (exact_runtime - method_runtime) / exact_runtime",
@@ -8,7 +8,7 @@
   "positive_runtime_improvement_means": "faster_than_exact",
   "zero_reference_policy": "zero_if_both_zero; otherwise_undefined",
   "reference": "saved Exact result; not assumed proven optimal",
-  "runtime_basis": "saved end-to-end runtime; GAT includes inference, pruning and Exact",
+  "runtime_basis": "saved end-to-end runtime; pexact includes inference, pruning and Exact",
   "pairing": "per instance and method; does not require other methods",
   "observations": [
     {

@@ -95,16 +95,53 @@ class PruningLimitTests(unittest.TestCase):
              'actual_removed_nodes':[2,3,4],'actual_pruned_percentage':30.}
         captured=[]
         def save(fig,path,data=None):
-            captured.append((fig.axes[0].get_legend_handles_labels()[1],data))
+            captured.append((
+                fig.axes[0].get_legend_handles_labels()[1],
+                data,
+                fig.axes[1].get_legend(),
+            ))
             plt.close(fig);return Path(path)
         with patch('orienteering.plotting.charts._save',save):
             plot_node_importance_by_threshold(row,[0,.5,1],'unit.png')
             plot_node_importance_by_threshold(row,[0,.5,1],'clean.png',show_peaks=False,show_pruning_threshold=False)
+            plot_node_importance_by_threshold(row,[0,.5,1],'regular.png',show_max_pruning_limit=False)
             plot_average_node_importance_by_threshold([row],[0,.5,1],'average.png')
-        self.assertIn('Maximum removable nodes',captured[0][0])
+        self.assertIn('Maximum nodes pruned',captured[0][0])
         self.assertEqual(captured[0][1]['actual_pruned_node_count'],3)
-        self.assertNotIn('Maximum removable nodes',captured[1][0])
-        self.assertIn('Mean pruning upper bound',captured[2][0])
+        self.assertNotIn('Maximum nodes pruned',captured[1][0])
+        self.assertIsNone(captured[1][2])
+        self.assertNotIn('Maximum nodes pruned',captured[2][0])
+        self.assertIn('Mean pruning upper bound',captured[3][0])
+
+    def test_nodes_per_tmax_plot_marks_cap_threshold(self):
+        row = {
+            'instance_id': 'unit',
+            'node_importance': self.probabilities,
+            'source': 1,
+            'sink': 10,
+            'pruning_upper_bound': pruning_limit(
+                10, 200, 100, {'enabled': True, 'mode': 'nodes_per_tmax', 'value': 1},
+            ),
+        }
+        captured = {}
+        def save(figure, path, data=None):
+            cap_line = next(line for line in figure.axes[0].lines if line.get_label() == 'Maximum pruning threshold')
+            max_nodes_line = next(line for line in figure.axes[0].lines if line.get_label() == 'Maximum nodes pruned')
+            line = next(
+                line for line in figure.axes[0].lines
+                if line.get_label() == 'Maximum pruning threshold'
+            )
+            captured['x'] = list(line.get_xdata())
+            captured['threshold'] = data['maximum_nodes_per_tmax_pruning_threshold']
+            captured['color'] = (cap_line.get_color(), max_nodes_line.get_color())
+            plt.close(figure)
+            return Path(path)
+        with patch('orienteering.plotting.charts._save', save):
+            plot_node_importance_by_threshold(
+                row, [0, .5, 1], 'cap.png', show_nodes_per_tmax=True,
+            )
+        self.assertEqual(captured['x'], [captured['threshold'], captured['threshold']])
+        self.assertEqual(captured['color'][0], captured['color'][1])
 
     def test_single_settings_file_and_removed_import_stage(self):
         from orienteering.core.config import DEFAULT_SETTINGS_PATH, STAGE_ORDER, load_settings

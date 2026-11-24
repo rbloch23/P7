@@ -11,7 +11,7 @@ from orienteering.instances.data import Instance, load_instance
 from orienteering.instances.data import route_length
 from orienteering.instances.data import route_score
 
-def _draw_nodes(instance: Instance, ax: Axes, faded_nodes: set[int] | None=None) -> None:
+def _draw_nodes(instance: Instance, ax: Axes, faded_nodes: set[int] | None=None, *, show_node_labels: bool=True) -> None:
     faded = faded_nodes or set()
     max_score = max(max(instance.scores.values(), default=0.0), 1e-12)
     for node, (x, y) in instance.vertices.items():
@@ -19,7 +19,8 @@ def _draw_nodes(instance: Instance, ax: Axes, faded_nodes: set[int] | None=None)
         size = 260 if node in {instance.sink, instance.source} else 100 + 600 * instance.scores[node] / max_score
         opacity = 0.2 if node in faded else 1.0
         ax.scatter(x, y, c=color, s=size, edgecolors='black', alpha=opacity, zorder=3)
-        ax.text(x, y, str(node), ha='center', va='center', fontsize=node_label_size(), alpha=opacity, zorder=4)
+        if show_node_labels:
+            ax.text(x, y, str(node), ha='center', va='center', fontsize=node_label_size(), alpha=opacity, zorder=4)
 
 def _draw_route(instance: Instance, ax: Axes, route: list[int]) -> None:
     for a, b in zip(route, route[1:]):
@@ -30,29 +31,35 @@ def _draw_route(instance: Instance, ax: Axes, route: list[int]) -> None:
             arrowprops={'arrowstyle': '->', 'color': 'red', 'lw': 2},
         )
 
-def plot_instance(instance: Instance, save_path: str | Path, route: list[int] | None=None, title: str | None=None, faded_nodes: set[int] | None=None, *, runtime_seconds: float | None=None) -> Path:
+def plot_instance(instance: Instance, save_path: str | Path, route: list[int] | None=None, title: str | None=None, faded_nodes: set[int] | None=None, *, runtime_seconds: float | None=None, show_node_labels: bool=True) -> Path:
     path = Path(save_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fig, ax = plt.subplots(figsize=(8, 6))
-    _draw_nodes(instance, ax, faded_nodes)
+    _draw_nodes(instance, ax, faded_nodes, show_node_labels=show_node_labels)
     if route and len(route) > 1:
         _draw_route(instance, ax, route)
         score = route_score(route, instance.scores, instance.sink, instance.source)
         length = route_length(route, instance.vertices)
-        runtime_label = ''
+        runtime_label = 'Runtime unavailable'
         if runtime_seconds is not None:
             if (isinstance(runtime_seconds, (int, float)) and not isinstance(runtime_seconds, bool)
                     and math.isfinite(runtime_seconds) and runtime_seconds >= 0):
-                runtime_label = f'  Runtime: {runtime_seconds:.3f} s'
+                runtime_label = f'Runtime: {runtime_seconds:.3f} s'
             else:
-                runtime_label = '  Runtime: unavailable'
-        ax.set_title(f"{title or 'Solution'}\nScore: {score:.2f}{runtime_label}  Length: {length:.2f}  Budget: {instance.budget:.2f}")
+                runtime_label = 'Runtime: unavailable'
+        title_text = (
+            f'{title}\nTotal score: {score:.2f}  {runtime_label}'
+            if title
+            else f"Solution\nScore: {score:.2f}  {runtime_label}  Length: {length:.2f}  Budget: {instance.budget:.2f}"
+        )
+        ax.set_title(title_text)
     else:
-        ax.set_title(f"{title or 'Instance'}\nBudget: {instance.budget:.2f}")
+        ax.set_title(title or f'Instance\nBudget: {instance.budget:.2f}')
     ax.set_xlabel('x')
     ax.set_ylabel('y')
     ax.grid(True)
-    ax.axis('equal')
+    ax.set_xlim(ax.get_ylim())
+    ax.set_aspect('equal', adjustable='box')
     fig.tight_layout()
     fig.savefig(path, dpi=300, bbox_inches='tight')
     plt.close(fig)

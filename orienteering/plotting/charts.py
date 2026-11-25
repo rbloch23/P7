@@ -1,3 +1,4 @@
+
 # adjacent_peak_relative_v1
 """Consolidated plotting module with orange proven-optimal route highlighting."""
 from __future__ import annotations
@@ -291,8 +292,9 @@ def _save(figure, path, data=None):
         atomic_json(str(path) + '.curve.json', data)
     return path
 
-def _curve(row, peak_options=None, thresholds=None):
-    return pruning_curve(row['node_importance'], row['source'], row['sink'], peak_options, thresholds)
+def _curve(row, peak_options=None, thresholds=None, max_removed=None):
+    return pruning_curve(row['node_importance'], row['source'], row['sink'], peak_options, thresholds,
+                         max_removed=max_removed)
 
 def plot_importance_score_distribution(instances, output_path, bins=20):
     import math
@@ -324,10 +326,13 @@ def plot_importance_score_distribution(instances, output_path, bins=20):
 def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_options=None, pruning_threshold=None, *, show_peaks=True, show_pruning_threshold=True, show_max_pruning_limit=True, show_nodes_per_tmax=False):
     """Cumulative pruned-node counts above the signed chord-distance panel."""
     import math
-    from bisect import bisect_left
+    from bisect import bisect_left, bisect_right
     from matplotlib.ticker import MaxNLocator
     import matplotlib.pyplot as plt
-    curve = _curve(instance, peak_options)
+    # Same restricted peak search as evaluation: only peaks within the upper bound count.
+    _limit = instance.get('pruning_upper_bound') or {}
+    curve = _curve(instance, peak_options,
+                   max_removed=_limit['maximum_removed_nodes'] if _limit.get('enabled') else None)
     scores = {int(node): value for node, value in instance['node_importance'].items()}
     endpoints = {int(instance['source']), int(instance['sink'])}
     items = sorted(scores.items(), key=lambda item: (item[1], item[0]))
@@ -347,10 +352,12 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_op
     pruned_counts = [bisect_left(ordered_scores, threshold) for threshold in count_thresholds]
     optimal_pruned_counts = [bisect_left(ordered_optimal_scores, threshold) for threshold in count_thresholds]
     figure, (axes, distance_axes) = plt.subplots(2, 1, sharex=True, figsize=(8, 8))
+    # Each node is drawn at the count reached once it is itself pruned (threshold just
+    # above its score), matching pruning_curve: the k-th least important node is at k.
     _node_points = [{
         'node_id': node,
         'threshold': score,
-        'nodes_pruned': bisect_left(ordered_scores, score),
+        'nodes_pruned': bisect_right(ordered_scores, score),
         'in_optimal_solution': node in optimal_nodes,
     } for node, score in sorted(removable.items(), key=lambda item: (item[1], item[0]))]
     _blue_points = [point for point in _node_points if not point['in_optimal_solution']]
@@ -381,7 +388,8 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_op
         ('Sink', int(instance['sink']), 's', (7, -18)),
     ]:
         _score = scores[_node]
-        _count = bisect_left(ordered_scores, _score)
+        # Source/sink are never pruned; show the count once the threshold passes them.
+        _count = bisect_right(ordered_scores, _score)
         _color = 'tab:orange' if _node in optimal_nodes else 'tab:blue'
         axes.scatter(
             [_score],
@@ -494,7 +502,8 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_op
             distance_axes.text(
                 0.02,
                 0.95,
-                'No significant peak: no pruning',
+                'No peak within upper bound: no pruning' if curve.get('search_limit_binding')
+                else 'No significant peak: no pruning',
                 transform=distance_axes.transAxes,
                 va='top',
             )
@@ -518,6 +527,7 @@ def plot_node_importance_by_threshold(instance, thresholds, output_path, peak_op
             'optimal_pruned_node_counts': optimal_pruned_counts if instance.get('exact_route_is_optimal', False) else None,
             'removable_node_count': len(removable),
             'count_rule': 'score < threshold; source/sink excluded',
+            'node_point_rule': 'nodes_pruned once the threshold passes the node (its own removal included)',
             'actual_pruned_node_count': len(instance['actual_removed_nodes']) if instance.get('actual_removed_nodes') is not None else None,
             'actual_optimal_pruned_node_count': len(set(instance.get('actual_removed_nodes',[])) & optimal_nodes) if instance.get('exact_route_is_optimal',False) else None,
             'chord_endpoints': {
@@ -562,7 +572,8 @@ def plot_average_node_importance_by_threshold(instances, thresholds, output_path
     axes.set(ylabel='Mean nodes pruned (%)', title='Aggregate diagnostic, not a per-instance pruning decision')
     distance_axes.axhline(0.0, linestyle=':', linewidth=0.8)
     distance_axes.set(xlabel='Importance threshold', ylabel='Signed chord distance')
-    return _save(figure, output_path, {'thresholds': thresholds, 'pruned_percentages': values, **diagnostic})
+    return _save(figure, output_path, {'thresholds': thresholds, 'pruned_percentages': values, **diagnostic,
+        'peak_search_note': 'full curve: the per-instance upper-bound search limit is not applied to aggregates'})
 
 def plot_exact_route_retention_by_threshold(instances, thresholds, output_path, peak_options=None, title=None):
     import matplotlib.pyplot as plt
@@ -587,7 +598,7 @@ def plot_exact_route_retention_by_threshold(instances, thresholds, output_path, 
     axes.plot(thresholds, total, label='Total nodes')
     axes.set(
         xlabel='Importance threshold',
-        ylabel='Nodes pruned (%)',
+        ylabel='Mean nodes pruned (%)',
         title=title or 'Route retention',
     )
     axes.legend()
@@ -692,3 +703,4 @@ def plot_gap_runtime_scatter(comparison, output_path):
         'observations': observations, 'omitted': omitted,
     })
     return path
+

@@ -1158,12 +1158,13 @@
       "status": "time_limit",
       "timed_out": true,
       "has_incumbent": true,
-      "runtime": 600.0920030829984,
+      "runtime": 600.0361146669966,
+      "objective_bound": 414.8498654850433,
       "incumbent": {
         "status": "time_limit",
         "timed_out": true,
         "has_incumbent": true,
-        "optimization_runtime": 600.0613031387329,
+        "optimization_runtime": 600.0050358772278,
         "instance": null,
         "route": [
           1,
@@ -1209,10 +1210,11 @@
         "score": 400.12454260017404,
         "length": 249.72441511814293,
         "remaining_budget": 0.2755848818570712,
-        "runtime": 600.0920030829984,
+        "runtime": 600.0361146669966,
         "objective": 400.12454260017404,
         "optimal": false,
-        "mip_gap": 0.03710561823094135
+        "mip_gap": 0.03680184871734704,
+        "objective_bound": 414.8498654850433
       }
     }
   },
@@ -4823,7 +4825,7 @@
   "skipped_solvers": {
     "exact": {
       "reason": "time_limit_exceeded",
-      "runtime_seconds": 600.0920030829984,
+      "runtime_seconds": 600.0361146669966,
       "time_limit_seconds": 600
     }
   }

@@ -37,6 +37,37 @@ def _find_selected_cycles(nodes: list[int], successors: dict[int, int]) -> list[
         visited.update(path)
     return cycles
 
+def _objective_bound(model) -> float | None:
+    """Gurobi's best proven upper bound (maximisation), or None if unavailable."""
+    try:
+        value = float(model.ObjBound)
+    except Exception:  # Attribute unavailable, e.g. stopped before the root relaxation.
+        return None
+    return value if math.isfinite(value) else None
+
+
+def trivial_incumbent(instance: Instance, runtime: float) -> dict | None:
+    """Source->sink fallback used when a solver times out without any solution."""
+    route = [instance.source, instance.sink]
+    try:
+        metrics = validate_route(instance, route)
+    except Exception:  # Source->sink itself exceeds the budget.
+        return None
+    return {
+        'route': route,
+        'score': metrics.score,
+        'objective': metrics.score,
+        'length': metrics.length,
+        'remaining_budget': metrics.remaining_budget,
+        'runtime': runtime,
+        'optimal': False,
+        'status': 'time_limit',
+        'timed_out': True,
+        'has_incumbent': True,
+        'trivial_fallback': True,
+    }
+
+
 def solve_exact(instance: Instance, subtour_constraints: str='lazy_sec', time_limit_seconds: float | None=None) -> ExactResult:
     """Solve one instance exactly using Gurobi.
 
@@ -100,11 +131,15 @@ def solve_exact(instance: Instance, subtour_constraints: str='lazy_sec', time_li
         model.optimize(add_subtour_constraints)
     runtime = perf_counter() - start_time
     timed_out = model.Status == GRB.TIME_LIMIT
+    objective_bound = _objective_bound(model)
     if model.SolCount == 0:
         status = model.Status
         model.dispose()
         if timed_out:
-            raise SolverTimeLimitExceeded(runtime)
+            incumbent = trivial_incumbent(instance, perf_counter() - start_time)
+            if incumbent is not None:
+                incumbent['objective_bound'] = objective_bound
+            raise SolverTimeLimitExceeded(perf_counter() - start_time, incumbent, objective_bound)
         raise RuntimeError(f'Gurobi found no feasible solution (status {status}).')
     route = [instance.source]
     while route[-1] != instance.sink:
@@ -131,11 +166,12 @@ def solve_exact(instance: Instance, subtour_constraints: str='lazy_sec', time_li
         'objective': model.ObjVal,
         'optimal': model.Status == GRB.OPTIMAL,
         'mip_gap': model.MIPGap if math.isfinite(model.MIPGap) else None,
+        'objective_bound': objective_bound,
     }
     result['runtime'] = perf_counter() - start_time
     model.dispose()
     if timed_out:
-        raise SolverTimeLimitExceeded(result['runtime'], result)
+        raise SolverTimeLimitExceeded(result['runtime'], result, objective_bound)
     return result
 
 def solve_file(filename: str) -> ExactResult:

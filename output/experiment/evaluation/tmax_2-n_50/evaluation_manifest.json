@@ -13,7 +13,8 @@
       "mode": "nodes_per_tmax",
       "value": 1.0
     },
-    "_chord_distance_version": "signed_unweighted_v1"
+    "_chord_distance_version": "signed_unweighted_v1",
+    "_peak_search": "within_upper_bound_v1"
   },
   "instances": [
     {
@@ -1973,35 +1974,14 @@
       "instance_id": "test_n50_tmax_2_0028",
       "source": 1,
       "sink": 50,
-      "pruned_node_count": 25,
+      "pruned_node_count": 4,
       "pruned_nodes": [
-        2,
-        4,
-        5,
-        6,
-        10,
-        11,
-        14,
-        20,
-        24,
-        25,
         27,
-        28,
-        30,
-        31,
-        32,
         36,
         39,
-        40,
-        41,
-        43,
-        44,
-        45,
-        46,
-        47,
-        49
+        40
       ],
-      "selected_importance_threshold": 0.6690766215324403,
+      "selected_importance_threshold": 0.032128132879734046,
       "node_importance": {
         "1": 0.991526186466217,
         "2": 0.2270188182592392,

@@ -1158,12 +1158,13 @@
       "status": "time_limit",
       "timed_out": true,
       "has_incumbent": true,
-      "runtime": 600.0095537499997,
+      "runtime": 600.0107400829997,
+      "objective_bound": 375.6038126560392,
       "incumbent": {
         "status": "time_limit",
         "timed_out": true,
         "has_incumbent": true,
-        "optimization_runtime": 599.9691340923309,
+        "optimization_runtime": 599.9695820808411,
         "instance": null,
         "route": [
           1,
@@ -1195,10 +1196,11 @@
         "score": 248.07674368901397,
         "length": 199.2244828879414,
         "remaining_budget": 0.7755171120585942,
-        "runtime": 600.0095537499997,
+        "runtime": 600.0107400829997,
         "objective": 248.07674368901397,
         "optimal": false,
-        "mip_gap": 0.5141721905949979
+        "mip_gap": 0.51406297531417,
+        "objective_bound": 375.6038126560392
       }
     }
   },
@@ -4797,7 +4799,7 @@
   "skipped_solvers": {
     "exact": {
       "reason": "time_limit_exceeded",
-      "runtime_seconds": 600.0095537499997,
+      "runtime_seconds": 600.0107400829997,
       "time_limit_seconds": 600
     }
   },
@@ -4806,7 +4808,7 @@
     "status": "optimal",
     "timed_out": false,
     "has_incumbent": true,
-    "optimization_runtime": 1.7464408874511719,
+    "optimization_runtime": 1.7807469367980957,
     "instance": null,
     "route": [
       1,
@@ -4845,10 +4847,11 @@
     "score": 318.1830727565699,
     "length": 199.86861439258163,
     "remaining_budget": 0.13138560741836613,
-    "runtime": 1.77635158399994,
+    "runtime": 1.8111512079999557,
     "objective": 318.1830727565699,
     "optimal": true,
     "mip_gap": 0.0,
+    "pruned_objective_bound": 318.18307275656997,
     "pruning_upper_bound": {
       "enabled": true,
       "mode": "nodes_per_tmax",
@@ -5019,10 +5022,13 @@
     "source": 1,
     "sink": 100,
     "pruning_method": "elbow",
-    "inference_runtime": 0.019163750000075197,
-    "pruning_runtime": 0.0005626250000432265,
+    "inference_runtime": 0.01934770799994112,
+    "pruning_runtime": 0.0006130420001682069,
     "runtime_includes_pruning": true,
-    "selected_importance_threshold": 0.072862446308136,
+    "selected_importance_threshold": 0.04833705723285676,
+    "elbow_selection_reason": "selected_peak",
+    "elbow_search_max_removed_nodes": 50,
+    "elbow_search_limit_threshold": 0.04833705723285676,
     "gap_percent": -1.674667937902036,
     "gap_reference": "grasp",
     "gap_kind": "relative_score_difference",
@@ -5046,18 +5052,20 @@
       "status": "optimal",
       "timed_out": false,
       "has_incumbent": true,
-      "runtime": 1.77635158399994
+      "runtime": 1.8111512079999557,
+      "time_limit": 600
     },
     "exact": {
       "status": "time_limit",
       "timed_out": true,
       "has_incumbent": true,
-      "runtime": 600.0095537499997,
+      "runtime": 600.0107400829997,
+      "objective_bound": 375.6038126560392,
       "incumbent": {
         "status": "time_limit",
         "timed_out": true,
         "has_incumbent": true,
-        "optimization_runtime": 599.9691340923309,
+        "optimization_runtime": 599.9695820808411,
         "instance": null,
         "route": [
           1,
@@ -5089,10 +5097,11 @@
         "score": 248.07674368901397,
         "length": 199.2244828879414,
         "remaining_budget": 0.7755171120585942,
-        "runtime": 600.0095537499997,
+        "runtime": 600.0107400829997,
         "objective": 248.07674368901397,
         "optimal": false,
-        "mip_gap": 0.5141721905949979
+        "mip_gap": 0.51406297531417,
+        "objective_bound": 375.6038126560392
       }
     }
   },
@@ -5106,7 +5115,7 @@
     "schema_version": 3,
     "implementation_version": "consolidated-map-size-v3",
     "inputs": "50f32c438f4af096a3c2a33ec66347af4dfec84e771de6d74f02aaa835ad2de8",
-    "settings": "d9d3864d0f55b37463c5bae2391b12cdbfe70a5595283f679e1825b72e4d778e"
+    "settings": "1a33eb018ba04976944c042ba48f2c5e909820f7827227e6101c7143c33d6479"
   },
   "evaluation_recipe": {
     "pruning": {

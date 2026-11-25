@@ -1,10 +1,11 @@
+
 # adjacent_peak_relative_v1
 """End-to-end GAT evaluation, reference semantics, coverage and paired comparisons."""
 from __future__ import annotations
 from statistics import mean, median
 from time import perf_counter
 from orienteering.solvers.exact import solve_instance_exact
-from orienteering.model.pruning import predict_relevance, prune_vertices, select_elbow_threshold
+from orienteering.model.pruning import predict_relevance, prune_vertices, pruning_curve, upper_bound_max_removed
 from orienteering.core.runtime import SolverTimeLimitExceeded, gat_exact_end_to_end_runtime
 from orienteering.instances.data import validate_route
 from pathlib import Path
@@ -23,7 +24,17 @@ def evaluate_gat_exact(instance, model, pruning_k_percentage, map_size, subtour_
     if progress_prefix:
         print(f'{progress_prefix} | GAT_EXACT | pruning nodes...', flush=True)
     pruning_start = perf_counter()
-    threshold = select_elbow_threshold(instance, probabilities, peak_options) if pruning_method == 'elbow' else importance_threshold
+    from orienteering.model.pruning_limit import pruning_limit
+    limit = pruning_limit(len(instance.vertices), instance.budget, map_size, upper_bound,
+                          len({instance.source, instance.sink}))
+    elbow = None
+    if pruning_method == 'elbow':
+        # Only peaks removing at most the upper bound are eligible; otherwise no pruning.
+        elbow = pruning_curve(probabilities, instance.source, instance.sink, peak_options,
+                              max_removed=upper_bound_max_removed(limit))
+        threshold = elbow['selected_threshold']
+    else:
+        threshold = importance_threshold
     (reduced, removed) = prune_vertices(
         instance,
         probabilities,
@@ -34,9 +45,6 @@ def evaluate_gat_exact(instance, model, pruning_k_percentage, map_size, subtour_
         upper_bound=upper_bound, map_size=map_size,
     )
     pruning_runtime = perf_counter() - pruning_start
-    from orienteering.model.pruning_limit import pruning_limit
-    limit = pruning_limit(len(instance.vertices), instance.budget, map_size, upper_bound,
-                          len({instance.source, instance.sink}))
     details = {
         'pruning_upper_bound': limit,
         'actual_pruned_percentage': 100 * len(removed) / len(instance.vertices),
@@ -54,8 +62,14 @@ def evaluate_gat_exact(instance, model, pruning_k_percentage, map_size, subtour_
     }
     if threshold is not None:
         details['selected_importance_threshold'] = threshold
+    if elbow is not None:
+        details['elbow_selection_reason'] = elbow['selection_reason']
+        details['elbow_search_max_removed_nodes'] = elbow['max_removed_nodes']
+        details['elbow_search_limit_threshold'] = elbow['search_limit_threshold']
     if progress_prefix:
         threshold_text = f' | threshold={threshold:.6g}' if threshold is not None else ''
+        if elbow is not None and elbow['selection_reason'] != 'selected_peak':
+            threshold_text += f" | {elbow['selection_reason']}"
         print(
             f'{progress_prefix} | GAT_EXACT | retained={len(reduced.vertices)}/{len(instance.vertices)}, removed={len(removed)}{threshold_text}',
             flush=True,
@@ -76,19 +90,33 @@ def evaluate_gat_exact(instance, model, pruning_k_percentage, map_size, subtour_
                     'status': 'time_limit',
                     'timed_out': True,
                     'has_incumbent': True,
+                    'trivial_fallback': True,
                 },
             )
         if progress_prefix:
             print(f'{progress_prefix} | GAT_EXACT | solving pruned instance with EXACT...', flush=True)
         result = solve_instance_exact(reduced, subtour_constraints, remaining)
     except SolverTimeLimitExceeded as exc:
-        if exc.incumbent is not None:
-            exc.incumbent.update(details)
-            exc.incumbent['runtime'] = perf_counter() - start
-        raise SolverTimeLimitExceeded(perf_counter() - start, exc.incumbent) from exc
+        incumbent = exc.incumbent
+        if incumbent is None:
+            # No solution on the pruned instance: fall back to source->sink (score 0).
+            from orienteering.solvers.exact import trivial_incumbent
+            incumbent = trivial_incumbent(reduced, perf_counter() - start)
+        if incumbent is not None:
+            _rename_pruned_bound(incumbent)
+            incumbent.update(details)
+            incumbent['runtime'] = perf_counter() - start
+        raise SolverTimeLimitExceeded(perf_counter() - start, incumbent) from exc
+    _rename_pruned_bound(result)
     result.update(details)
     result['runtime'] = perf_counter() - start
     return result
+
+
+def _rename_pruned_bound(result):
+    """A bound on the pruned instance is not a bound on the original instance."""
+    if 'objective_bound' in result:
+        result['pruned_objective_bound'] = result.pop('objective_bound')
 
 def add_percentage_gaps(results):
     reference = 'exact' if 'exact' in results else 'grasp'
@@ -241,6 +269,7 @@ def _persist_evaluation(scenarios, solved_instances, settings, model_path, resul
                         'timed_out': False,
                         'has_incumbent': True,
                         'runtime': result['runtime'],
+                        'time_limit': settings.get('solver_time_limit_seconds'),
                     }
                 except SolverTimeLimitExceeded as exc:
                     outcome = {
@@ -248,9 +277,12 @@ def _persist_evaluation(scenarios, solved_instances, settings, model_path, resul
                         'timed_out': True,
                         'has_incumbent': exc.incumbent is not None,
                         'runtime': exc.runtime_seconds,
+                        'time_limit': settings.get('solver_time_limit_seconds'),
                     }
                     if exc.incumbent is not None:
                         outcome['incumbent'] = exc.incumbent
+                        if exc.incumbent.get('trivial_fallback'):
+                            outcome['trivial_fallback'] = True
                         if policy == 'keep_incumbent':
                             results[method] = exc.incumbent
                 except InfeasibleInstanceError as exc:
@@ -333,7 +365,7 @@ def _persist_evaluation(scenarios, solved_instances, settings, model_path, resul
             },
             {
                 'methods': methods,
-                'pruning': {**settings['pruning'], '_chord_distance_version': 'signed_unweighted_v1'},
+                'pruning': {**settings['pruning'], '_chord_distance_version': 'signed_unweighted_v1', '_peak_search': 'within_upper_bound_v1'},
                 'timeout_policy': policy,
                 'time_limit': settings.get('solver_time_limit_seconds'),
             },
@@ -390,7 +422,7 @@ def _persist_evaluation(scenarios, solved_instances, settings, model_path, resul
             {
                 'schema_version': SCHEMA_VERSION,
                 'method': 'gat_exact',
-                'pruning': {**settings['pruning'], '_chord_distance_version': 'signed_unweighted_v1'},
+                'pruning': {**settings['pruning'], '_chord_distance_version': 'signed_unweighted_v1', '_peak_search': 'within_upper_bound_v1'},
                 'instances': pruning_records,
             },
         )
@@ -399,3 +431,4 @@ def _persist_evaluation(scenarios, solved_instances, settings, model_path, resul
         flush=True,
     )
     return paired
+

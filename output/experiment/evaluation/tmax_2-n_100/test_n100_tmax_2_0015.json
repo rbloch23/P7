@@ -1158,12 +1158,13 @@
       "status": "time_limit",
       "timed_out": true,
       "has_incumbent": true,
-      "runtime": 600.0549947919999,
+      "runtime": 600.0865638329997,
+      "objective_bound": 318.3524358656502,
       "incumbent": {
         "status": "time_limit",
         "timed_out": true,
         "has_incumbent": true,
-        "optimization_runtime": 600.0242819786072,
+        "optimization_runtime": 600.0494089126587,
         "instance": null,
         "route": [
           1,
@@ -1200,10 +1201,11 @@
         "score": 303.07984067456806,
         "length": 197.79835411079026,
         "remaining_budget": 2.2016458892097432,
-        "runtime": 600.0549947919999,
+        "runtime": 600.0865638329997,
         "objective": 303.07984067456806,
         "optimal": false,
-        "mip_gap": 0.050461925786199714
+        "mip_gap": 0.050391326447479165,
+        "objective_bound": 318.3524358656502
       }
     }
   },
@@ -4796,7 +4798,7 @@
   "skipped_solvers": {
     "exact": {
       "reason": "time_limit_exceeded",
-      "runtime_seconds": 600.0549947919999,
+      "runtime_seconds": 600.0865638329997,
       "time_limit_seconds": 600
     }
   },
@@ -4805,7 +4807,7 @@
     "status": "optimal",
     "timed_out": false,
     "has_incumbent": true,
-    "optimization_runtime": 9.220550775527954,
+    "optimization_runtime": 9.076796054840088,
     "instance": null,
     "route": [
       1,
@@ -4842,10 +4844,11 @@
     "score": 303.07984067456806,
     "length": 197.79835411079026,
     "remaining_budget": 2.2016458892097432,
-    "runtime": 9.250210959000015,
+    "runtime": 9.108301625000422,
     "objective": 303.07984067456806,
     "optimal": true,
     "mip_gap": 0.0,
+    "pruned_objective_bound": 303.07984067456806,
     "pruning_upper_bound": {
       "enabled": true,
       "mode": "nodes_per_tmax",
@@ -5013,10 +5016,13 @@
     "source": 1,
     "sink": 100,
     "pruning_method": "elbow",
-    "inference_runtime": 0.018106417000012698,
-    "pruning_runtime": 0.0005369159999872863,
+    "inference_runtime": 0.0194248749999133,
+    "pruning_runtime": 0.0006178329999784182,
     "runtime_includes_pruning": true,
     "selected_importance_threshold": 0.04497168585658074,
+    "elbow_selection_reason": "selected_peak",
+    "elbow_search_max_removed_nodes": 50,
+    "elbow_search_limit_threshold": 0.07710641622543336,
     "gap_percent": 0.0,
     "gap_reference": "grasp",
     "gap_kind": "relative_score_difference",
@@ -5040,18 +5046,20 @@
       "status": "optimal",
       "timed_out": false,
       "has_incumbent": true,
-      "runtime": 9.250210959000015
+      "runtime": 9.108301625000422,
+      "time_limit": 600
     },
     "exact": {
       "status": "time_limit",
       "timed_out": true,
       "has_incumbent": true,
-      "runtime": 600.0549947919999,
+      "runtime": 600.0865638329997,
+      "objective_bound": 318.3524358656502,
       "incumbent": {
         "status": "time_limit",
         "timed_out": true,
         "has_incumbent": true,
-        "optimization_runtime": 600.0242819786072,
+        "optimization_runtime": 600.0494089126587,
         "instance": null,
         "route": [
           1,
@@ -5088,10 +5096,11 @@
         "score": 303.07984067456806,
         "length": 197.79835411079026,
         "remaining_budget": 2.2016458892097432,
-        "runtime": 600.0549947919999,
+        "runtime": 600.0865638329997,
         "objective": 303.07984067456806,
         "optimal": false,
-        "mip_gap": 0.050461925786199714
+        "mip_gap": 0.050391326447479165,
+        "objective_bound": 318.3524358656502
       }
     }
   },
@@ -5105,7 +5114,7 @@
     "schema_version": 3,
     "implementation_version": "consolidated-map-size-v3",
     "inputs": "5d7996bc677fb46477a110809d964b30c62fed9ef44c149a6f7ef394ee769f72",
-    "settings": "d9d3864d0f55b37463c5bae2391b12cdbfe70a5595283f679e1825b72e4d778e"
+    "settings": "1a33eb018ba04976944c042ba48f2c5e909820f7827227e6101c7143c33d6479"
   },
   "evaluation_recipe": {
     "pruning": {

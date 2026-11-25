@@ -608,18 +608,20 @@
       "status": "time_limit",
       "timed_out": true,
       "has_incumbent": true,
-      "runtime": 180.10428454199973,
+      "runtime": 600.1628221659994,
+      "objective_bound": 252.16118355604053,
       "incumbent": {
         "status": "time_limit",
         "timed_out": true,
         "has_incumbent": true,
-        "optimization_runtime": 180.09527707099915,
+        "optimization_runtime": 600.1560339927673,
         "instance": null,
         "route": [
           1,
           48,
-          20,
-          39,
+          24,
+          45,
+          29,
           26,
           25,
           11,
@@ -628,6 +630,7 @@
           17,
           21,
           27,
+          37,
           40,
           4,
           31,
@@ -638,17 +641,16 @@
           8,
           16,
           12,
-          49,
-          32,
           50
         ],
-        "score": 223.29745642269,
-        "length": 247.83985879006133,
-        "remaining_budget": 2.160141209938672,
-        "runtime": 180.10428454199973,
-        "objective": 223.29745642269,
+        "score": 233.16136814829397,
+        "length": 247.21017896078206,
+        "remaining_budget": 2.789821039217941,
+        "runtime": 600.1628221659994,
+        "objective": 233.16138421061916,
         "optimal": false,
-        "mip_gap": 0.1442691376052135
+        "mip_gap": 0.08148776183391707,
+        "objective_bound": 252.16118355604053
       }
     }
   },
@@ -2399,7 +2401,7 @@
         "iterations": 400,
         "alpha": 0.2,
         "k": 1,
-        "seed": 62,
+        "seed": 162,
         "tau": 50.0
       },
       "grasp_variants": {
@@ -2407,14 +2409,14 @@
           "iterations": 50,
           "alpha": 0.2,
           "k": 1,
-          "seed": 62,
+          "seed": 162,
           "tau": 50.0
         }
       },
       "exact_solver": {
         "subtour_constraints": "lazy_sec"
       },
-      "time_limit": 180,
+      "time_limit": 600,
       "timeout_policy": "exclude"
     }
   },
@@ -2555,8 +2557,8 @@
   "skipped_solvers": {
     "exact": {
       "reason": "time_limit_exceeded",
-      "runtime_seconds": 180.10428454199973,
-      "time_limit_seconds": 180
+      "runtime_seconds": 600.1628221659994,
+      "time_limit_seconds": 600
     }
   }
 }

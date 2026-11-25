@@ -1,0 +1,58 @@
+{
+  "subset": "timed_out: at least one solver reached its time limit",
+  "instance_ids": [
+    "test_n50_tmax_2_0030"
+  ],
+  "dropped_instances": [],
+  "bound_sources": {
+    "test_n50_tmax_2_0030": "gurobi_objbound"
+  },
+  "metric": "score",
+  "displayed_methods": [
+    "exact",
+    "gat_exact",
+    "grasp",
+    "grasp_fast"
+  ],
+  "score_metric": "100 * (objective_bound - method_score) / objective_bound",
+  "reference": "Gurobi ObjBound of the full-instance Exact run; Exact proven-optimal score when Exact finished",
+  "positive_means": "lower_score_than_bound; an upper limit on the true optimality gap",
+  "runtime_censoring": "timed-out runtimes are recorded at the limit and are lower bounds on the true runtime",
+  "time_limits_seconds": [
+    600.0
+  ],
+  "methods": {
+    "exact": {
+      "values": [
+        13.44371000526583
+      ],
+      "timed_out_values": [
+        13.44371000526583
+      ],
+      "trivial_fallback_count": 0
+    },
+    "gat_exact": {
+      "values": [
+        13.44371000526583
+      ],
+      "timed_out_values": [
+        13.44371000526583
+      ],
+      "trivial_fallback_count": 0
+    },
+    "grasp": {
+      "values": [
+        13.44371000526583
+      ],
+      "timed_out_values": [],
+      "trivial_fallback_count": 0
+    },
+    "grasp_fast": {
+      "values": [
+        13.44371000526583
+      ],
+      "timed_out_values": [],
+      "trivial_fallback_count": 0
+    }
+  }
+}

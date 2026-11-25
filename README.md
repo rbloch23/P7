@@ -85,6 +85,10 @@ Inside solve:
 - skip (default): reuse valid existing method results/outcomes regardless of current
   solver settings. Missing selected methods are computed. Recorded timeouts and
   failures are also reused; there is no automatic time-limit retry.
+- retry_timeouts: like skip, but every method whose saved outcome timed out is
+  solved again (other results are reused). Use this to rerun Exact on timed-out
+  instances so its Gurobi ObjBound is recorded. A new attempt clears derived
+  GAT/evaluation fields, so rerun evaluate afterwards.
 - error: stop if an instance result file already exists.
 - overwrite: recompute selected methods and replace those method results. Other
   saved baseline methods remain; derived GAT/evaluation fields are cleared.
@@ -176,6 +180,25 @@ Running `plot_general_analytics` also saves `comparison_tables.tex` beside each
 runtime boxplot, with longtable output for runtimes and score deviations. The LaTeX
 fragment requires `\usepackage{longtable}`; its table cells and summary rows include
 available observations only, and missing values are shown as `--`.
+## Timed-out instances in comparison plots
+Score/runtime boxplots, the gap/runtime scatterplot and comparison_tables.tex are
+written into two subfolders of each tmax_*/n_* plot folder:
+```text
+completed/   instances where no solver timed out (unchanged: gap to saved Exact)
+timed_out/   instances where any solver timed out
+```
+In timed_out/, every solver's best result at the limit is used (timeout_policy can
+stay exclude; plotting reads the saved incumbents). Gaps are measured against
+Gurobi's ObjBound from the full-instance Exact run, or Exact's proven-optimal score
+when only another solver timed out. This is an upper limit on the true optimality
+gap. All four solvers, including Exact, appear in the score boxplot and the gap
+table. Timed-out runtimes sit at the time limit (dashed line, red crosses) and are
+lower bounds; table cells for timed-out solvers carry a dagger. In the scatterplot,
+points where Exact timed out are marked: their runtime improvement is a lower bound.
+If Exact or pexact times out with no solution, the source->sink route (score 0) is
+saved as a trivial fallback incumbent; it is never used as a training label.
+Timed-out instances without a stored bound (results solved before this change) are
+omitted and listed in the sidecar JSON; rerun solve with retry_timeouts, then evaluate.
 Use a different top-level output_directory to preserve a different plot/model run;
 explicit results directories can continue pointing to shared saved solutions.
 

@@ -10,9 +10,11 @@ Result = TypeVar('Result')
 class SolverTimeLimitExceeded(TimeoutError):
     """Raised when a solver reaches its configured wall-clock limit."""
 
-    def __init__(self, runtime_seconds: float, incumbent: dict | None=None) -> None:
+    def __init__(self, runtime_seconds: float, incumbent: dict | None=None, objective_bound: float | None=None) -> None:
         self.runtime_seconds = runtime_seconds
         self.incumbent = incumbent
+        # Best proven bound at the limit (Gurobi ObjBound), when the solver has one.
+        self.objective_bound = objective_bound
         super().__init__(f'Solver exceeded its time limit after {runtime_seconds:.3f} seconds.')
 
 def gat_exact_end_to_end_runtime(result: dict) -> float | None:

@@ -327,6 +327,7 @@
       "height": 0.09389608414123406,
       "left_neighbor_peak_index": null,
       "right_neighbor_peak_index": 16,
+      "boundary_candidate": false,
       "left_valley_index": 0,
       "right_valley_index": 15,
       "left_valley_threshold": 0.0,
@@ -342,6 +343,7 @@
       "passes_height": true,
       "passes_left_prominence": true,
       "passes_right_prominence": true,
+      "within_search_limit": true,
       "qualifies": true
     },
     {
@@ -351,6 +353,7 @@
       "height": 0.08889342392059453,
       "left_neighbor_peak_index": 9,
       "right_neighbor_peak_index": 18,
+      "boundary_candidate": false,
       "left_valley_index": 15,
       "right_valley_index": 17,
       "left_valley_threshold": 0.15,
@@ -366,6 +369,7 @@
       "passes_height": true,
       "passes_left_prominence": false,
       "passes_right_prominence": true,
+      "within_search_limit": true,
       "qualifies": false
     },
     {
@@ -375,6 +379,7 @@
       "height": 0.08737819510376621,
       "left_neighbor_peak_index": 16,
       "right_neighbor_peak_index": 24,
+      "boundary_candidate": false,
       "left_valley_index": 17,
       "right_valley_index": 23,
       "left_valley_threshold": 0.17,
@@ -390,6 +395,7 @@
       "passes_height": true,
       "passes_left_prominence": false,
       "passes_right_prominence": true,
+      "within_search_limit": true,
       "qualifies": false
     },
     {
@@ -399,6 +405,7 @@
       "height": 0.07621841461157036,
       "left_neighbor_peak_index": 18,
       "right_neighbor_peak_index": 39,
+      "boundary_candidate": false,
       "left_valley_index": 23,
       "right_valley_index": 38,
       "left_valley_threshold": 0.23,
@@ -414,6 +421,7 @@
       "passes_height": true,
       "passes_left_prominence": false,
       "passes_right_prominence": true,
+      "within_search_limit": true,
       "qualifies": false
     },
     {
@@ -423,6 +431,7 @@
       "height": 0.033888212744620554,
       "left_neighbor_peak_index": 24,
       "right_neighbor_peak_index": null,
+      "boundary_candidate": false,
       "left_valley_index": 38,
       "right_valley_index": 77,
       "left_valley_threshold": 0.38,
@@ -438,6 +447,7 @@
       "passes_height": false,
       "passes_left_prominence": false,
       "passes_right_prominence": true,
+      "within_search_limit": true,
       "qualifies": false
     }
   ],
@@ -471,5 +481,10 @@
       "height": 0.03374390523825599
     }
   ],
-  "selection_reason": "selected_peak"
+  "search_limit_index": null,
+  "search_limit_threshold": null,
+  "search_limit_binding": false,
+  "height_reference": "highest_point_within_search_limit",
+  "selection_reason": "selected_peak",
+  "peak_search_note": "full curve: the per-instance upper-bound search limit is not applied to aggregates"
 }

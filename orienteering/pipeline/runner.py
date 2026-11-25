@@ -51,7 +51,7 @@ def _solve_scenarios(scenarios, records, split_name, settings, results_directory
         parameters=solve_parameters(settings,split_name,index,instance)
         if exists:validate_row(row,instance)
         existing_policy=settings['_public']['solve'].get('existing_results','skip')
-        if existing_policy not in {'skip','error','overwrite'}:raise ValueError('Unknown existing_results policy.')
+        if existing_policy not in {'skip','retry_timeouts','error','overwrite'}:raise ValueError('Unknown existing_results policy.')
         if exists and existing_policy=='error':raise FileExistsError('Result already exists: '+str(path))
         if existing_policy=='overwrite':
             for key in ('gat_exact','evaluation_outcomes','evaluation_provenance','evaluation_methods','evaluation_recipe'):
@@ -62,9 +62,16 @@ def _solve_scenarios(scenarios, records, split_name, settings, results_directory
         available_grasp = grasp_methods(settings, split_name)
         for method in selected:
             outcome = row['solver_outcomes'].get(method, {})
-            if existing_policy=='skip' and (method in row or method in row['solver_outcomes']):
+            saved = method in row or method in row['solver_outcomes']
+            if existing_policy=='skip' and saved:
                 print(f'{prefix} | {method.upper()} | reused saved result',flush=True)
                 continue
+            # retry_timeouts: reuse everything except recorded timeouts, which are solved again.
+            if existing_policy=='retry_timeouts' and saved and not outcome.get('timed_out'):
+                print(f'{prefix} | {method.upper()} | reused saved result',flush=True)
+                continue
+            if existing_policy=='retry_timeouts' and saved:
+                print(f'{prefix} | {method.upper()} | retrying recorded timeout',flush=True)
             method_start = perf_counter()
             row.pop(method, None)
             # Keep each solver's actual attempt settings, not a relabelled current limit.
@@ -99,6 +106,7 @@ def _solve_scenarios(scenarios, records, split_name, settings, results_directory
                     'timed_out': False,
                     'has_incumbent': True,
                     'runtime': result['runtime'],
+                    **({'objective_bound': result['objective_bound']} if result.get('objective_bound') is not None else {}),
                 }
             except SolverTimeLimitExceeded as exc:
                 outcome = {
@@ -107,9 +115,16 @@ def _solve_scenarios(scenarios, records, split_name, settings, results_directory
                     'has_incumbent': exc.incumbent is not None,
                     'runtime': exc.runtime_seconds,
                 }
+                bound = exc.objective_bound
+                if bound is None and exc.incumbent is not None:
+                    bound = exc.incumbent.get('objective_bound')
+                if bound is not None:
+                    outcome['objective_bound'] = bound
                 if exc.incumbent is not None:
                     validate_route(instance, exc.incumbent['route'], exc.incumbent['score'])
                     outcome['incumbent'] = exc.incumbent
+                    if exc.incumbent.get('trivial_fallback'):
+                        outcome['trivial_fallback'] = True
                     if policy == 'keep_incumbent':
                         row[method] = exc.incumbent
                 row['solver_outcomes'][method] = outcome

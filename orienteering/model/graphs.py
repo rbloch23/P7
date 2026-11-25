@@ -116,7 +116,7 @@ def _run_dataset_stage(settings, manifest, results_directory, dataset_path):
             continue
         if method not in row and label_policy=='keep_incumbent':
             incumbent=row.get('solver_outcomes',{}).get(method,{}).get('incumbent')
-            if incumbent:row={**row,method:incumbent}
+            if incumbent and not incumbent.get('trivial_fallback'):row={**row,method:incumbent}
         if method in row:
             eligible.append({**row, 'instance_object': instances[row['instance_id']]})
         elif row.get('solver_outcomes', {}).get(method, {}).get('timed_out'):

@@ -1158,12 +1158,13 @@
       "status": "time_limit",
       "timed_out": true,
       "has_incumbent": true,
-      "runtime": 600.0509434999999,
+      "runtime": 600.030086084,
+      "objective_bound": 329.333999457389,
       "incumbent": {
         "status": "time_limit",
         "timed_out": true,
         "has_incumbent": true,
-        "optimization_runtime": 600.0158450603485,
+        "optimization_runtime": 599.9922008514404,
         "instance": null,
         "route": [
           1,
@@ -1197,10 +1198,11 @@
         "score": 268.229770749838,
         "length": 198.5071048112566,
         "remaining_budget": 1.4928951887434039,
-        "runtime": 600.0509434999999,
+        "runtime": 600.030086084,
         "objective": 268.22977255420176,
         "optimal": false,
-        "mip_gap": 0.22787530744174167
+        "mip_gap": 0.22780553523691993,
+        "objective_bound": 329.333999457389
       }
     }
   },
@@ -4781,7 +4783,7 @@
   "skipped_solvers": {
     "exact": {
       "reason": "time_limit_exceeded",
-      "runtime_seconds": 600.0509434999999,
+      "runtime_seconds": 600.030086084,
       "time_limit_seconds": 600
     }
   },
@@ -4803,12 +4805,13 @@
       "status": "time_limit",
       "timed_out": true,
       "has_incumbent": true,
-      "runtime": 180.091707417,
+      "runtime": 600.2710669999999,
+      "time_limit": 600,
       "incumbent": {
         "status": "time_limit",
         "timed_out": true,
         "has_incumbent": true,
-        "optimization_runtime": 180.00211000442505,
+        "optimization_runtime": 600.0571339130402,
         "instance": null,
         "route": [
           1,
@@ -4845,10 +4848,11 @@
         "score": 286.733144780758,
         "length": 199.65182517372287,
         "remaining_budget": 0.3481748262771305,
-        "runtime": 180.09170679199997,
+        "runtime": 600.2710661250001,
         "objective": 286.73315298220825,
         "optimal": false,
-        "mip_gap": 0.07411242279320243,
+        "mip_gap": 0.06499669248859535,
+        "pruned_objective_bound": 305.3698595528782,
         "pruning_upper_bound": {
           "enabled": true,
           "mode": "nodes_per_tmax",
@@ -4993,22 +4997,26 @@
         "source": 1,
         "sink": 100,
         "pruning_method": "elbow",
-        "inference_runtime": 0.020458958999995502,
-        "pruning_runtime": 0.0005976660000044376,
+        "inference_runtime": 0.020861749999994572,
+        "pruning_runtime": 0.0006231249999473221,
         "runtime_includes_pruning": true,
-        "selected_importance_threshold": 0.041882622987031944
+        "selected_importance_threshold": 0.041882622987031944,
+        "elbow_selection_reason": "selected_peak",
+        "elbow_search_max_removed_nodes": 50,
+        "elbow_search_limit_threshold": 0.2112565338611603
       }
     },
     "exact": {
       "status": "time_limit",
       "timed_out": true,
       "has_incumbent": true,
-      "runtime": 600.0509434999999,
+      "runtime": 600.030086084,
+      "objective_bound": 329.333999457389,
       "incumbent": {
         "status": "time_limit",
         "timed_out": true,
         "has_incumbent": true,
-        "optimization_runtime": 600.0158450603485,
+        "optimization_runtime": 599.9922008514404,
         "instance": null,
         "route": [
           1,
@@ -5042,10 +5050,11 @@
         "score": 268.229770749838,
         "length": 198.5071048112566,
         "remaining_budget": 1.4928951887434039,
-        "runtime": 600.0509434999999,
+        "runtime": 600.030086084,
         "objective": 268.22977255420176,
         "optimal": false,
-        "mip_gap": 0.22787530744174167
+        "mip_gap": 0.22780553523691993,
+        "objective_bound": 329.333999457389
       }
     }
   },
@@ -5059,7 +5068,7 @@
     "schema_version": 3,
     "implementation_version": "consolidated-map-size-v3",
     "inputs": "38a9d6d1baa9c84ee33d2df837184de06275b0b919a5dab69ccb90b541c83454",
-    "settings": "d9d3864d0f55b37463c5bae2391b12cdbfe70a5595283f679e1825b72e4d778e"
+    "settings": "1a33eb018ba04976944c042ba48f2c5e909820f7827227e6101c7143c33d6479"
   },
   "evaluation_recipe": {
     "pruning": {

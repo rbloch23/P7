@@ -125,9 +125,12 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
                             title=_instance_plot_title(iid, instance), faded_nodes=set(result.get('removed_nodes', [])),
                             runtime_seconds=result.get('runtime', float('nan')) if method != 'instance' else None,
                             show_node_labels=False))
+            elif stage in COMPARISON_STAGES:
+                paths.extend(_render_comparison_subsets(
+                    settings, stage, split, destination, group_entries, group_title(group_entries)))
             else:
                 path = destination / (stage.removeprefix('plot_') + '.png')
-                if stage in {'plot_score_boxplot', 'plot_runtime_boxplot', 'plot_gap_runtime_scatter'}:
+                if stage in COMPARISON_STAGES:
                     comparison = {'title': group_title(group_entries),
                         'instances': [{'instance_id': iid,
                         'methods': {method: {
@@ -177,6 +180,66 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
                     'instance_ids': [iid for iid, _, _ in group_entries]})
     for path in paths:
         print(f'[{stage}] Saved {path}', flush=True)
+    return paths
+
+
+COMPARISON_STAGES = {'plot_score_boxplot', 'plot_runtime_boxplot', 'plot_gap_runtime_scatter'}
+
+
+def _render_comparison_subsets(settings, stage, split, destination, group_entries, title):
+    """Write completed/ (unchanged renderers) and timed_out/ (incumbents vs ObjBound)."""
+    from orienteering.plotting import charts, timeouts
+    completed, timed_out = [], []
+    for iid, _, row in group_entries:
+        results = timeouts.comparison_results(row)
+        (timed_out if timeouts.any_timed_out(row, results) else completed).append((iid, row, results))
+    name = stage.removeprefix('plot_') + '.png'
+    paths = []
+
+    def selection(path, ids, subset, **extra):
+        atomic_json(str(path) + '.selection.json', {'stage': stage, 'split': split, 'subset': subset,
+            'input': settings['plotting'].get('input', {'mode': 'grid'}), 'instance_ids': ids, **extra})
+
+    if completed:
+        comparison = {'title': title, 'instances': [{'instance_id': iid, 'methods': {method: {
+            **result,
+            'objective_score': result['score'],
+            'reference_proven_optimal': bool(result.get('optimal', False)),
+        } for method, (result, _, _) in results.items()}} for iid, _, results in completed]}
+        renderer = {
+            'plot_score_boxplot': charts.plot_solution_score_boxplot,
+            'plot_runtime_boxplot': charts.plot_solution_runtime_boxplot,
+            'plot_gap_runtime_scatter': charts.plot_gap_runtime_scatter,
+        }[stage]
+        path = renderer(comparison, destination / 'completed' / name)
+        paths.append(path)
+        if stage == 'plot_runtime_boxplot':
+            paths.append(charts.save_comparison_tables_latex(
+                comparison, destination / 'completed' / 'comparison_tables.tex'))
+        selection(path, [iid for iid, _, _ in completed], 'completed')
+    else:
+        print(f'[{stage}] {split}/{title}: no completed instances; skipping completed/{name}.', flush=True)
+
+    if timed_out:
+        comparison = timeouts.build_timeout_comparison(title, [(iid, row) for iid, row, _ in timed_out])
+        dropped = comparison['dropped_instances']
+        if dropped:
+            print(f'[{stage}] {split}/{title}: {len(dropped)} timed-out instance(s) have no Gurobi bound and are '
+                  'omitted (rerun solve with existing_results="retry_timeouts", then evaluate): '
+                  + ', '.join(f"{d['instance_id']} ({d['reason']})" for d in dropped), flush=True)
+        if comparison['instances']:
+            renderer = {
+                'plot_score_boxplot': timeouts.plot_timeout_score_boxplot,
+                'plot_runtime_boxplot': timeouts.plot_timeout_runtime_boxplot,
+                'plot_gap_runtime_scatter': timeouts.plot_timeout_gap_runtime_scatter,
+            }[stage]
+            path = renderer(comparison, destination / 'timed_out' / name)
+            paths.append(path)
+            if stage == 'plot_runtime_boxplot':
+                paths.append(timeouts.save_timeout_comparison_tables_latex(
+                    comparison, destination / 'timed_out' / 'comparison_tables.tex'))
+            selection(path, [row['instance_id'] for row in comparison['instances']], 'timed_out',
+                      dropped_instances=dropped)
     return paths
 
 
@@ -232,12 +295,22 @@ def run_plot(settings, stage, model_path, results_directory, plots_directory):
                   'plot_gap_runtime_scatter': {'exact'}}.get(kind, set())
             if kind.startswith('plot_grasp_'):
                 required = {kind.removeprefix('plot_')}
+            from orienteering.plotting.timeouts import comparison_results, any_timed_out
+            def available(iid):
+                # Comparison plots also see saved timeout incumbents, not only completed results.
+                if kind in COMPARISON_STAGES:
+                    return set(comparison_results(by_id[iid]))
+                return set(by_id[iid])
             eligible = {iid for iid in ids if kind == 'plot_instance' or
-                (iid in by_id and (required <= by_id[iid].keys()) and
-                 (required or any(m in by_id[iid] for m in ('exact', 'grasp', 'gat_exact')) or any(m.startswith('grasp_') for m in by_id[iid])))}
+                (iid in by_id and (required <= available(iid)) and
+                 (required or any(m in available(iid) for m in ('exact', 'grasp', 'gat_exact')) or any(m.startswith('grasp_') for m in available(iid))))}
             if kind == 'plot_gap_runtime_scatter':
                 eligible = {iid for iid in eligible if any(
-                    method == 'gat_exact' or method == 'grasp' or method.startswith('grasp_') for method in by_id[iid])}
+                    method == 'gat_exact' or method == 'grasp' or method.startswith('grasp_') for method in available(iid))}
+            if kind in COMPARISON_STAGES:
+                # A timed-out Exact without an incumbent can still supply the ObjBound reference.
+                eligible |= {iid for iid in ids if iid in by_id and any_timed_out(by_id[iid])
+                             and comparison_results(by_id[iid])}
             if not eligible:
                 print(f'[{stage}] {split}: skipping {kind}; no compatible saved observations.', flush=True)
                 continue

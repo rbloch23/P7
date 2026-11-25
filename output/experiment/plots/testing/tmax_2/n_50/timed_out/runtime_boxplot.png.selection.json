@@ -1,0 +1,13 @@
+{
+  "stage": "plot_runtime_boxplot",
+  "split": "testing",
+  "subset": "timed_out",
+  "input": {
+    "mode": "folder",
+    "directory": "instances/testing/tmax_2/n_50"
+  },
+  "instance_ids": [
+    "test_n50_tmax_2_0030"
+  ],
+  "dropped_instances": []
+}

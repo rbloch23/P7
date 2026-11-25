@@ -1,0 +1,53 @@
+% Requires \usepackage{longtable}
+% Instances where at least one solver reached its time limit.
+% Gap = 100 * (bound - method score) / bound, where bound is Gurobi ObjBound
+% from the full-instance Exact run, or Exact's proven-optimal score if Exact finished.
+\begin{longtable}{lrrrr}
+\caption{Runtime per timed-out test instance (seconds)}\\
+\hline
+Instance & exact & pexact & GRASP & GRASP\_fast \\
+\hline
+\endfirsthead
+\hline
+Instance & exact & pexact & GRASP & GRASP\_fast \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\multicolumn{5}{l}{\footnotesize $^\dagger$Reached the time limit (600 s); the true runtime is at least this value.}\\
+\endlastfoot
+test\_n50\_tmax\_2\_0030 & 600.078$^\dagger$ & 600.220$^\dagger$ & 4.160 & 0.507 \\
+\hline
+Minimum & 600.078 & 600.220 & 4.160 & 0.507 \\
+Lower quartile & 600.078 & 600.220 & 4.160 & 0.507 \\
+Median & 600.078 & 600.220 & 4.160 & 0.507 \\
+Upper quartile & 600.078 & 600.220 & 4.160 & 0.507 \\
+Maximum & 600.078 & 600.220 & 4.160 & 0.507 \\
+Mean & 600.078 & 600.220 & 4.160 & 0.507 \\
+\end{longtable}
+\medskip
+\begin{longtable}{lrrrr}
+\caption{Gap to Gurobi bound per timed-out test instance (percent)}\\
+\hline
+Instance & exact & pexact & GRASP & GRASP\_fast \\
+\hline
+\endfirsthead
+\hline
+Instance & exact & pexact & GRASP & GRASP\_fast \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\multicolumn{5}{l}{\footnotesize $^\dagger$Best solution found before the time limit.}\\
+\endlastfoot
+test\_n50\_tmax\_2\_0030 & 13.444$^\dagger$ & 13.444$^\dagger$ & 13.444 & 13.444 \\
+\hline
+Minimum & 13.444 & 13.444 & 13.444 & 13.444 \\
+Lower quartile & 13.444 & 13.444 & 13.444 & 13.444 \\
+Median & 13.444 & 13.444 & 13.444 & 13.444 \\
+Upper quartile & 13.444 & 13.444 & 13.444 & 13.444 \\
+Maximum & 13.444 & 13.444 & 13.444 & 13.444 \\
+Mean & 13.444 & 13.444 & 13.444 & 13.444 \\
+\end{longtable}

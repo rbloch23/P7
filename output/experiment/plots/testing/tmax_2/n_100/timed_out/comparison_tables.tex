@@ -1,0 +1,89 @@
+% Requires \usepackage{longtable}
+% Instances where at least one solver reached its time limit.
+% Gap = 100 * (bound - method score) / bound, where bound is Gurobi ObjBound
+% from the full-instance Exact run, or Exact's proven-optimal score if Exact finished.
+\begin{longtable}{lrrrr}
+\caption{Runtime per timed-out test instance (seconds)}\\
+\hline
+Instance & exact & pexact & GRASP & GRASP\_fast \\
+\hline
+\endfirsthead
+\hline
+Instance & exact & pexact & GRASP & GRASP\_fast \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\multicolumn{5}{l}{\footnotesize $^\dagger$Reached the time limit (600 s); the true runtime is at least this value.}\\
+\endlastfoot
+test\_n100\_tmax\_2\_0003 & 600.013$^\dagger$ & 600.577$^\dagger$ & 42.278 & 5.508 \\
+test\_n100\_tmax\_2\_0004 & 600.030$^\dagger$ & 600.271$^\dagger$ & 25.670 & 3.151 \\
+test\_n100\_tmax\_2\_0007 & 600.013$^\dagger$ & 251.337 & 28.245 & 3.546 \\
+test\_n100\_tmax\_2\_0009 & 600.053$^\dagger$ & 515.920 & 31.581 & 3.844 \\
+test\_n100\_tmax\_2\_0010 & 600.011$^\dagger$ & 1.811 & 47.210 & 5.467 \\
+test\_n100\_tmax\_2\_0011 & 600.001$^\dagger$ & 600.066$^\dagger$ & 37.305 & 4.798 \\
+test\_n100\_tmax\_2\_0013 & 600.049$^\dagger$ & 600.154$^\dagger$ & 41.052 & 5.059 \\
+test\_n100\_tmax\_2\_0015 & 600.087$^\dagger$ & 9.108 & 36.632 & 4.799 \\
+test\_n100\_tmax\_2\_0018 & 600.002$^\dagger$ & 30.242 & 44.844 & 5.798 \\
+test\_n100\_tmax\_2\_0019 & 600.078$^\dagger$ & 34.641 & 29.350 & 3.723 \\
+test\_n100\_tmax\_2\_0023 & 600.063$^\dagger$ & 50.432 & 28.622 & 3.367 \\
+test\_n100\_tmax\_2\_0026 & 600.005$^\dagger$ & 359.470 & 54.088 & 6.823 \\
+test\_n100\_tmax\_2\_0027 & 600.012$^\dagger$ & 428.642 & 34.748 & 4.424 \\
+test\_n100\_tmax\_2\_0031 & 600.017$^\dagger$ & 600.363$^\dagger$ & 28.542 & 3.880 \\
+test\_n100\_tmax\_2\_0032 & 600.004$^\dagger$ & 57.272 & 41.574 & 5.362 \\
+test\_n100\_tmax\_2\_0034 & 600.027$^\dagger$ & 600.203$^\dagger$ & 44.688 & 5.492 \\
+test\_n100\_tmax\_2\_0035 & 600.088$^\dagger$ & 12.326 & 62.671 & 8.490 \\
+test\_n100\_tmax\_2\_0041 & 600.065$^\dagger$ & 600.097$^\dagger$ & 46.450 & 5.479 \\
+test\_n100\_tmax\_2\_0050 & 600.136$^\dagger$ & 600.164$^\dagger$ & 28.070 & 3.342 \\
+\hline
+Minimum & 600.001 & 1.811 & 25.670 & 3.151 \\
+Lower quartile & 600.011 & 42.537 & 28.986 & 3.784 \\
+Median & 600.027 & 428.642 & 37.305 & 4.799 \\
+Upper quartile & 600.064 & 600.159 & 44.766 & 5.485 \\
+Maximum & 600.136 & 600.577 & 62.671 & 8.490 \\
+Mean & 600.040 & 344.900 & 38.612 & 4.861 \\
+\end{longtable}
+\medskip
+\begin{longtable}{lrrrr}
+\caption{Gap to Gurobi bound per timed-out test instance (percent)}\\
+\hline
+Instance & exact & pexact & GRASP & GRASP\_fast \\
+\hline
+\endfirsthead
+\hline
+Instance & exact & pexact & GRASP & GRASP\_fast \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\multicolumn{5}{l}{\footnotesize $^\dagger$Best solution found before the time limit.}\\
+\endlastfoot
+test\_n100\_tmax\_2\_0003 & 22.478$^\dagger$ & 23.955$^\dagger$ & 15.750 & 18.213 \\
+test\_n100\_tmax\_2\_0004 & 18.554$^\dagger$ & 12.935$^\dagger$ & 16.136 & 18.416 \\
+test\_n100\_tmax\_2\_0007 & 21.640$^\dagger$ & 17.140 & 19.289 & 19.289 \\
+test\_n100\_tmax\_2\_0009 & 33.563$^\dagger$ & 11.893 & 11.893 & 16.278 \\
+test\_n100\_tmax\_2\_0010 & 33.953$^\dagger$ & 15.288 & 16.683 & 17.026 \\
+test\_n100\_tmax\_2\_0011 & 6.865$^\dagger$ & 16.239$^\dagger$ & 7.903 & 7.903 \\
+test\_n100\_tmax\_2\_0013 & 3.337$^\dagger$ & 3.587$^\dagger$ & 4.462 & 4.462 \\
+test\_n100\_tmax\_2\_0015 & 4.797$^\dagger$ & 4.797 & 4.797 & 4.797 \\
+test\_n100\_tmax\_2\_0018 & 2.394$^\dagger$ & 2.394 & 2.576 & 2.576 \\
+test\_n100\_tmax\_2\_0019 & 19.927$^\dagger$ & 13.795 & 17.453 & 18.751 \\
+test\_n100\_tmax\_2\_0023 & 11.202$^\dagger$ & 9.412 & 11.431 & 14.539 \\
+test\_n100\_tmax\_2\_0026 & 6.640$^\dagger$ & 5.935 & 7.548 & 9.478 \\
+test\_n100\_tmax\_2\_0027 & 15.126$^\dagger$ & 14.622 & 14.501 & 18.920 \\
+test\_n100\_tmax\_2\_0031 & 22.765$^\dagger$ & 26.904$^\dagger$ & 20.283 & 20.283 \\
+test\_n100\_tmax\_2\_0032 & 6.106$^\dagger$ & 6.106 & 6.389 & 6.389 \\
+test\_n100\_tmax\_2\_0034 & 28.406$^\dagger$ & 17.446$^\dagger$ & 16.927 & 16.927 \\
+test\_n100\_tmax\_2\_0035 & 2.387$^\dagger$ & 2.387 & 2.387 & 2.387 \\
+test\_n100\_tmax\_2\_0041 & 21.685$^\dagger$ & 16.840$^\dagger$ & 17.401 & 17.529 \\
+test\_n100\_tmax\_2\_0050 & 5.692$^\dagger$ & 7.043$^\dagger$ & 14.009 & 14.692 \\
+\hline
+Minimum & 2.387 & 2.387 & 2.387 & 2.387 \\
+Lower quartile & 5.899 & 6.020 & 6.969 & 7.146 \\
+Median & 15.126 & 12.935 & 14.009 & 16.278 \\
+Upper quartile & 22.082 & 16.539 & 16.805 & 18.314 \\
+Maximum & 33.953 & 26.904 & 20.283 & 20.283 \\
+Mean & 15.132 & 12.038 & 11.991 & 13.098 \\
+\end{longtable}

@@ -1,0 +1,119 @@
+{
+  "subset": "timed_out: at least one solver reached its time limit",
+  "instance_ids": [
+    "test_n100_tmax_2.5_0005",
+    "test_n100_tmax_2.5_0008",
+    "test_n100_tmax_2.5_0013",
+    "test_n100_tmax_2.5_0016",
+    "test_n100_tmax_2.5_0032",
+    "test_n100_tmax_2.5_0033",
+    "test_n100_tmax_2.5_0035",
+    "test_n100_tmax_2.5_0041",
+    "test_n100_tmax_2.5_0050"
+  ],
+  "dropped_instances": [],
+  "bound_sources": {
+    "test_n100_tmax_2.5_0005": "gurobi_objbound",
+    "test_n100_tmax_2.5_0008": "gurobi_objbound",
+    "test_n100_tmax_2.5_0013": "gurobi_objbound",
+    "test_n100_tmax_2.5_0016": "gurobi_objbound",
+    "test_n100_tmax_2.5_0032": "gurobi_objbound",
+    "test_n100_tmax_2.5_0033": "gurobi_objbound",
+    "test_n100_tmax_2.5_0035": "gurobi_objbound",
+    "test_n100_tmax_2.5_0041": "gurobi_objbound",
+    "test_n100_tmax_2.5_0050": "gurobi_objbound"
+  },
+  "metric": "runtime",
+  "displayed_methods": [
+    "exact",
+    "gat_exact",
+    "grasp",
+    "grasp_fast"
+  ],
+  "score_metric": "100 * (objective_bound - method_score) / objective_bound",
+  "reference": "Gurobi ObjBound of the full-instance Exact run; Exact proven-optimal score when Exact finished",
+  "positive_means": "lower_score_than_bound; an upper limit on the true optimality gap",
+  "runtime_censoring": "timed-out runtimes are recorded at the limit and are lower bounds on the true runtime",
+  "time_limits_seconds": [
+    600.0
+  ],
+  "methods": {
+    "exact": {
+      "values": [
+        600.0049773749997,
+        600.0091365000007,
+        600.0126138329997,
+        600.0078845000007,
+        600.0065095830014,
+        600.0130543340001,
+        600.0330386669993,
+        600.0409401249999,
+        600.0361146669966
+      ],
+      "timed_out_values": [
+        600.0049773749997,
+        600.0091365000007,
+        600.0126138329997,
+        600.0078845000007,
+        600.0065095830014,
+        600.0130543340001,
+        600.0330386669993,
+        600.0409401249999,
+        600.0361146669966
+      ],
+      "trivial_fallback_count": 0
+    },
+    "gat_exact": {
+      "values": [
+        600.112243209,
+        42.62549341700003,
+        600.4131371670001,
+        600.1354839579999,
+        286.2203697089999,
+        600.4040109590001,
+        600.2663017079999,
+        11.015229042000101,
+        600.044066083
+      ],
+      "timed_out_values": [
+        600.112243209,
+        600.4131371670001,
+        600.1354839579999,
+        600.4040109590001,
+        600.2663017079999,
+        600.044066083
+      ],
+      "trivial_fallback_count": 0
+    },
+    "grasp": {
+      "values": [
+        76.67930208299913,
+        55.98742000000129,
+        62.061838292000175,
+        75.8082167499997,
+        58.56238870899688,
+        59.54452966699682,
+        73.1782209999983,
+        77.72485199999937,
+        72.16105379199871
+      ],
+      "timed_out_values": [],
+      "trivial_fallback_count": 0
+    },
+    "grasp_fast": {
+      "values": [
+        9.258139333000145,
+        7.144715459002327,
+        7.413524834002601,
+        9.764012290997925,
+        7.181651582999621,
+        7.692135875000531,
+        9.049020458001905,
+        9.65449825000178,
+        9.570837250001205
+      ],
+      "timed_out_values": [],
+      "trivial_fallback_count": 0
+    }
+  }
+}

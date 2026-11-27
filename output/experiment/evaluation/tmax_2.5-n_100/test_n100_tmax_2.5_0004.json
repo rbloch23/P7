@@ -4851,7 +4851,7 @@
     "status": "optimal",
     "timed_out": false,
     "has_incumbent": true,
-    "optimization_runtime": 4.835917949676514,
+    "optimization_runtime": 4.9234299659729,
     "instance": null,
     "route": [
       1,
@@ -4900,10 +4900,11 @@
     "score": 422.795900964747,
     "length": 249.45347410645763,
     "remaining_budget": 0.5465258935423662,
-    "runtime": 4.907780083000006,
+    "runtime": 4.968213167000016,
     "objective": 422.795900964747,
     "optimal": true,
     "mip_gap": 0.0,
+    "pruned_objective_bound": 422.7959009647469,
     "pruning_upper_bound": {
       "enabled": true,
       "mode": "nodes_per_tmax",
@@ -5043,10 +5044,13 @@
     "source": 1,
     "sink": 100,
     "pruning_method": "elbow",
-    "inference_runtime": 0.0187558340000038,
-    "pruning_runtime": 0.0006041249999952925,
+    "inference_runtime": 0.01923570799999652,
+    "pruning_runtime": 0.0006063750000180335,
     "runtime_includes_pruning": true,
     "selected_importance_threshold": 0.04690703749656678,
+    "elbow_selection_reason": "selected_peak",
+    "elbow_search_max_removed_nodes": 40,
+    "elbow_search_limit_threshold": 0.3039007186889649,
     "gap_percent": 0.0,
     "gap_reference": "exact",
     "gap_kind": "optimality_gap",
@@ -5070,7 +5074,8 @@
       "status": "optimal",
       "timed_out": false,
       "has_incumbent": true,
-      "runtime": 4.907780083000006
+      "runtime": 4.968213167000016,
+      "time_limit": 600
     },
     "exact": {
       "status": "optimal",
@@ -5089,7 +5094,7 @@
     "schema_version": 3,
     "implementation_version": "consolidated-map-size-v3",
     "inputs": "1fdf4d54e3e82c593ad8f004dcf451e9139a4b6629cd0b8f786d3011c82d8558",
-    "settings": "d9d3864d0f55b37463c5bae2391b12cdbfe70a5595283f679e1825b72e4d778e"
+    "settings": "1a33eb018ba04976944c042ba48f2c5e909820f7827227e6101c7143c33d6479"
   },
   "evaluation_recipe": {
     "pruning": {

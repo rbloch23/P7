@@ -1,0 +1,152 @@
+{
+  "subset": "timed_out: at least one solver reached its time limit",
+  "instance_ids": [
+    "test_n100_tmax_2.5_0005",
+    "test_n100_tmax_2.5_0008",
+    "test_n100_tmax_2.5_0013",
+    "test_n100_tmax_2.5_0016",
+    "test_n100_tmax_2.5_0032",
+    "test_n100_tmax_2.5_0033",
+    "test_n100_tmax_2.5_0035",
+    "test_n100_tmax_2.5_0041",
+    "test_n100_tmax_2.5_0050"
+  ],
+  "dropped_instances": [],
+  "bound_sources": {
+    "test_n100_tmax_2.5_0005": "gurobi_objbound",
+    "test_n100_tmax_2.5_0008": "gurobi_objbound",
+    "test_n100_tmax_2.5_0013": "gurobi_objbound",
+    "test_n100_tmax_2.5_0016": "gurobi_objbound",
+    "test_n100_tmax_2.5_0032": "gurobi_objbound",
+    "test_n100_tmax_2.5_0033": "gurobi_objbound",
+    "test_n100_tmax_2.5_0035": "gurobi_objbound",
+    "test_n100_tmax_2.5_0041": "gurobi_objbound",
+    "test_n100_tmax_2.5_0050": "gurobi_objbound"
+  },
+  "displayed_methods": [
+    "pexact"
+  ],
+  "gap_metric": "100 * (objective_bound - method_score) / objective_bound",
+  "runtime_metric": "100 * (exact_runtime - pexact_runtime) / exact_runtime",
+  "interpretation": "When Exact timed out its runtime is the limit, so the improvement is a lower bound; the gap is measured against a bound, so it overstates the true optimality gap.",
+  "observations": [
+    {
+      "instance_id": "test_n100_tmax_2.5_0005",
+      "gap_percent": 19.911333098147313,
+      "runtime_improvement_percent": -0.01787749069508443,
+      "objective_bound": 438.5920051146991,
+      "bound_source": "gurobi_objbound",
+      "pexact_score": 351.26249003446804,
+      "exact_runtime_seconds": 600.0049773749997,
+      "pexact_runtime_seconds": 600.112243209,
+      "exact_timed_out": true,
+      "pexact_timed_out": true,
+      "improvement_is_lower_bound": true
+    },
+    {
+      "instance_id": "test_n100_tmax_2.5_0008",
+      "gap_percent": 10.10689189555446,
+      "runtime_improvement_percent": 92.89585927546955,
+      "objective_bound": 400.17555128963005,
+      "bound_source": "gurobi_objbound",
+      "pexact_score": 359.73024092834805,
+      "exact_runtime_seconds": 600.0091365000007,
+      "pexact_runtime_seconds": 42.62549341700003,
+      "exact_timed_out": true,
+      "pexact_timed_out": false,
+      "improvement_is_lower_bound": true
+    },
+    {
+      "instance_id": "test_n100_tmax_2.5_0013",
+      "gap_percent": 7.7821831045174905,
+      "runtime_improvement_percent": -0.06675248565888167,
+      "objective_bound": 405.98423372932757,
+      "bound_source": "gurobi_objbound",
+      "pexact_score": 374.38979728503904,
+      "exact_runtime_seconds": 600.0126138329997,
+      "pexact_runtime_seconds": 600.4131371670001,
+      "exact_timed_out": true,
+      "pexact_timed_out": true,
+      "improvement_is_lower_bound": true
+    },
+    {
+      "instance_id": "test_n100_tmax_2.5_0016",
+      "gap_percent": 10.921033282354186,
+      "runtime_improvement_percent": -0.02126629687633169,
+      "objective_bound": 423.9479153453651,
+      "bound_source": "gurobi_objbound",
+      "pexact_score": 377.64842241065105,
+      "exact_runtime_seconds": 600.0078845000007,
+      "pexact_runtime_seconds": 600.1354839579999,
+      "exact_timed_out": true,
+      "pexact_timed_out": true,
+      "improvement_is_lower_bound": true
+    },
+    {
+      "instance_id": "test_n100_tmax_2.5_0032",
+      "gap_percent": 8.035729800671378,
+      "runtime_improvement_percent": 52.297122591566506,
+      "objective_bound": 388.4101535440409,
+      "bound_source": "gurobi_objbound",
+      "pexact_score": 357.19856308686894,
+      "exact_runtime_seconds": 600.0065095830014,
+      "pexact_runtime_seconds": 286.2203697089999,
+      "exact_timed_out": true,
+      "pexact_timed_out": false,
+      "improvement_is_lower_bound": true
+    },
+    {
+      "instance_id": "test_n100_tmax_2.5_0033",
+      "gap_percent": 6.408905878964575,
+      "runtime_improvement_percent": -0.06515801984240104,
+      "objective_bound": 414.19941176742316,
+      "bound_source": "gurobi_objbound",
+      "pexact_score": 387.6537613160241,
+      "exact_runtime_seconds": 600.0130543340001,
+      "pexact_runtime_seconds": 600.4040109590001,
+      "exact_timed_out": true,
+      "pexact_timed_out": true,
+      "improvement_is_lower_bound": true
+    },
+    {
+      "instance_id": "test_n100_tmax_2.5_0035",
+      "gap_percent": 4.210410156822998,
+      "runtime_improvement_percent": -0.0388750328679833,
+      "objective_bound": 436.6787023380105,
+      "bound_source": "gurobi_objbound",
+      "pexact_score": 418.29273790208805,
+      "exact_runtime_seconds": 600.0330386669993,
+      "pexact_runtime_seconds": 600.2663017079999,
+      "exact_timed_out": true,
+      "pexact_timed_out": true,
+      "improvement_is_lower_bound": true
+    },
+    {
+      "instance_id": "test_n100_tmax_2.5_0041",
+      "gap_percent": 11.693929773964202,
+      "runtime_improvement_percent": 98.16425375246804,
+      "objective_bound": 422.72310487699593,
+      "bound_source": "gurobi_objbound",
+      "pexact_score": 373.290161854359,
+      "exact_runtime_seconds": 600.0409401249999,
+      "pexact_runtime_seconds": 11.015229042000101,
+      "exact_timed_out": true,
+      "pexact_timed_out": false,
+      "improvement_is_lower_bound": true
+    },
+    {
+      "instance_id": "test_n100_tmax_2.5_0050",
+      "gap_percent": 2.2695373290696566,
+      "runtime_improvement_percent": -0.0013251562379361747,
+      "objective_bound": 414.8498654850433,
+      "bound_source": "gurobi_objbound",
+      "pexact_score": 405.434692928265,
+      "exact_runtime_seconds": 600.0361146669966,
+      "pexact_runtime_seconds": 600.044066083,
+      "exact_timed_out": true,
+      "pexact_timed_out": true,
+      "improvement_is_lower_bound": true
+    }
+  ],
+  "omitted": []
+}

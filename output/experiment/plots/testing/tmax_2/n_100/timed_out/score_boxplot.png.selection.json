@@ -1,0 +1,31 @@
+{
+  "stage": "plot_score_boxplot",
+  "split": "testing",
+  "subset": "timed_out",
+  "input": {
+    "mode": "folder",
+    "directory": "instances/testing/tmax_2/n_100"
+  },
+  "instance_ids": [
+    "test_n100_tmax_2_0003",
+    "test_n100_tmax_2_0004",
+    "test_n100_tmax_2_0007",
+    "test_n100_tmax_2_0009",
+    "test_n100_tmax_2_0010",
+    "test_n100_tmax_2_0011",
+    "test_n100_tmax_2_0013",
+    "test_n100_tmax_2_0015",
+    "test_n100_tmax_2_0018",
+    "test_n100_tmax_2_0019",
+    "test_n100_tmax_2_0023",
+    "test_n100_tmax_2_0026",
+    "test_n100_tmax_2_0027",
+    "test_n100_tmax_2_0031",
+    "test_n100_tmax_2_0032",
+    "test_n100_tmax_2_0034",
+    "test_n100_tmax_2_0035",
+    "test_n100_tmax_2_0041",
+    "test_n100_tmax_2_0050"
+  ],
+  "dropped_instances": []
+}

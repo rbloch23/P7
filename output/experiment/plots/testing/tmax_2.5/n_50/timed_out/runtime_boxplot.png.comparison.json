@@ -1,0 +1,74 @@
+{
+  "subset": "timed_out: at least one solver reached its time limit",
+  "instance_ids": [
+    "test_n50_tmax_2.5_0008",
+    "test_n50_tmax_2.5_0012",
+    "test_n50_tmax_2.5_0031"
+  ],
+  "dropped_instances": [],
+  "bound_sources": {
+    "test_n50_tmax_2.5_0008": "gurobi_objbound",
+    "test_n50_tmax_2.5_0012": "gurobi_objbound",
+    "test_n50_tmax_2.5_0031": "gurobi_objbound"
+  },
+  "metric": "runtime",
+  "displayed_methods": [
+    "exact",
+    "gat_exact",
+    "grasp",
+    "grasp_fast"
+  ],
+  "score_metric": "100 * (objective_bound - method_score) / objective_bound",
+  "reference": "Gurobi ObjBound of the full-instance Exact run; Exact proven-optimal score when Exact finished",
+  "positive_means": "lower_score_than_bound; an upper limit on the true optimality gap",
+  "runtime_censoring": "timed-out runtimes are recorded at the limit and are lower bounds on the true runtime",
+  "time_limits_seconds": [
+    600.0
+  ],
+  "methods": {
+    "exact": {
+      "values": [
+        600.0659465419994,
+        600.1628221659994,
+        600.001217459001
+      ],
+      "timed_out_values": [
+        600.0659465419994,
+        600.1628221659994,
+        600.001217459001
+      ],
+      "trivial_fallback_count": 0
+    },
+    "gat_exact": {
+      "values": [
+        600.141362125,
+        600.2852751249999,
+        596.4967710000001
+      ],
+      "timed_out_values": [
+        600.141362125,
+        600.2852751249999,
+        596.4967710000001
+      ],
+      "trivial_fallback_count": 0
+    },
+    "grasp": {
+      "values": [
+        8.905138375000206,
+        9.32309499999974,
+        14.55352429100003
+      ],
+      "timed_out_values": [],
+      "trivial_fallback_count": 0
+    },
+    "grasp_fast": {
+      "values": [
+        1.0651573750001262,
+        1.091145499999584,
+        1.8509383749997141
+      ],
+      "timed_out_values": [],
+      "trivial_fallback_count": 0
+    }
+  }
+}

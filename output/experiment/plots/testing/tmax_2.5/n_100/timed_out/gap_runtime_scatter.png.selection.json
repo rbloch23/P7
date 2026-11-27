@@ -1,0 +1,21 @@
+{
+  "stage": "plot_gap_runtime_scatter",
+  "split": "testing",
+  "subset": "timed_out",
+  "input": {
+    "mode": "folder",
+    "directory": "instances/testing/tmax_2.5/n_100"
+  },
+  "instance_ids": [
+    "test_n100_tmax_2.5_0005",
+    "test_n100_tmax_2.5_0008",
+    "test_n100_tmax_2.5_0013",
+    "test_n100_tmax_2.5_0016",
+    "test_n100_tmax_2.5_0032",
+    "test_n100_tmax_2.5_0033",
+    "test_n100_tmax_2.5_0035",
+    "test_n100_tmax_2.5_0041",
+    "test_n100_tmax_2.5_0050"
+  ],
+  "dropped_instances": []
+}

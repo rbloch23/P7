@@ -1,0 +1,69 @@
+% Requires \usepackage{longtable}
+% Instances where at least one solver reached its time limit.
+% Gap = 100 * (bound - method score) / bound, where bound is Gurobi ObjBound
+% from the full-instance Exact run, or Exact's proven-optimal score if Exact finished.
+\begin{longtable}{lrrrr}
+\caption{Runtime per timed-out test instance (seconds)}\\
+\hline
+Instance & exact & pexact & GRASP & GRASP\_fast \\
+\hline
+\endfirsthead
+\hline
+Instance & exact & pexact & GRASP & GRASP\_fast \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\multicolumn{5}{l}{\footnotesize $^\dagger$Reached the time limit (600 s); the true runtime is at least this value.}\\
+\endlastfoot
+test\_n100\_tmax\_2.5\_0005 & 600.005$^\dagger$ & 600.112$^\dagger$ & 76.679 & 9.258 \\
+test\_n100\_tmax\_2.5\_0008 & 600.009$^\dagger$ & 42.625 & 55.987 & 7.145 \\
+test\_n100\_tmax\_2.5\_0013 & 600.013$^\dagger$ & 600.413$^\dagger$ & 62.062 & 7.414 \\
+test\_n100\_tmax\_2.5\_0016 & 600.008$^\dagger$ & 600.135$^\dagger$ & 75.808 & 9.764 \\
+test\_n100\_tmax\_2.5\_0032 & 600.007$^\dagger$ & 286.220 & 58.562 & 7.182 \\
+test\_n100\_tmax\_2.5\_0033 & 600.013$^\dagger$ & 600.404$^\dagger$ & 59.545 & 7.692 \\
+test\_n100\_tmax\_2.5\_0035 & 600.033$^\dagger$ & 600.266$^\dagger$ & 73.178 & 9.049 \\
+test\_n100\_tmax\_2.5\_0041 & 600.041$^\dagger$ & 11.015 & 77.725 & 9.654 \\
+test\_n100\_tmax\_2.5\_0050 & 600.036$^\dagger$ & 600.044$^\dagger$ & 72.161 & 9.571 \\
+\hline
+Minimum & 600.005 & 11.015 & 55.987 & 7.145 \\
+Lower quartile & 600.008 & 286.220 & 59.545 & 7.414 \\
+Median & 600.013 & 600.112 & 72.161 & 9.049 \\
+Upper quartile & 600.033 & 600.266 & 75.808 & 9.571 \\
+Maximum & 600.041 & 600.413 & 77.725 & 9.764 \\
+Mean & 600.018 & 437.915 & 67.968 & 8.525 \\
+\end{longtable}
+\medskip
+\begin{longtable}{lrrrr}
+\caption{Gap to Gurobi bound per timed-out test instance (percent)}\\
+\hline
+Instance & exact & pexact & GRASP & GRASP\_fast \\
+\hline
+\endfirsthead
+\hline
+Instance & exact & pexact & GRASP & GRASP\_fast \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\multicolumn{5}{l}{\footnotesize $^\dagger$Best solution found before the time limit.}\\
+\endlastfoot
+test\_n100\_tmax\_2.5\_0005 & 39.384$^\dagger$ & 19.911$^\dagger$ & 15.388 & 15.388 \\
+test\_n100\_tmax\_2.5\_0008 & 17.492$^\dagger$ & 10.107 & 10.107 & 11.092 \\
+test\_n100\_tmax\_2.5\_0013 & 7.817$^\dagger$ & 7.782$^\dagger$ & 12.586 & 13.124 \\
+test\_n100\_tmax\_2.5\_0016 & 8.671$^\dagger$ & 10.921$^\dagger$ & 10.594 & 14.092 \\
+test\_n100\_tmax\_2.5\_0032 & 10.642$^\dagger$ & 8.036 & 11.297 & 12.327 \\
+test\_n100\_tmax\_2.5\_0033 & 4.871$^\dagger$ & 6.409$^\dagger$ & 10.821 & 12.066 \\
+test\_n100\_tmax\_2.5\_0035 & 4.257$^\dagger$ & 4.210$^\dagger$ & 6.160 & 8.696 \\
+test\_n100\_tmax\_2.5\_0041 & 13.332$^\dagger$ & 11.694 & 11.249 & 11.249 \\
+test\_n100\_tmax\_2.5\_0050 & 3.550$^\dagger$ & 2.270$^\dagger$ & 13.401 & 14.361 \\
+\hline
+Minimum & 3.550 & 2.270 & 6.160 & 8.696 \\
+Lower quartile & 4.871 & 6.409 & 10.594 & 11.249 \\
+Median & 8.671 & 8.036 & 11.249 & 12.327 \\
+Upper quartile & 13.332 & 10.921 & 12.586 & 14.092 \\
+Maximum & 39.384 & 19.911 & 15.388 & 15.388 \\
+Mean & 12.224 & 9.038 & 11.289 & 12.488 \\
+\end{longtable}

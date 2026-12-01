@@ -19,6 +19,7 @@ PLOT_TYPES = (
     'plot_node_importance_nodes_per_tmax',
     'plot_average_importance',
     'plot_route_retention',
+    'plot_pruning_scatter',
 )
 from orienteering.core.artifacts import atomic_json
 from orienteering.instances.data import load_input
@@ -160,6 +161,23 @@ def _render_plot_type(settings, stage, model_path, results_directory, plots_dire
                         peak_options,
                         title=group_title(group_entries),
                     ))
+                elif stage == 'plot_pruning_scatter':
+                    observations = [{
+                        'instance_id': iid,
+                        'instance_label': _instance_plot_title(iid, instance),
+                        'removed_nodes': row['gat_exact']['removed_nodes'],
+                        'exact_route': row['exact']['route'],
+                    } for iid, instance, row in group_entries]
+                    paths.append(charts.plot_pruning_scatter(
+                        observations,
+                        path,
+                        title=group_title(group_entries),
+                    ))
+                    paths.append(charts.save_pruning_scatter_table_latex(
+                        observations,
+                        destination / 'pruning_scatter_table.tex',
+                        title=group_title(group_entries),
+                    ))
                 else:
                     diagnostics = [_diagnostic(iid, instance, row) for iid, instance, row in group_entries]
                     if stage == 'plot_importance_distribution':
@@ -190,9 +208,10 @@ def _render_comparison_subsets(settings, stage, split, destination, group_entrie
     """Write completed/ (unchanged renderers) and timed_out/ (incumbents vs ObjBound)."""
     from orienteering.plotting import charts, timeouts
     completed, timed_out = [], []
-    for iid, _, row in group_entries:
+    for iid, instance, row in group_entries:
         results = timeouts.comparison_results(row)
-        (timed_out if timeouts.any_timed_out(row, results) else completed).append((iid, row, results))
+        (timed_out if timeouts.any_timed_out(row, results) else completed).append(
+            (iid, instance, row, results))
     name = stage.removeprefix('plot_') + '.png'
     paths = []
 
@@ -201,11 +220,13 @@ def _render_comparison_subsets(settings, stage, split, destination, group_entrie
             'input': settings['plotting'].get('input', {'mode': 'grid'}), 'instance_ids': ids, **extra})
 
     if completed:
-        comparison = {'title': title, 'instances': [{'instance_id': iid, 'methods': {method: {
+        comparison = {'title': title, 'instances': [{'instance_id': iid,
+            'instance_label': _instance_plot_title(iid, instance), 'methods': {method: {
             **result,
             'objective_score': result['score'],
             'reference_proven_optimal': bool(result.get('optimal', False)),
-        } for method, (result, _, _) in results.items()}} for iid, _, results in completed]}
+        } for method, (result, _, _) in results.items()}}
+            for iid, instance, _, results in completed]}
         renderer = {
             'plot_score_boxplot': charts.plot_solution_score_boxplot,
             'plot_runtime_boxplot': charts.plot_solution_runtime_boxplot,
@@ -216,12 +237,17 @@ def _render_comparison_subsets(settings, stage, split, destination, group_entrie
         if stage == 'plot_runtime_boxplot':
             paths.append(charts.save_comparison_tables_latex(
                 comparison, destination / 'completed' / 'comparison_tables.tex'))
-        selection(path, [iid for iid, _, _ in completed], 'completed')
+        selection(path, [iid for iid, _, _, _ in completed], 'completed')
     else:
         print(f'[{stage}] {split}/{title}: no completed instances; skipping completed/{name}.', flush=True)
 
     if timed_out:
-        comparison = timeouts.build_timeout_comparison(title, [(iid, row) for iid, row, _ in timed_out])
+        comparison = timeouts.build_timeout_comparison(
+            title, [(iid, row) for iid, _, row, _ in timed_out])
+        instance_labels = {iid: _instance_plot_title(iid, instance)
+                           for iid, instance, _, _ in timed_out}
+        for instance in comparison['instances']:
+            instance['instance_label'] = instance_labels[instance['instance_id']]
         dropped = comparison['dropped_instances']
         if dropped:
             print(f'[{stage}] {split}/{title}: {len(dropped)} timed-out instance(s) have no Gurobi bound and are '
@@ -258,6 +284,7 @@ def run_plot(settings, stage, model_path, results_directory, plots_directory):
         'plot_instance_analytics': ('plot_node_importance',),
         'plot_elbow_no_peaks': ('plot_node_importance_no_peaks',),
         'plot_nodes_per_tmax': ('plot_node_importance_nodes_per_tmax',),
+        'pruning_scatter': ('plot_pruning_scatter',),
         'plot_general_analytics': ('plot_score_boxplot', 'plot_runtime_boxplot',
                 'plot_gap_runtime_scatter',
             'plot_importance_distribution', 'plot_average_importance', 'plot_route_retention'),
@@ -265,7 +292,7 @@ def run_plot(settings, stage, model_path, results_directory, plots_directory):
     if stage == 'plot':
         return [path for group in PLOT_STAGES for path in run_plot(settings, group, model_path, results_directory, plots_directory)]
     if stage not in groups:
-        raise ValueError('Choose plot_instances, plot_instance_analytics, plot_general_analytics, plot_elbow_no_peaks, plot_nodes_per_tmax, or plot.')
+        raise ValueError('Choose plot_instances, plot_instance_analytics, plot_general_analytics, plot_elbow_no_peaks, plot_nodes_per_tmax, pruning_scatter, or plot.')
     split = settings['plotting'].get('split', 'testing')
     splits = ('training', 'testing') if split == 'both' else (split,)
     paths = []
@@ -292,6 +319,7 @@ def run_plot(settings, stage, model_path, results_directory, plots_directory):
                 'plot_node_importance_nodes_per_tmax': {'gat_exact'},
                 'plot_importance_distribution': {'gat_exact'}, 'plot_average_importance': {'gat_exact'},
                 'plot_route_retention': {'exact', 'gat_exact'},
+                'plot_pruning_scatter': {'exact', 'gat_exact'},
                   'plot_gap_runtime_scatter': {'exact'}}.get(kind, set())
             if kind.startswith('plot_grasp_'):
                 required = {kind.removeprefix('plot_')}
@@ -307,6 +335,13 @@ def run_plot(settings, stage, model_path, results_directory, plots_directory):
             if kind == 'plot_gap_runtime_scatter':
                 eligible = {iid for iid in eligible if any(
                     method == 'gat_exact' or method == 'grasp' or method.startswith('grasp_') for method in available(iid))}
+            if kind == 'plot_pruning_scatter':
+                eligible = {
+                    iid for iid in eligible
+                    if by_id[iid]['exact'].get('optimal', False)
+                    and by_id[iid]['gat_exact'].get('removed_nodes') is not None
+                    and not any_timed_out(by_id[iid])
+                }
             if kind in COMPARISON_STAGES:
                 # A timed-out Exact without an incumbent can still supply the ObjBound reference.
                 eligible |= {iid for iid in ids if iid in by_id and any_timed_out(by_id[iid])
@@ -315,10 +350,17 @@ def run_plot(settings, stage, model_path, results_directory, plots_directory):
                 print(f'[{stage}] {split}: skipping {kind}; no compatible saved observations.', flush=True)
                 continue
             if eligible != ids:
-                print(
-                    f'[{stage}] {split}: {kind} uses {len(eligible)}/{len(ids)} instances; missing saved methods skipped.',
-                    flush=True,
-                )
+                if kind == 'plot_pruning_scatter':
+                    print(
+                        f'[{stage}] {split}: {kind} uses {len(eligible)}/{len(ids)} completed instances; '
+                        'timed-out or unproven Exact results skipped.',
+                        flush=True,
+                    )
+                else:
+                    print(
+                        f'[{stage}] {split}: {kind} uses {len(eligible)}/{len(ids)} instances; missing saved methods skipped.',
+                        flush=True,
+                    )
             # Keep the public selection unchanged; restrict the loaded records
             # internally without reintroducing user-facing instance-ID settings.
             paths.extend(_render_plot_type(local, kind, model_path, results_directory, plots_directory, eligible))

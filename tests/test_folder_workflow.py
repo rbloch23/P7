@@ -107,6 +107,74 @@ class FolderWorkflowTests(unittest.TestCase):
         tables = next(path for path in plots if path.name == 'comparison_tables.tex')
         self.assertIn(r'\begin{longtable}', tables.read_text(encoding='utf-8'))
 
+    def test_pruning_scatter_uses_only_completed_exact_instances(self):
+        from orienteering.instances.data import validate_route
+        from orienteering.pipeline.files import signature
+
+        results = self.root / 'pruning_results'
+        results.mkdir()
+        for iid, instance in self.scenarios:
+            route = [instance.source, instance.sink]
+            score = validate_route(instance, route, 0).score
+            row = {
+                'instance_id': iid,
+                'content_signature': signature(instance),
+                'instance_file': str(self.inputs / f'{iid}.txt'),
+                'exact': {'route': route, 'score': score, 'optimal': True},
+                'gat_exact': {'route': route, 'score': score, 'removed_nodes': [2]},
+            }
+            if iid == 'a':
+                row['evaluation_outcomes'] = {
+                    'grasp': {'status': 'time_limit', 'timed_out': True},
+                }
+            (results / f'{iid}.json').write_text(json.dumps(row))
+        self.s['_public']['plotting']['results_directory'] = str(results)
+        plots = run_plot(self.s, 'pruning_scatter', None, self.root / 'unused', self.root / 'plots')
+        image = next(path for path in plots if path.suffix == '.png')
+        selection = json.loads(Path(str(image) + '.selection.json').read_text())
+        data = json.loads(Path(str(image) + '.curve.json').read_text())
+        table = next(path for path in plots if path.name == 'pruning_scatter_table.tex')
+        self.assertEqual(selection['instance_ids'], ['b'])
+        self.assertEqual([row['instance_id'] for row in data['observations']], ['b'])
+        self.assertEqual(data['observations'][0]['optimal_pruned_nodes'], 0)
+        self.assertEqual(data['observations'][0]['non_optimal_pruned_nodes'], 1)
+        tex = table.read_text()
+        self.assertIn(r'\begin{longtable}{lrrr}', tex)
+        self.assertIn(r'Instance & Non-opt & Opt & Total \\', tex)
+        self.assertIn(r'N=3, tmax=200, ID=b & 1 & 0 & 1 \\', tex)
+        self.assertIn(r'Minimum & 1.000 & 0.000 & 1.000 \\', tex)
+        self.assertIn(r'Lower quartile & 1.000 & 0.000 & 1.000 \\', tex)
+        self.assertIn(r'Median & 1.000 & 0.000 & 1.000 \\', tex)
+        self.assertIn(r'Upper quartile & 1.000 & 0.000 & 1.000 \\', tex)
+        self.assertIn(r'Maximum & 1.000 & 0.000 & 1.000 \\', tex)
+        self.assertIn(r'Mean & 1.000 & 0.000 & 1.000 \\', tex)
+
+        for iid, _ in self.scenarios:
+            row_path = results / f'{iid}.json'
+            row = json.loads(row_path.read_text())
+            row['evaluation_outcomes'] = {
+                'grasp': {'status': 'time_limit', 'timed_out': True},
+            }
+            row_path.write_text(json.dumps(row))
+        from orienteering.pipeline.runner import run_experiment
+        config = deepcopy(self.s['_public'])
+        config['output_directory'] = str(self.root / 'plots_without_completed')
+        settings_path = self.root / 'pruning_scatter_settings.json'
+        settings_path.write_text(json.dumps(config))
+        self.assertEqual(run_experiment(settings_path, stages=['pruning_scatter'])['stages'], ['pruning_scatter'])
+        self.assertFalse(list((self.root / 'plots_without_completed' / 'plots').rglob('pruning_scatter.png')))
+
+        for iid, _ in self.scenarios:
+            row_path = results / f'{iid}.json'
+            row = json.loads(row_path.read_text())
+            row.pop('evaluation_outcomes')
+            row['exact']['optimal'] = False
+            row_path.write_text(json.dumps(row))
+        config['output_directory'] = str(self.root / 'plots_without_proven_exact')
+        settings_path.write_text(json.dumps(config))
+        run_experiment(settings_path, stages=['pruning_scatter'])
+        self.assertFalse(list((self.root / 'plots_without_proven_exact' / 'plots').rglob('pruning_scatter.png')))
+
     def test_missing_required_label_method_is_not_silently_replaced(self):
         self.solve();self.s['_public']['train']['grasp_method']='grasp_unknown'
         with self.assertRaisesRegex(ValueError,'labels unavailable'):

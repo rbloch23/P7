@@ -349,7 +349,7 @@ def save_timeout_comparison_tables_latex(comparison, output_path):
                 cells.append(_cell(value, result.get('timed_out', False)))
                 if _finite(value):
                     collected[method].append(value)
-            rows.append((instance['instance_id'], cells))
+            rows.append((instance.get('instance_label', instance['instance_id']), cells))
         summaries = [(label, [fn(collected[m]) if collected[m] else None for m in TABLE_METHODS])
                      for label, fn in statistics]
         tables[key] = (rows, summaries)

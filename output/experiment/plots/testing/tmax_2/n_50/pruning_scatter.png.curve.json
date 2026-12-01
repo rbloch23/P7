@@ -1,0 +1,520 @@
+{
+  "x_metric": "optimal_pruned_nodes",
+  "y_metric": "non_optimal_pruned_nodes",
+  "optimal_nodes_definition": "nodes on the proven-optimal Exact route",
+  "dots": [
+    {
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 11,
+      "observation_count": 7,
+      "instance_ids": [
+        "test_n50_tmax_2_0001",
+        "test_n50_tmax_2_0008",
+        "test_n50_tmax_2_0010",
+        "test_n50_tmax_2_0012",
+        "test_n50_tmax_2_0021",
+        "test_n50_tmax_2_0029",
+        "test_n50_tmax_2_0046"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 10,
+      "observation_count": 5,
+      "instance_ids": [
+        "test_n50_tmax_2_0002",
+        "test_n50_tmax_2_0031",
+        "test_n50_tmax_2_0033",
+        "test_n50_tmax_2_0035",
+        "test_n50_tmax_2_0042"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 9,
+      "observation_count": 9,
+      "instance_ids": [
+        "test_n50_tmax_2_0003",
+        "test_n50_tmax_2_0005",
+        "test_n50_tmax_2_0007",
+        "test_n50_tmax_2_0015",
+        "test_n50_tmax_2_0020",
+        "test_n50_tmax_2_0037",
+        "test_n50_tmax_2_0041",
+        "test_n50_tmax_2_0043",
+        "test_n50_tmax_2_0049"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 14,
+      "observation_count": 1,
+      "instance_ids": [
+        "test_n50_tmax_2_0004"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 15,
+      "observation_count": 1,
+      "instance_ids": [
+        "test_n50_tmax_2_0006"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 13,
+      "observation_count": 4,
+      "instance_ids": [
+        "test_n50_tmax_2_0009",
+        "test_n50_tmax_2_0027",
+        "test_n50_tmax_2_0039",
+        "test_n50_tmax_2_0050"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 7,
+      "non_optimal_pruned_nodes": 18,
+      "observation_count": 1,
+      "instance_ids": [
+        "test_n50_tmax_2_0011"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 1,
+      "non_optimal_pruned_nodes": 12,
+      "observation_count": 1,
+      "instance_ids": [
+        "test_n50_tmax_2_0013"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 6,
+      "observation_count": 1,
+      "instance_ids": [
+        "test_n50_tmax_2_0014"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 5,
+      "observation_count": 1,
+      "instance_ids": [
+        "test_n50_tmax_2_0016"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 1,
+      "non_optimal_pruned_nodes": 10,
+      "observation_count": 1,
+      "instance_ids": [
+        "test_n50_tmax_2_0017"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 4,
+      "non_optimal_pruned_nodes": 9,
+      "observation_count": 1,
+      "instance_ids": [
+        "test_n50_tmax_2_0018"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 2,
+      "non_optimal_pruned_nodes": 15,
+      "observation_count": 1,
+      "instance_ids": [
+        "test_n50_tmax_2_0019"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 1,
+      "non_optimal_pruned_nodes": 16,
+      "observation_count": 1,
+      "instance_ids": [
+        "test_n50_tmax_2_0022"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 12,
+      "observation_count": 2,
+      "instance_ids": [
+        "test_n50_tmax_2_0023",
+        "test_n50_tmax_2_0025"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 3,
+      "observation_count": 1,
+      "instance_ids": [
+        "test_n50_tmax_2_0024"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 7,
+      "observation_count": 2,
+      "instance_ids": [
+        "test_n50_tmax_2_0026",
+        "test_n50_tmax_2_0034"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 4,
+      "observation_count": 1,
+      "instance_ids": [
+        "test_n50_tmax_2_0028"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 2,
+      "non_optimal_pruned_nodes": 9,
+      "observation_count": 1,
+      "instance_ids": [
+        "test_n50_tmax_2_0032"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 2,
+      "non_optimal_pruned_nodes": 7,
+      "observation_count": 1,
+      "instance_ids": [
+        "test_n50_tmax_2_0036"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 8,
+      "observation_count": 2,
+      "instance_ids": [
+        "test_n50_tmax_2_0038",
+        "test_n50_tmax_2_0044"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 2,
+      "non_optimal_pruned_nodes": 11,
+      "observation_count": 1,
+      "instance_ids": [
+        "test_n50_tmax_2_0040"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 1,
+      "non_optimal_pruned_nodes": 13,
+      "observation_count": 2,
+      "instance_ids": [
+        "test_n50_tmax_2_0045",
+        "test_n50_tmax_2_0048"
+      ]
+    },
+    {
+      "optimal_pruned_nodes": 1,
+      "non_optimal_pruned_nodes": 11,
+      "observation_count": 1,
+      "instance_ids": [
+        "test_n50_tmax_2_0047"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "instance_id": "test_n50_tmax_2_0001",
+      "instance_label": "N=50, tmax=200, ID=0001",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 11
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0002",
+      "instance_label": "N=50, tmax=200, ID=0002",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 10
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0003",
+      "instance_label": "N=50, tmax=200, ID=0003",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 9
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0004",
+      "instance_label": "N=50, tmax=200, ID=0004",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 14
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0005",
+      "instance_label": "N=50, tmax=200, ID=0005",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 9
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0006",
+      "instance_label": "N=50, tmax=200, ID=0006",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 15
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0007",
+      "instance_label": "N=50, tmax=200, ID=0007",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 9
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0008",
+      "instance_label": "N=50, tmax=200, ID=0008",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 11
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0009",
+      "instance_label": "N=50, tmax=200, ID=0009",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 13
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0010",
+      "instance_label": "N=50, tmax=200, ID=0010",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 11
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0011",
+      "instance_label": "N=50, tmax=200, ID=0011",
+      "optimal_pruned_nodes": 7,
+      "non_optimal_pruned_nodes": 18
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0012",
+      "instance_label": "N=50, tmax=200, ID=0012",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 11
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0013",
+      "instance_label": "N=50, tmax=200, ID=0013",
+      "optimal_pruned_nodes": 1,
+      "non_optimal_pruned_nodes": 12
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0014",
+      "instance_label": "N=50, tmax=200, ID=0014",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 6
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0015",
+      "instance_label": "N=50, tmax=200, ID=0015",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 9
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0016",
+      "instance_label": "N=50, tmax=200, ID=0016",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 5
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0017",
+      "instance_label": "N=50, tmax=200, ID=0017",
+      "optimal_pruned_nodes": 1,
+      "non_optimal_pruned_nodes": 10
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0018",
+      "instance_label": "N=50, tmax=200, ID=0018",
+      "optimal_pruned_nodes": 4,
+      "non_optimal_pruned_nodes": 9
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0019",
+      "instance_label": "N=50, tmax=200, ID=0019",
+      "optimal_pruned_nodes": 2,
+      "non_optimal_pruned_nodes": 15
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0020",
+      "instance_label": "N=50, tmax=200, ID=0020",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 9
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0021",
+      "instance_label": "N=50, tmax=200, ID=0021",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 11
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0022",
+      "instance_label": "N=50, tmax=200, ID=0022",
+      "optimal_pruned_nodes": 1,
+      "non_optimal_pruned_nodes": 16
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0023",
+      "instance_label": "N=50, tmax=200, ID=0023",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 12
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0024",
+      "instance_label": "N=50, tmax=200, ID=0024",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 3
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0025",
+      "instance_label": "N=50, tmax=200, ID=0025",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 12
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0026",
+      "instance_label": "N=50, tmax=200, ID=0026",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 7
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0027",
+      "instance_label": "N=50, tmax=200, ID=0027",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 13
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0028",
+      "instance_label": "N=50, tmax=200, ID=0028",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 4
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0029",
+      "instance_label": "N=50, tmax=200, ID=0029",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 11
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0031",
+      "instance_label": "N=50, tmax=200, ID=0031",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 10
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0032",
+      "instance_label": "N=50, tmax=200, ID=0032",
+      "optimal_pruned_nodes": 2,
+      "non_optimal_pruned_nodes": 9
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0033",
+      "instance_label": "N=50, tmax=200, ID=0033",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 10
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0034",
+      "instance_label": "N=50, tmax=200, ID=0034",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 7
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0035",
+      "instance_label": "N=50, tmax=200, ID=0035",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 10
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0036",
+      "instance_label": "N=50, tmax=200, ID=0036",
+      "optimal_pruned_nodes": 2,
+      "non_optimal_pruned_nodes": 7
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0037",
+      "instance_label": "N=50, tmax=200, ID=0037",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 9
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0038",
+      "instance_label": "N=50, tmax=200, ID=0038",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 8
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0039",
+      "instance_label": "N=50, tmax=200, ID=0039",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 13
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0040",
+      "instance_label": "N=50, tmax=200, ID=0040",
+      "optimal_pruned_nodes": 2,
+      "non_optimal_pruned_nodes": 11
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0041",
+      "instance_label": "N=50, tmax=200, ID=0041",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 9
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0042",
+      "instance_label": "N=50, tmax=200, ID=0042",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 10
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0043",
+      "instance_label": "N=50, tmax=200, ID=0043",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 9
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0044",
+      "instance_label": "N=50, tmax=200, ID=0044",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 8
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0045",
+      "instance_label": "N=50, tmax=200, ID=0045",
+      "optimal_pruned_nodes": 1,
+      "non_optimal_pruned_nodes": 13
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0046",
+      "instance_label": "N=50, tmax=200, ID=0046",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 11
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0047",
+      "instance_label": "N=50, tmax=200, ID=0047",
+      "optimal_pruned_nodes": 1,
+      "non_optimal_pruned_nodes": 11
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0048",
+      "instance_label": "N=50, tmax=200, ID=0048",
+      "optimal_pruned_nodes": 1,
+      "non_optimal_pruned_nodes": 13
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0049",
+      "instance_label": "N=50, tmax=200, ID=0049",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 9
+    },
+    {
+      "instance_id": "test_n50_tmax_2_0050",
+      "instance_label": "N=50, tmax=200, ID=0050",
+      "optimal_pruned_nodes": 0,
+      "non_optimal_pruned_nodes": 13
+    }
+  ]
+}

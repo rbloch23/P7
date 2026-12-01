@@ -54,6 +54,14 @@ class PathOnlyCliTests(unittest.TestCase):
             self.assertEqual(module.main(),0)
         self.assertEqual(runner.call_args.kwargs['evaluation_input'],{'mode':'folder','directory':'instances/subset'})
 
+    def test_pruning_scatter_is_a_cli_stage(self):
+        spec=importlib.util.spec_from_file_location('pruning_scatter_entry',ROOT/'run.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        with patch.object(sys,'argv',['run.py','--stage','pruning_scatter']), \
+             patch('orienteering.pipeline.runner.run_experiment',return_value={}) as runner:
+            self.assertEqual(module.main(),0)
+        self.assertEqual(runner.call_args.kwargs['stages'],['pruning_scatter'])
+
     def test_grid_or_numeric_settings_selection_is_rejected(self):
         settings=load_settings(DEFAULT_SETTINGS_PATH)
         for selection in ({'mode':'grid','n':[50],'tmax':[2.]},

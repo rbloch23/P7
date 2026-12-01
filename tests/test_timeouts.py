@@ -124,12 +124,12 @@ class TimeoutPlotTests(unittest.TestCase):
             self.assertTrue(scatter['observations'][0]['improvement_is_lower_bound'])
             tex = (group / 'timed_out' / 'comparison_tables.tex').read_text()
             self.assertIn(r'Instance & exact & pexact & GRASP & GRASP\_fast \\', tex)
-            self.assertIn(r'a & 180.200$^\dagger$ & 180.500$^\dagger$ & 2.000 & 1.000 \\', tex)
-            self.assertIn(r'a & 20.000$^\dagger$ & 100.000$^\dagger$ & 20.000 & 20.000 \\', tex)
+            self.assertIn(r'N=3, tmax=200, ID=a & 180.200$^\dagger$ & 180.500$^\dagger$ & 2.000 & 1.000 \\', tex)
+            self.assertIn(r'N=3, tmax=200, ID=a & 20.000$^\dagger$ & 100.000$^\dagger$ & 20.000 & 20.000 \\', tex)
             self.assertIn('Omitted (no valid bound): c', tex)
             completed_tex = (group / 'completed' / 'comparison_tables.tex').read_text()
             self.assertNotIn(r'\dagger', completed_tex)
-            self.assertIn(r'b & 5.000 & 1.500 & 2.000 & 1.000 \\', completed_tex)
+            self.assertIn(r'N=3, tmax=200, ID=b & 5.000 & 1.500 & 2.000 & 1.000 \\', completed_tex)
 
 
 class SolveAndEvaluateFallbackTests(unittest.TestCase):

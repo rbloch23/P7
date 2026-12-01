@@ -167,6 +167,7 @@ Inside plotting:
 python run.py --stage plot_instances
 python run.py --stage plot_instance_analytics
 python run.py --stage plot_general_analytics
+python run.py --stage pruning_scatter
 ```
 
 The saved evaluation recipe drives pruning diagnostics. A current checkpoint is
@@ -176,6 +177,16 @@ plotted, but diagnostic reconstruction then uses current peak settings.
 
 Font sizes are configurable under plotting.font_sizes. Route titles retain runtime
 beside score; scatterplots show GAT+Exact only. Score/runtime boxplots are separate.
+`pruning_scatter` writes one point per completed instance: x is the number of
+pruned nodes on the proven-optimal Exact route, and y is the number of pruned
+nodes outside that route. Instances with any recorded solver timeout, or without
+a proven-optimal Exact result, are excluded; no plot is written if none qualify.
+Overlapping observations share one dot, labeled with their count.
+The stage also writes `pruning_scatter_table.tex` beside each plot, listing each
+instance's non-optimal, optimal, and total pruned-node counts, followed by
+minimum, quartile, median, maximum, and mean summary rows.
+Instance rows in the pruning, score, and runtime tables use compact labels of the
+form `N=50, tmax=200, ID=0037`.
 Running `plot_general_analytics` also saves `comparison_tables.tex` beside each
 runtime boxplot, with longtable output for runtimes and score deviations. The LaTeX
 fragment requires `\usepackage{longtable}`; its table cells and summary rows include

@@ -38,7 +38,7 @@ def main():
             parser.error('--n values must be integers of at least 2.')
         if args.tmax is not None and any(not math.isfinite(t) or t <= 0 for t in args.tmax):
             parser.error('--tmax values must be positive finite numbers.')
-    folder_selection_stages = {'grasp_analysis', 'grasp_test', 'grasp_count'}
+    folder_selection_stages = {'grasp_analysis', 'grasp_test', 'grasp_count', 'pruning_scatter'}
     if (args.plot_folder or args.plot_folders) and not all(
         stage == 'plot' or stage.startswith('plot_') or stage in folder_selection_stages
         for stage in stages

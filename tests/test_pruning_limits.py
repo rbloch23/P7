@@ -11,7 +11,11 @@ from orienteering.instances.data import Instance
 from orienteering.model.pruning import prune_vertices
 from orienteering.model.pruning_limit import pruning_limit, validate_upper_bound
 from orienteering.pipeline.evaluation import evaluate_gat_exact
-from orienteering.plotting.charts import plot_node_importance_by_threshold, plot_average_node_importance_by_threshold
+from orienteering.plotting.charts import (
+    plot_node_importance_by_threshold,
+    plot_average_node_importance_by_threshold,
+    plot_pruning_scatter,
+)
 
 
 class PruningLimitTests(unittest.TestCase):
@@ -142,6 +146,52 @@ class PruningLimitTests(unittest.TestCase):
             )
         self.assertEqual(captured['x'], [captured['threshold'], captured['threshold']])
         self.assertEqual(captured['color'][0], captured['color'][1])
+
+    def test_pruning_scatter_counts_pruned_nodes_outside_exact_route(self):
+        with TemporaryDirectory() as temporary:
+            path = Path(temporary) / 'pruning_scatter.png'
+            plot_pruning_scatter([{
+                'instance_id': 'unit',
+                'removed_nodes': [2, 3, 7],
+                'exact_route': [1, 2, 4, 8],
+            }], path)
+            data = json.loads(Path(str(path) + '.curve.json').read_text())
+        self.assertEqual(data['observations'], [{
+            'instance_id': 'unit',
+            'optimal_pruned_nodes': 1,
+            'non_optimal_pruned_nodes': 2,
+        }])
+
+    def test_pruning_scatter_labels_overlapping_observations_in_the_dot(self):
+        captured = {}
+
+        def save(figure, path, data=None):
+            axes = figure.axes[0]
+            figure.canvas.draw()
+            captured['x_ticks'] = axes.get_xticks()
+            captured['y_ticks'] = axes.get_yticks()
+            captured['coordinates'] = axes.collections[0].get_offsets()
+            captured['annotations'] = [item.get_text() for item in axes.texts]
+            captured['annotation_fontsize'] = axes.texts[0].get_fontsize()
+            captured['dots'] = data['dots']
+            plt.close(figure)
+            return Path(path)
+
+        rows = [{
+            'instance_id': iid,
+            'removed_nodes': [2],
+            'exact_route': [1, 2, 4],
+        } for iid in ('first', 'second')]
+        with patch('orienteering.plotting.charts._save', save):
+            plot_pruning_scatter(rows, 'overlap.png')
+        self.assertTrue(all(float(value).is_integer() for value in captured['x_ticks']))
+        self.assertTrue(all(float(value).is_integer() for value in captured['y_ticks']))
+        self.assertEqual(len(captured['coordinates']), 1)
+        self.assertEqual(tuple(captured['coordinates'][0]), (1, 0))
+        self.assertEqual(captured['annotations'], ['2'])
+        self.assertEqual(captured['annotation_fontsize'], plt.rcParams['font.size'] - 2)
+        self.assertEqual(captured['dots'][0]['observation_count'], 2)
+        self.assertEqual(captured['dots'][0]['instance_ids'], ['first', 'second'])
 
     def test_single_settings_file_and_removed_import_stage(self):
         from orienteering.core.config import DEFAULT_SETTINGS_PATH, STAGE_ORDER, load_settings

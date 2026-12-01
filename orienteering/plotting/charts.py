@@ -56,7 +56,16 @@ def _group_title(comparison):
     return title if title else None
 
 
-def _latex_table(title, headers, rows, summary_columns):
+def _latex_table(
+    title,
+    headers,
+    rows,
+    summary_columns,
+    number_formatter=_latex_number,
+    summary_number_formatter=None,
+):
+    if summary_number_formatter is None:
+        summary_number_formatter = number_formatter
     header = 'Instance & ' + ' & '.join(headers) + r' \\'
     lines = [
         r'\begin{longtable}{l' + 'r' * len(headers) + '}',
@@ -75,12 +84,18 @@ def _latex_table(title, headers, rows, summary_columns):
         r'\endlastfoot',
     ]
     for instance_id, values in rows:
-        lines.append(_latex_escape(instance_id) + ' & ' + ' & '.join(_latex_number(value) for value in values) + r' \\')
+        lines.append(_latex_escape(instance_id) + ' & ' + ' & '.join(number_formatter(value) for value in values) + r' \\')
     lines.append(r'\hline')
     for label, values in summary_columns:
-        lines.append(_latex_escape(label) + ' & ' + ' & '.join(_latex_number(value) for value in values) + r' \\')
+        lines.append(_latex_escape(label) + ' & ' + ' & '.join(summary_number_formatter(value) for value in values) + r' \\')
     lines.append(r'\end{longtable}')
     return lines
+
+
+def _latex_integer(value):
+    if isinstance(value, int) and not isinstance(value, bool):
+        return str(value)
+    return '--'
 
 
 def save_comparison_tables_latex(comparison, output_path):
@@ -142,7 +157,7 @@ def save_comparison_tables_latex(comparison, output_path):
             if deviation is not None:
                 deviation_values[method].append(deviation)
 
-        instance_id = instance.get('instance_id', '')
+        instance_id = instance.get('instance_label', instance.get('instance_id', ''))
         runtime_rows.append((instance_id, runtime_row))
         deviation_rows.append((instance_id, deviation_row))
 
@@ -612,6 +627,128 @@ def plot_exact_route_retention_by_threshold(instances, thresholds, output_path, 
             'total_pruned': total,
         },
     )
+
+def _pruning_scatter_observations(instances):
+    observations = []
+    for instance in instances:
+        removed = {int(node) for node in instance['removed_nodes']}
+        exact_route = {int(node) for node in instance['exact_route']}
+        observations.append({
+            'instance_id': instance['instance_id'],
+            'instance_label': instance.get('instance_label', instance['instance_id']),
+            'optimal_pruned_nodes': len(removed & exact_route),
+            'non_optimal_pruned_nodes': len(removed - exact_route),
+        })
+    return observations
+
+
+def save_pruning_scatter_table_latex(instances, output_path, title=None):
+    """Write per-instance pruning counts as a longtable."""
+    observations = _pruning_scatter_observations(instances)
+    if not observations:
+        raise ValueError('At least one completed instance is required.')
+    caption = 'Pruned nodes per test instance'
+    if title:
+        caption += ' (' + _latex_escape(title) + ')'
+    headers = [
+        'Non-opt',
+        'Opt',
+        'Total',
+    ]
+    rows = [(
+        row['instance_label'],
+        [
+            row['non_optimal_pruned_nodes'],
+            row['optimal_pruned_nodes'],
+            row['non_optimal_pruned_nodes'] + row['optimal_pruned_nodes'],
+        ],
+    ) for row in observations]
+    metric_values = [
+        [row['non_optimal_pruned_nodes'] for row in observations],
+        [row['optimal_pruned_nodes'] for row in observations],
+        [row['non_optimal_pruned_nodes'] + row['optimal_pruned_nodes'] for row in observations],
+    ]
+    statistics = (
+        ('Minimum', min),
+        ('Lower quartile', lambda values: _linear_quantile(values, 0.25)),
+        ('Median', median),
+        ('Upper quartile', lambda values: _linear_quantile(values, 0.75)),
+        ('Maximum', max),
+        ('Mean', mean),
+    )
+    summary_columns = [
+        (label, [calculate(values) for values in metric_values])
+        for label, calculate in statistics
+    ]
+    lines = [r'% Requires \usepackage{longtable}']
+    lines.extend(_latex_table(
+        caption,
+        [_latex_escape(header) for header in headers],
+        rows,
+        summary_columns,
+        number_formatter=_latex_integer,
+        summary_number_formatter=_latex_number,
+    ))
+    lines.append('')
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text('\n'.join(lines), encoding='utf-8')
+    return output_path
+
+
+def plot_pruning_scatter(instances, output_path, title=None):
+    """Plot optimal-route nodes pruned against other pruned nodes."""
+    from collections import defaultdict
+    import matplotlib.pyplot as plt
+    from matplotlib.ticker import MultipleLocator
+    if not instances:
+        raise ValueError('At least one completed instance is required.')
+    observations = _pruning_scatter_observations(instances)
+    grouped = defaultdict(list)
+    for row in observations:
+        coordinate = (row['optimal_pruned_nodes'], row['non_optimal_pruned_nodes'])
+        grouped[coordinate].append(row['instance_id'])
+    dots = [{
+        'optimal_pruned_nodes': optimal_pruned,
+        'non_optimal_pruned_nodes': non_optimal_pruned,
+        'observation_count': len(instance_ids),
+        'instance_ids': instance_ids,
+    } for (optimal_pruned, non_optimal_pruned), instance_ids in grouped.items()]
+    figure, axes = plt.subplots()
+    axes.scatter(
+        [dot['optimal_pruned_nodes'] for dot in dots],
+        [dot['non_optimal_pruned_nodes'] for dot in dots],
+        s=[max(180, 90 + 45 * len(str(dot['observation_count'])) ** 2) for dot in dots],
+    )
+    for dot in dots:
+        axes.annotate(
+            str(dot['observation_count']),
+            (dot['optimal_pruned_nodes'], dot['non_optimal_pruned_nodes']),
+            color='white',
+            ha='center',
+            va='center',
+            fontsize=plt.rcParams['font.size'] - 2,
+            fontweight='bold',
+            zorder=3,
+        )
+    axes.set(
+        xlabel='Optimal nodes pruned',
+        ylabel='Non-optimal nodes pruned',
+        title=title or 'Pruned nodes by optimality',
+    )
+    optimal_counts = [row['optimal_pruned_nodes'] for row in observations]
+    non_optimal_counts = [row['non_optimal_pruned_nodes'] for row in observations]
+    axes.set_xlim(min(optimal_counts) - 0.27, max(optimal_counts) + 0.27)
+    axes.set_ylim(min(non_optimal_counts) - 0.27, max(non_optimal_counts) + 0.27)
+    axes.xaxis.set_major_locator(MultipleLocator(1))
+    axes.yaxis.set_major_locator(MultipleLocator(1))
+    return _save(figure, output_path, {
+        'x_metric': 'optimal_pruned_nodes',
+        'y_metric': 'non_optimal_pruned_nodes',
+        'optimal_nodes_definition': 'nodes on the proven-optimal Exact route',
+        'dots': dots,
+        'observations': observations,
+    })
 
 def plot_gap_runtime_scatter(comparison, output_path):
     """Plot one paired observation per instance/method against saved Exact.

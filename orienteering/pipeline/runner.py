@@ -300,7 +300,7 @@ def run_experiment(settings_path=DEFAULT_SETTINGS_PATH, stages=None, plot_input=
             if 'gat_exact' in settings['solver_selection']['evaluation']:
                 paths['model'] = evaluation_checkpoint(settings)
             _persist_evaluation(scenarios, rows, settings, paths['model'], paths['results'], records=records)
-        elif stage.startswith('plot_'):
+        elif stage.startswith('plot_') or stage == 'pruning_scatter':
             from orienteering.plotting.commands import run_plot
             run_plot(settings, stage, paths['model'], paths['results'], paths['plots'])
         elif stage == 'train':
